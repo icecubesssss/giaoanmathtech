@@ -1,0 +1,30 @@
+{
+  "type": "object",
+  "required": ["bai", "ghi_chu_gv", "ghi_chu"],
+  "properties": {
+    "bai": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "statement", "solution", "answer"],
+        "properties": {
+          "label": {"type": "string"},
+          "statement": {"type": "string"},
+          "solution": {"type": "string"},
+          "answer": {"type": "string"},
+          "options": {"type": "array", "items": {"type": "string"}},
+          "dung_sai": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "ghi_chu_gv": {
+      "type": "object",
+      "properties": {
+        "practice1": {"type": "string"},
+        "practice2": {"type": "string"},
+        "reflection": {"type": "string"}
+      }
+    },
+    "ghi_chu": {"type": "string"}
+  }
+}

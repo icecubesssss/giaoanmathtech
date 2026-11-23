@@ -42,6 +42,16 @@
 > 9. **Phạm vi:** phiếu ĐẠI SỐ từ ch.VI 9C bản 2. Phiếu HÌNH chứng minh vẫn theo khuôn điền khuyết trên hình (mục 5 bên dưới) cho tới khi Thầy nói khác — hỏi trước khi áp.
 > 10. **Cờ `luat_16_11: true`** (cổng đã sửa 16/11/2026) — khai ở thuyết minh (cấp chương) VÀ ở từng phiếu; `new-lesson` tự chép cờ + `khuon` từ `thuyet-minh.json` cạnh bên, `spec_gate` kêu khi lệch. Có cờ thì: `dan_dat_gate` **CHẶN** ô điền/khung "hoàn thành bài giải" trong bài tập (cả BTVN) và **CHẶN** `hints`/sơ đồ ngược/lời "Gợi ý" ở bài VD (thẻ toàn [VD], hoặc không thẻ mà level 3); `vi_du_gate` nhận câu hỏi dẫn `a) [NB] …` trong đề TH thay cho `hints`; `thuyetminh_gate` bỏ mốc "NB tách TH 30–40%". Phiếu cố ý không VD khai `khuon: "khong_vd"` (soi 40-60-0) ở phiếu và dòng phiếu TM. Không cờ ⇒ cổng cũ y nguyên (phiếu cũ không bị đánh trượt).
 
+> **LUẬT CHECKLIST 23/11/2026 — MỞ MÀN, LÝ THUYẾT & ẨN NGUỒN ĐỀ (Thầy chốt 23/11/2026, áp từ chương VI 9C trở đi — [docs/quy-chuan-hoc-lieu.md §16](docs/quy-chuan-hoc-lieu.md)).**
+> 1. **Ẩn nguồn đề thi trên bản HS (BẮT BUỘC):** MỌI trích dẫn nguồn đề (`HK2 THCS…`, `GK2…`, `SGK…`, `tách từ…`) trong đề bài, ví dụ mẫu, lựa chọn, câu Đúng/Sai phải bọc bằng **`[[nguon:...]]`** — renderer tự ẩn trên Phiếu HS / Phiếu BTVN / Slide và chỉ hiện in nghiêng ở **Sổ tay GV**. Không ghi tên trường/đề nguồn trần trong đoạn `"Đích của buổi học"` (`para`) hay tờ đề kiểm tra HS. Cổng `check_an_nguon_hs` **CHẶN** khi `luat_16_11: true` hoặc tờ đề kiểm tra HS (`theme: "de_thi"`).
+> 2. **Quy trình Mở màn (3–5 phút):**
+>    - Phiếu **đầu chương**: `opener` đặt `"title": "MỞ MÀN THỰC TẾ (3--5 phút)"` — gắn kiến thức cũ để dẫn sang kiến thức mới, KHÔNG đi sâu kiến thức mới.
+>    - Các phiếu **sau**: `opener` đặt `"title": "KIỂM TRA BÀI CŨ (3--5 phút)"` — 2–3 câu NB nhanh bài trước hoặc chữa nhanh BTVN tiêu biểu.
+>    - Xem 3 ví dụ demo chuẩn trong [docs/quy-chuan-hoc-lieu.md §16.2](docs/quy-chuan-hoc-lieu.md). Cổng `check_mo_man_23_11` soi tự động.
+> 3. **Lý thuyết trực quan & chuẩn SGK:** đóng khung từng mục bằng `noted` (`variant: "theory"`, có `title`), viết ngắn gọn mỗi ý 1 dòng; **bỏ từ `"biệt thức"`** (`sgk_style_gate` soi tự động); **phiếu Hình học BẮT BUỘC có hình minh họa TikZ/`figure`** trong chặng `concept` (`check_hinh_ly_thuyet_hinh_hoc`).
+> 4. **Giảm dần gợi ý & đề kiểm tra dễ → khó:** giảm dần các bước gợi ý a, b, c về cuối phiếu để HS tự lập luận; đề kiểm tra HS xếp câu hỏi theo chiều tăng độ khó (`NB → TH → VD`, `check_de_thi_de_den_kho`).
+> 5. **Quy trình kiểm chốt trước khi giao (Lần 1 · Người làm tự duyệt):** `validate` 0 lỗi chặn → build PDF → chạy `pdftotext` kiểm tra 0 lộ nguồn trên toàn bộ `*-Phieu-HS.pdf` / `*-Phieu-BTVN.pdf` → `sync-drive` → tích cột **Lần 1** (cols `D–Z`, chỉ tích tiêu chí áp dụng, ghi chú rõ ở cột `Z`) trên Google Sheet checklist trước khi gửi duyệt Lần 2.
+
 ## ⚡ Bắt đầu nhanh (agent land-and-go — đọc cái này là chạy được)
 
 0. **Chạy trên máy WINDOWS?** Đọc [HUONG-DAN-BAT-DAU.md §4](HUONG-DAN-BAT-DAU.md) trước khi gõ lệnh đầu tiên: Python là `.venv\Scripts\python.exe` (không phải `.venv/bin/python`), **không có `make`**, đường dẫn có `[C]…` phải bọc nháy kép, và script mới phải ép stdout sang UTF-8 kẻo nổ `UnicodeEncodeError`.

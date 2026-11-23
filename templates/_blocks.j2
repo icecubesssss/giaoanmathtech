@@ -27,7 +27,7 @@
 ((* else *))\begin{noted}((( _noi )))\end{noted}((* endif *))
 
 ((* elif b.type == "opener" *))
-\begin{openerbox}
+\begin{openerbox}((* if b.title *))[((( b.title | tex )))]((* endif *))
 ((* if b.tikz *))\begin{minipage}[c]{0.63\linewidth}((( b.text | tex )))\end{minipage}\hfill\begin{minipage}[c]{0.34\linewidth}\centering\adjustbox{max width=\linewidth,max totalheight=3.4cm}{((( b.tikz )))}\end{minipage}((* elif b.image *))\begin{minipage}[c]{0.63\linewidth}((( b.text | tex )))\end{minipage}\hfill\begin{minipage}[c]{0.33\linewidth}\centering\adjustbox{max width=\linewidth,max totalheight=3.4cm}{\includegraphics{((( b.image )))}}\end{minipage}((* else *))((( b.text | tex )))((* endif *))
 \end{openerbox}
 

@@ -133,40 +133,49 @@ R = [
 ("P2","BTVN","C6-11","VD",1,2,"VD lẻ","v10-thanh-oai-l2-2025-III3","",VD_DE,[2,2,1,1,2,2,2],"Thi thử Vào 10: Δ = 4(m − 2)² ≥ 0; x₁² + x₂² = 8 ⇒ m = 0, m = 2."),
 
 # ======================= P3 — Viète không đối xứng + VD khác =======================
-("P3","Ví dụ","C6-13","VD",1,0,"VD lẻ","ck2-phuc-dong-2025-III2","",VDK,[2,2,1,0,2,2,1],"Hạ bậc 4x₁² = 2x₁ + 1 rồi về Viète (trùng đề LNH 2025, tl-viete-41, luyện đề 18 — chỉ bốc một)."),
-("P3","Ví dụ","C6-14","VD",1,0,"VD lẻ","v10-tho-loc-l4-2026-III3","",VDK,[2,2,1,1,2,2,0],"x₁ + 2026 = (x₁ − 1)² ⇒ căn = |x₁ − 1|; xét dấu hai nghiệm trước — mẫu dạng căn/trị tuyệt đối."),
-("P3","Ví dụ","C6-15","VD",1,0,"VD lẻ","tl-viete-35-tr6","",VDK,[2,2,1,1,2,2,1],"3x₁ + 2x₂ = 1 kết hợp x₁ + x₂ = −2 ⇒ hệ ⇒ x₁, x₂ ⇒ m — mẫu hệ thức bậc nhất."),
-("P3","Ví dụ","C6-16","VD",1,0,"VD lẻ","v10-tho-loc-l5-2025-III3","",VDK,[2,2,1,1,2,2,0],"Thay x₁² = 2mx₁ + 4m + 5 rồi về Viète ⇒ m = −5/6 — mẫu tìm m bằng hạ bậc."),
-("P3","Ví dụ","C6-15","VD",1,0,"VD lẻ","v10-quoc-oai-l1-2024-3.2","b",VDK,[2,2,1,1,2,2,1],"x₁ = 3x₂ ⇒ biểu diễn theo Viète; điều kiện hai nghiệm phân biệt (Δ = 4(m − 2)² > 0)."),
+# 23/11 (góp ý checklist dòng P6.3, Thầy duyệt hướng sửa) — sơ đồ mạch cho phiên dựng lại:
+#   LT1 Mạch 1 hệ thức ax₁+bx₂=c: Ví dụ 1a tl-40, 1b tl-35 → Ba Đình, Mai Dịch
+#       Mạch 2 x₁ = kx₂: Ví dụ 2 tl-38 (kéo từ BTVN) → Quốc Oai a-b (xuống từ ví dụ — trước đây không có bài)
+#   LT2 Mạch 3 hạ bậc tính: Ví dụ 3 Văn Điển (mẫu đúng khuôn "x₁² theo x₁ rồi dùng tổng") → Phúc Đồng 2025, Mỹ Đình
+#       Mạch 4 |x| thuần: câu NB kiến thức cũ |A| (lớp 7) → Ví dụ 4 tl-67 → Cụm trường. Căn (Thọ Lộc l4, Tự Lập) ⇒ làm thêm.
+#           Tab chỉ có ĐÚNG 2 câu |x| thuần (Cụm trường, tl-viete-67; tl-viete-43 là VDC) ⇒ 1 ví dụ + 1 bài, thiếu bài thứ hai.
+#       Mạch 5 tìm m hạ bậc: Ví dụ 5 Thọ Lộc l5 → luyện đề 8;  Mạch 6: đề Sở HN 2025, 2026 (ĐÍCH).
+#   Đổi chỗ: LNH 2024 sang trên lớp P5, luyện đề 3 sang Câu 8 đề KT, Nghĩa Tân 2025 sang ví dụ P5.
+# --- Ví dụ (GV làm mẫu, 44′) ---
 ("P3","Ví dụ","C6-15","TH",1,0,"TH tách VD","tl-viete-40-tr6","",VDK,[2,1,1,0,2,2,1],"x₁ − x₂ = 4 kết hợp x₁ + x₂ = 4 ⇒ x₁, x₂ ⇒ m — ví dụ nhẹ trước khi vào hệ số khác 1."),
-("P3","Trên lớp","C6-13","TH",1,3,"TH tách VD","ck2-van-dien-2024-III2","a-b",TH_GY,[2,2,1,1,2,2,1],"Đề CK2: a chứng minh có nghiệm (NB), b A = x₁² + 3x₂ ⇒ x₁² = 3x₁ + 5 ⇒ A = 14. NB tách: x₁ là nghiệm ⇒ x₁² = ?"),
-("P3","Trên lớp","C6-13","TH",1,3,"TH tách VD","v10-my-dinh-2-2026-III3","",TH_GY,[2,2,1,1,1,2,1],"Thi thử Vào 10 2026: x₁³ = 10x₁ + 3 ⇒ A = 3 (hạ bậc ba hai lần). Trùng PT với Ứng Hòa lần 3 — chỉ bốc Mỹ Đình."),
-("P3","Trên lớp","C6-14","TH",1,3,"TH tách VD","v10-tu-lap-2026-III3","",TH_GY,[2,2,1,1,2,2,0],"Thi thử Vào 10 2026: hai nghiệm âm; −16x₁ + 5 = (x₁ − 3)² ⇒ A = 3 − x₁ − x₂ = 13."),
-("P3","Trên lớp","C6-14","TH",1,3,"TH tách VD","v10-cum-thcs-cong-lap-2026-III3","",TH_GY,[2,2,1,1,2,2,0],"Thi thử Vào 10 2026: x₁ > 0 > x₂ ⇒ |x₁| − |x₂| = x₁ + x₂ = 8; T = 4/37."),
+("P3","Ví dụ","C6-15","VD",1,0,"VD lẻ","tl-viete-35-tr6","",VDK,[2,2,1,1,2,2,1],"3x₁ + 2x₂ = 1 kết hợp x₁ + x₂ = −2 ⇒ hệ ⇒ x₁, x₂ ⇒ m — mẫu hệ thức bậc nhất."),
+("P3","Ví dụ","C6-15","VD",1,0,"VD lẻ","tl-viete-38-tr6","",VDK,[2,2,1,1,2,2,1],"Ví dụ 2 (LT1, 23/11 kéo từ BTVN): nghiệm này gấp 4 lần nghiệm kia ⇒ gọi x₁ = 4x₂; kết hợp tổng ⇒ x₂ = (2m + 3)/5, thay vào tích ⇒ 8m² − m − 7 = 0 ⇒ m = 1, m = −7/8; Δ = (2m + 1)² > 0 khi m ≠ −1/2 ⇒ nhận cả hai (SymPy: nghiệm 4 và 1; 1 và 1/4)."),
+("P3","Ví dụ","C6-13","VD",1,0,"VD lẻ","ck2-van-dien-2024-III2","a-b",VDK,[2,2,1,1,2,2,1],"Ví dụ 3 (Mạch 3, 23/11 thay Phúc Đồng 2025 — góp ý: ví dụ cũ không làm mẫu cho Bài 5–6): a ac = −5 < 0 ⇒ hai nghiệm phân biệt; b x₁ là nghiệm nên x₁² = 3x₁ + 5 ⇒ A = 3(x₁ + x₂) + 5 = 14 (SymPy) — đúng khuôn thay x₁² theo x₁ rồi dùng tổng."),
+("P3","Ví dụ","C6-14","VD",1,0,"VD lẻ","tl-viete-67-tr11","",VDK,[2,2,1,1,2,2,1],"Ví dụ 4 (Mạch 4 giá trị tuyệt đối thuần, mới 23/11): ac = −9 < 0 ⇒ x₁ < 0 < x₂ ⇒ |x₁| − |x₂| = −x₁ − x₂ = −2(m + 1) = −6 ⇒ m = 2 (SymPy). Tab xếp C6-23/VDC, nhưng cách giải chỉ là xét dấu hai nghiệm rồi bỏ |·| (C6-14) — GV làm mẫu được cho lớp C."),
+("P3","Ví dụ","C6-16","VD",1,0,"VD lẻ","v10-tho-loc-l5-2025-III3","",VDK,[2,2,1,1,2,2,0],"Thay x₁² = 2mx₁ + 4m + 5 rồi về Viète ⇒ m = −5/6 — mẫu tìm m bằng hạ bậc."),
+# --- Trên lớp: 32 NB + 8 TH + 2 VD = 120′ ---
 ("P3","Trên lớp","C6-15","TH",1,3,"TH tách VD","gk2-ba-dinh-2024-III2","a-b",TH_GY,[2,2,1,2,2,2,1],"Đề GK2: a giải với m = 1 (NB tách), b x₁ − 2x₂ = 6 ⇒ x₂ = −1, x₁ = 4 ⇒ m = −4."),
 ("P3","Trên lớp","C6-15","TH",1,3,"TH tách VD","gk2-mai-dich-2025-32","",TH_GY,[2,2,1,1,2,2,1],"Đề GK2: 2x₁ − 5x₂ = −8 ⇒ x₁ = 1, x₂ = 2 ⇒ m = 3; đối chiếu Δ."),
-("P3","Trên lớp","C6-15","TH",1,3,"TH tách VD","gk2-le-ngoc-han-2024-III2","a-b",TH_GY,[2,2,1,2,2,2,1],"Đề GK2: a biết nghiệm x = 3 tìm nghiệm còn lại (ôn P1, NB tách), b 2x₁ + 3x₂ = 1."),
-("P3","Trên lớp","C6-16","TH",1,3,"TH tách VD","v10-luyen-de-8-2025-III3","",TH_GY,[2,2,1,1,2,2,0],"Luyện đề Mathtech: x₁²x₂ + mx₂ − x₂ = 4 ⇒ hạ bậc x₁² ⇒ 2m(m − 1) = 4 ⇒ m = 2, m = −1."),
+("P3","Trên lớp","C6-15","TH",2,4,"TH ghép bài","v10-quoc-oai-l1-2024-3.2","a-b",TH_GY,[2,2,1,1,2,2,1],"Bài sau Ví dụ 2 (LT1, 23/11 xuống từ ví dụ — góp ý: dạng x₁ = kx₂ chưa có bài trên lớp): a Δ = 4(m − 2)² ≥ 0 ⇒ luôn có hai nghiệm (ôn C6-05); b x₁ = 3x₂ ⇒ x₂ = (m − 1)/2, 3x₂² = 2m − 3 ⇒ 3m² − 14m + 15 = 0 ⇒ m = 3, m = 5/3; hai nghiệm phân biệt khi m ≠ 2 ⇒ nhận cả hai (SymPy)."),
+("P3","Trên lớp","C6-13","TH",1,4,"TH tách VD","ck2-phuc-dong-2025-III2","",TH_GY,[2,2,1,0,2,2,1],"Bài 5 (Mạch 3, 23/11 xuống từ ví dụ): khai triển A = x₂² − 2x₁x₂ + x₁/2; x₂ là nghiệm nên 4x₂² = 2x₂ + 1 ⇒ A = (x₁ + x₂)/2 + 1/4 − 2x₁x₂ = 1 (SymPy). Trùng đề LNH 2025, tl-viete-41, luyện đề 18 — chỉ bốc Phúc Đồng."),
+("P3","Trên lớp","C6-13","TH",1,3,"TH tách VD","v10-my-dinh-2-2026-III3","",TH_GY,[2,2,1,1,1,2,1],"Thi thử Vào 10 2026: x₁³ = 10x₁ + 3 ⇒ A = 3 (hạ bậc ba hai lần). Trùng PT với Ứng Hòa lần 3 — chỉ bốc Mỹ Đình."),
+("P3","Trên lớp","C6-14","TH",1,3,"TH tách VD","v10-cum-thcs-cong-lap-2026-III3","",TH_GY,[2,2,1,1,2,2,0],"Thi thử Vào 10 2026: x₁ > 0 > x₂ ⇒ |x₁| − |x₂| = x₁ + x₂ = 8; T = 4/37 (SymPy). Bài sau Ví dụ 4; câu NB kiến thức cũ |A| (lớp 7) trỏ bước bỏ |x₁|, |x₂| của bài này."),
+("P3","Trên lớp","C6-16","TH",1,4,"TH tách VD","v10-luyen-de-8-2025-III3","",TH_GY,[2,2,1,1,2,2,0],"Luyện đề Mathtech: x₁²x₂ + mx₂ − x₂ = 4 ⇒ hạ bậc x₁² ⇒ 2m(m − 1) = 4 ⇒ m = 2, m = −1."),
 ("P3","Trên lớp","C6-13","VD",1,4,"VD lẻ","so-hn-2026-III3","",VD_DE,[2,2,1,1,2,2,1],"ĐÍCH: đề Sở HN 2026 — Q = (3x₂ − 1)/x₁ + 3x₁/x₂ − x₁ (thay 3x₂ − 1 = x₂², quy đồng)."),
 ("P3","Trên lớp","C6-16","VD",1,4,"VD lẻ","so-hn-2025-III3","",VD_DE,[2,2,1,1,2,2,0],"Đề Sở HN 2025: (70 − mx₁²)/x₂ = x₁ + mx₂ ⇒ quy đồng, về tổng-tích ⇒ m."),
-("P3","BTVN","C6-13","VD",1,3,"VD lẻ","ck2-nghia-tan-2025-III2","",VD_DE,[2,2,1,1,2,2,1],"Đề CK2: hạ bậc trong bất phương trình ẩn m (trùng luyện đề 21 — chỉ bốc Nghĩa Tân)."),
-("P3","BTVN","C6-15","VD",1,3,"VD lẻ","tl-viete-38-tr6","",VD_DE,[2,2,1,1,2,2,1],"Nghiệm này gấp 4 lần nghiệm kia; điều kiện hai nghiệm phân biệt."),
-# Sửa chọn câu 16/11 đêm (Thầy: STK P3 ≤ 30%): bỏ tl-viete-39 (đề thiếu m — Gemini bắt), tl-viete-37,
-# luyện đề 5; tab hết đề thi chưa dùng ở C6-13…16 ⇒ thay bằng 3 đề thi C6-11 có 1/x, hệ thức lệch.
+# --- BTVN: 26 NB + 8 TH + 2 VD ---
+("P3","BTVN","C6-15","VD",1,3,"VD lẻ","tl-viete-37-tr6","",VD_DE,[2,2,1,1,2,2,1],"BTVN (thêm 23/11, bù tl-38 lên ví dụ): Δ = 45 − 12m > 0; x₁ + x₂ = 1 ⇒ 2023 + x₂ = 2025 ⇒ x₂ = 2, x₁ = −1 ⇒ 3m − 11 = −2 ⇒ m = 3 < 15/4, nhận (SymPy)."),
+("P3","BTVN","C6-11","VD",1,3,"VD lẻ","tl-viete-21-tr4","",VD_DE,[2,2,1,1,2,2,1],"BTVN ôn Phiếu 2 (thêm 23/11, bù Nghĩa Tân 2025 sang ví dụ P5): x₁² + x₂² − 2(x₁ + x₂) = 10 ⇒ 4m² + 16m + 12 = 0 ⇒ m = −1, m = −3; Δ = 4(m² + 4m + 8) > 0 ⇒ nhận cả hai (SymPy)."),
 ("P3","BTVN","C6-11","TH",1,3,"TH tách VD","gk2-trung-vuong-2025-III2","",TH_GY,[2,2,1,1,2,2,1],"Đề GK2: x₁x₂ = −3 nên x₁x₂² = −3x₂ ⇒ hệ thức lệch −3x₁ + x₁x₂² thành −3(x₁ + x₂) = 9/2 ⇒ a = −3 ⇒ K = 1/2 (dùng tích để đưa về tổng)."),
 ("P3","BTVN","C6-11","TH",1,3,"TH tách VD","gk2-cau-giay-2024-II3","",TH_GY,[2,2,1,1,2,2,2],"Đề GK2: Δ = 40 − 4m > 0, x₁x₂ = m − 1 ≠ 0; x₁x₂ + 1 = m, 1/x₁ + 1/x₂ = 6/(m − 1) ⇒ m² − m − 6 = 0 ⇒ m = 3, m = −2 (đều nhận)."),
 ("P3","BTVN","C6-11","TH",1,3,"TH tách VD","ck2-trung-vuong-2025-III3","",TH_GY,[2,2,1,1,2,2,1],"Đề CK2: 1/x₁ + 1/x₂ = x₁x₂ ⇒ (2m − 1)/(−m) = −m ⇒ m = 1; Δ = 4m² + 1 > 0; A = x₁/x₂ + x₂/x₁ = −3."),
-("P3","BTVN","C6-16","TH",1,3,"TH tách VD","v10-luyen-de-3-2025-III3","",TH_GY,[2,2,1,1,2,2,0],"Luyện đề: x₁² + (m − 2)x₁ + mx₂ = 9 ⇒ hạ bậc ⇒ m = 4."),
-# 17/11 Thầy ("chọn lại"): luyện đề 19 trùng phương trình đề đích x²−3x+1 ⇒ bỏ. Tab hết câu C6-13 không trùng
-# (LNH 2025, tl-viete-41 = Ví dụ Phúc Đồng; Ứng Hòa = PT Mỹ Đình 2) ⇒ lấy đề thi C6-11 Ngọc Lâm (T902 sinh đôi, không bốc).
 ("P3","BTVN","C6-11","TH",1,3,"TH tách VD","ck2-ngoc-lam-2024-T901-III2","",TH_GY,[2,2,1,1,2,2,1],"Đề CK2: x₁² + x₂² = 73 ⇒ k² + 10k − 75 = 0, k > 0 ⇒ k = 5 ⇒ x₁ + x₂ = −5, x₁x₂ = −24 ⇒ B = x₁³ + x₂³ = −485."),
 ("P3","BTVN","C6-07","TH",1,2,"TH lẻ LT","v10-luyen-de-20-2025-III3","",TH_GY,[2,1,1,0,1,2,1],"Luyện đề: m/(x₁ + x₂) + x₁/x₂ + x₂/x₁ = 6 ⇒ m = 20 (ôn đối xứng trong PT ẩn m)."),
 ("P3","BTVN","C6-08","TH",1,2,"TH lẻ LT","v10-luyen-de-6-2025-III3","",TH_GY,[2,1,1,0,2,2,0],"Luyện đề: nghiệm (1 − √5)/2, tổng lập phương (ôn P2)."),
 ("P3","BTVN","C6-08","TH",1,1,"TH lẻ LT","v10-luyen-de-17-2025-III3","",TH_GY,[2,1,1,0,2,2,0],"Luyện đề: nghiệm (3 − √13)/2, bình phương hiệu (ôn P2)."),
+("P3","BTVN","C6-08","TH",1,3,"TH lẻ LT","ck2-phuc-dong-2024-901-III2","",TH_GY,[2,2,1,0,2,2,0],"BTVN ôn Phiếu 2 (23/11 chuyển từ Câu 8 đề KT — Câu 8 đổi sang hạ bậc): thay nghiệm (3 + √21)/2 ⇒ a = 3; tổng 3, tích −3 ⇒ (x₁ − x₂)² = 9 + 12 = 21 (SymPy)."),
 # Bài làm thêm C6-28 — Thầy 16/11: ghi vào TM, KHÔNG tính giờ, GV tùy chọn, không ưu tiên
 ("P3","Làm thêm","C6-28","TH",1,0,"TH lẻ LT","gk2-ba-dinh-2025-I","a-b",TH_GY,[1,1,1,1,1,2,1],"Tìm m để (P) qua A rồi tìm giao điểm với d — PT hoành độ giao điểm là PT bậc hai."),
 ("P3","Làm thêm","C6-28","TH",1,0,"TH lẻ LT","tl-ptb2-23-tr8","",TH_GY,[1,1,1,0,2,2,1],"d cắt (P) tại hai điểm phân biệt ⇔ PT hoành độ có Δ > 0."),
 ("P3","Làm thêm","C6-28","VD",1,0,"VD lẻ","v10-quoc-oai-l2-2024-3.2","a-b",VD_DE,[1,2,1,2,1,2,1],"a giao điểm khi m = 3; b hai điểm khác phía trục tung (ac < 0) + x₁² + (m − 1)x₂ = 7 (hạ bậc)."),
+# 23/11 góp ý: dạng căn phải tự tạo bình phương (mức VD) — quá sức lớp C trên lớp ⇒ làm thêm, cùng chỗ C6-28
+("P3","Làm thêm","C6-14","VD",1,0,"VD lẻ","v10-tho-loc-l4-2026-III3","",VD_DE,[2,2,1,1,2,2,0],"Bài làm thêm (23/11 chuyển từ Ví dụ 4): x₁² = 3x₁ + 2025 ⇒ x₁ + 2026 = (x₁ − 1)²; x₁ < 0 < x₂ ⇒ P = (1 − x₁) − (x₂ + 2027) = −2029 (SymPy)."),
+("P3","Làm thêm","C6-14","VD",1,0,"VD lẻ","v10-tu-lap-2026-III3","",VD_DE,[2,2,1,1,2,2,0],"Bài làm thêm (23/11 chuyển từ Bài 7): hai nghiệm âm; x₁² = −10x₁ − 4 ⇒ −16x₁ + 5 = (x₁ − 3)² ⇒ A = 3 − x₁ − x₂ = 13 (SymPy)."),
 
 # ======================= P4 — lập phương trình (đã bỏ C6-17 ngày 17/11) =======================
 ("P4","Ví dụ","C6-18","TH",1,0,"TH lẻ LT","sgk-b21-vd1","",VDK,[2,1,2,0,1,2,2],"Hình học: sân bóng — mẫu 3 bước SGK (lập PT, giải, trả lời)."),
@@ -199,32 +208,32 @@ R = [
 ("P4","BTVN","C6-18","VD",1,3,"VD lẻ","v10-khuong-thuong-2025-III2","",VD_DE,[2,2,2,1,2,2,2],"Đề minh họa Vào 10: xe máy đi trước 24 phút, ô tô nhanh hơn 5 km/h, đến cùng lúc."),
 
 # ======================= P5 — Luyện tập chung (~90′) + KT 90′ =======================
+# 23/11 (góp ý checklist dòng P6.5): (1) thêm dòng Viète KHÔNG đối xứng — đề chính thức HN 2025, 2026 Bài III.3 đều hạ bậc:
+#   ví dụ hạ bậc Nghĩa Tân 2025 (từ BTVN P3) + bài LNH 2024 hệ thức bậc nhất (từ P3) + BTVN luyện đề 5;
+#   (2) lập PT lặp P4 ⇒ còn 1 ví dụ (lãi kép SGK HĐ — P4 không có) + 2 bài (SGK 6.51, 6.44); BTVN lập PT 2 bài.
+#   Bỏ khỏi P5: ví dụ Phúc Đồng CK1, Cầu Diễn III1; NB LNH GK2 III1, Đại Áng III1; BTVN Phúc Đồng 2024 III1, Nhật Tân.
+#   Phương Mai ý 1 (C6-05) xuống BTVN nhường giờ. Quỹ giữ: ví dụ 22′, trên lớp 16 NB + 4 TH + 1 VD = 60′.
 ("P5","Ví dụ","C6-07","TH",1,1,"TH ghép bài","v10-dong-da-de18-2025-III3","",VDK,[2,1,1,1,1,2,1],"Đề minh họa Vào 10: chứng minh hai nghiệm phân biệt + M = x₁² + x₂² − 6x₁x₂ — chữa mẫu Bài III.3."),
 ("P5","Ví dụ","C6-11","VD",1,1,"VD lẻ","ck2-le-hong-phong-2025-IV","a-b",VDK,[2,2,1,2,2,2,2],"Đề CK2: a giải với m = 3, b hai nghiệm phân biệt + x₁² + x₂² = x₁x₂ + 46 — chữa mẫu Bài III.2b."),
-("P5","Ví dụ","C6-18","TH",1,0,"TH lẻ LT","ck1-phuc-dong-2025-III1-md903","",VDK,[2,1,2,0,2,2,2],"Đề CK1: 400 sản phẩm, thêm 20/ngày — chữa mẫu năng suất."),
-("P5","Ví dụ","C6-18","TH",1,0,"TH lẻ LT","ck2-cau-dien-2025-III1","",VDK,[2,1,2,0,2,2,2],"Đề CK2: 90 km, nghỉ 30 phút, về nhanh hơn 9 km/h — chữa mẫu chuyển động."),
-("P5","Ví dụ","C6-18","NB",0,2,"NB lẻ LT","sgk-b21-hd1","HĐ1-HĐ2",VDK,[2,1,2,0,2,2,1],"SGK Bài 21 HĐ1–HĐ2: biểu thị tiền sau kì 1 là 100(1 + x), sau kì 2 là 100(1 + x)² — mẫu lãi kép dẫn vào SGK 6.51 trên lớp (bù 2′ ví dụ, Thầy 16/11); HĐ3: 100(1 + x)² = 118,81 ⇒ x = 9%."),
+("P5","Ví dụ","C6-18","NB",0,2,"NB lẻ LT","sgk-b21-hd1","HĐ1-HĐ2",VDK,[2,1,2,0,2,2,1],"SGK Bài 21 HĐ1–HĐ2: biểu thị tiền sau kì 1 là 100(1 + x), sau kì 2 là 100(1 + x)² — ví dụ lập phương trình DUY NHẤT của P5 (23/11 — lãi kép không có ở P4), dẫn vào SGK 6.51 trên lớp; HĐ3: 100(1 + x)² = 118,81 ⇒ x = 9%."),
+("P5","Ví dụ","C6-13","VD",1,0,"VD lẻ","ck2-nghia-tan-2025-III2","",VDK,[2,2,1,1,2,2,1],"Ví dụ chữa mẫu Bài III.3 hạ bậc (thêm 23/11 — góp ý: P5 chưa có Viète không đối xứng; chuyển từ BTVN P3): x₁² = 4x₁ − 2, x₂² = 4x₂ − 2 ⇒ bất phương trình thành −3m − 9 > 0 ⇒ m < −3 (SymPy). Trùng luyện đề 21 — chỉ bốc Nghĩa Tân."),
 ("P5","Trên lớp","C6-11","VD",1,2,"VD lẻ","ck2-ha-dong-2024-III2","a-b",VD_DE,[2,2,1,2,2,2,2],"Đề CK2: a luôn hai nghiệm phân biệt (NB tách), b 1/x₁ + 1/x₂ = 2."),
 ("P5","Trên lớp","C6-04","TH",2,2,"TH ghép bài","gk2-duc-giang-2025-III2","a-b",TH_GY,[2,2,1,2,2,2,1],"Đề GK2: a điều kiện hai nghiệm phân biệt (m > 1/2), b với m = 2 tính x₁/x₂ + x₂/x₁."),
 ("P5","Trên lớp","C6-18","TH",1,3,"TH lẻ LT","sgk-6.51","",TH_GY,[2,1,2,0,2,2,1],"SGK bài tập cuối chương: gửi 100 triệu, năm sau gửi thêm 50 triệu, sau hai năm 176 triệu ⇒ 100(1 + x)² + 50(1 + x) = 176 ⇒ x = 10% (thay luyện đề 14 — P5 SGK lên ≥ 20%, Thầy 16/11)."),
-# 17/11 phiên P5 (Thầy: bỏ hẳn C6-17 — HS đã thạo PT chứa ẩn ở mẫu từ lớp 8): Giảng Võ, Chuyên Mỹ → Phương Mai ý 1
-("P5","Trên lớp","C6-05","TH",1,2,"TH lẻ LT","v10-phuong-mai-2025-III3","1",TH_GY,[2,2,1,0,2,2,1],"Đề minh họa Vào 10 (Phương Mai): x² − 2(m + 1)x + m − 4 = 0, Δ = 4m² + 4m + 20 = (2m + 1)² + 19 > 0 ⇒ luôn hai nghiệm phân biệt. Chỉ ý 1 (ý 2 'không phụ thuộc m' là C6-12, Thầy bỏ). NB tách: a, b, c; Δ theo m."),
+("P5","Trên lớp","C6-15","TH",1,4,"TH tách VD","gk2-le-ngoc-han-2024-III2","a-b",TH_GY,[2,2,1,2,2,2,1],"Bài Viète không đối xứng (23/11 chuyển từ P3): a thay x = 3 ⇒ m = −3, nghiệm còn lại −2 (NB tách); b 2x₁ + 3x₂ = 1 kết hợp tổng ⇒ x₂ = 2m + 5, x₁ = −3m − 7, thay vào tích ⇒ 6m² + 31m + 35 = 0 ⇒ m = −5/3, m = −7/2; Δ = (m − 2)² ≥ 0 ⇒ nhận cả hai (SymPy)."),
 ("P5","Trên lớp","C6-01","NB",0,3,"NB lẻ LT","gk2-cau-dien-2025-31","a-b",TLN,[2,1,1,0,1,2,2],"Đề GK2: a nhẩm 2x² − 5x + 3, b x² − 5x − 4 (Δ = 41) — khởi động."),
 ("P5","Trên lớp","C6-07","NB",0,1,"NB lẻ LT","sgk-6.42","",TN,[2,1,1,0,2,2,1],"Trắc nghiệm: PT có hai nghiệm 13 và 25 (tổng 38, tích 325) — đọc ngược Viète, không thành dạng 'lập PT'."),
-# 17/11 phiên P5: ví dụ năng suất, chuyển động phải có bài đi ngay sau (vi_du_gate) ⇒ 2 câu NB trắc nghiệm bước biểu diễn đại lượng
-("P5","Trên lớp","C6-18","NB",0,1,"NB lẻ LT","gk2-le-ngoc-han-2024-III1","",TN,[2,1,2,0,2,2,1],"Đề GK2: 1 100 sản phẩm, vượt mức 5/ngày, sớm 2 ngày — chỉ hỏi bước biểu diễn số ngày thực tế 1100/(x + 5) (đi sau ví dụ năng suất Phúc Đồng)."),
-("P5","Trên lớp","C6-18","NB",0,1,"NB lẻ LT","ck2-dai-ang-2025-III1","",TN,[2,1,2,0,2,2,1],"Đề CK2: AB 80 km, xe thứ nhất nhanh hơn 10 km/h, sớm 24 phút — chỉ hỏi bước lập phương trình 80/x − 80/(x + 10) = 2/5 (đi sau ví dụ chuyển động Cầu Diễn)."),
 ("P5","Trên lớp","C6-18","NB",0,1,"NB lẻ LT","sgk-6.44","",TN,[2,1,2,0,2,2,1],"Trắc nghiệm HCN chu vi 20, diện tích 24."),
 ("P5","BTVN","C6-11","VD",1,3,"VD lẻ","gk2-nghia-tan-2024-III2","a-b",VD_DE,[2,2,1,2,2,2,2],"Đề GK2: a luôn hai nghiệm phân biệt, b m > 0 và x₁² + x₂² = 9 ⇒ m = 1."),
 ("P5","BTVN","C6-11","VD",1,3,"VD lẻ","gk2-tay-mo-3-2025-III2","",VD_DE,[2,2,1,1,2,2,2],"Đề GK2: x₁² + x₂² − 3x₁x₂ = −1 ⇒ m = 4; Δ = 17 − 4m > 0."),
-("P5","BTVN","C6-18","TH",1,3,"TH lẻ LT","ck2-phuc-dong-2024-901-III1","",TH_GY,[2,1,2,0,2,2,2],"Đề CK2: trồng 30 cây, mỗi giờ thêm 5 cây."),
-("P5","BTVN","C6-18","TH",1,3,"TH lẻ LT","gk2-nhat-tan-2024-III2","",TH_GY,[2,1,2,0,2,2,2],"Đề GK2: 60 tấn, 3 xe điều đi, mỗi xe thêm 1 tấn."),
 ("P5","BTVN","C6-18","TH",1,3,"TH lẻ LT","gk2-nghia-tan-2024-II","",TH_GY,[2,1,2,0,2,2,2],"Đề GK2: đi 90 km, về đường khác 100 km nhanh hơn 10 km/h."),
 ("P5","BTVN","C6-18","TH",1,3,"TH tách VD","sgk-6.52","",TH_GY,[2,2,2,0,2,2,1],"SGK bài tập cuối chương: làm chung 1 giờ 12 phút, lớp 9 nhanh hơn 1 giờ ⇒ 5x² − 7x − 6 = 0 ⇒ 2 giờ và 3 giờ (thay luyện đề 5 — P5 SGK lên ≥ 20%, Thầy 16/11)."),
 ("P5","BTVN","C6-07","TH",1,2,"TH lẻ LT","ck2-nguyen-du-2025-III3","",TH_GY,[2,2,1,0,1,2,1],"Đề CK2: x₂² − mx₂ = x₁(m − x₁) ⇒ x₁² + x₂² = m(x₁ + x₂) ⇒ m = −11/2."),
 ("P5","BTVN","C6-08","TH",1,2,"TH lẻ LT","v10-luyen-de-23-2025-III3","",TH_GY,[2,1,1,0,2,2,0],"Luyện đề: nghiệm 3 − √6, tổng nghịch đảo bình phương."),
 ("P5","BTVN","C6-01","TH",1,2,"TH lẻ LT","gk1-ngo-sy-lien-2024-I1a","",TH_GY,[2,1,1,0,2,2,2],"Đề GK1: 2x(x + 3) − x² + 9 = 0 ⇒ (x + 3)² = 0."),
 ("P5","BTVN","C6-06","TH",1,2,"TH lẻ LT","v10-thinh-quang-2025-III3","",TH_GY,[2,1,1,0,2,2,1],"Đề minh họa Vào 10 (Thịnh Quang): 2(x − 1)² = −2x + a có nghiệm (1 + √7)/2 ⇒ 2x² − 2x + 2 − a = 0, x₁ + x₂ = 1 ⇒ nghiệm còn lại (1 − √7)/2 (thay Nguyễn Trường Tộ C6-17, 17/11). NB tách: đưa về dạng chuẩn; tổng hai nghiệm."),
+("P5","BTVN","C6-05","TH",1,3,"TH lẻ LT","v10-phuong-mai-2025-III3","1",TH_GY,[2,2,1,0,2,2,1],"Đề minh họa Vào 10 (Phương Mai): x² − 2(m + 1)x + m − 4 = 0, Δ = 4m² + 4m + 20 = (2m + 1)² + 19 > 0 ⇒ luôn hai nghiệm phân biệt. Chỉ ý 1 (ý 2 'không phụ thuộc m' là C6-12, Thầy bỏ). NB tách: a, b, c; Δ theo m. 23/11 xuống BTVN nhường giờ dòng không đối xứng (C6-05 đã luyện kĩ ở P1, có ở Câu 6 đề KT)."),
+("P5","BTVN","C6-15","TH",1,3,"TH tách VD","v10-luyen-de-5-2025-III3","",TH_GY,[2,2,1,0,2,2,1],"BTVN Viète không đối xứng (thêm 23/11): 3x₁ + 2x₂ = 7 kết hợp x₁ + x₂ = 2 ⇒ x₁ = 3, x₂ = −1 ⇒ m = −3 (Δ = 4 − 4m > 0); T = x₁/x₂ + x₂/x₁ − 2 = −16/3 (SymPy)."),
 # --- Đề kiểm tra chương 90′ (đề xuất câu; ma trận làm ở phiên P5) ---
 # 17/11 phiên P5: Phần I trắc nghiệm 4 câu NB lấy từ tab (không tự đặt số)
 ("P5","KT chương","C6-01","NB",0,1,"NB lẻ LT","tl-ptb2-01-tr1","a-d",TN,[2,1,1,0,1,2,1],"Trắc nghiệm: phương trình nào KHÔNG phải phương trình bậc hai (4x − 7 = 0) — giữ nguyên bốn phương trình của đề."),
@@ -235,7 +244,8 @@ R = [
 ("P5","KT chương","C6-01","NB",0,2,"NB lẻ LT","gk2-co-dong-2024-III1","",TLN,[2,1,1,0,1,2,2],"Câu giải PT cơ bản x² − 3x + 2 = 0."),
 ("P5","KT chương","C6-01","NB",0,1,"NB lẻ LT","gk2-ban-mai-2024-6a","",TH_GY,[2,1,1,0,1,2,2],"2x² + 5x + 3 = 0."),
 ("P5","KT chương","C6-07","TH",1,0,"TH lẻ LT","ck2-lomonoxop-2025-III3","",TH_GY,[2,1,1,0,1,2,1],"Đề CK2: 4x² + 8x − 15, M = x₁² + x₂² − 5x₁x₂."),
-("P5","KT chương","C6-08","TH",1,0,"TH lẻ LT","ck2-phuc-dong-2024-901-III2","",TH_GY,[2,2,1,0,2,2,0],"Đề CK2: nghiệm (3 + √21)/2, bình phương hiệu hai nghiệm."),
+# 23/11 góp ý: 4 câu Viète của đề đều đối xứng ⇒ Câu 8 (biết một nghiệm, bình phương hiệu — Phúc Đồng 2024, chuyển xuống BTVN P3) đổi sang hạ bậc
+("P5","KT chương","C6-16","TH",1,0,"TH lẻ LT","v10-luyen-de-3-2025-III3","",TH_GY,[2,2,1,0,2,2,0],"Câu 8 đề KT (23/11, chuyển từ BTVN P3): x₁ là nghiệm nên x₁² = 2x₁ + 1 ⇒ vế trái = m(x₁ + x₂) + 1 = 2m + 1 = 9 ⇒ m = 4 (SymPy) — cấu trúc Bài III.3 đề Hà Nội 2025: phương trình cố định, tìm m nhờ hạ bậc."),
 ("P5","KT chương","C6-11","VD",1,0,"VD lẻ","gk2-ba-dinh-2025-III2","a-b",VD_DE,[2,2,1,2,2,2,2],"Đề GK2: a giải m = 0, b 3/(x₁x₂) − x₁ − x₂ = 2 ⇒ m = 7/4."),
 ("P5","KT chương","C6-05","TH",1,0,"TH lẻ LT","v10-nguyen-tat-thanh-2025-cau8","1",TH_GY,[2,2,1,0,2,2,1],"Đề tham khảo Vào 10 (Nguyễn Tất Thành): Δ = (m + 1)² − 4(2m − 2) = (m − 3)² ≥ 0 ⇒ luôn có hai nghiệm. Chỉ ý 1 (ý 2 √x₁ < x₂² là VDC). Thay Long Biên C6-17 (17/11)."),
 # 17/11 phiên P5: bỏ Chương Dương (60/x − 60/(x + 10) = 1/2 ⇒ x² + 10x − 1200 = 0, trùng phương trình Bài 1 Phiếu 4)

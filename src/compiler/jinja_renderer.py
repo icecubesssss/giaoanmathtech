@@ -29,6 +29,9 @@ _MBLANK = re.compile(r"\[\[mblank:([^\]]+)\]\]")
 # Ô khuyết CÓ ĐÁP ÁN của Ví dụ mẫu — Thầy chốt 21/09/2026 ("ví dụ phải thành bài điền
 # khuyết"). Một nguồn sự thật cho cả ba bản in: sửa số chỉ sửa ở đây, không chép đôi.
 _FILL = re.compile(r"\[\[fill:([^\]|]*?)(?:\|([^\]]+))?\]\]")
+# Nguồn đề (Thầy chốt 23/11/2026, §16): Phiếu HS / BTVN / Slide ẨN nguồn đề để HS không
+# thắc mắc; Sổ tay GV (show_solution=True) vẫn in in nghiêng cho người duyệt kiểm nguồn.
+_NGUON = re.compile(r"\s*\[\[nguon:([^\]]+)\]\]")
 # [[br]] -> xuống dòng LaTeX. Bỏ [[br]] thừa ở cuối chuỗi (xuống dòng cuối đoạn
 # gây lỗi "There's no line here to end") rồi mới đổi phần còn lại thành "\\".
 _BR_TRAIL = re.compile(r"(?:\s*\[\[br\]\]\s*)+$")
@@ -75,6 +78,7 @@ def _texify(s: str, show_solution: bool = False) -> str:
 
     `show_solution` CHỈ đổi cách in [[fill:…]]: Sổ tay GV in đáp án, hai bản kia in ô trống."""
     s = _WRAP_TAG.sub("", s)
+    s = _NGUON.sub((lambda m: rf" \textit{{({m.group(1).strip()})}}") if show_solution else "", s)
     s = _THE_SAU_Y.sub(lambda m: rf"{m.group(1)}~\diffstars{{{_SAO_MUC[m.group(2)]}}} ", s)
     s = _THE_MUC_DO.sub("", s)
     s = _FILL.sub(lambda m: _fill_sub(m, show_solution), s)

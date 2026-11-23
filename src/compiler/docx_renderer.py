@@ -69,11 +69,11 @@ class LessonIR:
 
     def blocks(self, s: str, where: str, fmt: Fmt = Fmt(), align="justify") -> list:
         self.ctx.where = where
-        return self.rd.blocks(_texify_light(s), fmt, align)
+        return self.rd.blocks(_texify_light(s, self.show), fmt, align)
 
     def inl(self, s: str, where: str, fmt: Fmt = Fmt()) -> list:
         self.ctx.where = where
-        return self.rd.inlines(_texify_light(s), fmt)
+        return self.rd.inlines(_texify_light(s, self.show), fmt)
 
     def img_path(self, p: str) -> str:
         if not p:
@@ -255,7 +255,8 @@ class LessonIR:
                          cell_pad_pt=0, align="left")]
         else:
             inner = text
-        return Box(inner, frame=self.col("stage1!55"), title="\u270C  MỞ MÀN THỰC TẾ", title_bg=C["stage1"])
+        title = (getattr(b, "title", "") or "MỞ MÀN THỰC TẾ").replace("--", "–")
+        return Box(inner, frame=self.col("stage1!55"), title=f"\u270C  {title}", title_bg=C["stage1"])
 
     def fig_of(self, f, where, force: float | None = None, max_h: float | None = None,
                max_w: float = 1.0) -> Fig:
@@ -430,9 +431,13 @@ def _prepend(blocks: list, runs: list):
         blocks.insert(0, P(list(runs), align="left", keep_next=True))
 
 
-def _texify_light(s: str) -> str:
-    """Chỉ bỏ thẻ mức độ [NB]… — các token [[…]] để docx_text tự hiểu (giữ được bề rộng ô)."""
-    return re.sub(r"\[(?:NB|TH|VD|VDC)\]\s*", "", s or "")
+_NGUON_DOCX = re.compile(r"\s*\[\[nguon:([^\]]+)\]\]")
+
+
+def _texify_light(s: str, show_solution: bool = False) -> str:
+    """Bỏ thẻ mức độ [NB]… và xử lý [[nguon:…]] (ẩn ở bản HS, hiện in nghiêng ở bản GV)."""
+    s = _NGUON_DOCX.sub((lambda m: rf" \textit{{({m.group(1).strip()})}}") if show_solution else "", s or "")
+    return re.sub(r"\[(?:NB|TH|VD|VDC)\]\s*", "", s)
 
 
 # ═══════════════════════════════ 2. Gom tài nguyên ═══════════════════════════════

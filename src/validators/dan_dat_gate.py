@@ -564,8 +564,149 @@ def check_vd_chi_de(lesson: LessonPackage) -> list[str]:
     return out
 
 
+_NGUON_THO = re.compile(
+    r"\\textit\{\((?:[^{}]|\{[^{}]*\})*(?:HK[12I]|GK[12I]|CK[12I]|SGK|SBT|THCS|THPT|Phòng\s*GD|Sở\s*GD|"
+    r"tách từ|tài liệu|minh ho[ạa]|thi thử|KSCL|vào 10|cùng dạng đề|ngân hàng đề|khảo sát|tuyển sinh|học kì|quận|huyện)(?:[^{}]|\{[^{}]*\})*\)\}",
+    re.IGNORECASE,
+)
+_NGUON_PARA = re.compile(
+    r"(?:\b(?:THCS|THPT|Phòng\s*GD|Sở\s*GD|KSCL|GK[12]|HK[12]|CK[12])\b|đề thi thử|đề minh ho[ạa]|đề khảo sát)",
+    re.IGNORECASE,
+)
+_MO_MAN_TITLE = re.compile(r"(?:MỞ MÀN THỰC TẾ|KIỂM TRA BÀI CŨ)", re.IGNORECASE)
+_MO_MAN_PHUT = re.compile(r"3\s*(?:--|–|-)\s*5\s*phút", re.IGNORECASE)
+
+
+def _la_de_thi_hs(lesson: LessonPackage) -> bool:
+    return getattr(lesson, "theme", "") == "de_thi" and "ma-tran" not in (getattr(lesson, "slug", "") or "").lower()
+
+
+def check_an_nguon_hs(lesson: LessonPackage) -> list[str]:
+    """CHẶN (luat_16_11 hoặc đề thi HS, §16 — 23/11/2026): bản HS không được in nguồn đề trần.
+    Bọc bằng `[[nguon:…]]` để ẩn trên Phiếu HS/BTVN/Slide và chỉ hiện ở Sổ tay GV."""
+    la_de_hs = _la_de_thi_hs(lesson)
+    if not (getattr(lesson, "luat_16_11", False) or la_de_hs):
+        return []
+    if getattr(lesson, "theme", "") == "de_thi" and not la_de_hs:
+        return []
+    out: list[str] = []
+    for st in lesson.stages:
+        if st.kind == "concept" and not la_de_hs:
+            continue
+        for b in st.blocks:
+            typ = getattr(b, "type", "")
+            if typ == "problem":
+                nhan = (getattr(b, "label", "") or "?").rstrip(".")
+                txt = " ".join([getattr(b, "statement", "") or "",
+                                *(getattr(b, "options", None) or []),
+                                *(getattr(b, "dung_sai", None) or [])])
+                hit = _NGUON_THO.search(txt)
+            elif typ == "noted" and getattr(b, "variant", "") == "example":
+                txt = getattr(b, "text", "") or ""
+                m = re.search(r"\\textbf\{(Ví dụ [^}]*)\}", txt)
+                nhan = m.group(1).strip() if m else "Ví dụ"
+                hit = _NGUON_THO.search(txt)
+            elif typ == "opener":
+                nhan = "Mở màn"
+                txt = getattr(b, "text", "") or ""
+                hit = _NGUON_THO.search(txt) or _NGUON_PARA.search(txt)
+            elif typ == "para":
+                nhan = f"Đoạn văn ({st.kind})"
+                txt = getattr(b, "text", "") or ""
+                # Bóc token [[nguon:...]] trước khi soi tên trường/đề nguồn trần trong para.
+                txt_sach = re.sub(r"\[\[nguon:[^\]]+\]\]", " ", txt)
+                hit = _NGUON_THO.search(txt_sach) or _NGUON_PARA.search(txt_sach)
+            else:
+                continue
+            if hit:
+                out.append(f"dan_dat: {nhan} — còn nguồn đề trần trên bản HS ({hit.group(0)[:60]}). "
+                           f"Luật 23/11/2026 (§16): bọc bằng `[[nguon:…]]` (hoặc bỏ tên trường/đề khỏi lời dẫn) để ẩn trên phiếu HS và chỉ hiện ở Sổ tay GV.")
+    return out
+
+
+def check_khung_ly_thuyet(lesson: LessonPackage) -> list[str]:
+    """CẢNH BÁO (luat_16_11, §16 — 23/11/2026): chặng Kiến thức cần nhớ nên chia khung `noted`
+    variant `theory` cho trực quan thay vì chữ trơn."""
+    if not getattr(lesson, "luat_16_11", False) or getattr(lesson, "theme", "") == "de_thi":
+        return []
+    for st in lesson.stages:
+        if st.kind == "concept" and st.blocks:
+            co_khung = any(getattr(b, "type", "") == "noted" and getattr(b, "variant", "") == "theory"
+                           for b in st.blocks)
+            if not co_khung:
+                return ["dan_dat: Chặng Kiến thức cần nhớ chưa dùng thẻ khung `noted` (`variant: \"theory\"`). "
+                        "Checklist 23/11/2026 (§16.3): đóng khung từng mục lý thuyết cho trực quan."]
+    return []
+
+
+def check_mo_man_23_11(lesson: LessonPackage) -> list[str]:
+    """CẢNH BÁO (luat_16_11, §16 — 23/11/2026): đầu chặng `review` phải có `opener` 3–5 phút,
+    tiêu đề ghi rõ `MỞ MÀN THỰC TẾ (3--5 phút)` (phiếu đầu chương) hoặc `KIỂM TRA BÀI CŨ (3--5 phút)`."""
+    if not getattr(lesson, "luat_16_11", False) or getattr(lesson, "theme", "") == "de_thi":
+        return []
+    for st in lesson.stages:
+        if st.kind != "review":
+            continue
+        openers = [b for b in st.blocks if getattr(b, "type", "") == "opener"]
+        if not openers:
+            return ["dan_dat: Chặng Khám phá thiếu block `opener` (Mở màn 3–5 phút). "
+                    "Checklist 23/11/2026 (§16.2): đầu chương dùng `MỞ MÀN THỰC TẾ (3--5 phút)`, các buổi sau dùng `KIỂM TRA BÀI CŨ (3--5 phút)`."]
+        title = (getattr(openers[0], "title", "") or "").strip()
+        if not (_MO_MAN_TITLE.search(title) and _MO_MAN_PHUT.search(title)):
+            return [f"dan_dat: Block `opener` chưa ghi đúng tiêu đề quy trình 3–5 phút (`title={title!r}`). "
+                    "Checklist 23/11/2026 (§16.2): đặt `MỞ MÀN THỰC TẾ (3--5 phút)` hoặc `KIỂM TRA BÀI CŨ (3--5 phút)`."]
+    return []
+
+
+def check_hinh_ly_thuyet_hinh_hoc(lesson: LessonPackage) -> list[str]:
+    """CẢNH BÁO (luat_16_11, §16 — 23/11/2026, cột E checklist): phiếu Hình học phải có hình
+    minh họa (`figure` hoặc TikZ/ảnh) trong chặng Kiến thức cần nhớ (`concept`)."""
+    if not getattr(lesson, "luat_16_11", False) or getattr(lesson, "theme", "") == "de_thi":
+        return []
+    eyebrow = (getattr(lesson, "eyebrow", "") or "").lower()
+    if "hình học" not in eyebrow:
+        return []
+    for st in lesson.stages:
+        if st.kind == "concept" and st.blocks:
+            co_hinh = any(
+                getattr(b, "type", "") == "figure"
+                or getattr(b, "figure", None) is not None
+                or bool((getattr(b, "tikz", "") or "").strip())
+                or bool((getattr(b, "image", "") or "").strip())
+                or r"\begin{tikzpicture}" in (getattr(b, "text", "") or "")
+                or r"\includegraphics" in (getattr(b, "text", "") or "")
+                for b in st.blocks
+            )
+            if not co_hinh:
+                return ["dan_dat: Phiếu Hình học chưa có hình minh họa (TikZ/`figure`) trong chặng Kiến thức cần nhớ. "
+                        "Checklist 23/11/2026 (cột E / §16.3): bổ sung hình minh họa lý thuyết."]
+    return []
+
+
+def check_de_thi_de_den_kho(lesson: LessonPackage) -> list[str]:
+    """CẢNH BÁO (§16 — 23/11/2026): đề kiểm tra HS nên sắp câu hỏi theo thứ tự từ dễ đến khó
+    (`level` không giảm: NB → TH → VD)."""
+    if not _la_de_thi_hs(lesson):
+        return []
+    prev_lv = 0
+    prev_lb = ""
+    out: list[str] = []
+    for st in lesson.stages:
+        for b in st.blocks:
+            if getattr(b, "type", "") != "problem":
+                continue
+            lv = getattr(b, "level", None) or 0
+            if lv <= 0:
+                continue
+            lb = (getattr(b, "label", "") or "?").rstrip(".")
+            if lv < prev_lv:
+                out.append(f"dan_dat: Đề kiểm tra chưa xếp tăng dần độ khó — {lb} (level {lv}) đứng sau {prev_lb} (level {prev_lv}).")
+            prev_lv, prev_lb = lv, lb
+    return out
+
+
 def check_dan_dat_chan(lesson: LessonPackage) -> list[str]:
-    return (check_dien_khuyet_chi_vi_du(lesson) + check_vd_chi_de(lesson)
+    return (check_dien_khuyet_chi_vi_du(lesson) + check_vd_chi_de(lesson) + check_an_nguon_hs(lesson)
             + check_muon_hinh(lesson) + check_de_den_kho(lesson) + check_khuon_bon_diem(lesson)
             + check_khung_bai_giai(lesson) + check_tieu_de_truoc_btvn(lesson) + check_loi_xung_ho(lesson)
             + (check_phieu_btvn(lesson) if la_khuon_moi(lesson) else [])
@@ -586,4 +727,6 @@ def _co_dich_hoac_btvn_rieng(lesson: LessonPackage) -> bool:
 
 def check_dan_dat_canh_bao(lesson: LessonPackage) -> list[str]:
     cu = _luat_04_11(lesson) if not _co_dich_hoac_btvn_rieng(lesson) else []
-    return check_dich_buoi(lesson) + check_mat_do_o_trong(lesson) + cu
+    return (check_dich_buoi(lesson) + check_mat_do_o_trong(lesson)
+            + check_khung_ly_thuyet(lesson) + check_mo_man_23_11(lesson)
+            + check_hinh_ly_thuyet_hinh_hoc(lesson) + check_de_thi_de_den_kho(lesson) + cu)

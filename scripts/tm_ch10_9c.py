@@ -14,9 +14,9 @@ PHIEU = {
            "dich": "Bài 5 đề kiểm tra cuối học kì II THCS Đoàn Thị Điểm 2025--2026 (khuôn Câu IV.1 đề minh họa "
                    "của Sở: ly hình trụ đường kính 5 cm, nước cao 10 cm, thả 5 viên bi làm nước dâng tới miệng ly; "
                    "ý b hỏi bán kính mỗi viên bi)"},
-    "P2": {"code": "2", "title": "Phiếu 2 — Luyện tập chung, Bài tập cuối chương X (45 phút) $+$ Kiểm tra chương X (45 phút)",
-           "kiem_tra_phut": 45,
-           "mien_sgk": "Buổi luyện tập 45 phút trước kiểm tra chương bám đề thi (đích Câu IV.1 đề Sở 2026); "
+    "P2": {"code": "2", "title": "Phiếu 2 — Luyện tập chung, Bài tập cuối chương X (50 phút) $+$ Kiểm tra chương X (40 phút)",
+           "kiem_tra_phut": 40,   # 21/11 Thầy: "kiểm tra 40 phút thôi, chương này cũng dễ" (Bài 2, 3 thành 2 câu NB ⇒ 49′)
+           "mien_sgk": "Buổi luyện tập 50 phút trước kiểm tra chương bám đề thi (đích Câu IV.1 đề Sở 2026); "
                        "SGK có ở ví dụ mẫu (Luyện tập chung, Ví dụ 1) và bài tập về nhà (10.12).",
            "dich": "Câu IV.1 đề chính thức vào 10 Hà Nội năm 2026 (xô nước hình trụ: ý a diện tích xung quanh, "
                    "ý b đếm số xô ít nhất để đổ đầy bể 150 lít, làm tròn LÊN)"},
@@ -31,7 +31,7 @@ THOILUONG = [
     "Buổi 1 (tuần 32 — Bài 31 $+$ Bài 32 gộp: hình trụ, hình nón, hình cầu): 1 ca $=$ 90 phút "
     "(giáo viên giảng 25 phút $+$ luyện tập trên lớp 55 phút $+$ giải lao 10 phút; bài tập về nhà 40 phút).",
     "Buổi 2 (tuần 33 — Luyện tập chung $+$ Bài tập cuối chương X): 1 ca $=$ 90 phút "
-    "(45 phút luyện tập $+$ 45 phút kiểm tra chương X).",
+    "(50 phút luyện tập $+$ 40 phút kiểm tra chương X — Thầy chốt 21/11/2026: chương dễ, kiểm tra 40 phút).",
     "\\textbf{Tổng 2 ca $=$ 180 phút} trên PPCT SGV 7 tiết $\\Rightarrow$ chương dạy nén (Thầy chốt 19/11/2026: "
     "làm lại theo quy trình phân dạng mới, giữ hai buổi).",
     "\\textbf{Dạng dạy} (tổ trưởng tick 19/11/2026 trên tab phân dạng): C10-01 đến C10-09. "

@@ -85,13 +85,14 @@ Mỗi bài đúng **5 chặng** (kind cố định), mỗi chặng mang các blo
     - **KHÔNG lộ đáp án trên hình của bài tự điền:** hình ở "Khởi động"/đề bài chỉ vẽ khung (đỉnh, góc $\alpha$, ký hiệu vuông), KHÔNG ghi sẵn cạnh đối/kề hay số đo mà HS phải tìm.
     - **Canh không đè chữ / không tràn trang:** đặt nhãn tránh đỉnh và tránh nhãn khác. Chỉ thêm hình ở chỗ **phiếu gốc có hình** hoặc bài đố thực sự cần; bài tính thuần (đã cho đủ số đo) thì thôi.
 
-11. **Đặc sản nhận diện (mới — dùng để phiếu/slide "khác phiếu chợ").** Khung `new-lesson` đã chèn sẵn các slot này:
-    - **Mở màn thực tế** — block `{"type":"opener","text":"…","image":"(tuỳ chọn)"}` đặt **đầu chặng `review`**. Quy chuẩn bắt buộc: 
-      + Nội dung phải liên quan đến cái HS đã biết và sở thích giới trẻ (trend, idol, game...).
-      + **Chưa được nhắc đến khái niệm mới** nhưng mô tả đúng bản chất.
-      + Khuyến khích tạo và chèn hình ảnh sinh động bằng AI Image Generator (như Gemini Banana) vào trường `"image"`.
-      + In thành thẻ "MỞ MÀN THỰC TẾ". Xoá nếu bài thuần kỹ thuật không hợp lý.
+11. **Đặc sản nhận diện & Quy chuẩn 23/11/2026 (§16).** Khung `new-lesson` đã chèn sẵn các slot này:
+    - **Mở màn (3–5 phút — bắt buộc theo §16.2)** — block `{"type":"opener","title":"...","text":"…"}` đặt **đầu chặng `review`**. Quy chuẩn bắt buộc (áp từ Chương VI 9C trở đi):
+      + **Phiếu đầu chương:** `"title": "MỞ MÀN THỰC TẾ (3--5 phút)"` — dùng tình huống gần gũi gắn kiến thức cũ dẫn sang kiến thức mới, **không đi sâu vào kiến thức mới**.
+      + **Các phiếu không ở đầu chương:** `"title": "KIỂM TRA BÀI CŨ (3--5 phút)"` — 2–3 câu NB nhanh ôn kiến thức bài trước hoặc chữa nhanh BTVN tiêu biểu.
+      + Có thể kèm `"tikz"` (ưu tiên hơn `"image"`) nếu tình huống cần hình minh hoạ nét vẽ ở cột phải. Xem 3 ví dụ mẫu ở [docs/quy-chuan-hoc-lieu.md §16.2](docs/quy-chuan-hoc-lieu.md).
+    - **Ẩn nguồn đề thi trên bản HS (`[[nguon:...]]` — bắt buộc theo §16.1):** mọi trích dẫn nguồn đề (`HK2 THCS…`, `GK2…`, `SGK…`) bọc bằng `[[nguon:...]]` để renderer tự ẩn trên Phiếu HS / BTVN / Slide và chỉ in nghiêng trên **Sổ tay GV**. Không ghi tên trường/đề nguồn trần trong đoạn `"Đích của buổi học"` (`para`) hay tờ đề kiểm tra HS.
     - **Thẻ callout có nhãn màu** — `noted` thêm field `"variant"`:
+      - `"theory"` (kèm `"title"`) → **KHUNG LÝ THUYẾT** (đóng khung từng mục Kiến thức cần nhớ cho trực quan; **phiếu Hình học bắt buộc kèm hình TikZ/`figure` minh họa lý thuyết**; không dùng từ `"biệt thức"`).
       - `"trap"` → **BẪY ĐIỂM** (đỏ): lỗi HS hay mất điểm oan (quên ĐKXĐ, quên loại nghiệm…).
       - `"target"` → **ĐÍCH THI VÀO 10** (vàng): kỹ thuật này gặp ở câu nào của đề.
       - `"example"` → **VÍ DỤ MẪU** (xanh); `"tip"` → **MẸO** (tím). Bỏ trống = hộp xám như cũ.

@@ -1,4 +1,4 @@
-"""sgk_style_gate — soi LỜI GIẢI có trình bày theo đúng khuôn SGK không.
+r"""sgk_style_gate — soi LỜI GIẢI có trình bày theo đúng khuôn SGK không.
 
 Thầy chốt 14/08/2026: thêm một bước "tự check lại trình bày cho chuẩn SGK".
 Chuẩn rút từ SGK Toán 9 tập 1 KNTT (Bài 12, tr. 75-76 — Ví dụ 1, 2, 3):
@@ -42,7 +42,8 @@ _TIKZ = re.compile(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", re.S)
 _OPTS = re.compile(r"\[[^\[\]]*\]")                    # [line width=0.8pt, …]
 _LEN = re.compile(r"\d+(?:\.\d+)?\s*(?:cm|mm|pt|in|em|ex|\\linewidth|\\textwidth|\\baselineskip)")
 _LEN_CMD = re.compile(r"\\(?:hspace|vspace|raisebox|scalebox|includegraphics|makebox|parbox|"
-                      r"resizebox|rule|setlength|arraystretch)\s*\*?\s*(\{[^{}]*\}|\[[^\]]*\])*")
+                      r"resizebox|adjustbox|rule|setlength|arraystretch)\s*\*?\s*(\{[^{}]*\}|\[[^\]]*\])*")
+_BIET_THUC = re.compile(r"\bbiệt\s+thức\b", re.IGNORECASE)
 
 # Số thập phân dùng DẤU CHẤM (sau khi đã bóc LaTeX) — SGK Việt Nam dùng dấu PHẨY.
 _DOT_DEC = re.compile(r"(?<![\w.])\d+\.\d+")
@@ -65,11 +66,19 @@ _VSPACE_TOI_THIEU = 1.5     # cm — hộp hình cao tối đa 2,6cm, đề thư
 # cần chừa thêm chút. Không tách riêng thì mọi bài trắc nghiệm có hình đều bị kêu oan.
 _CO_DAP_AN = re.compile(r"\\parbox")
 _VSPACE_TOI_THIEU_TN = 0.5
+# Bài có từ HAI ý a), b)… xuống dòng: các dòng ý đã tự chiếm chỗ như bốn đáp án trắc nghiệm
+# (đề KT ch.X 9C Câu 6, 21/11/2026: 6 dòng chữ ≈ 3,6cm > phần hình thò xuống; chừa 1,5cm
+# làm cả khối wrapclump nhảy trang, trang 1 trắng 1/3) ⇒ cùng mức 0,5cm.
+_Y_PHU = re.compile(r"\[\[br\]\]\s*[a-d]\)")
+
+
+_NGUON_TOK = re.compile(r"\[\[nguon:[^\]]+\]\]")
 
 
 def _noi_dung_toan(s: str) -> str:
-    """Phần chữ + công thức HS ĐỌC ĐƯỢC, đã bóc TikZ và tham số độ dài LaTeX."""
-    s = _TIKZ.sub(" ", s or "")
+    """Phần chữ + công thức HS ĐỌC ĐƯỢC, đã bóc TikZ, token nguồn đề và tham số độ dài LaTeX."""
+    s = _NGUON_TOK.sub(" ", s or "")
+    s = _TIKZ.sub(" ", s)
     s = _LEN_CMD.sub(" ", s)
     s = _OPTS.sub(" ", s)
     return _LEN.sub(" ", s)
@@ -82,10 +91,19 @@ def check_sgk_style(lesson: LessonPackage) -> list[str]:
     # phiếu lớp 6 theo SGK từng bài ⇒ không bắt `\times` ở lớp 6 (người soạn tự theo bài).
     cho_times = "Lớp 6" in (getattr(lesson, "grade_label", "") or "")
     for st in lesson.stages:
+        if _BIET_THUC.search(st.solution or ""):
+            out.append(f"sgk_style: stage[{st.kind}].solution — tránh dùng từ “biệt thức” (Thầy chốt 23/11/2026: viết thẳng $\\Delta = b^2 - 4ac$).")
         for b in st.blocks:
-            if getattr(b, "type", "") != "problem":
+            typ = getattr(b, "type", "")
+            if typ in ("para", "noted", "opener"):
+                if _BIET_THUC.search(getattr(b, "text", "") or "") or _BIET_THUC.search(getattr(b, "title", "") or ""):
+                    out.append(f"sgk_style: stage[{st.kind}].{typ} — tránh dùng từ “biệt thức” (Thầy chốt 23/11/2026: viết thẳng $\\Delta = b^2 - 4ac$).")
+                continue
+            if typ != "problem":
                 continue
             nhan = b.label or "?"
+            if _BIET_THUC.search(b.statement or "") or _BIET_THUC.search(b.solution or ""):
+                out.append(f"sgk_style: {nhan} — tránh dùng từ “biệt thức” (Thầy chốt 23/11/2026: viết thẳng $\\Delta = b^2 - 4ac$).")
             de = _noi_dung_toan(b.statement)
             giai_raw = (b.solution or "").strip()
             giai = _noi_dung_toan(giai_raw)
@@ -98,7 +116,8 @@ def check_sgk_style(lesson: LessonPackage) -> list[str]:
                                f"`\\par\\vspace{{…cm}}`; hộp hình rộng 0 nên hình sẽ ĐÈ LÊN "
                                f"bài kế tiếp.")
                 else:
-                    can = (_VSPACE_TOI_THIEU_TN if _CO_DAP_AN.search(b.statement)
+                    can = (_VSPACE_TOI_THIEU_TN
+                           if _CO_DAP_AN.search(b.statement) or len(_Y_PHU.findall(b.statement)) >= 2
                            else _VSPACE_TOI_THIEU)
                     if float(m.group(1)) < can:
                         out.append(f"sgk_style: {nhan} — chỗ chừa cho hình chỉ {m.group(1)}cm "

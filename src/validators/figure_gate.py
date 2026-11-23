@@ -50,7 +50,9 @@ _FIG_CAPTION = re.compile(r"H[ìi]nh\s*\d+", re.IGNORECASE)
 #   Lưu ý thứ tự chữ: "hình vẽ" (danh từ, trỏ hình có sẵn) KHÁC "vẽ hình" (bảo HS vẽ).
 _TRO_HINH = re.compile(
     r"h[ìi]nh\s*v[ẽe]|"
-    r"(?:cho|quan\s*sát|xem|theo|dựa\s*vào)\s+h[ìi]nh",
+    # "Cho hình nón/trụ/cầu…" là nêu ĐỐI TƯỢNG, không trỏ hình (SGK 10.20 — báo oan 21/11/2026)
+    r"(?:cho|quan\s*sát|xem|theo|dựa\s*vào)\s+h[ìi]nh"
+    r"(?!\s+(?:nón|trụ|cầu|chữ\s*nhật|vuông|thoi|bình\s*hành|thang|tròn|hộp|lập\s*phương|chóp|lăng\s*trụ)\b)",
     re.IGNORECASE)
 # Đề BẮT HS TỰ VẼ ("vẽ hình", "hãy vẽ…") → phải bật draw=True để cấp giờ + chừa khung.
 _BAT_VE = re.compile(

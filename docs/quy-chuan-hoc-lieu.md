@@ -290,3 +290,43 @@ cùng 1 phương pháp và có thể suy luận ra được các bài VD đích.
 chương là danh sách ĐÓNG (mã + tên + chuỗi bước + mức mặc định); bối cảnh, số liệu, hình thức là biến thể. Chỉ tách
 khi biết làm dạng này vẫn không tự làm được dạng kia; khác công thức cần nhớ vẫn cùng dạng. Quy trình: 
 [quy-trinh-ngan-hang-chuong.md](quy-trinh-ngan-hang-chuong.md) mục "PHÂN DẠNG THEO PHƯƠNG PHÁP".
+
+---
+
+## 16. Checklist 2 lượt, Mở màn 3–5′, Ẩn nguồn đề bản HS & Lý thuyết đóng khung (Thầy chốt 23/11/2026)
+
+Nguồn: Sheet `Bảng theo dõi tiến độ học liệu - Level C` (tab `MẪU - Checklist duyệt phiếu chi tiết`, `ThaiTD - Checklist duyệt phiếu chi tiết 9C`) và kết luận họp 23/11/2026. Áp cho **toàn bộ phiếu từ Chương VI trở đi** (các chương trước giữ nguyên).
+
+### 16.1. Bỏ nguồn đề trên Phiếu HS & Phiếu BTVN (`[[nguon:...]]`)
+- **Nguyên tắc:** Trên **Phiếu HS, Phiếu BTVN và Slide**, tuyệt đối **KHÔNG** in nguồn đề thi (`HK2 THCS…`, `GK2…`, `SGK 6.x`, `tách từ…`, `tài liệu…`) vào đề bài tập và ví dụ để tránh HS thắc mắc, rối mắt.
+- **Kỹ thuật:** Trong JSON, bọc mọi nguồn đề bằng token `[[nguon:<nội dung nguồn>]]` (ví dụ `[[nguon:HK2 THCS Thăng Long, 2025--2026]]`).
+  - **Phiếu HS / Phiếu BTVN / Slide** (`show_solution=False`): renderer tự ẩn hoàn toàn `[[nguon:...]]`.
+  - **Sổ tay GV** (`show_solution=True`): renderer in `\textit{(...)}` bình thường để GV và người duyệt Lần 2 kiểm nhanh tiêu chí *"Thường gặp trong đề thi"*.
+- **Cổng máy:** `dan_dat_gate.check_an_nguon_hs` **CHẶN** nếu phiếu `luat_16_11: true` còn để nguồn đề dạng `\textit{(…)}` trần trong bài tập hoặc ví dụ.
+
+### 16.2. Quy trình Mở màn (tối đa 3–5 phút) — 3 Ví dụ Mẫu chuẩn
+Chặng 1 (`review` — Khám phá / Kiểm tra bài cũ) **KHÔNG** ném ngay bài đích/đề thi cuối buổi có tham số vào đầu giờ. Chia đúng 2 trường hợp (dùng `OpenerBlock.title` để ghi rõ nhãn hộp):
+
+1. **Bài ĐẦU CHƯƠNG** (`title: "MỞ MÀN THỰC TẾ (3--5 phút)"`): dùng một tình huống thực tế hoặc câu hỏi ngắn **gắn kiến thức cũ để giới thiệu kiến thức mới**, dừng ở câu hỏi gợi mở, **không đi sâu vào kiến thức mới**.
+2. **Bài KHÔNG Ở ĐẦU CHƯƠNG** (`title: "KIỂM TRA BÀI CŨ (3--5 phút)"`): kiểm tra nhanh 2–3 câu NB ngắn gọn về bài học ngay trước (hoặc chữa nhanh 1 câu BTVN bài trước) rồi nối trực tiếp sang nội dung mới.
+
+**Ba ví dụ demo mẫu (chuẩn train AI):**
+- **Mẫu 1 — Đầu chương Đại số (Phiếu 6.1):**
+  > *Tình huống (3–5 phút):* Một mảnh vườn hình chữ nhật có chiều dài hơn chiều rộng $4$ m và diện tích bằng $60\ \text{m}^2$. Nếu gọi chiều rộng là $x$ (m, $x>0$) thì chiều dài là $x+4$ (m), ta có phương trình $x(x+4)=60$, tức là $x^2+4x-60=0$.
+  > *Câu hỏi dẫn:* Phương trình này khác gì phương trình bậc nhất $ax+b=0$ đã học ở lớp 8? Làm thế nào để tìm $x$ mà không cần mò số? *(Dừng tại đây — không giới thiệu $\Delta$ ở Mở màn.)*
+- **Mẫu 2 — Đầu chương Thống kê / Hình khối (Phiếu 7.1 / 10.1):**
+  > *Tình huống (3–5 phút):* Lớp 9A đo chiều cao (cm) của $40$ bạn và thu được rất nhiều số đo lẻ khác nhau như $152{,}5$; $154$; $158{,}2$; $161$… Nếu lập bảng tần số theo từng giá trị rời như lớp 7 thì bảng sẽ dài hàng chục cột.
+  > *Câu hỏi dẫn:* Làm sao gom gọn các số liệu đo đạc liên tục thành từng khoảng hợp lí để vẫn đọc được phân bố chiều cao của cả lớp? *(Hoặc với Ch.10: nhắc công thức chu vi, diện tích hình tròn lớp 5/9 rồi hỏi cách tính diện tích vỏ lon sữa hình trụ.)*
+- **Mẫu 3 — Giữa chương (Phiếu 6.2 — Kiểm tra bài cũ):**
+  > *Kiểm tra bài cũ (3–5 phút):* Xét phương trình $x^2-5x+6=0$.
+  > 1) Tính $\Delta$ và giải phương trình tìm hai nghiệm $x_1$, $x_2$.
+  > 2) Tính tổng $x_1+x_2$ và tích $x_1\cdot x_2$, rồi so sánh với các hệ số $a=1$, $b=-5$, $c=6$.
+  > *Dẫn sang bài mới:* Có thể tính $x_1+x_2$ và $x_1x_2$ mà **không cần giải phương trình** không?
+
+### 16.3. Lý thuyết bám SGK & trực quan (đóng khung `theory`)
+- Ngôn ngữ ngắn gọn, chính xác theo SGK, **mỗi ý một dòng**, tránh thuật ngữ gây hoang mang không cần thiết (ví dụ bỏ chữ "biệt thức", viết thẳng `Tính $\Delta = b^2 - 4ac$ ($\Delta$ đọc là "đenta")`).
+- Mọi mục trong chặng `concept` đóng khung bằng block `noted` có `variant: "theory"` và `title` đánh số rõ từng mục (`"1. Định nghĩa…"`, `"2. Công thức nghiệm…"`). Bài hình bắt buộc có `figure` minh họa đi kèm.
+
+### 16.4. Luật bớt giàn giáo dần (TH ghép VD tách hợp lý)
+- Trong mỗi mạch luyện tập: bài đầu mạch giữ tối đa **2 câu dẫn** `a) [NB]`, bài thứ hai tối đa **1 câu dẫn**, bài cuối mạch / bài VD / bài đích / toàn bộ bài tự luận BTVN giữ **đề nguyên** không chia ý dẫn `a), b)`.
+- Số câu NB bớt ra từ các bài tự luận được chuyển thành **câu NB đứng riêng** (1 bước: trắc nghiệm, Đúng/Sai, trả lời ngắn) đặt ở đầu chặng (cùng `dang_id`), giữ đúng tổng quỹ giờ và tỉ lệ 40-40-20.

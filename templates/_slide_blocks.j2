@@ -29,7 +29,7 @@
 ((* elif b.type == "opener" *))
 ((= Hình của opener KHÔNG render ở đây: render_blocks đưa nó sang cột phải
     (mode "opener") để chữ + hình luôn cùng một slide, không bị bẻ trang. =))
-\begin{block}{\ding{44}\ \ Mở màn thực tế}((( b.text | tex )))\end{block}
+\begin{block}{\ding{44}\ \ ((( (b.title | tex) if b.title else "Mở màn thực tế" )))}((( b.text | tex )))\end{block}
 \medskip
 ((* elif b.type == "problem" *))
 {\bfseries\color{brand}((( b.label | tex )))}\; ((( (b.statement_slide or b.statement) | tex )))

@@ -70,8 +70,8 @@ R = [
 ("P2","Ví dụ","C10-09","TH",1,0,"TH lẻ LT","sgk-ltc-vd1","",VDK),                   # trụ r 1 h 2 khoan nón ⇒ còn 4π/3
 # --- Trên lớp ---
 ("P2","Trên lớp","C10-06","NB",0,1,"NB kiến thức cũ","tl-dongda-39-tr17","a",TLN),  # lớp 7: thể tích hộp chữ nhật 8·12·20 = 1920 cm³
-("P2","Trên lớp","C10-08","NB",0,1,"NB lẻ LT","tl-tcnc-20-tr8","",TLN),             # CHỈ bước đầu: lật ngược ⇒ phần trống là trụ cao 8 cm
-("P2","Trên lớp","C10-09","NB",0,1,"NB lẻ LT","v10-my-dinh-2-2026-IV1","a",TLN),    # CHỈ bước tách khối: ly = trụ cao 3 + nửa cầu r 3
+("P2","Trên lớp","C10-08","NB",0,2,"NB lẻ LT","tl-tcnc-20-tr8","",TN),              # 21/11 Thầy: 2 câu trắc nghiệm một bước — a) r, h phần trống (5; 8) · b) V chai = π·5²·(10+8)
+("P2","Trên lớp","C10-09","NB",0,2,"NB lẻ LT","v10-my-dinh-2-2026-IV1","a",TN),     # 21/11 Thầy: 2 câu trắc nghiệm một bước — a) r = 3 · b) V = π·3²·3 + ½·(4/3)π·3³
 ("P2","Trên lớp","C10-06","VD",1,2,"VD lẻ","so-hn-2026-IV1","a-b",VD_DE),            # ĐÍCH đề Sở 2026: Sxq xô + đổi 150 lít (2 NB tách) → số xô, làm tròn LÊN
 # --- BTVN ---
 ("P2","BTVN","C10-06","TH",1,1,"TH lẻ LT","tl-hkgvao10-14-tr4","a-b",TH_GY),         # lọ r 7 h 8 đầy → lọ r 8 h 6: 392π > 384π ⇒ tràn (19/11 thay tl-hkgvao10-5: trùng cỡ xô r 15 h 40 với Hoài Đức)

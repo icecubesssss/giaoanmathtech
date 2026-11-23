@@ -342,13 +342,14 @@ class FigureBlock(BaseModel):
 
 
 class OpenerBlock(BaseModel):
-    """Thẻ "MỞ MÀN THỰC TẾ" — hook đời thực mở đầu phiếu (đặc sản nhận diện).
+    """Thẻ "MỞ MÀN THỰC TẾ" / "KIỂM TRA BÀI CŨ" — mở đầu phiếu (3–5 phút).
 
-    Thay câu mở khô khan bằng một tình huống/bài toán thực tế kéo HS vào bài
-    (vd hai vòi nước → ẩn ở mẫu). Đặt ở ĐẦU chặng 'review'. Cho phép kèm ảnh
-    minh hoạ (đường dẫn tương đối folder phiếu) ở cột phải."""
+    Quy chuẩn 23/11/2026 (§16): bài đầu chương dùng mở màn thực tế gắn kiến thức cũ giới thiệu
+    kiến thức mới; bài giữa chương dùng kiểm tra bài cũ (khai `title`, vd 'KIỂM TRA BÀI CŨ (3--5 phút)').
+    Đặt ở ĐẦU chặng 'review'. Cho phép kèm ảnh/TikZ minh hoạ ở cột phải."""
     type: Literal["opener"] = "opener"
-    text: str = Field(..., description="Nội dung hook; cho phép $...$, [[br]], [[blank]]")
+    title: str = Field("", description="Tiêu đề hộp mở đầu; rỗng = 'MỞ MÀN THỰC TẾ' (tương thích ngược)")
+    text: str = Field(..., description="Nội dung hook/kiểm tra bài cũ; cho phép $...$, [[br]], [[blank]]")
     image: str = Field("", description="Ảnh minh hoạ (đường dẫn tương đối folder phiếu); trống = chỉ chữ")
     tikz: str = Field("", description="Hình minh hoạ NÉT VẼ TikZ (\\begin{tikzpicture}…) ở cột phải — ưu tiên dùng cái này thay ảnh để in đen trắng sắc nét")
 

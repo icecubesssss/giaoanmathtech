@@ -1178,12 +1178,29 @@ def cmd_progress(args: argparse.Namespace) -> int:
 
 
 def _skeleton(slug: str, title: str, eyebrow: str, grade: str, class_tier: str = "",
-              chuong: str = "") -> dict:
-    """Khung 5 chặng map 4 tầng: concept=Ví dụ mẫu, practice1/2=BT trên lớp,
+              chuong: str = "", subject: str = "") -> dict:
+    """Khung 5 chặng map 4 tầng: concept=Kiến thức cần nhớ (đóng khung), practice1/2=BT trên lớp,
     reflection=BTVN + Bài tập mở rộng. Đánh số bài LIỀN MẠCH cả phiếu khi điền."""
     def stage(kind, number, title, blocks, solution="", note=""):
         return {"kind": kind, "number": number, "title": title,
                 "blocks": blocks, "solution": solution, "teacher_note": note}
+
+    concept_blocks: list[dict] = [
+        {"type": "noted", "variant": "theory", "title": "1. Khái niệm / Định lí",
+         "text": "TODO: phát biểu ngắn gọn, chuẩn SGK (mỗi ý 1 dòng, đóng khung riêng từng mục; không dùng từ 'biệt thức')."},
+    ]
+    if subject == "hinh-hoc":
+        concept_blocks.append(
+            {"type": "figure", "width": "0.55\\linewidth",
+             "caption": "TODO: Hình minh họa lý thuyết (BẮT BUỘC cho bài Hình học — checklist 23/11/2026 cột E).",
+             "tikz": "\\begin{tikzpicture}[scale=0.9]\\draw (0,0) circle (1.2);\\end{tikzpicture}"}
+        )
+    concept_blocks.extend([
+        {"type": "noted", "variant": "example", "text": "TODO: 1–2 ví dụ GV làm mẫu cùng kỹ thuật với bài luyện tập (KHÔNG ghi chú \"GV\" trong block HS; bọc nguồn bằng [[nguon:...]])."},
+        # Thẻ callout có nhãn màu: variant "trap" = bẫy điểm; "target" = đích thi.
+        {"type": "noted", "variant": "trap", "text": "TODO: BẪY ĐIỂM — lỗi HS hay mất điểm oan ở dạng này (vd quên ĐKXĐ, quên dấu, quên loại nghiệm)."},
+        {"type": "noted", "variant": "target", "text": "TODO: ĐÍCH THI VÀO 10 — kỹ thuật này tái xuất ở câu nào của đề vào 10; mục tiêu buổi học (KHÔNG ghi tên trường/đề nguồn trần)."},
+    ])
 
     return {
         "slug": slug,
@@ -1197,28 +1214,21 @@ def _skeleton(slug: str, title: str, eyebrow: str, grade: str, class_tier: str =
         # Thầy chốt 04/11/2026: mọi phiếu mới tách BTVN thành file "Phiếu BTVN" riêng.
         "btvn_phieu_rieng": True,
         "stages": [
-            stage("review", 1, "Khám phá — KTBC / nhịp cầu vào bài", [
-                # MỞ MÀN THỰC TẾ (đặc sản): hook đời thực kéo HS vào bài. Xoá nếu bài
-                # thuần kỹ thuật không hợp. Thêm "tikz":"\\begin{tikzpicture}…" để có TRANH
-                # MINH HOẠ nét vẽ ở cột phải (vd vòi nước/thuyền/thang) — ưu tiên hơn "image".
-                {"type": "opener", "text": "TODO: MỞ MÀN THỰC TẾ — một tình huống/bài toán đời thực hấp dẫn dẫn vào bài (vd hai vòi nước, quãng đường đi học, lãi suất…)."},
-                {"type": "para", "text": "TODO: ôn nhanh kiến thức nền sẽ dùng + 1 worked example GV làm mẫu trọn vẹn (đừng nhảy thẳng sang lý thuyết mới)."},
-                {"type": "noted", "text": "TODO: các sự thật nền, tách ý bằng [[br]]; chỗ HS điền dùng [[blank:3cm]] hoặc [[mblank:0.8cm]]."},
-            ], solution="TODO: đáp án phần ôn.", note="TODO: mẹo điều phối 3–5 phút."),
-            stage("concept", 2, "Khái niệm — kèm Ví dụ mẫu", [
-                {"type": "noted", "text": "\\textbf{Khái niệm.} TODO: phát biểu khái niệm/định lí trọng tâm."},
-                {"type": "noted", "variant": "example", "text": "TODO: 1–2 ví dụ GV làm mẫu cùng kỹ thuật với bài luyện tập (KHÔNG ghi chú \"GV\" trong block HS)."},
-                # Thẻ callout có nhãn màu: variant "trap" = bẫy điểm; "target" = đích thi.
-                {"type": "noted", "variant": "trap", "text": "TODO: BẪY ĐIỂM — lỗi HS hay mất điểm oan ở dạng này (vd quên ĐKXĐ, quên dấu, quên loại nghiệm)."},
-                {"type": "noted", "variant": "target", "text": "TODO: ĐÍCH THI VÀO 10 — kỹ thuật này tái xuất ở câu nào của đề vào 10; mục tiêu buổi học."},
-            ], solution="TODO: lời giải đầy đủ ví dụ mẫu.", note="TODO: trọng tâm buổi học, lỗi sai phổ biến."),
+            stage("review", 1, "Khám phá — Mở màn / KT bài cũ", [
+                # QUY TRÌNH MỞ MÀN 23/11/2026 (§16.2):
+                # - Phiếu ĐẦU CHƯƠNG: title = "MỞ MÀN THỰC TẾ (3--5 phút)" (gắn kiến thức cũ dẫn vào kiến thức mới, không đi sâu kiến thức mới).
+                # - Các phiếu SAU:    title = "KIỂM TRA BÀI CŨ (3--5 phút)" (2-3 câu NB nhanh bài trước / chữa BTVN tiêu biểu).
+                {"type": "opener", "title": "MỞ MÀN THỰC TẾ (3--5 phút)",
+                 "text": "TODO: tình huống ngắn 3–5 phút gắn kiến thức cũ dẫn vào bài (hoặc đổi title thành 'KIỂM TRA BÀI CŨ (3--5 phút)' nếu không phải phiếu đầu chương; xem 3 ví dụ mẫu ở docs/quy-chuan-hoc-lieu.md §16.2)."},
+                {"type": "para", "text": "TODO: Đích của buổi học (KHÔNG ghi tên trường/đề nguồn trần)."},
+            ], solution="TODO: đáp án phần mở màn / kiểm tra bài cũ.", note="TODO: điều phối đúng 3–5 phút."),
+            stage("concept", 2, "Kiến thức cần nhớ", concept_blocks,
+                  solution="TODO: lời giải đầy đủ ví dụ mẫu.", note="TODO: trọng tâm buổi học, lỗi sai phổ biến."),
             stage("practice1", 3, "Luyện tập 1 — BÀI TẬP TRÊN LỚP (nền)", [
-                {"type": "problem", "label": "Bài 1.", "statement": "TODO: bài nền, dạng cơ bản từ nguồn.", "tier": "onclass"},
-                {"type": "para", "text": "TODO: chỗ trống cho HS [[blank:3cm]], nhiều ý a)b)c) tách bằng [[br]]."},
+                {"type": "problem", "label": "Bài 1.", "statement": "TODO: bài nền, dạng cơ bản từ nguồn. [[nguon:SGK/HK2 ...]]", "tier": "onclass"},
             ], solution="TODO: lời giải Bài 1…", note="TODO: phần nền, làm nhanh."),
             stage("practice2", 4, "Luyện tập 2 — BÀI TẬP TRÊN LỚP (vận dụng, trọng tâm thi)", [
-                {"type": "para", "text": "\\textbf{Ví dụ mẫu.} TODO: nhịp cầu trước khi HS tự làm bài khó hơn."},
-                {"type": "problem", "label": "Bài 2.", "statement": "TODO: bài vận dụng, mức CHẠM TRẦN độ khó vào 10 (theo difficulty_gate).", "tier": "onclass"},
+                {"type": "problem", "label": "Bài 2.", "statement": "TODO: bài vận dụng (CHỈ ĐỀ, không hints, không chia ý gợi ý nếu là VD). [[nguon:...]]", "tier": "onclass"},
             ], solution="TODO: lời giải đầy đủ Bài 2…", note="TODO: kỹ thuật mới so với Luyện tập 1."),
             # Chặng 5 = TỔNG KẾT (tóm tắt + sơ đồ tư duy). BTVN & Mở rộng tự tách
             # thành 2 MỤC RIÊNG nhờ tier (renderer.split_reflection) — không cần
@@ -1236,12 +1246,12 @@ def _skeleton(slug: str, title: str, eyebrow: str, grade: str, class_tier: str =
                      {"label": "TODO: nhánh 3 (vd Dấu \"=\" / điều kiện) [[blank:2.5cm]]"},
                  ]},
                 # --- Mục BÀI TẬP VỀ NHÀ (gắn tier="btvn"). ---
-                {"type": "problem", "label": "Bài 3.", "statement": "TODO: BTVN cùng kiểu (BẮT BUỘC có lời giải đầy đủ trong solution).", "tier": "btvn"},
+                {"type": "problem", "label": "Bài 3.", "statement": "TODO: BTVN cùng kiểu (BẮT BUỘC có lời giải đầy đủ trong solution; bọc nguồn bằng [[nguon:...]]).", "tier": "btvn"},
                 # --- Mục BÀI TẬP MỞ RỘNG = THANG 2–3 bậc (đừng để 1 bài dốc đứng). ---
                 {"type": "para", "text": "\\textbf{Nhịp cầu.} TODO: chỉ rõ kỹ thuật mới ở mở rộng khác bài trên lớp ở đâu (vd: 2 biến đã quen, lên 3 biến cần tổng ba bình phương)."},
-                {"type": "problem", "label": "Bài 4.", "statement": "TODO: mở rộng bậc 1 — biến thể Bài 2 thêm 1 yếu tố.", "tier": "extend",
+                {"type": "problem", "label": "Bài 4.", "statement": "TODO: mở rộng bậc 1 — biến thể Bài 2 thêm 1 yếu tố. [[nguon:...]]", "tier": "extend",
                  "hints": ["TODO: gợi ý định hướng (KHÔNG lộ lời giải).", "TODO: gợi ý thứ 2 nếu vẫn bí."]},
-                {"type": "problem", "label": "Bài 5.", "statement": "TODO: mở rộng bậc 2 — nâng cao nhất, vẫn không vượt tầm vào 10.", "tier": "extend",
+                {"type": "problem", "label": "Bài 5.", "statement": "TODO: mở rộng bậc 2 — nâng cao nhất, vẫn không vượt tầm vào 10. [[nguon:...]]", "tier": "extend",
                  # QR video lời giải (DÀNH BẢN THƯƠNG MẠI): thêm "video":"https://…" vào
                  # problem để in QR cạnh bài. Mặc định KHÔNG bật (bản hiện tại bỏ QR).
                  "hints": ["TODO: gợi ý mở dần cho bài khó nhất."]},
@@ -1285,7 +1295,7 @@ def cmd_new_lesson(args: argparse.Namespace) -> int:
     # CHƯƠNG lấy từ đường dẫn seeds (…/chuong-04-…), cho phép --chuong đè.
     chuong = getattr(args, "chuong", "") or next(
         (part for part in folder.resolve().parts if part.startswith("chuong-")), "")
-    skeleton = _skeleton(slug, title, eyebrow, _grade_label(grade), tier, chuong)
+    skeleton = _skeleton(slug, title, eyebrow, _grade_label(grade), tier, chuong, subject=subject)
     # Thuyết minh cạnh bên theo luật 16/11/2026 ⇒ phiếu mang cờ + khuôn của dòng phiếu
     # (spec_gate soi lệch; quên cờ thì dan_dat_gate không chặn điền khuyết trong bài tập).
     tm_path = folder / "thuyet-minh.json"
