@@ -65,6 +65,11 @@ def test_gate_chi_boc_tu_sheet(tmp_path, monkeypatch):
     assert check_nguon_sheet(_spec(["ck1-ai-mo-2.a"])) == []
     loi = check_nguon_sheet(_spec(["ck1-ai-mo-2", "gk1-bia-1"]))
     assert len(loi) == 1 and "gk1-bia-1" in loi[0] and "Phân dạng Ch.V" in loi[0]
+    # Câu NB tự soạn (nhắc kiến thức) được qua; TH tự soạn vẫn bị chặn.
+    nb = _spec(["tu-soan-p1-nb1"])
+    nb.phieu[0].rows[0].band = "NB"
+    assert check_nguon_sheet(nb) == []
+    assert check_nguon_sheet(_spec(["tu-soan-p1-th1"]))
     nhs._CACHE.clear()
 
 

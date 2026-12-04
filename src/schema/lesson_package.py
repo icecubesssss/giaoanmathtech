@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Literal, Optional, Union
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 # ----- Các Block nội dung nguyên thủy (discriminated union theo 'type') -----
 
@@ -78,7 +78,9 @@ class ProblemFigure(BaseModel):
     tikz: str = Field("", description="Mã TikZ đầy đủ \\begin{tikzpicture}…\\end{tikzpicture}")
     image: str = Field("", description="Đường dẫn ảnh TƯƠNG ĐỐI folder phiếu; để trống nếu dùng tikz")
     caption: str = Field("", description="Nhãn hình, vd 'Hình 6'")
-    pos: Literal["right", "below", "none"] = Field("right", description="Chỗ đặt hình so với đề")
+    # "ben" (Thầy 01/12/2026, phiếu bật hinh_to): hình đứng BÊN PHẢI đề NGẮN, cột 0,42 — để
+    # trang cân, không phí chỗ trắng hai bên hình. Bài dài vẫn để hình dưới (luật 22/09).
+    pos: Literal["right", "below", "none", "ben"] = Field("right", description="Chỗ đặt hình so với đề")
     ref: str = Field("", description="Nhãn hình của bài khác mà bài này dùng lại, vd 'Hình 6'")
     # HÌNH NỀN + HS VẼ TIẾP (Thầy 04/11/2026: "các hình trong bài chỉ để tam giác, điểm nằm
     # ngoài đường tròn… còn các yếu tố phải vẽ thì để HS tự vẽ vào hình trên phiếu"):
@@ -420,6 +422,20 @@ class LessonPackage(BaseModel):
     # không đổi bản in của các phiếu/đề cũ đã duyệt (staleness_gate so hash .tex).
     trinh_bay: Literal["", "thoang"] = Field(
         "", description="'' = mặc định | 'thoang' = chữ 13pt, giãn dòng rộng, cách bài xa hơn, hình to hơn")
+    # Thầy 01/12/2026 (phiếu D ch.IX 9C): "HS vẽ hình vào vở nhé, những cái nào có hình hay
+    # nhắc lại kiến thức thì cần có hình, hình cần to hơn". Bật riêng từng phiếu để bản in
+    # các phiếu đã duyệt không đổi. `draw: true` vẫn giữ (cộng phút vẽ, cổng LT2/BTVN).
+    ve_vao_vo: bool = Field(
+        False, description="HS vẽ hình vào vở: không in khung vẽ \\drawbox cho bài draw")
+    hinh_to: bool = Field(
+        False, description="Hình to hơn: hình dưới đề 0,55 bề ngang (trần 6cm), thẻ lý thuyết và hộp mở đầu trần 4,6cm")
+    # Thầy 02/12/2026 (phiếu 2 ch.IX 9C): "phiếu trống quá nhiều… các lỗi ngắt khung sang
+    # trang khác cũng được, miễn là phiếu không có chỗ trống nào không có ích". Bật riêng
+    # từng phiếu (bản in phiếu đã duyệt không đổi): chặng chỉ chừa 3cm chống tiêu đề mồ côi
+    # (thay 8,5/8/10/17cm) nên khung được ngắt sang trang; bài `pos: "ben"` xếp đề + phương
+    # án ở cột trái, hình cột phải co KHÍT chiều cao cột đề (đo bằng TeX).
+    don_trang: bool = Field(
+        False, description="Không chỗ trống vô ích: khung được ngắt trang, hình bên khít chiều cao đề")
     # Thầy chốt 26/10/2026: "Phần BTVN cần tách sang hẳn trang khác, có tiêu đề các thứ luôn,
     # để đôi lúc tôi có thể in riêng". Bật ⇒ BTVN sang trang mới với hộp tiêu đề riêng
     # (lớp, phiếu, tên bài, Họ và tên/Lớp). Mặc định tắt để bản in cũ của kho không đổi.
@@ -438,6 +454,16 @@ class LessonPackage(BaseModel):
     # `ThuyetMinhSpec.luat_16_11` (spec_gate soi lệch). Mặc định tắt để phiếu cũ giữ cổng cũ.
     luat_16_11: bool = Field(
         False, description="Phiếu soạn theo luật hình thức câu 16/11/2026 (điền khuyết chỉ ở Ví dụ)")
+    # LUẬT DỰNG PHIẾU 30/11/2026 (docs/luat-dung-phieu.md) — phiếu MỚI bật cờ này. Kéo theo
+    # `luat_16_11` (điền khuyết chỉ ở Ví dụ, VD chỉ đề, ẩn nguồn); BỎ tỉ lệ 40-40-20, nhãn §4b,
+    # giàn giáo NB và gợi ý bắt buộc ở TH; THÊM thứ tự NB→TH→VD và cấm ý [NB] trong bài TH/VD.
+    luat_30_11: bool = Field(False, description="Soạn theo luật dựng phiếu 30/11/2026")
+
+    @model_validator(mode="after")
+    def _luat_30_11_keo_theo_16_11(self):
+        if self.luat_30_11:
+            self.luat_16_11 = True
+        return self
     stages: list[Stage] = Field(default_factory=list)
 
 

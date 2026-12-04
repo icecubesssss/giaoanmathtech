@@ -242,6 +242,14 @@ def check_thuyetminh(spec: ThuyetMinhSpec) -> tuple[list[str], list[str]]:
                         f"= {rm/onclass_budget*100:.0f}% quỹ onclass {onclass_budget:.0f}′ "
                         f"(onclass={r.onclass} câu) — nghi gõ nhầm số câu.")
 
+        # Luật 30/11: ví dụ ưu tiên cho VD — mỗi dạng VD phải có ví dụ (TH thì tuỳ).
+        if spec.luat_30_11:
+            thieu_vd = [i for i, r in enumerate(p.rows)
+                        if r.band == "VD" and r.onclass and not r.vidu]
+            if thieu_vd:
+                warnings.append(f"thuyetminh: {tag} dạng VẬN DỤNG ở dòng {thieu_vd} chưa có ví dụ "
+                                f"(`vidu`) — luật 30/11: VD phải có ví dụ GV làm mẫu.")
+
         # (W) source_refs trỏ câu bank lệch band so với row khai
         warnings.extend(_source_ref_band_warnings(p.rows, tag))
 
@@ -256,7 +264,7 @@ def check_thuyetminh(spec: ThuyetMinhSpec) -> tuple[list[str], list[str]]:
         # (W) tỉ lệ NB-TH-VD(-VDC) trên lớp lệch chuẩn tầng
         # Thầy chốt 10/11/2026: buổi có kiểm tra chương (`kt`) không soi tỉ lệ; phiếu khai
         # `khuon` (vd "chung_minh") soi theo `ratio_khuon` của tầng thay tỉ lệ chuẩn.
-        if ratio_target and on_min > 0 and not kt:
+        if ratio_target and on_min > 0 and not kt:   # luật 30/11: vẫn soi, là MỐC (Thầy 01/12/2026)
             band_min = dict(phieu_band_minutes(p, rates)["onclass"])   # gồm cả phút vẽ hình
             muc = dict(khuon_ratio(ts, spec.grade, spec.subject, spec.tier,
                                    getattr(p, "khuon", "")) or ratio_target)
@@ -280,7 +288,9 @@ def check_thuyetminh(spec: ThuyetMinhSpec) -> tuple[list[str], list[str]]:
                              else "")
                     warnings.append(
                         f"thuyetminh: {tag} tỉ lệ {ten} = {share:.0f}% lệch chuẩn {target:.0f}% "
-                        f"quá ±{ratio_tol:.0f} điểm (tier_spec {spec.tier}).{goi_y}")
+                        f"quá ±{ratio_tol:.0f} điểm (tier_spec {spec.tier}).{goi_y}"
+                        + (" Tỉ lệ là mốc, không cố định: lệch vì bài thì ghi lý do."
+                           if spec.luat_30_11 else ""))
 
         # (E) phiếu (1 buổi) vượt quỹ giờ trên lớp
         on_class = vidu_min + on_min
@@ -329,9 +339,10 @@ def check_scaffold_rails(spec: ThuyetMinhSpec) -> list[str]:
             co.add("dien-khuyet")
         if any(r.phut_so_do and r.ve_tiep for r in p.rows):   # HS vẽ tiếp hình nền của chính bài có sơ đồ
             co.add("ve-hinh")
-        # Luật 16/11/2026 (AGENTS.md "LUẬT HÌNH THỨC CÂU"): phiếu ĐẠI SỐ chỉ điền khuyết trong
-        # Ví dụ, không còn dòng NB khung điền khuyết ⇒ ví dụ GV làm mẫu là giàn giáo điền khuyết.
-        if spec.subject == "dai-so" and any(r.vidu for r in p.rows):
+        # Luật 16/11/2026 (AGENTS.md "LUẬT HÌNH THỨC CÂU"): phiếu áp luật 16/11 (hoặc Đại số) chỉ
+        # điền khuyết trong Ví dụ, không còn dòng NB khung điền khuyết ở bài tập ⇒ ví dụ GV làm mẫu
+        # là giàn giáo điền khuyết.
+        if (spec.subject == "dai-so" or spec.luat_16_11) and any(r.vidu for r in p.rows):
             co.add("dien-khuyet")
         thieu = []
         if can_hinh and "ve-hinh" not in co:
@@ -358,7 +369,9 @@ def check_source_refs(spec: ThuyetMinhSpec) -> list[str]:
         # 30/08/2026) KHÔNG phải bài toán bốc từ đề nên không có nguồn để trỏ.
         thieu = [f"{r.band}{i}" for i, r in enumerate(p.rows, 1)
                  if not r.source_refs and not r.viet_quy_trinh
-                 and (r.loai or "").strip() != LOAI_MIEN_TRICH_DAN]
+                 and (r.loai or "").strip() != LOAI_MIEN_TRICH_DAN
+                 # Luật 30/11: câu NB hỏi kiến thức được tự soạn.
+                 and not (spec.luat_30_11 and r.band == "NB")]
         if thieu:
             out.append(
                 f"thuyetminh: phiếu {p.code} — {len(thieu)}/{len(p.rows)} dòng BỊA ĐỀ "
@@ -366,6 +379,9 @@ def check_source_refs(spec: ThuyetMinhSpec) -> list[str]:
                 f"'{LOAI_MIEN_TRICH_DAN}'): {', '.join(thieu[:8])}"
                 + (" …" if len(thieu) > 8 else ""))
     return out
+
+
+TU_SOAN_NB = "tu-soan-"
 
 
 def check_nguon_sheet(spec: ThuyetMinhSpec) -> list[str]:
@@ -385,8 +401,12 @@ def check_nguon_sheet(spec: ThuyetMinhSpec) -> list[str]:
     loi_tab, _ = check_bank(snap)
     out += [f"thuyetminh: {x}" for x in loi_tab]
     for p in spec.phieu:
+        # Luật 30/11 §2 + Thầy 01/12/2026: câu NB là câu NHẮC KIẾN THỨC tổng quát, được tự soạn
+        # (kiến thức lớp 7, 8 không có trong tab chương) ⇒ dòng NB khai mã `tu-soan-…` được qua.
+        # TH/VD vẫn bắt buộc bốc từ tab.
         ngoai = [f"{r.band}{i}:{ref}" for i, r in enumerate(p.rows, 1)
-                 for ref in (r.source_refs or []) if nhs.resolve(ref, idx) is None]
+                 for ref in (r.source_refs or []) if nhs.resolve(ref, idx) is None
+                 and not (r.band == "NB" and ref.startswith(TU_SOAN_NB))]
         if ngoai:
             out.append(
                 f"thuyetminh: phiếu {p.code} — {len(ngoai)} source_refs KHÔNG có trong tab "
@@ -542,8 +562,9 @@ def _noi_dung_errors(spec: ThuyetMinhSpec) -> list[str]:
     """Cổng NỘI DUNG — CHẶN build (Thầy yêu cầu 'codebase NGHIÊM NGẶT' 14/08/2026).
     Không phụ thuộc chuẩn giờ nên luôn chạy được. `--force` vẫn qua để build nháp."""
     return (check_kien_thuc_nen(spec) + check_thoiluong(spec)
-            + check_chuong_level(spec) + check_loai_4b(spec)
-            + check_scaffold_rails(spec) + check_source_refs(spec)
+            + check_chuong_level(spec)
+            + ([] if spec.luat_30_11 else check_loai_4b(spec) + check_scaffold_rails(spec))
+            + check_source_refs(spec)
             + check_nguon_sheet(spec) + check_kiem_tra_chuong(spec))
 
 
@@ -668,6 +689,8 @@ def _so_cau(r) -> int:
 
 def check_nb_theo_ppd(spec: ThuyetMinhSpec) -> tuple[list[str], list[str]]:
     """Trả (errors, warnings) theo quy trình tạo phiếu thuyết minh từ phiếu phân dạng."""
+    if spec.luat_30_11:      # NB chỉ kiểm tra kiến thức — không còn nhãn 'NB tách TH'
+        return [], []
     from src.schema import ngan_hang_sheet as nhs
     so = nhs.chuong_of_slug(spec.slug) or nhs.chuong_of_slug(getattr(spec, "chuong", ""))
     snap = nhs.load(spec.grade, spec.subject, so) if so else None

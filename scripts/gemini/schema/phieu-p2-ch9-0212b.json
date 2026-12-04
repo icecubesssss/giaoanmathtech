@@ -1,0 +1,81 @@
+{
+ "type": "object",
+ "required": [
+  "the_tinh_goc",
+  "the_song_song",
+  "bai",
+  "dich",
+  "gv",
+  "ghi_chu"
+ ],
+ "properties": {
+  "the_tinh_goc": {
+   "type": "string"
+  },
+  "the_song_song": {
+   "type": "string"
+  },
+  "dich": {
+   "type": "string"
+  },
+  "ghi_chu": {
+   "type": "string"
+  },
+  "bai": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "statement",
+     "options",
+     "answer",
+     "solution"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "statement": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     },
+     "solution": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "gv": {
+   "type": "object",
+   "required": [
+    "concept",
+    "practice1",
+    "practice2",
+    "reflection"
+   ],
+   "properties": {
+    "concept": {
+     "type": "string"
+    },
+    "practice1": {
+     "type": "string"
+    },
+    "practice2": {
+     "type": "string"
+    },
+    "reflection": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

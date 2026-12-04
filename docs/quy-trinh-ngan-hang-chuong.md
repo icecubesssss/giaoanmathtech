@@ -1,5 +1,7 @@
 # Bước 0 mỗi chương — NGÂN HÀNG BÀI trên Google Sheets (trước thuyết minh)
 
+> **30/11/2026:** **mọi phiếu mới (mọi lớp, mọi tầng A/B/C/X, đại số và hình — Thầy mở rộng 01/12/2026)** theo [luat-dung-phieu.md](luat-dung-phieu.md); không tách câu TH/VD thành NB, không gắn "NB tách TH"; phần chọn bài và tab Phân dạng vẫn áp dụng.
+
 > **Cẩm nang 4 Template Sheets chuẩn chi tiết:** xem [`docs/quy-trinh-template-sheets.md`](quy-trinh-template-sheets.md) (đặc tả 47 cột, công thức, mã màu, quy trình 5 bước).
 
 Thầy chốt 22/10/2026: thuyết minh và phiếu **chỉ bốc bài từ tab "Phân dạng" của chương** trên sheet dùng chung

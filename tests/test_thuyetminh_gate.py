@@ -172,12 +172,12 @@ def test_loai_4b_wrong_label_and_band_mismatch_block():
     assert any("lệch band" in e for e in errors), errors
 
 
-def test_new_spec_scaffold_carries_loai_field():
-    """Khung sinh ra phải CÓ ô `loai` để người soạn thấy mà điền."""
+def test_new_spec_scaffold_uses_luat_30_11():
+    """Luật 30/11/2026: khung mới bật cờ và không còn ô `loai` §4b."""
     from src.main import _thuyetminh_skeleton
     khung = _thuyetminh_skeleton("tm", "T", "lop-9", "dai-so", "C", "x")
-    rows = [r for p in khung["phieu"] for r in p["rows"]] if "phieu" in khung else khung["rows"]
-    assert rows and all("loai" in r for r in rows), rows[:1]
+    rows = [r for p in khung["phieu"] for r in p["rows"]]
+    assert khung["luat_30_11"] and rows and not any("loai" in r for r in rows)
 
 
 # ── Luật tầng B theo chương (anh An chốt 30/08/2026) ─────────────────────────

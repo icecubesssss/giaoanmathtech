@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "required": ["ma", "khoang_trang", "trinh_bay_tiet_kiem", "de_hs_hieu_nham", "nb_phan_dang", "dien_khuyet_muc_do",
+               "vd_trong_tam", "vd_luyen_du", "thieu_dang", "btvn_tach_rieng", "bang_dang_vd", "tom_tat"],
+  "properties": {
+    "ma": {"type": "string"},
+    "khoang_trang": {"$ref": "#/$defs/o", "description": "Khoảng trắng chưa lấp trên bản HS: trang/nửa trang trắng, khung trống cao quá mức bài cần, trang chỉ còn footer, khối bị đẩy sang trang sau để lại hốc trắng."},
+    "trinh_bay_tiet_kiem": {"$ref": "#/$defs/o", "description": "Câu/ý ngắn nên gộp lên một dòng (ý a b c, phương án TN ngắn, dãy phân thức), trình bày lặp (đề liệt kê rồi bảng lặp lại y hệt), bảng/khung thừa."},
+    "de_hs_hieu_nham": {"$ref": "#/$defs/o", "description": "Đọc như HS lớp C và nhẩm thử: đề mơ hồ, thiếu điều kiện, yêu cầu không rõ làm gì, kí hiệu lạ, câu hỏi có hai cách hiểu, đáp án không duy nhất, số liệu xấu/không làm được."},
+    "nb_phan_dang": {"$ref": "#/$defs/o", "description": "Câu NB: đúng mức NB thật (1 bước, nhắc kiến thức), nhãn dạng/kiến thức ghi trên câu khớp nội dung câu, xếp đúng nhóm dạng; câu NB đọc kĩ có sai đề/sai đáp án không."},
+    "dien_khuyet_muc_do": {"$ref": "#/$defs/o", "description": "Câu điền khuyết: đặt đúng mức. Điền khuyết hạ mức bài (HS chỉ điền 1 số) ⇒ không được tính là TH/VD; điền khuyết ở nhóm TH/VD = sai mức; điền khuyết không có gì để nghĩ (ô điền chép lại đề) = vô ích."},
+    "vd_trong_tam": {"$ref": "#/$defs/o", "description": "Dạng VD của phiếu có đúng TRỌNG TÂM đề thi (bảng tần suất) không; dạng ít gặp/lạ chiếm chỗ trong khi dạng hay ra bị bỏ."},
+    "vd_luyen_du": {"$ref": "#/$defs/o", "description": "Dạng VD quan trọng có được luyện ĐỦ để thành thạo: ví dụ mẫu + ≥ 2 bài cùng dạng (trên lớp + BTVN), số liệu khác nhau tăng dần; mỗi dạng chỉ 1 bài rồi bỏ = chưa đạt."},
+    "thieu_dang": {"$ref": "#/$defs/o", "description": "Dạng trọng tâm của bài/chương bị THIẾU hẳn (ví dụ bài toán lời văn lập phân thức, toán thực tế có lời văn, bài toán phần trăm…)."},
+    "btvn_tach_rieng": {"$ref": "#/$defs/o", "description": "BTVN có được tách thành phiếu riêng (file/trang riêng có tiêu đề BTVN) hay đang dính cuối phiếu học trên lớp."},
+    "bang_dang_vd": {
+      "type": "array",
+      "description": "Mỗi dạng VD/TH-trọng-tâm của phiếu (TM: của cả chương) một dòng.",
+      "items": {
+        "type": "object",
+        "required": ["dang", "tan_suat_de", "so_vi_du", "so_bai_tren_lop", "so_bai_btvn", "danh_gia"],
+        "properties": {
+          "dang": {"type": "string"},
+          "tan_suat_de": {"type": "string", "description": "Trích từ bảng tần suất, vd 'GK2 lớp 8: 72% đề'. Không có trong bảng ⇒ 'không thấy trong bảng'."},
+          "so_vi_du": {"type": "integer"},
+          "so_bai_tren_lop": {"type": "integer"},
+          "so_bai_btvn": {"type": "integer"},
+          "danh_gia": {"type": "string", "enum": ["Đủ", "Thiếu luyện", "Thừa so với tần suất", "Lạc trọng tâm"]},
+          "ghi_chu": {"type": "string"}
+        }
+      }
+    },
+    "nghi_ngo": {"type": "array", "items": {"type": "string"}},
+    "tom_tat": {"type": "string", "description": "2-4 câu: việc sửa quan trọng nhất."}
+  },
+  "$defs": {
+    "loi": {
+      "type": "object",
+      "required": ["vi_tri", "mo_ta", "muc"],
+      "properties": {
+        "vi_tri": {"type": "string", "description": "VD: 'Phiếu HS trang 3, Bài 3' — phải tìm ra ngay"},
+        "mo_ta": {"type": "string"},
+        "de_xuat": {"type": "string"},
+        "muc": {"type": "string", "enum": ["nặng", "vừa", "nhẹ"]}
+      }
+    },
+    "o": {
+      "type": "object",
+      "required": ["ket_luan", "loi"],
+      "properties": {
+        "ket_luan": {"type": "string", "enum": ["Đạt", "Chưa đạt", "Không áp dụng"]},
+        "loi": {"type": "array", "items": {"$ref": "#/$defs/loi"}}
+      }
+    }
+  }
+}

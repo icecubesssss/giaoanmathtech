@@ -15,6 +15,10 @@ from src.schema.tier_spec import draw_minutes, load_tier_spec
 
 
 
+# Tổng ký tự danh sách "Kiến thức NHẬN BIẾT" vượt mức này ⇒ in toàn chiều ngang (minipage không ngắt trang).
+NB_DAI = 1800
+
+
 def _phieu_nhan(p) -> str:
     """'Phiếu 1 — …' cho bảng Tên bài. Tiêu đề đã mở bằng 'Phiếu N' (mã số, quy ước
     17/11/2026) thì không chèn mã lần nữa — tránh 'Phiếu 1 — Phiếu 1 — …'."""
@@ -140,6 +144,11 @@ def _phieu_table(phieu, rates, info):
                 # Bài bắt HS tự viết lại quy trình không bốc từ đề nào cả (Thầy chốt
                 # 30/08/2026) — dán nhãn đúng bản chất thay vì kêu "chưa trích dẫn".
                 note = r"~{\scriptsize\color{muted}[HS tự viết quy trình — không bốc từ đề]}"
+            elif (r.loai or "").strip() == "NB lẻ LT" and any(
+                    k in r.dang for k in ("(nguyên văn", "(câu mẫu", "[TỰ SOẠN]", "(trả lại đúng lời")):
+                # Câu NB ngoài tab ngân hàng nhưng mô tả đã ghi nguồn/cờ (Thầy 04/12/2026: không tự
+                # soạn; nguyên văn S1/S2/SGK lớp 8 hoặc cờ ĐỔI SỐ/TỰ SOẠN) — không dán nhãn đè lên.
+                note = ""
             elif (r.loai or "").strip() == "NB lẻ LT":
                 note = r"~{\scriptsize\color{muted}[tự soạn theo lý thuyết]}"
             else:
@@ -232,10 +241,17 @@ def render_thuyetminh(spec: ThuyetMinhSpec) -> str:
         r"\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\tmlbl{Dạng VẬN DỤNG trong đề:}" +
         _itemize(spec.dang_vd) + r"\end{minipage}",
         r"\par\vspace{4pt}",
-        r"\begin{minipage}[t]{0.485\linewidth}\tmlbl{Lỗi sai thường gặp:}" + _itemize(spec.loisai) +
-        r"\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\tmlbl{Kiến thức NHẬN BIẾT cần nhớ:}" +
-        _itemize(spec.kienthuc_nb) + r"\end{minipage}",
     ]
+    # minipage KHÔNG ngắt trang: danh sách câu NB dài (01/12/2026, ch.IX 9C in đủ 53 câu NB)
+    # bị cắt mất phần tràn. Dài thì in hai khối toàn chiều ngang, itemize tự ngắt trang.
+    if sum(len(x) for x in spec.kienthuc_nb) > NB_DAI:
+        parts += [r"\tmlbl{Lỗi sai thường gặp:}" + _itemize(spec.loisai), r"\par\vspace{4pt}",
+                  r"\tmlbl{Kiến thức NHẬN BIẾT cần nhớ:}" + _itemize(spec.kienthuc_nb)]
+    else:
+        parts.append(
+            r"\begin{minipage}[t]{0.485\linewidth}\tmlbl{Lỗi sai thường gặp:}" + _itemize(spec.loisai) +
+            r"\end{minipage}\hfill\begin{minipage}[t]{0.485\linewidth}\tmlbl{Kiến thức NHẬN BIẾT cần nhớ:}" +
+            _itemize(spec.kienthuc_nb) + r"\end{minipage}")
     for p in spec.phieu:
         table, _ = _phieu_table(p, rates, info)
         parts += [r"\newpage", rf"\tmsec{{NỘI DUNG PHIẾU — {_phieu_tieu_de(p)}}}", table]
@@ -270,7 +286,7 @@ def render_thuyetminh(spec: ThuyetMinhSpec) -> str:
     # bảng không có gì báo là đang thiếu (xem thuyetminh_gate.check_loai_4b).
     _thieu = sum(1 for p in spec.phieu for r in p.rows
                  if not (r.loai or "").strip() or (r.loai or "").strip().startswith("TODO"))
-    if _thieu:
+    if _thieu and not spec.luat_30_11:
         parts.append(rf"\vspace{{2pt}}{{\color{{brand}}\sffamily\bfseries\footnotesize "
                      rf"CHƯA KHAI LOẠI CÂU HỎI (\S4b) cho {_thieu} dòng — "
                      rf"bảng còn thiếu cột \emph{{Loại}} (NB lẻ LT / NB tách TH / NB ghép bài / NB kiến thức cũ / "

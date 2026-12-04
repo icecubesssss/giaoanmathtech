@@ -397,6 +397,10 @@ from src.exporters.ten_file import ten_ban_in
 _RENDERERS = {"handout": render_handout, "guide": render_guide, "slide": render_slide, "btvn": render_btvn}
 
 
+class PrintLayoutError(RuntimeError):
+    """Cổng print_gate chặn phiếu `don_trang` còn trang bỏ trắng quá ngưỡng / lỗi bố cục."""
+
+
 def _build_kinds(lesson: LessonPackage, kinds, out_root: Path, force: bool = False,
                  prefix: str = "", quiet: bool = False, json_path: Path | str | None = None,
                  docx: bool | None = None):
@@ -424,14 +428,28 @@ def _build_kinds(lesson: LessonPackage, kinds, out_root: Path, force: bool = Fal
     if not quiet:
         for _fn, pdf in results:
             print(f"{prefix}OK → {pdf}")
-        # Bố cục bản IN chỉ lộ ra trên PDF (đầu mục mồ côi, trang loãng) — soi ngay
-        # sau khi build, cảnh báo chứ không chặn. Đưa luôn tiêu đề chặng THẬT xuống
-        # để cổng khỏi đoán mò (mẫu "số. chữ" ăn nhầm cả mục đánh số trong hộp lý thuyết).
+        # Bố cục bản IN chỉ lộ ra trên PDF (đầu mục mồ côi, trang loãng, chữ đè chữ).
+        # Với phiếu `don_trang`: soi cả `handout` lẫn `btvn`, ngưỡng đáy trắng 5,2cm và CHẶN (trừ --force).
         dau_muc = [f"{s.number}. {s.title}" for s in lesson.stages]
+        don_trang = bool(getattr(lesson, "don_trang", False))
+        print_errs: list[str] = []
         for fn, pdf in results:
-            if fn == "handout":
-                for m in check_print_layout(pdf, dau_muc):
-                    print(f"{prefix}  ⚠ {m}")
+            if fn in ("handout", "btvn"):
+                for m in check_print_layout(
+                    pdf, dau_muc,
+                    max_hut_cm=5.2 if don_trang else None,
+                    check_last_page=don_trang,
+                ):
+                    tag = f"[{fn}] " if fn == "btvn" else ""
+                    if don_trang and not force:
+                        print_errs.append(f"{tag}{m}")
+                        print(f"{prefix}  ✗ {tag}{m}", file=sys.stderr)
+                    else:
+                        print(f"{prefix}  ⚠ {tag}{m}")
+        if print_errs:
+            raise PrintLayoutError(
+                f"print_gate chặn '{lesson.slug}' ({len(print_errs)} lỗi bố cục bản in — "
+                f"đẩy dịch lên hoặc chạy --force để xem nháp).")
     return results
 
 
@@ -508,8 +526,13 @@ def cmd_build_all(args: argparse.Namespace) -> int:
             return 1
     only = getattr(args, "only", None)
     kinds = [only] if only else _kinds_for(lesson)
-    _build_kinds(lesson, kinds, _out_root(args.lesson), force=getattr(args, "force", False), json_path=args.lesson,
-                 docx=getattr(args, "docx", None))
+    try:
+        _build_kinds(lesson, kinds, _out_root(args.lesson), force=getattr(args, "force", False),
+                     json_path=args.lesson, docx=getattr(args, "docx", None))
+    except PrintLayoutError as e:
+        print(f"✗ {e}", file=sys.stderr)
+        _set_lesson_status(lesson.slug, "print_gate_failed")
+        return 1
     _set_lesson_status(lesson.slug, "built")
     return 0
 
@@ -1296,6 +1319,8 @@ def cmd_new_lesson(args: argparse.Namespace) -> int:
     chuong = getattr(args, "chuong", "") or next(
         (part for part in folder.resolve().parts if part.startswith("chuong-")), "")
     skeleton = _skeleton(slug, title, eyebrow, _grade_label(grade), tier, chuong, subject=subject)
+    skeleton["luat_30_11"] = True   # docs/luat-dung-phieu.md — mọi phiếu mới (Thầy 01/12/2026)
+    skeleton["don_trang"] = True    # đẩy dịch trang, không bỏ trống > 5,2cm (Thầy 02/12/2026)
     # Thuyết minh cạnh bên theo luật 16/11/2026 ⇒ phiếu mang cờ + khuôn của dòng phiếu
     # (spec_gate soi lệch; quên cờ thì dan_dat_gate không chặn điền khuyết trong bài tập).
     tm_path = folder / "thuyet-minh.json"
@@ -1306,6 +1331,9 @@ def cmd_new_lesson(args: argparse.Namespace) -> int:
             tm = ThuyetMinhSpec.model_validate(json.loads(tm_path.read_text(encoding="utf-8")))
             if tm.luat_16_11:
                 skeleton["luat_16_11"] = True
+            if not tm.luat_30_11:
+                print("  ⚠ thuyet-minh.json chưa bật `luat_30_11` — luật 01/12/2026 áp cho MỌI phiếu: "
+                      "bật cờ ở thuyết minh (spec_gate sẽ báo lệch) và soạn lại dòng mỗi dòng một mức.")
             ph = _match_phieu(tm, LessonPackage.model_validate(skeleton))
             if ph is not None and ph.khuon:
                 skeleton["khuon"] = ph.khuon
@@ -1411,22 +1439,24 @@ def _thuyetminh_skeleton(slug, title, grade, subject, tier, tuan, chuong="") -> 
     `chuong` cần cho tầng B: tỉ lệ NB-TH-VD chọn theo chương (ban_do_vd_vdc.json)."""
     tc = target_counts(load_tier_spec(), grade, subject, tier, chuong)  # {} nếu chưa có tỉ lệ
     bands = [b for b in ("NB", "TH", "VD", "VDC") if any(tc.get(seg, {}).get(b) for seg in tc)]
+    # docs/luat-dung-phieu.md — áp cho MỌI phiếu: mọi lớp, mọi tầng, đại số lẫn hình (Thầy 01/12/2026:
+    # "Tất cả các phiếu luôn"). Đề thi/kiểm tra không qua khung này.
+    luat_moi = True
     rows = [{
         "dang": f"TODO ({b}) — mô tả dạng + nguồn (Bài … / BTVN …)",
         "band": b, "lythuyet": 0, "vidu": 0,
         "onclass": tc.get("onclass", {}).get(b, 0),
         "btvn": tc.get("btvn", {}).get(b, 0),
         "source_refs": [],
-        # §4b — 7 loại câu hỏi. Sinh sẵn ô TODO để người soạn THẤY mà điền: trước đây
-        # khung không có field này nên mọi spec mới đẻ ra đã thiếu, cột Loại lặng lẽ
-        # biến mất khỏi PDF và không ai biết là đang thiếu.
-        "loai": "TODO §4b",
+        # §4b (7 loại câu) chỉ còn dùng cho spec KHÔNG theo luật 30/11.
+        **({} if luat_moi else {"loai": "TODO §4b"}),
         "decompose": ("vdc" if b == "VDC" else "vd" if b == "VD" else "none"),
     } for b in bands]
     return {
         "slug": slug, "title": title, "grade": grade, "subject": subject, "tier": tier, "tuan": tuan,
         # CHƯƠNG — tầng B chọn tỉ lệ NB-TH-VD theo chương (config/ban_do_vd_vdc.json).
         "chuong": chuong,
+        "luat_30_11": luat_moi,
         # Hai khối này TRƯỚC 19/08/2026 không có trong khung ⇒ phiên làm việc mới không
         # biết mà điền, 70/75 spec trong kho thiếu chúng. Nay khung sinh sẵn + cổng CHẶN.
         "thoiluong": ["TODO: Buổi 1 (Bài …): 1 ca $=$ 90 phút (SGK n tiết)",

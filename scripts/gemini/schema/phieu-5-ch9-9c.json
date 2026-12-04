@@ -1,0 +1,137 @@
+{
+ "type": "object",
+ "required": [
+  "bai",
+  "vidu",
+  "mindmap",
+  "ghi_chu_gv",
+  "ghi_chu"
+ ],
+ "properties": {
+  "bai": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "statement",
+     "options",
+     "answer",
+     "dung_sai",
+     "solution"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "statement": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "answer": {
+      "type": "string"
+     },
+     "dung_sai": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "solution": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "vidu": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "solution"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "solution": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "mindmap": {
+   "type": "object",
+   "required": [
+    "root",
+    "branches",
+    "dap_an"
+   ],
+   "properties": {
+    "root": {
+     "type": "string"
+    },
+    "dap_an": {
+     "type": "string"
+    },
+    "branches": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "children"
+      ],
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "children": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "label"
+         ],
+         "properties": {
+          "label": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "ghi_chu_gv": {
+   "type": "object",
+   "required": [
+    "luyen_tap_1",
+    "luyen_tap_2",
+    "tong_ket"
+   ],
+   "properties": {
+    "luyen_tap_1": {
+     "type": "string"
+    },
+    "luyen_tap_2": {
+     "type": "string"
+    },
+    "tong_ket": {
+     "type": "string"
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

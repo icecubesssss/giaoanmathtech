@@ -18,12 +18,12 @@ XONG = REPO / "storage/gemini/xong"
 MUC = ("NB", "TH", "VD", "VDC")
 # --chuong 06 (mặc định) | 07 …: khung, snapshot, đầu ra, tiền tố việc Gemini theo chương
 CHUONG = sys.argv[sys.argv.index("--chuong") + 1] if "--chuong" in sys.argv else "06"
-LA_MA = {"06": "VI", "07": "VII", "08": "VIII", "10": "X"}[CHUONG]
+LA_MA = {"06": "VI", "07": "VII", "08": "VIII", "09": "IX", "10": "X"}[CHUONG]
 MON = "hinh-hoc" if CHUONG in ("04", "05", "09", "10") else "dai-so"
 KHUNG = REPO / f"config/khung-phan-dang/lop-9-{MON}-chuong-{CHUONG}.json"
 BANK = REPO / f"inputs/refs/ngan-hang-sheet/lop-9/{MON}/chuong-{CHUONG}.json"
 OUT = REPO / f"inputs/refs/ngan-hang-sheet/lop-9/{MON}/chuong-{CHUONG}/phan-dang-y.json"
-TIEN_TO = f"pd-y-ch{int(CHUONG)}-9-"
+TIEN_TO = sys.argv[sys.argv.index("--tien-to") + 1] if "--tien-to" in sys.argv else f"pd-y-ch{int(CHUONG)}-9-"
 
 
 def ky_thi(ma: str) -> str:
@@ -71,6 +71,21 @@ def main():
             for y in kq[ma]["y"]:
                 if y["nhan"] == nhan:
                     y.update({k: v for k, v in moi.items() if not k.startswith("_")})
+    # Câu mới chưa lên tab chính (tab ẩn) — rows dạng dict; y gán tay (Claude) đè kết quả Gemini (02/12/2026)
+    tm = OUT.parent / "them-moi.json"
+    if tm.exists() and not lo:
+        t = json.loads(tm.read_text())
+        co = {r["ma"] for r in rows}
+        rows += [r for r in t["rows"] if r["ma"] not in co]
+        for ma, ys in t.get("y", {}).items():
+            kq[ma] = {"ma": ma, "y": ys, "ghi_chu": ""}
+        for khoa, moi in t.get("sua", {}).items():  # "mã câu|nhãn ý" → trường ghi đè (Claude soát kết quả Gemini)
+            ma, nhan = khoa.split("|")
+            hit = [y for y in kq.get(ma, {}).get("y", []) if y["nhan"] == nhan]
+            if not hit:
+                sys.exit(f"sửa tay trỏ ý không có: {khoa}")
+            for y in hit:
+                y.update({k: v for k, v in moi.items() if not k.startswith("_")})
     can = [r for r in rows if not lo or r["ma"] in kq]
     loi, canh = [], []
     bang = []

@@ -1,0 +1,375 @@
+{
+  "slug": "phieu-6-he-thuc-tich-co-tiep-tuyen",
+  "title": "Hệ thức tích có tiếp tuyến",
+  "eyebrow": "HÌNH HỌC — CHƯƠNG IX · PHIẾU 6",
+  "grade_label": "Lớp 9 • Hình học",
+  "class_tier": "C",
+  "chuong": "chuong-09-duong-tron-ngoai-tiep-va-noi-tiep",
+  "btvn_phieu_rieng": true,
+  "luat_16_11": true,
+  "luat_30_11": true,
+  "ve_vao_vo": true,
+  "hinh_to": true,
+  "don_trang": true,
+  "stages": [
+    {
+      "kind": "review",
+      "number": 1,
+      "title": "Khám phá",
+      "blocks": [
+        {
+          "type": "opener",
+          "title": "KIỂM TRA BÀI CŨ (3--5 phút)",
+          "text": "Trả lời nhanh (xem hình bên):[[br]]1) $MA$ và $OA$ có quan hệ gì?[[br]]2) Tính $OM$.[[br]]3) Ở buổi trước, muốn chứng minh một hệ thức tích như $MA\\cdot MB = MC\\cdot MD$ ta thường làm gì?",
+          "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.2);\\coordinate (O) at (0.000,0.000);\\coordinate (A) at (0.000,1.200);\\coordinate (M) at (1.600,1.200);\\draw[ink] (-0.9,1.2)--(2.2,1.2); \\draw[ink] (O)--(A); \\draw[ink, dashed] (O)--(M);\\rightanglemark{A}{O}{M}\\foreach \\p in {O,A,M}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=2pt] at (O) {$O$};\\node[above=2pt] at (A) {$A$};\\node[above=2pt] at (M) {$M$};\\node[brand, font=\\scriptsize] at (-0.18,0.6) {$3$};\\node[brand, font=\\scriptsize] at (0.8,1.38) {$4$};\\end{tikzpicture}"
+        },
+        {
+          "type": "noted",
+          "variant": "note",
+          "text": "\\textbf{Nhắc lại kiến thức đã học.}[[br]]$\\bullet$\\; Tổng bốn góc của một tứ giác bằng $360^\\circ$ (Toán 8).[[br]]$\\bullet$\\; Hai góc cùng phụ với một góc thì bằng nhau (Toán 7).[[br]]$\\bullet$\\; Đường trung trực: điểm cách đều hai đầu mút của một đoạn thẳng thì nằm trên đường trung trực của đoạn thẳng đó (Toán 7).[[br]]$\\bullet$\\; Định lí Pythagore: trong tam giác vuông, bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông (Toán 8).[[br]]$\\bullet$\\; Tam giác đồng dạng (c.g.c): hai cạnh kề tỉ lệ và góc xen giữa bằng nhau (Toán 8)."
+        }
+      ],
+      "solution": "",
+      "teacher_note": "3--5 phút: 1) $MA \\perp OA$ (vì $MA$ là tiếp tuyến của $(O)$ tại $A$).[[br]]2) $\\triangle OAM$ vuông tại $A$ nên theo định lí Pythagore: $OM = \\sqrt{OA^2 + MA^2} = \\sqrt{3^2 + 4^2} = 5$ (cm).[[br]]3) Đưa hệ thức tích về tỉ lệ thức rồi chứng minh hai tam giác đồng dạng."
+    },
+    {
+      "kind": "concept",
+      "number": 2,
+      "title": "Kiến thức cần nhớ",
+      "blocks": [
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "1. Tiếp tuyến và hai tiếp tuyến cắt nhau",
+          "text": "$\\bullet$\\; \\textbf{Tiếp tuyến:} Qua $A \\in (O)$ và $\\perp OA$ (thuận và đảo).[[br]]$\\bullet$\\; \\textbf{Hai tiếp tuyến cắt nhau tại $M$:} $MA = MB$; $MO$, $OM$ là phân giác $\\widehat{AMB}$, $\\widehat{AOB}$; $MO \\perp AB$ tại trung điểm $H$ \\textit{(SGK T9 T1, Bài 16)}.",
+          "figure": {
+            "type": "tikz",
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (0.95);\\coordinate (O) at (0.000,0.000);\\coordinate (M) at (2.400,0.000);\\coordinate (A) at (0.376,0.872);\\coordinate (B) at (0.376,-0.872);\\coordinate (H) at (0.376,0.000);\\draw[ink] (M)--(A) (M)--(B) (O)--(M) (A)--(B); \\draw[ink, dashed] (O)--(A) (O)--(B);\\rightanglemark{A}{O}{M}\\rightanglemark{B}{O}{M}\\rightanglemark{H}{A}{M}\\foreach \\p in {O,M,A,B,H}{\\fill[ink] (\\p) circle (1.2pt);}\\node[left=2pt] at (O) {$O$};\\node[right=2pt] at (M) {$M$};\\node[above=2pt] at (A) {$A$};\\node[below=2pt] at (B) {$B$};\\node[below right=1pt] at (H) {$H$};\\end{tikzpicture}",
+            "caption": ""
+          }
+        },
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "DẠNG. Chứng minh hệ thức tích có tiếp tuyến",
+          "text": "$\\bullet$\\; \\textbf{Bước 1 (nháp):} Đổi $a\\cdot d = b\\cdot c$ thành $\\tfrac{a}{b} = \\tfrac{c}{d}$ để chọn hai tam giác.[[br]]$\\bullet$\\; \\textbf{Bước 2:} Tìm góc $90^\\circ$ (tiếp tuyến, chắn nửa ĐT), góc chung hay cạnh tỉ lệ.[[br]]$\\bullet$\\; \\textbf{Bước 3:} Đồng dạng (g.g hoặc c.g.c) $\\Rightarrow$ tỉ số cạnh $\\Rightarrow$ hệ thức tích."
+        },
+        {
+          "type": "noted",
+          "variant": "trap",
+          "text": "- Dùng góc tạo bởi tiếp tuyến và dây cung (SGK KNTT không có).[[br]]- Viết sai thứ tự đỉnh khi kết luận hai tam giác đồng dạng.[[br]]- Thấy tiếp tuyến hoặc đường kính mà quên nêu góc $90^\\circ$."
+        }
+      ],
+      "teacher_note": "- Thời lượng: khoảng 8 phút, chốt hai thẻ kiến thức và ba bẫy điểm.[[br]]- Nhấn mạnh hai tiếp tuyến cắt nhau cho $MO$ là đường trung trực của $AB$ và góc vuông tại tiếp điểm.[[br]]- Nhắc học sinh KHÔNG dùng hệ thức lượng hoặc góc tạo bởi tiếp tuyến và dây cung trực tiếp."
+    },
+    {
+      "kind": "practice1",
+      "number": 3,
+      "title": "Luyện tập 1 — Nhận biết",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "\\textbf{Đích của buổi học:} Bài 12 --- chứng minh $\\triangle OIA\\backsim\\triangle OAM$ và $OH\\cdot OK=R^2$ bằng hai cặp tam giác vuông đồng dạng."
+        },
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Nhận biết"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 1.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB1",
+          "statement": "[NB] Điền vào chỗ trống: \"Nếu một đường thẳng đi qua một điểm của đường tròn và … với bán kính đi qua điểm đó thì đường thẳng ấy là một tiếp tuyến của đường tròn.\"",
+          "solution": "Theo dấu hiệu nhận biết tiếp tuyến của đường tròn (SGK Toán 9 tập một, Bài 16, Định lí 1), chỗ trống cần điền là \"vuông góc\".[[br]]Vậy chọn B.",
+          "options": [
+            "song song",
+            "vuông góc",
+            "cắt nhau",
+            "trùng"
+          ],
+          "answer": "B"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 2.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB2",
+          "statement": "[NB] Hai tiếp tuyến $MA$, $MB$ của đường tròn $(O)$ cắt nhau tại $M$ ($A$, $B$ là các tiếp điểm). Khẳng định nào sau đây đúng?",
+          "solution": "Theo tính chất hai tiếp tuyến cắt nhau, ta có $MA = MB$ và $MO$ là tia phân giác của $\\widehat{AMB}$.[[br]]Vậy chọn A.",
+          "options": [
+            "$MA = MB$ và $MO$ là tia phân giác của $\\widehat{AMB}$",
+            "$MA = MO$ và $MO$ là tia phân giác của $\\widehat{AOB}$",
+            "$MA = MB$ và $MA$ là tia phân giác của $\\widehat{OMB}$",
+            "$OA = MA$ và $MO \\perp AB$"
+          ],
+          "answer": "A"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 3.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB3",
+          "statement": "[NB] Xét tính Đúng/Sai của khẳng định sau:",
+          "solution": "Ta có $MA = MB$ (tính chất hai tiếp tuyến cắt nhau) và $OA = OB$ (bán kính $(O)$) nên $MO$ là đường trung trực của $AB$.[[br]]$\\Rightarrow$ Đường trung trực $MO \\perp AB$ tại trung điểm của $AB$.[[br]]Vậy khẳng định Đúng.",
+          "dung_sai": [
+            "Nếu $MA$, $MB$ là hai tiếp tuyến của đường tròn $(O)$ ($A$, $B$ là tiếp điểm) thì đường thẳng $MO$ vuông góc với dây $AB$ tại trung điểm của $AB$."
+          ],
+          "answer": "Đúng"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 4.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB4",
+          "statement": "[NB] Cho $KT$ là tiếp tuyến của đường tròn $(O)$ tại $T$, $H$ là chân đường vuông góc kẻ từ $T$ đến $KO$ (Hình 1). Muốn chứng minh $KT^2 = KH\\cdot KO$, ta cần chứng minh hai tam giác nào đồng dạng?",
+          "solution": "Ta có $\\widehat{KHT} = 90^\\circ$ ($TH \\perp KO$), $\\widehat{KTO} = 90^\\circ$ ($KT$ là tiếp tuyến tại $T$) và $\\widehat{OKT}$ chung.[[br]]Xét $\\triangle KHT$ và $\\triangle KTO$: $\\widehat{KHT} = \\widehat{KTO} = 90^\\circ$, $\\widehat{OKT}$ chung $\\Rightarrow \\triangle KHT \\backsim \\triangle KTO$ (g.g).[[br]]Vậy chọn C.",
+          "options": [
+            "$\\triangle KHT \\backsim \\triangle KOT$",
+            "$\\triangle KHT \\backsim \\triangle THO$",
+            "$\\triangle KHT \\backsim \\triangle KTO$",
+            "$\\triangle KTO \\backsim \\triangle THO$"
+          ],
+          "answer": "C",
+          "figure": {
+            "type": "figure",
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (0.95);\\coordinate (O) at (0.000,0.000);\\coordinate (K) at (-2.300,0.000);\\coordinate (T) at (-0.392,0.865);\\coordinate (H) at (-0.392,0.000);\\draw[ink] (K)--(T) (K)--(O) (T)--(H); \\draw[ink, dashed] (O)--(T);\\rightanglemark{T}{K}{O}\\rightanglemark{H}{T}{O}\\foreach \\p in {O,K,T,H}{\\fill[ink] (\\p) circle (1.2pt);}\\node[right=2pt] at (O) {$O$};\\node[left=2pt] at (K) {$K$};\\node[above=2pt] at (T) {$T$};\\node[below=2pt] at (H) {$H$};\\end{tikzpicture}",
+            "caption": "Hình 1",
+            "width": "0.35",
+            "pos": "ben"
+          }
+        },
+        {
+          "type": "problem",
+          "label": "Bài 5.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB5",
+          "statement": "[NB] Cho $\\triangle OMN \\backsim \\triangle ONP$. Hệ thức nào sau đây đúng?",
+          "solution": "Từ $\\triangle OMN \\backsim \\triangle ONP \\Rightarrow \\dfrac{OM}{ON} = \\dfrac{ON}{OP}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow ON^2 = OM\\cdot OP$.[[br]]Vậy chọn D.",
+          "options": [
+            "$OM^2 = ON\\cdot OP$",
+            "$ON^2 = MN\\cdot NP$",
+            "$OP^2 = OM\\cdot ON$",
+            "$ON^2 = OM\\cdot OP$"
+          ],
+          "answer": "D"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 6.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB6",
+          "statement": "[NB] Cho $\\triangle EHF$ vuông tại $H$ và $\\triangle EFK$ vuông tại $F$ có chung góc nhọn $\\widehat{E}$. Khẳng định nào sau đây đúng?",
+          "solution": "Xét $\\triangle EHF$ và $\\triangle EFK$: $\\widehat{EHF} = \\widehat{EFK} = 90^\\circ$, $\\widehat{E}$ chung $\\Rightarrow \\triangle EHF \\backsim \\triangle EFK$ (g.g).[[br]]Vậy chọn A.",
+          "options": [
+            "$\\triangle EHF \\backsim \\triangle EFK$",
+            "$\\triangle EHF \\backsim \\triangle EKF$",
+            "$\\triangle EFH \\backsim \\triangle EFK$",
+            "Hai tam giác không đồng dạng"
+          ],
+          "answer": "A"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 7.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB7",
+          "statement": "[NB] Muốn chứng minh $PA^2 = PB\\cdot PC$ ($B$ nằm giữa $P$ và $C$) bằng tam giác đồng dạng, ta cần chứng minh hai tam giác nào đồng dạng?",
+          "solution": "Từ $PA^2 = PB\\cdot PC \\Rightarrow \\dfrac{PA}{PC} = \\dfrac{PB}{PA}$, nên hai tam giác đồng dạng theo đúng thứ tự đỉnh là $\\triangle PAB \\backsim \\triangle PCA$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy chọn B.",
+          "options": [
+            "$\\triangle PAB \\backsim \\triangle PAC$",
+            "$\\triangle PAB \\backsim \\triangle PCA$",
+            "$\\triangle PBC \\backsim \\triangle PAC$",
+            "$\\triangle PAB \\backsim \\triangle ABC$"
+          ],
+          "answer": "B"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 8.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB8",
+          "statement": "[NB] Hai tam giác $\\triangle ABC$ và $\\triangle DEF$ có $\\widehat{A} = \\widehat{D}$. Thêm điều kiện nào sau đây thì $\\triangle ABC \\backsim \\triangle DEF$ theo trường hợp cạnh -- góc -- cạnh?",
+          "solution": "Theo trường hợp đồng dạng cạnh -- góc -- cạnh, hai tam giác có một cặp góc bằng nhau và hai cặp cạnh kề góc đó tỉ lệ: $\\widehat{A} = \\widehat{D}$ và $\\tfrac{AB}{DE} = \\tfrac{AC}{DF}$[[br]]thì $\\triangle ABC \\backsim \\triangle DEF$.[[br]]Vậy chọn B.",
+          "options": [
+            "$\\tfrac{AB}{DE} = \\tfrac{BC}{EF}$",
+            "$\\tfrac{AB}{DE} = \\tfrac{AC}{DF}$",
+            "$\\tfrac{AB}{DF} = \\tfrac{AC}{DE}$",
+            "$AB \\cdot DE = AC \\cdot DF$"
+          ],
+          "answer": "B"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 9.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB10",
+          "statement": "[NB] Cho $\\triangle ABC$ vuông tại $A$, đường cao $AH$ ($H \\in BC$). Góc $\\widehat{HAB}$ bằng góc nào sau đây?",
+          "solution": "Ta có $\\widehat{HAB} + \\widehat{ABC} = 90^\\circ$ ($\\triangle AHB$ vuông tại $H$) và $\\widehat{ACB} + \\widehat{ABC} = 90^\\circ$ ($\\triangle ABC$ vuông tại $A$).[[br]]$\\Rightarrow \\widehat{HAB} = \\widehat{ACB}$ (cùng phụ với $\\widehat{ABC}$).[[br]]Vậy chọn A.",
+          "options": [
+            "$\\widehat{ACB}$",
+            "$\\widehat{ABC}$",
+            "$\\widehat{HAC}$",
+            "$\\widehat{AHB}$"
+          ],
+          "answer": "A"
+        }
+      ],
+      "teacher_note": "- Thời lượng: khoảng 22 phút, HS làm nhanh Bài 1--9 và GV chữa miệng.[[br]]- Bài 1--3 ôn tiếp tuyến; Bài 4--9 ôn đồng dạng (g.g, c.g.c), đổi hệ thức và góc phụ."
+    },
+    {
+      "kind": "practice2",
+      "number": 4,
+      "title": "Luyện tập 2 — Thông hiểu, vận dụng",
+      "blocks": [
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Thông hiểu"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.64\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 1.} Cho nửa đường tròn $(O;R)$ đường kính $BC$ và tiếp tuyến $Bx$ của nửa đường tròn (Hình 2). Lấy điểm $A$ trên nửa đường tròn ($A$ khác $B$, $C$). Tia $CA$ cắt $Bx$ tại $E$. Chứng minh $CA\\cdot CE=4R^2$. [[nguon:Đề kiểm tra học kì I THCS Nguyễn Bỉnh Khiêm (Phúc Lợi, Hà Nội), 2025--2026, mã 901, Câu 4.2b]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.33\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.95\\linewidth,max totalheight=2.3cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\coordinate (O) at (0.000,0.000);\\coordinate (B) at (-1.250,0.000);\\coordinate (C) at (1.250,0.000);\\coordinate (A) at (-0.468,1.159);\\coordinate (E) at (-1.250,1.686);\\draw[ink] (1.250,0) arc[start angle=0, end angle=180, radius=1.250];\\draw[ink] (B)--(C) (C)--(E) (A)--(B); \\draw[ink] (B)--(-1.250,1.986);\\rightanglemark{A}{B}{C}\\rightanglemark{B}{C}{E}\\foreach \\p in {O,B,C,A,E}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=2pt] at (O) {$O$};\\node[below left=1pt] at (B) {$B$};\\node[below right=1pt] at (C) {$C$};\\node[above right=1pt] at (A) {$A$};\\node[left=2pt] at (E) {$E$};\\node at (-1.070,1.936) {$x$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 2}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Xét $(O)$ đường kính $BC$: $\\widehat{CAB} = [[fill:90^\\circ]]$ ([[fill:góc nội tiếp chắn nửa đường tròn]]).[[br]]$Bx$ là [[fill:tiếp tuyến]] $\\Rightarrow \\widehat{CBE} = [[fill:90^\\circ]]$.[[br]]Xét $\\triangle CAB$ và $[[fill:\\triangle CBE]]$:[[br]]có $\\widehat{CAB} = [[fill:\\widehat{CBE}]] = [[fill:90^\\circ]]$, $[[fill:\\widehat{ACB}]]$ chung[[br]]$\\Rightarrow \\triangle CAB \\backsim [[fill:\\triangle CBE]]$ ([[fill:g.g]]).[[br]]$\\Rightarrow \\dfrac{CA}{[[fill:CB]]} = \\dfrac{[[fill:CB]]}{CE}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow CA\\cdot CE = [[fill:CB^2]] = (2R)^2 = [[fill:4R^2]]$.[[br]]Vậy $[[fill:CA\\cdot CE]] = [[fill:4R^2]]$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 10.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH1",
+          "statement": "[TH] Cho đường tròn $(O;R)$ đường kính $AB$ và điểm $M$ trên đường tròn ($M$ khác $A$, $B$). Tiếp tuyến tại $A$ và tiếp tuyến tại $M$ của $(O)$ cắt nhau tại $C$. Qua $O$ kẻ đường thẳng vuông góc với dây $MB$, cắt $MB$ tại $H$ và cắt tia $CM$ tại $D$. Chứng minh $OH\\cdot OD = R^2$. [[nguon:Đề kiểm tra học kì I Cụm chuyên môn số 14 (Hà Nội), 2025--2026, Bài 4.2b]]",
+          "solution": "$OD \\perp MB$ tại $H \\Rightarrow \\widehat{OHM} = 90^\\circ$.[[br]]$CD$ là tiếp tuyến của $(O)$ tại $M \\Rightarrow OM \\perp MD \\Rightarrow \\widehat{OMD} = 90^\\circ$.[[br]]Xét $\\triangle OHM$ và $\\triangle OMD$: $\\widehat{OHM} = \\widehat{OMD} = 90^\\circ$, $\\widehat{MOD}$ chung $\\Rightarrow \\triangle OHM \\backsim \\triangle OMD$ (g.g).[[br]]$\\Rightarrow \\dfrac{OH}{OM} = \\dfrac{OM}{OD}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow OH\\cdot OD = OM^2 = R^2$.[[br]]Vậy $OH\\cdot OD = R^2$.",
+          "draw": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 11.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH2",
+          "statement": "[TH] Cho đường tròn $(O;R)$ và điểm $M$ nằm ngoài đường tròn. Từ $M$ kẻ hai tiếp tuyến $MA$, $MB$ tới $(O)$ ($A$, $B$ là các tiếp điểm). Gọi $H$ là giao điểm của $MO$ và $AB$. Chứng minh $MO \\perp AB$ và $OH\\cdot OM = R^2$. [[nguon:Đề kiểm tra học kì I phường Ba Đình (Hà Nội), 2025--2026, Bài IV.2b]]",
+          "solution": "Ta có $MA = MB$ (tính chất hai tiếp tuyến cắt nhau) và $OA = OB = R$ nên $MO$ là đường trung trực của $AB$.[[br]]$\\Rightarrow MO \\perp AB$ tại $H$.[[br]]$MA$ là tiếp tuyến của $(O)$ tại $A \\Rightarrow \\widehat{OAM} = 90^\\circ$.[[br]]Xét $\\triangle OHA$ và $\\triangle OAM$: $\\widehat{OHA} = \\widehat{OAM} = 90^\\circ$, $\\widehat{AOM}$ chung $\\Rightarrow \\triangle OHA \\backsim \\triangle OAM$ (g.g).[[br]]$\\Rightarrow \\dfrac{OH}{OA} = \\dfrac{OA}{OM}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow OH\\cdot OM = OA^2 = R^2$.[[br]]Vậy $MO \\perp AB$ và $OH\\cdot OM = R^2$.",
+          "draw": true
+        },
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Vận dụng"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.66\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 2.} Cho đường tròn $(O;R)$ và điểm $M$ nằm ngoài đường tròn. Kẻ hai tiếp tuyến $MA$, $MB$ ($A$, $B$ là tiếp điểm) và đường kính $AD$ (Hình 3). Đoạn $MD$ cắt $(O)$ tại $C$ khác $D$. Chứng minh $MA^2=MC\\cdot MD$ và $\\triangle MBD\\backsim\\triangle MCB$. [[nguon:Đề kiểm tra học kì I THCS Nhật Tân (Hà Nội), 2024--2025, Bài IV.4.2, ý 3]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.31\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.95\\linewidth,max totalheight=2.1cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.350);\\coordinate (O) at (0.000,0.000);\\coordinate (M) at (-2.400,1.350);\\coordinate (A) at (0.000,1.350);\\coordinate (B) at (-1.154,-0.701);\\coordinate (D) at (0.000,-1.350);\\coordinate (C) at (-1.341,0.158);\\draw[ink] (M)--(A) (M)--(B) (A)--(D) (M)--(D); \\draw[ink, dashed] (A)--(C) (B)--(C) (B)--(D);\\draw[ink, line width=0.6pt] (-0.130,1.350) -- (-0.130,1.220) -- (0.000,1.220);\\draw[ink, line width=0.6pt] (-1.251,0.238) -- (-1.171,0.148) -- (-1.261,0.069);\\foreach \\p in {O,M,A,B,C,D}{\\fill[ink] (\\p) circle (1.2pt);}\\node[right=2pt] at (O) {$O$};\\node[left=2pt] at (M) {$M$};\\node[above=2pt] at (A) {$A$};\\node[below=2pt] at (D) {$D$};\\node[below left=2pt] at (B) {$B$};\\node[inner sep=0pt] at (-0.981,0.138) {$C$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 3}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]$\\widehat{ACD} = 90^\\circ$ ([[fill:chắn nửa đường tròn]]) $\\Rightarrow [[fill:\\widehat{ACM}]] = 90^\\circ$.[[br]]$MA$ là [[fill:tiếp tuyến]] $\\Rightarrow [[fill:\\widehat{MAD}]] = 90^\\circ$.[[br]]Xét $\\triangle MCA$ và $[[fill:\\triangle MAD]]$: $\\widehat{MCA} = [[fill:\\widehat{MAD}]] = 90^\\circ$, $[[fill:\\widehat{AMD}]]$ chung[[br]]$\\Rightarrow \\triangle MCA \\backsim [[fill:\\triangle MAD]]$ ([[fill:g.g]]) $\\Rightarrow \\tfrac{MC}{MA} = \\tfrac{MA}{MD}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow MA^2 = [[fill:MC\\cdot MD]]$.[[br]]$MA = MB$ ([[fill:tính chất hai tiếp tuyến cắt nhau]]) $\\Rightarrow MB^2 = [[fill:MC\\cdot MD]]$.[[br]]Xét $\\triangle MBD$ và $[[fill:\\triangle MCB]]$: $\\widehat{BMD}$ chung, $\\tfrac{MB}{[[fill:MC]]} = \\tfrac{[[fill:MD]]}{MB}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow \\triangle MBD \\backsim [[fill:\\triangle MCB]]$ ([[fill:c.g.c]]).[[br]]Vậy $MA^2 = [[fill:MC\\cdot MD]]$ và $\\triangle MBD \\backsim [[fill:\\triangle MCB]]$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 12.",
+          "level": 3,
+          "tier": "onclass",
+          "dang_id": "VD1",
+          "statement": "[VD] Cho đường tròn $(O;R)$ và điểm $H$ cố định nằm ngoài đường tròn. Qua $H$ kẻ đường thẳng $d$ vuông góc với $OH$. Từ điểm $M$ trên $d$ ($M$ khác $H$), kẻ hai tiếp tuyến $MA$, $MB$ với $(O)$ ($A$, $B$ là các tiếp điểm). Gọi $I$, $K$ lần lượt là giao điểm của $AB$ với $OM$, $OH$. Chứng minh $\\triangle OIA \\backsim \\triangle OAM$ và $OH\\cdot OK = R^2$. [[nguon:Đề kiểm tra học kì II THCS Mai Dịch (Hà Nội), 2025--2026, Bài 4.2b]]",
+          "solution": "Ta có $MA = MB$ (tính chất hai tiếp tuyến cắt nhau) và $OA = OB$ nên $OM$ là đường trung trực của $AB$ $\\Rightarrow OM \\perp AB$ tại $I$.[[br]]$MA$ là tiếp tuyến của $(O)$ tại $A \\Rightarrow \\widehat{OAM} = 90^\\circ$.[[br]]Xét $\\triangle OIA$ và $\\triangle OAM$: $\\widehat{OIA} = \\widehat{OAM} = 90^\\circ$, $\\widehat{AOM}$ chung $\\Rightarrow \\triangle OIA \\backsim \\triangle OAM$ (g.g).[[br]]$\\Rightarrow \\dfrac{OI}{OA} = \\dfrac{OA}{OM} \\Rightarrow OI\\cdot OM = OA^2 = R^2$ (1).\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Xét $\\triangle OIK$ và $\\triangle OHM$: $\\widehat{OIK} = \\widehat{OHM} = 90^\\circ$ (vì $OM \\perp AB$ và $d \\perp OH$), $\\widehat{HOM}$ chung $\\Rightarrow \\triangle OIK \\backsim \\triangle OHM$ (g.g).[[br]]$\\Rightarrow \\dfrac{OI}{OH} = \\dfrac{OK}{OM} \\Rightarrow OH\\cdot OK = OI\\cdot OM$ (2).\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Từ (1) và (2) $\\Rightarrow OH\\cdot OK = R^2$.[[br]]Vậy $\\triangle OIA \\backsim \\triangle OAM$ và $OH\\cdot OK = R^2$.",
+          "draw": true
+        }
+      ],
+      "teacher_note": "- Ví dụ 1 làm mẫu cho Bài 10--11 (HS tự vẽ hình vào vở và tự giải, không gợi ý).[[br]]- Ví dụ 2 làm mẫu bắc cầu qua một hệ thức chung và đồng dạng c.g.c; rồi HS tự giải Bài 12 như đi thi."
+    },
+    {
+      "kind": "reflection",
+      "number": 5,
+      "title": "Tổng kết",
+      "blocks": [
+        {
+          "type": "mindmap",
+          "caption": "Điền các ô trống để tự tóm tắt buổi học",
+          "root": "Hệ thức tích có tiếp tuyến",
+          "branches": [
+            {
+              "label": "Tiếp tuyến",
+              "children": [
+                {
+                  "label": "Tiếp tuyến $\\perp$ [[blank:1.5cm]] tại tiếp điểm"
+                },
+                {
+                  "label": "Góc chắn nửa đường tròn bằng [[blank:1.2cm]]"
+                }
+              ]
+            },
+            {
+              "label": "Hai tiếp tuyến cắt nhau",
+              "children": [
+                {
+                  "label": "$MA = [[blank:1.2cm]]$, $MO$ là trung trực $AB$"
+                }
+              ]
+            },
+            {
+              "label": "Hệ thức tích",
+              "children": [
+                {
+                  "label": "Hệ thức tích $\\Rightarrow$ hai tam giác [[blank:1.5cm]]"
+                },
+                {
+                  "label": "Hai trường hợp: [[blank:1.2cm]] và c.g.c"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "para",
+          "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 13.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB9",
+          "statement": "[NB] Hai tiếp tuyến của đường tròn $(O)$ tại $A$ và $B$ cắt nhau tại $M$. Biết $\\widehat{AOB} = 120^\\circ$. Số đo $\\widehat{AMB}$ là:",
+          "solution": "$MA$, $MB$ là tiếp tuyến của $(O) \\Rightarrow \\widehat{MAO} = \\widehat{MBO} = 90^\\circ$.[[br]]Tứ giác $MAOB$ có $\\widehat{AMB} = 360^\\circ - (90^\\circ + 90^\\circ + 120^\\circ) = 60^\\circ$.[[br]]Vậy chọn D.",
+          "options": [
+            "$120^\\circ$",
+            "$90^\\circ$",
+            "$30^\\circ$",
+            "$60^\\circ$"
+          ],
+          "answer": "D"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 14.",
+          "level": 3,
+          "tier": "btvn",
+          "dang_id": "VD2",
+          "statement": "[VD] Cho đường tròn $(O;R)$ đường kính $AB$ và điểm $M$ trên đường tròn ($MA < MB$). Tiếp tuyến tại $A$ của $(O)$ cắt đường thẳng $BM$ tại $E$. Kẻ $MH \\perp AB$ ($H \\in AB$). Chứng minh $ME\\cdot MB = AH\\cdot AB$. [[nguon:Đề kiểm tra học kì I THCS Cầu Diễn (Hà Nội), 2025--2026, Bài 4.2b]]",
+          "solution": "$\\widehat{AMB} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn) $\\Rightarrow AM \\perp BE \\Rightarrow \\widehat{AME} = 90^\\circ$.[[br]]$AE$ là tiếp tuyến của $(O)$ tại $A \\Rightarrow \\widehat{EAB} = 90^\\circ$.[[br]]Ta có $\\widehat{MAE} + \\widehat{MAB} = 90^\\circ$ và $\\widehat{MBA} + \\widehat{MAB} = 90^\\circ$ nên $\\widehat{MAE} = \\widehat{MBA}$ (cùng phụ với $\\widehat{MAB}$).[[br]]Xét $\\triangle MAE$ và $\\triangle MBA$: $\\widehat{AME} = \\widehat{BMA} = 90^\\circ$, $\\widehat{MAE} = \\widehat{MBA}$ $\\Rightarrow \\triangle MAE \\backsim \\triangle MBA$ (g.g).[[br]]$\\Rightarrow \\tfrac{MA}{MB} = \\tfrac{ME}{MA} \\Rightarrow MA^2 = ME\\cdot MB$ (1).[[br]]Xét $\\triangle AHM$ và $\\triangle AMB$: $\\widehat{AHM} = \\widehat{AMB} = 90^\\circ$, $\\widehat{MAB}$ chung $\\Rightarrow \\triangle AHM \\backsim \\triangle AMB$ (g.g).[[br]]$\\Rightarrow \\tfrac{AH}{AM} = \\tfrac{AM}{AB} \\Rightarrow AM^2 = AH\\cdot AB$ (2).[[br]]Từ (1) và (2) $\\Rightarrow ME\\cdot MB = AH\\cdot AB$.[[br]]Vậy $ME\\cdot MB = AH\\cdot AB$.",
+          "draw": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 15.",
+          "level": 3,
+          "tier": "btvn",
+          "dang_id": "VD3",
+          "statement": "[VD] Cho tam giác $ABC$ nhọn ($AB < AC$) nội tiếp đường tròn $(O)$. Đường thẳng qua $O$ vuông góc với $BC$ tại $M$ cắt cung nhỏ $BC$ tại $K$. Gọi $D$ là giao điểm của $AK$ và $BC$. Chứng minh $KB^2 = KD\\cdot KA$. [[nguon:Đề kiểm tra học kì II THCS Trưng Vương (Hà Nội), 2025--2026, Bài IV.2b]]",
+          "solution": "$\\triangle OBC$ cân tại $O$ ($OB = OC$) có $OM$ là đường cao nên $OM$ là đường trung trực của $BC$.[[br]]Điểm $K$ thuộc đường trung trực của $BC \\Rightarrow KB = KC \\Rightarrow \\triangle KBC$ cân tại $K \\Rightarrow \\widehat{KBC} = \\widehat{KCB}$.[[br]]Mà $\\widehat{KCB} = \\widehat{KAB}$ (hai góc nội tiếp cùng chắn cung $KB$) $\\Rightarrow \\widehat{KBD} = \\widehat{KAB}$.[[br]]Xét $\\triangle KBD$ và $\\triangle KAB$: $\\widehat{BKD}$ chung, $\\widehat{KBD} = \\widehat{KAB}$ $\\Rightarrow \\triangle KBD \\backsim \\triangle KAB$ (g.g).[[br]]$\\Rightarrow \\tfrac{KB}{KA} = \\tfrac{KD}{KB} \\Rightarrow KB^2 = KD\\cdot KA$.[[br]]Vậy $KB^2 = KD\\cdot KA$.",
+          "draw": true
+        }
+      ],
+      "solution": "",
+      "teacher_note": "Sơ đồ tư duy 2 phút cuối buổi. BTVN (Bài 13--15) khoảng 40 phút; Bài 14, 15 HS tự vẽ hình vào vở."
+    }
+  ]
+}

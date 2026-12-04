@@ -28,8 +28,8 @@
 
 - **Tiểu học:** bắt buộc đan xen đủ 5 hình thức (trắc nghiệm, điền khuyết, Đúng/Sai, nối cột, tự luận ngắn)
   trên **mọi phiếu**.
-- **THCS:** 5 hình thức dùng ở **chặng Khám phá và phiếu ôn tập**. Các chặng Luyện tập giữ luật
-  **không dùng câu NB rời rạc** — NB là bước của một bài lớn (giàn giáo), hoặc NB kiến thức cũ.
+- **Mọi phiếu (mọi lớp, mọi tầng):** thứ tự và mức câu theo [luat-dung-phieu.md](luat-dung-phieu.md). Phạm vi khác: 5 hình thức ở chặng Khám phá
+  và phiếu ôn tập; chặng Luyện tập không ra câu NB vụn vặt, rời mục tiêu.
 - Khai trong `problem` (từ 03/11/2026): `options` (trắc nghiệm A–D), `dung_sai` (danh sách khẳng định, HS đánh Đ/S),
   `noi_cot_trai` + `noi_cot_phai` (bảng nối, cột B đã xáo); đáp án ghi ở `answer` ("a) Đ · b) S", "1 – b · 2 – c").
   Template tự kẻ bảng ở phiếu HS, sổ tay GV, slide và bản Word. Mỗi khẳng định / mỗi dòng cột A tính là một câu
@@ -108,11 +108,13 @@ sau khi HS đã làm trọn bài đó ít nhất một lần; (4) lớp C không
 
 ## 10. Không trùng đề, hình nền, ô trống (Thầy chốt 04/11/2026)
 
-- **Mỗi bài, ví dụ trong phiếu một đề gốc khác.** Luyện cùng khuôn thì bốc đề khác trong tab phân dạng, kể cả câu khung bài giải và phần BTVN. Cổng `check_khong_trung_de` chặn.
+- **Mỗi bài, ví dụ trong phiếu một đề gốc khác.** Ngoại lệ (01/12/2026, phiếu theo luat-dung-phieu): bài VD tách thành 1–3 bài TH riêng (ý TH của đề, hoặc từng bước làm / cách giải) thì được chung đề gốc, miễn khác yêu cầu. Luyện cùng khuôn thì bốc đề khác trong tab phân dạng, kể cả câu khung bài giải và phần BTVN. Cổng `check_khong_trung_de` chặn.
 - **Hình nền đúng thứ tự vẽ:** chỉ in yếu tố đề cho trước bước dựng đầu tiên. Cổng `check_hinh_nen_thu_tu` chặn.
 - **Ô trống** rơi vào từ khoá cần nhớ hoặc chỗ phải suy ra, ít nhất 6 ô cho 10 dòng, và đáp án không được in sẵn ở đề ý hoặc dòng dưới. Cổng `check_mat_do_o_trong` cảnh báo mật độ; chỗ khoét vẫn phải đọc.
 
 ## 11. Sơ đồ ngược cho phiếu chứng minh (Thầy chốt 05/11/2026)
+
+> **01/12/2026:** mọi phiếu mới theo [luat-dung-phieu.md](luat-dung-phieu.md) chỉ dùng sơ đồ ngược ở thẻ phương pháp và ví dụ mẫu; bài HS (TH/VD) chỉ có đề.
 
 - **Ba chỗ dùng:** thẻ phương pháp (dưới các bước); ví dụ mẫu (trước Lời giải, ô trống trùng ô của lời giải để không lộ đáp án); bài HS trình bày vào vở ở Luyện tập 1 và BTVN (đề, hình, sơ đồ đầy đủ, không khung điền khuyết). Bản mẫu: phiếu 2 chương V lớp 9C.
 - **Cách đọc:** ô trên cùng là điều cần chứng minh, mũi tên đi từ ô dưới lên ô trên, ô xám là điều có ngay từ giả thiết.
@@ -252,7 +254,24 @@ sau khi HS đã làm trọn bài đó ít nhất một lần; (4) lớp C không
 
 
 
+### 14.3. Mạch bài và dạng nối cột tiểu học (Thầy chốt 30/07/2026)
+
+**QUY TRÌNH & DẠNG BÀI SOẠN PHIẾU TIỂU HỌC (LỚP 3, LỚP 5 — Thầy chốt 2026-07-30):**
+1. **Cấu trúc Mạch bài Tiểu học (Khám phá $\to$ Khái niệm $\to$ Luyện tập 1 $\to$ Luyện tập 2 $\to$ BTVN):**
+   - *Chặng 1 (Khám phá):* Mở màn thực tế bằng tình huống hình ảnh hấp dẫn. KHÔNG cho bài tập giải luôn trong phần Khám phá.
+   - *Chặng 2 (Khái niệm):* Đi thẳng vào lý thuyết trọng tâm SGK (bản chất khái niệm, so sánh đại lượng gấp/kém bao nhiêu lần, Bảng đơn vị đo chuẩn SGK, 2 quy tắc vàng gấp 100 lần và $\frac{1}{100}$, sơ đồ TikZ mũi tên $\xrightarrow{\times 100}$ xuôi chiều sang phải & $\xleftarrow{: 100}$ ngược chiều sang trái).
+   - *Chặng 3 (Luyện tập 1):* Bài tập nhận biết, đọc/viết số đo, bài chọn đơn vị đo phù hợp với đối tượng thực tế.
+   - *Chặng 4 (Luyện tập 2):* Bài tập biến đổi phức hợp, phép tính số đo diện tích, so sánh 2 hình/khu vực có số đo ghi ở giữa, bài toán thực tế có lời văn (tính tiền mua gỗ làm kệ sách, lát sàn, sơn tường, sản lượng).
+   - *Chặng 5 (Tổng kết & BTVN):* Sơ đồ tư duy $+$ Bài tập về nhà có đủ các bài tương tự 1-1 với bài học trên lớp.
+2. **Quy chuẩn Trình bày Dạng bài Nối 2 Cột (Matching table):**
+   - Trình bày dạng bảng 2 cột `\begin{tabular}{p{5.5cm} @{\hspace{3cm}} p{4.5cm}}` với Cột A (Đối tượng/Giá trị) bên trái, Cột B (Số đo/Kết quả) bên phải và đảo thứ tự đáp án.
+   - **KHÔNG tạo cột "Nối" đóng khung ở giữa** (để khoảng trắng rộng $3\text{ cm}$ giữa 2 cột cho HS dùng thước kẻ nối).
+   - **BỎ HOÀN TOÀN `writelines` (dòng ô ly)** bên dưới bài toán dạng nối vì HS làm bài bằng cách nối thẳng trên bảng, không viết xuống dưới.
+
 ## 15. Hình thức câu và bản chất 40-40-20 (Thầy chốt 16/11/2026)
+
+> **30/11/2026 (mở rộng cho mọi phiếu 01/12/2026):** với mọi phiếu mới, mục này và §16.4 đã được thay bằng
+> [luat-dung-phieu.md](luat-dung-phieu.md). Chỉ dùng cho phiếu cũ khai `luat_16_11` mà không có `luat_30_11`.
 
 Nguồn: góp ý chương VI lớp 9C ngày 16/11/2026, khi lên kế hoạch dựng lại chương (bản 2, 5 phiếu).
 Áp cho phiếu **đại số** từ chương VI 9C bản 2; phiếu hình chứng minh giữ §9–§11 cho tới khi Thầy nói khác.
@@ -328,5 +347,7 @@ Chặng 1 (`review` — Khám phá / Kiểm tra bài cũ) **KHÔNG** ném ngay b
 - Mọi mục trong chặng `concept` đóng khung bằng block `noted` có `variant: "theory"` và `title` đánh số rõ từng mục (`"1. Định nghĩa…"`, `"2. Công thức nghiệm…"`). Bài hình bắt buộc có `figure` minh họa đi kèm.
 
 ### 16.4. Luật bớt giàn giáo dần (TH ghép VD tách hợp lý)
+
+> Không áp cho phiếu theo [luat-dung-phieu.md](luat-dung-phieu.md) (30/11/2026).
 - Trong mỗi mạch luyện tập: bài đầu mạch giữ tối đa **2 câu dẫn** `a) [NB]`, bài thứ hai tối đa **1 câu dẫn**, bài cuối mạch / bài VD / bài đích / toàn bộ bài tự luận BTVN giữ **đề nguyên** không chia ý dẫn `a), b)`.
 - Số câu NB bớt ra từ các bài tự luận được chuyển thành **câu NB đứng riêng** (1 bước: trắc nghiệm, Đúng/Sai, trả lời ngắn) đặt ở đầu chặng (cùng `dang_id`), giữ đúng tổng quỹ giờ và tỉ lệ 40-40-20.

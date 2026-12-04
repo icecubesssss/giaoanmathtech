@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "required": ["ma", "tieu_chi", "luat_30_11", "dem_cau", "dap_so", "ket_luan_chung", "tom_tat"],
+  "properties": {
+    "ma": {"type": "string"},
+    "tieu_chi": {
+      "type": "object",
+      "description": "16 ô tiêu chí lượt 2 của checklist. Mỗi ô: Đạt / Chưa đạt / Không áp dụng + lỗi cụ thể (bài nào, ở đâu).",
+      "required": ["lt_dung_sgk", "lt_hinh_minh_hoa", "mo_man", "vd_dung_muc", "vd_de_thi", "vd_thoi_gian",
+                   "th_dung_muc", "th_thoi_gian", "thvd_dung_muc", "thvd_thoi_gian", "thvd_tach_hop_ly",
+                   "nb_dung_muc", "nb_so_cau_thoi_gian", "nbcu_dung_muc", "nbcu_so_cau_thoi_gian", "nbcu_du_kien_thuc"],
+      "additionalProperties": {"$ref": "#/$defs/o"},
+      "properties": {
+        "lt_dung_sgk": {"$ref": "#/$defs/o"}, "lt_hinh_minh_hoa": {"$ref": "#/$defs/o"}, "mo_man": {"$ref": "#/$defs/o"},
+        "vd_dung_muc": {"$ref": "#/$defs/o"}, "vd_de_thi": {"$ref": "#/$defs/o"}, "vd_thoi_gian": {"$ref": "#/$defs/o"},
+        "th_dung_muc": {"$ref": "#/$defs/o"}, "th_thoi_gian": {"$ref": "#/$defs/o"},
+        "thvd_dung_muc": {"$ref": "#/$defs/o"}, "thvd_thoi_gian": {"$ref": "#/$defs/o"}, "thvd_tach_hop_ly": {"$ref": "#/$defs/o"},
+        "nb_dung_muc": {"$ref": "#/$defs/o"}, "nb_so_cau_thoi_gian": {"$ref": "#/$defs/o"},
+        "nbcu_dung_muc": {"$ref": "#/$defs/o"}, "nbcu_so_cau_thoi_gian": {"$ref": "#/$defs/o"}, "nbcu_du_kien_thuc": {"$ref": "#/$defs/o"}
+      }
+    },
+    "luat_30_11": {"$ref": "#/$defs/o"},
+    "dem_cau": {
+      "type": "object",
+      "required": ["tren_lop", "btvn", "phut_tren_lop", "phut_btvn", "ti_le_nb_th_vd"],
+      "properties": {
+        "tren_lop": {"type": "object", "properties": {"nb": {"type": "integer"}, "th": {"type": "integer"}, "vd": {"type": "integer"}, "vi_du": {"type": "integer"}}},
+        "btvn": {"type": "object", "properties": {"nb": {"type": "integer"}, "th": {"type": "integer"}, "vd": {"type": "integer"}}},
+        "phut_tren_lop": {"type": "number"},
+        "phut_btvn": {"type": "number"},
+        "ti_le_nb_th_vd": {"type": "string"},
+        "cach_dem": {"type": "string"}
+      }
+    },
+    "dap_so": {
+      "type": "array",
+      "description": "MỌI bài/ý có đáp số: tự giải lại độc lập rồi so với đáp án GV.",
+      "items": {
+        "type": "object",
+        "required": ["vi_tri", "dap_an_goc", "tu_tinh", "khop"],
+        "properties": {
+          "vi_tri": {"type": "string"},
+          "dap_an_goc": {"type": "string"},
+          "tu_tinh": {"type": "string"},
+          "khop": {"type": "boolean"},
+          "ghi_chu": {"type": "string"}
+        }
+      }
+    },
+    "loi_trinh_bay": {"type": "array", "items": {"$ref": "#/$defs/loi"}},
+    "nghi_ngo": {"type": "array", "items": {"type": "string"}, "description": "Chỗ không chắc, cần người soát lại."},
+    "ket_luan_chung": {"type": "string", "enum": ["Đạt", "Chưa đạt"]},
+    "tom_tat": {"type": "string", "description": "2-4 câu: lỗi nặng nhất cần sửa trước."}
+  },
+  "$defs": {
+    "loi": {
+      "type": "object",
+      "required": ["vi_tri", "mo_ta", "muc"],
+      "properties": {
+        "vi_tri": {"type": "string", "description": "VD: 'Phiếu HS, mục 3, Bài 6b' hoặc 'trang 4'"},
+        "mo_ta": {"type": "string"},
+        "de_xuat": {"type": "string"},
+        "muc": {"type": "string", "enum": ["nặng", "vừa", "nhẹ"]}
+      }
+    },
+    "o": {
+      "type": "object",
+      "required": ["ket_luan", "loi"],
+      "properties": {
+        "ket_luan": {"type": "string", "enum": ["Đạt", "Chưa đạt", "Không áp dụng"]},
+        "loi": {"type": "array", "items": {"$ref": "#/$defs/loi"}}
+      }
+    }
+  }
+}

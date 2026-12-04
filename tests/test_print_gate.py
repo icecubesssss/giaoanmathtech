@@ -101,3 +101,20 @@ def test_hai_dong_binh_thuong_thi_sach():
 def test_khong_doc_duoc_pdf_thi_bo_qua_em():
     with patch("src.validators.print_gate._text_tung_trang", return_value=None):
         assert check_print_layout("khong-co.pdf") == []
+
+
+def test_don_trang_siet_nguong_5cm_va_trang_cuoi():
+    # 6,2 cm trắng (759 - 176 = 583): phiếu cũ (8,4cm) cho qua, don_trang (5,2cm) phải bắt
+    vua_6cm = (583.0, DAY_TRANG)
+    with patch("src.validators.print_gate._text_tung_trang", return_value=[DAY, DAY]), \
+         patch("src.validators.print_gate._day_chu_tung_trang", return_value=[vua_6cm, DAC]):
+        assert check_print_layout("x.pdf") == []
+        w = check_print_layout("x.pdf", max_hut_cm=5.2, check_last_page=True)
+        assert len(w) == 1 and "trang 1/2" in w[0]
+
+    # Trang cuối chỉ tràn 1–2 dòng (> 21cm trắng ở đáy): don_trang bắt
+    tran_it = (120.0, DAY_TRANG)
+    with patch("src.validators.print_gate._text_tung_trang", return_value=[DAY, "Vậy x=1."]), \
+         patch("src.validators.print_gate._day_chu_tung_trang", return_value=[DAC, tran_it]):
+        w = check_print_layout("x.pdf", max_hut_cm=5.2, check_last_page=True)
+        assert len(w) == 1 and "trang cuối 2/2" in w[0]

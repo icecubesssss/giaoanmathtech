@@ -1,5 +1,7 @@
 # Phân tầng lớp & chuẩn spec phiếu theo năng lực HS
 
+> **30/11/2026:** **mọi phiếu mới (mọi lớp, mọi tầng A/B/C/X, đại số và hình — Thầy mở rộng 01/12/2026)** theo [docs/luat-dung-phieu.md](docs/luat-dung-phieu.md); tỉ lệ dưới đây vẫn là MỐC (không cố định, cổng chỉ cảnh báo); giàn giáo chia bước dưới đây chỉ còn cho phiếu ngoài phạm vi đó; quỹ phút vẫn dùng.
+
 > Nguồn sự thật cho việc soạn phiếu **phân hoá theo tầng lớp**. Bổ trợ [AGENTS.md](AGENTS.md) (nguồn gốc quy trình) và [HUONG-DAN-SOAN-BAI.md](HUONG-DAN-SOAN-BAI.md) (luật soạn chi tiết).
 
 Trung tâm chia HS theo năng lực thành các **tầng lớp**. Mỗi tầng nhận **cùng một bài** nhưng phiếu được **điều chỉnh thông số** (độ khó, tỉ lệ NB-TH-VD, số câu) cho khớp năng lực.

@@ -1,5 +1,7 @@
 # Hướng dẫn soạn Phiếu Thuyết minh — Tầng C (HS nền yếu – trung bình)
 
+> **30/11/2026:** **mọi phiếu mới (mọi lớp, mọi tầng A/B/C/X, đại số và hình — Thầy mở rộng 01/12/2026)** theo [docs/luat-dung-phieu.md](docs/luat-dung-phieu.md); §4b, §5, §10, mục "TH tách từ VD" dạng ý a) trong bài, "bóc tách hạ bậc VD → TH → NB" và các mốc 40-40-20 dưới đây chỉ còn để đọc phiếu cũ đã duyệt.
+
 > **Phạm vi:** Hướng dẫn chuyên biệt cho quy trình soạn phiếu thuyết minh dành cho **Tầng C** (HS nền yếu – trung bình). Bổ trợ [AGENTS.md](AGENTS.md) (nguồn gốc quy trình), [HUONG-DAN-PHAN-TANG-LOP.md](HUONG-DAN-PHAN-TANG-LOP.md) (chuẩn spec giờ), [HUONG-DAN-SOAN-BAI.md](HUONG-DAN-SOAN-BAI.md) (luật soạn chi tiết).
 >
 > **Bản mẫu Thầy đã duyệt** = thuyết minh Lớp 7 Hình — Chương 3 Góc & 2 đường thẳng song song (xuất từ Google Sheets). Mọi thuyết minh mới bám đúng 4 khối của bản đó.
@@ -339,12 +341,7 @@ Nhờ cờ `ghep_bai` và `loai_dang` trên thuyết minh, Thầy nhìn vào b�
 
 ### Lớp 9 Đại số — Tầng C
 
-| Thông số | Giá trị |
-|---|---|
-| Buổi học | 180′ (trừ 15′ giải lao = **165′ học**) |
-| Tỉ lệ NB:TH:VD:VDC | **40 : 40 : 20 : 0** |
-| `max_level` | 3 (★★★ — KHÔNG có kim cương) |
-| `allow_extend` | `false` |
+Tỉ lệ là mốc, không cố định: xem [docs/luat-dung-phieu.md](docs/luat-dung-phieu.md) mục 7.
 
 ### Rate card (phút/câu)
 
@@ -402,53 +399,6 @@ Số câu VD onclass = 120′ × 20% ÷ 12′  =  2 câu
 - [ ] `make build FILE=<…>` → 3 PDF (handout/guide/slide)
 - [ ] Đọc lại PDF: badge LỚP C hiện, sao theo mức nhận thức, không VDC
 - [ ] Trình Thầy → `make approve`
-
----
-
-## §9 — Ví dụ thực tế: Chương 3 Căn thức (Lớp 9 Đại số, Tầng C)
-
-> Tham chiếu: [thuyet-minh.json](inputs/seeds/lop-9/dai-so/lop-c/chuong-03-can-bac-hai-can-bac-ba/thuyet-minh.json) — thuyết minh đã soạn.
-
-### ❶ Thời lượng
-
-```
-Buổi 1 (Bài 7+8):  1 ca = 180′  (SGK 4 tiết)
-Buổi 2 (Bài 9 P1): 1 ca = 180′  (SGK 2 tiết)
-Buổi 3 (Bài 9 P2): 1 ca = 180′  (SGK 1 tiết)
-Buổi 4 (Bài 10+LT): 1 ca = 180′ (SGK 6 tiết)
-Tổng: 4 ca = 16 tiết (SGK: 13 tiết) — +3 tiết do ôn nền + scaffolding
-```
-
-### ❷ Mục tiêu + Dạng đề
-
-- **Mức tối thiểu**: tính $A$ tại $x_0$, rút gọn $B$ ≈ **1,5 điểm**
-- **Bổ sung**: câu hỏi phụ $P = k$, $P < k$ → **2,0 điểm**
-- **Dạng đề**: `DS-CAN-TINH-RUTGON` (10/11 CK1, ~2,27đ), `DS-CAN-CAUPHU` (tìm $x$ để $P$ thỏa đk)
-
-### ❸ Vấn đề HS (theo buổi)
-
-- Buổi 1: nhầm $\sqrt{A^2}=A$; cộng-trừ căn không đồng dạng; quên ĐKXĐ
-- Buổi 2: không phân tích được nhân tử ẩn $\sqrt{x}$; nhầm $\sqrt{a+b}=\sqrt{a}+\sqrt{b}$
-- Buổi 3: sai dấu phá ngoặc trước dấu trừ; gạch ẩu không qua phân tích nhân tử
-- Buổi 4: nhầm $\sqrt[3]{a^3}=|a|$ (căn bậc ba không cần trị tuyệt đối)
-
-### ❹ Kiến thức nền
-
-- HĐT lớp 8: $A^2-B^2$, $(A\pm B)^2$ → NB: phân tích $x-9$, $x\pm 2a\sqrt{x}+a^2$
-- Phân tích nhân tử → NB: đặt $\sqrt{x}$ nhân tử chung
-- Quy đồng phân thức → NB: tìm MTC, nhân tử phụ
-- Đổi dấu: $a-\sqrt{x} = -(\sqrt{x}-a)$ → NB: nhận diện đổi dấu mẫu
-
-### Bảng spec mẫu (trích Buổi 1 — Minh họa nhãn `loai_dang` & `ghep_bai`)
-
-| Dạng bài thuyết minh | Band | Loại dạng | Ghép bài (Phiếu) | Ví dụ | Onclass | BTVN |
-|---|---|---|---|---|---|---|
-| HĐT Lớp 8: $x - 9 = (\sqrt{x}-3)(\sqrt{x}+3)$ | NB | `NB-NEN` | Bài 1a (Ý đệm) | 1 | 3 | 2 |
-| ĐKXĐ biểu thức $\sqrt{ax+b}$ | NB | `NB-MOI` | Bài 1b | 1 | 3 | 2 |
-| ĐKXĐ của biểu thức $B$ (Đệm cho Bài rút gọn) | NB | `NB-DECOMPOSE` | Bài 3a (Ý đệm) | 0 | 2 | 2 |
-| Thực hiện phép tính $2\sqrt{48}-3\sqrt{75}+\sqrt{27}$ | TH | `TH-MOI` | Bài 2 (Bài độc lập) | 1 | 2 | 2 |
-| Quy đồng tử thức biểu thức $B$ | TH | `TH-DECOMPOSE` | Bài 3b (Ý trung gian) | 0 | 2 | 2 |
-| Rút gọn $B = \frac{x+15}{x-9}+…$ hoàn chỉnh | VD | `VD-CHINH` | Bài 3c (Ý trùm cuối) | 1 | 1 | 1 |
 
 ---
 

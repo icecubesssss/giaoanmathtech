@@ -116,7 +116,7 @@ class _TM:
                           space_before=8))
         thieu = sum(1 for p in S.phieu for r in p.rows
                     if not (r.loai or "").strip() or (r.loai or "").strip().startswith("TODO"))
-        if thieu:
+        if thieu and not S.luat_30_11:
             self.out.append(P([T(f"CHƯA KHAI LOẠI CÂU HỎI (§4b) cho {thieu} dòng — bảng còn thiếu cột Loại "
                                  "(NB lẻ LT / NB tách TH / NB ghép bài / NB kiến thức cũ / TH lẻ LT / TH ghép bài / TH tách VD / VD lẻ).",
                                  Fmt(bold=True, sans=True, size=10, color=C["brand"]))], align="left"))
@@ -156,6 +156,9 @@ class _TM:
                     note, nf = f" [Nguồn: {', '.join(r.source_refs)}]", Fmt(size=8, color=C["muted"])
                 elif r.viet_quy_trinh:
                     note, nf = " [HS tự viết quy trình — không bốc từ đề]", Fmt(size=8, color=C["muted"])
+                elif (r.loai or "").strip() == "NB lẻ LT" and any(
+                        k in r.dang for k in ("(nguyên văn", "(câu mẫu", "[TỰ SOẠN]", "(trả lại đúng lời")):
+                    note, nf = "", Fmt(size=8, color=C["muted"])   # mô tả đã ghi nguồn/cờ (Thầy 04/12/2026)
                 elif (r.loai or "").strip() == "NB lẻ LT":
                     note, nf = " [tự soạn theo lý thuyết]", Fmt(size=8, color=C["muted"])
                 else:

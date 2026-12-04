@@ -1,0 +1,401 @@
+{
+  "slug": "phieu-5-chung-minh-he-thuc-tich-bang-tam-giac-dong-dang",
+  "title": "Chứng minh hệ thức tích bằng tam giác đồng dạng",
+  "eyebrow": "HÌNH HỌC — CHƯƠNG IX · PHIẾU 5",
+  "grade_label": "Lớp 9 • Hình học",
+  "class_tier": "C",
+  "chuong": "chuong-09-duong-tron-ngoai-tiep-va-noi-tiep",
+  "btvn_phieu_rieng": true,
+  "luat_16_11": true,
+  "luat_30_11": true,
+  "ve_vao_vo": true,
+  "hinh_to": true,
+  "don_trang": true,
+  "stages": [
+    {
+      "kind": "review",
+      "number": 1,
+      "title": "Khám phá",
+      "solution": "",
+      "teacher_note": "3--5 phút hỏi đáp miệng: $\\widehat{CAB}$ và $\\widehat{CDB}$ cùng chắn cung $CB$ nên bằng nhau; $\\widehat{AXC}$ và $\\widehat{DXB}$ đối đỉnh; hai tam giác có hai cặp góc bằng nhau nên $\\triangle AXC \\backsim \\triangle DXB$ (g.g). Câu 3 dẫn vào buổi học: từ đồng dạng viết tỉ số rồi nhân chéo.",
+      "blocks": [
+        {
+          "type": "opener",
+          "title": "KIỂM TRA BÀI CŨ (3--5 phút)",
+          "text": "Hai dây $AB$, $CD$ của đường tròn $(O)$ cắt nhau tại $X$ (xem hình bên). Trả lời nhanh:[[br]]1) Hai góc nội tiếp $\\widehat{CAB}$ và $\\widehat{CDB}$ cùng chắn cung nào? Chúng có bằng nhau không?[[br]]2) Hai góc $\\widehat{AXC}$ và $\\widehat{DXB}$ là hai góc gì?[[br]]3) Hai tam giác $AXC$ và $DXB$ có đồng dạng không? Vì sao?",
+          "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (-1.4489,0.3882) -- (1.4489,0.3882);\n  \\draw[ink] (0.2605,1.4772) -- (-1.0037,-1.1147);\n  \\draw[ink] (-1.4489,0.3882) -- (0.2605,1.4772);\n  \\draw[ink] (-1.0037,-1.1147) -- (1.4489,0.3882);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.4489,0.3882) circle (1.3pt);\n  \\fill[ink] (1.4489,0.3882) circle (1.3pt);\n  \\fill[ink] (0.2605,1.4772) circle (1.3pt);\n  \\fill[ink] (-1.0037,-1.1147) circle (1.3pt);\n  \\fill[ink] (-0.2707,0.3882) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (-1.7308,0.4908) {$A$};\n  \\node[inner sep=0pt] at (1.7443,0.4403) {$B$};\n  \\node[inner sep=0pt] at (0.3126,1.7727) {$C$};\n  \\node[inner sep=0pt] at (-1.1965,-1.3445) {$D$};\n  \\node[inner sep=0pt] at (-0.3907,0.5961) {$X$};\n\\end{tikzpicture}"
+        },
+        {
+          "type": "noted",
+          "variant": "note",
+          "text": "\\textbf{Nhắc lại kiến thức đã học.}[[br]]$\\bullet$\\; Hai góc đối đỉnh thì bằng nhau, hai góc kề bù có tổng bằng $180^\\circ$ (lớp 7).[[br]]$\\bullet$\\; Trong một tam giác vuông, hai góc nhọn phụ nhau: tổng bằng $90^\\circ$ (lớp 7).[[br]]$\\bullet$\\; Tỉ lệ thức: $\\dfrac{a}{b} = \\dfrac{c}{d}$ thì $a \\cdot d = b \\cdot c$ (lớp 7).\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\bullet$\\; Tiếp tuyến của đường tròn vuông góc với bán kính đi qua tiếp điểm (Chương V).[[br]]$\\bullet$\\; Đường cao của tam giác vuông góc với cạnh đối diện; hai tam giác vuông có chung một góc nhọn thì đồng dạng (lớp 8)."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "number": 2,
+      "title": "Kiến thức cần nhớ",
+      "teacher_note": "- Thời lượng: khoảng 7 phút, chốt hai thẻ kiến thức.[[br]]- Nhắc nhanh hai trường hợp đồng dạng góc -- góc và hai tam giác vuông có một góc nhọn bằng nhau; cách tìm góc bằng nhau qua góc nội tiếp và tứ giác nội tiếp.[[br]]- Khắc sâu quy trình 3 bước (Bước 1 đổi tích thành tỉ số ở nháp).",
+      "blocks": [
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "1. Hai tam giác đồng dạng và góc trong đường tròn",
+          "text": "$\\bullet$\\; \\textbf{Góc -- góc (g.g):} Có hai cặp góc bằng nhau.[[br]]$\\bullet$\\; \\textbf{Tam giác vuông:} Có một cặp góc nhọn bằng nhau.[[br]]$\\bullet$\\; \\textbf{Góc trong đường tròn:} Cùng chắn một cung thì bằng nhau; chắn nửa đường tròn bằng $90^\\circ$; tứ giác nội tiếp có tổng hai góc đối $180^\\circ$.",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (-1.2990,0.7500) -- (-0.7500,-1.2990);\n  \\draw[ink] (-1.2990,0.7500) -- (1.1491,-0.9642);\n  \\draw[ink] (1.2287,0.8604) -- (-0.7500,-1.2990);\n  \\draw[ink] (1.2287,0.8604) -- (1.1491,-0.9642);\n  \\draw[brand] (-1.2085,0.4119) arc (-75.0000:-35.0000:0.3500);\n  \\draw[brand] (0.9923,0.6023) arc (-132.5000:-92.5000:0.3500);\n  \\draw[brand, line width=1.6pt] (-0.7500,-1.2990) arc (-120.0000:-40.0000:1.5000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.2990,0.7500) circle (1.3pt);\n  \\fill[ink] (1.2287,0.8604) circle (1.3pt);\n  \\fill[ink] (-0.7500,-1.2990) circle (1.3pt);\n  \\fill[ink] (1.1491,-0.9642) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.2364,0.0417) {$O$};\n  \\node[inner sep=0pt] at (-1.5588,0.9000) {$M$};\n  \\node[inner sep=0pt] at (1.4885,1.0104) {$N$};\n  \\node[inner sep=0pt] at (-0.9000,-1.5588) {$P$};\n  \\node[inner sep=0pt] at (1.3789,-1.1570) {$Q$};\n\\end{tikzpicture}",
+            "caption": "$\\widehat{PMQ}$, $\\widehat{PNQ}$ cùng chắn cung $PQ$",
+            "pos": "right"
+          }
+        },
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "DẠNG. Chứng minh hệ thức tích bằng hai tam giác đồng dạng",
+          "text": "$\\bullet$\\; \\textbf{Bước 1 (nháp):} Đổi $a \\cdot d = b \\cdot c$ thành $\\tfrac{a}{b} = \\tfrac{c}{d}$ để chọn hai tam giác.[[br]]$\\bullet$\\; \\textbf{Bước 2:} Tìm hai cặp góc bằng nhau (kèm căn cứ) $\\Rightarrow$ đồng dạng (g.g).[[br]]$\\bullet$\\; \\textbf{Bước 3:} Viết đúng thứ tự đỉnh $\\Rightarrow$ tỉ số cạnh $\\Rightarrow$ nhân chéo."
+        },
+        {
+          "type": "noted",
+          "variant": "trap",
+          "text": "- Viết sai thứ tự đỉnh hai tam giác đồng dạng nên lập sai tỉ số.[[br]]- Thấy đường kính mà quên góc nội tiếp chắn nửa đường tròn bằng $90^\\circ$.[[br]]- Viết \"cùng chắn cung\" mà không nêu thuộc đường tròn nào."
+        }
+      ]
+    },
+    {
+      "kind": "practice1",
+      "number": 3,
+      "title": "Luyện tập 1 — Nhận biết",
+      "teacher_note": "- Thời lượng: khoảng 22 phút, HS làm nhanh Bài 1--9 và GV chữa miệng.[[br]]- Bài 2, 3, 6 luyện ba chiều biến đổi giữa hai tam giác đồng dạng và hệ thức tích (dùng cho Bài 11, 12).[[br]]- Bài 4, 5, 7, 8, 9 ôn các căn cứ chứng minh hai cặp góc bằng nhau (dùng trực tiếp ở Bài 10--12).",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "\\textbf{Đích của buổi học:} Bài 12 --- chứng minh $AB \\cdot AC = AK \\cdot AD$ với $AK$ là đường kính, $AD$ là đường cao, bằng hai tam giác đồng dạng."
+        },
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Nhận biết"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 1.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB1",
+          "statement": "[NB] Trong Hình 1, góc nội tiếp $\\widehat{BAC}$ chắn cung $BC$ có số đo $120^\\circ$. Số đo của $\\widehat{BAC}$ bằng bao nhiêu? [[nguon:SGK Toán 9 tập hai, Bài 27, Câu hỏi tr.70]]",
+          "solution": "$\\widehat{BAC}$ là góc nội tiếp chắn cung $BC$ có số đo $120^\\circ$ nên $\\widehat{BAC} = \\dfrac{120^\\circ}{2} = 60^\\circ$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy chọn B.",
+          "options": [
+            "$30^\\circ$",
+            "$60^\\circ$",
+            "$120^\\circ$",
+            "$240^\\circ$"
+          ],
+          "answer": "B",
+          "figure": {
+            "type": "figure",
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.25);\\coordinate (O) at (0,0);\\coordinate (A) at (-0.217,1.231);\\coordinate (B) at (-1.083,-0.625);\\coordinate (C) at (1.083,-0.625);\\draw[ink] (B)--(A)--(C);\\draw[brand, line width=1.6pt] (210:1.25) arc[start angle=210, end angle=330, radius=1.25];\\foreach \\p in {O,A,B,C}{\\fill[ink] (\\p) circle (1.2pt);}\\node[right=2pt] at (O) {$O$}; \\node[above=1pt] at (A) {$A$};\\node[below left=1pt] at (B) {$B$}; \\node[below right=1pt] at (C) {$C$};\\node[brand, font=\\scriptsize] at (270:1.47) {$120^\\circ$};\\end{tikzpicture}",
+            "caption": "Hình 1",
+            "width": "0.24",
+            "pos": "ben"
+          }
+        },
+        {
+          "type": "problem",
+          "label": "Bài 2.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB2",
+          "statement": "[NB] Cho $\\triangle ABC \\backsim \\triangle MNP$. Hệ thức nào sau đây đúng?",
+          "solution": "Vì $\\triangle ABC \\backsim \\triangle MNP$ nên $\\dfrac{AB}{MN} = \\dfrac{AC}{MP} = \\dfrac{BC}{NP}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow AB \\cdot MP = AC \\cdot MN$.[[br]]Vậy chọn C.",
+          "options": [
+            "$AB \\cdot AC = MN \\cdot MP$",
+            "$AB \\cdot MN = AC \\cdot MP$",
+            "$AB \\cdot MP = AC \\cdot MN$",
+            "$AB \\cdot NP = BC \\cdot MP$"
+          ],
+          "answer": "C"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 3.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB3",
+          "statement": "[NB] Muốn chứng minh $AB \\cdot AC = AD \\cdot AE$, chọn cặp tam giác nào đồng dạng?",
+          "solution": "Từ $\\triangle ABD \\backsim \\triangle AEC \\Rightarrow \\dfrac{AB}{AE} = \\dfrac{AD}{AC}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow AB \\cdot AC = AD \\cdot AE$.[[br]]Vậy chọn A.",
+          "options": [
+            "$\\triangle ABD \\backsim \\triangle AEC$",
+            "$\\triangle ABC \\backsim \\triangle ADE$",
+            "$\\triangle ABD \\backsim \\triangle ACE$",
+            "$\\triangle ABE \\backsim \\triangle ACD$"
+          ],
+          "answer": "A"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 4.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB4",
+          "statement": "[NB] Hai tam giác đồng dạng theo trường hợp góc – góc khi nào?",
+          "solution": "Hai tam giác đồng dạng theo trường hợp góc – góc khi có hai cặp góc tương ứng bằng nhau.[[br]]Vậy chọn D.",
+          "options": [
+            "chỉ có một cặp góc bằng nhau",
+            "hai cạnh tương ứng bằng nhau",
+            "một cặp góc và cạnh bằng nhau",
+            "hai cặp góc tương ứng bằng nhau"
+          ],
+          "answer": "D"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 5.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB5",
+          "statement": "[NB] Hai tam giác vuông đồng dạng với nhau nếu có thêm điều kiện nào sau đây?",
+          "solution": "Hai tam giác vuông đã có sẵn một cặp góc vuông bằng nhau nên đồng dạng theo trường hợp góc – góc khi có thêm một góc nhọn của tam giác này bằng một góc nhọn của tam giác kia.[[br]]Vậy chọn B.",
+          "options": [
+            "một cạnh góc vuông bằng nhau",
+            "một cặp góc nhọn bằng nhau",
+            "chu vi bằng nhau",
+            "cạnh huyền bằng nhau"
+          ],
+          "answer": "B"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 6.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB6",
+          "statement": "[NB] Cho $\\triangle MAB \\backsim \\triangle MCA$. Hệ thức nào sau đây đúng?",
+          "solution": "Vì $\\triangle MAB \\backsim \\triangle MCA$ nên $\\dfrac{MA}{MC} = \\dfrac{MB}{MA}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow MA^2 = MB \\cdot MC$.[[br]]Vậy chọn A.",
+          "options": [
+            "$MA^2 = MB \\cdot MC$",
+            "$MB^2 = MA \\cdot MC$",
+            "$MC^2 = MA \\cdot MB$",
+            "$MA^2 = AB \\cdot AC$"
+          ],
+          "answer": "A"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 7.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB7",
+          "statement": "[NB] Xét tính Đúng/Sai của khẳng định sau:",
+          "solution": "Vì $MN$ là đường kính của $(O)$ và $P \\in (O)$ ($P$ khác $M$, $N$) nên $\\widehat{MPN} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn).[[br]]Vậy khẳng định \\textbf{Đúng}.",
+          "dung_sai": [
+            "Đường kính $MN$ của $(O)$, $P \\in (O)$ ($P$ khác $M, N$) $\\Rightarrow \\widehat{MPN} = 90^\\circ$."
+          ],
+          "answer": "Đúng"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 8.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB8",
+          "statement": "[NB] Tứ giác $ABCD$ nội tiếp đường tròn $(O)$. Góc nào sau đây bằng $\\widehat{DAC}$?",
+          "solution": "Trong đường tròn $(O)$, $\\widehat{DAC}$ và $\\widehat{DBC}$ là hai góc nội tiếp cùng chắn cung $DC$ nên $\\widehat{DAC} = \\widehat{DBC}$.[[br]]Vậy chọn C.",
+          "options": [
+            "$\\widehat{DCA}$",
+            "$\\widehat{ABD}$",
+            "$\\widehat{DBC}$",
+            "$\\widehat{BDC}$"
+          ],
+          "answer": "C"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 9.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB11",
+          "statement": "[NB] Hai góc nhọn $\\widehat{x}$, $\\widehat{y}$ cùng phụ với góc $\\widehat{z}$. Khẳng định nào đúng?",
+          "solution": "Vì $\\widehat{x} + \\widehat{z} = 90^\\circ$ và $\\widehat{y} + \\widehat{z} = 90^\\circ$ nên $\\widehat{x} = \\widehat{y}$ (hai góc cùng phụ với góc $\\widehat{z}$).[[br]]Vậy chọn B.",
+          "options": [
+            "$\\widehat{x} + \\widehat{y} = 90^\\circ$",
+            "$\\widehat{x} = \\widehat{y}$",
+            "$\\widehat{x} + \\widehat{y} = 180^\\circ$",
+            "$\\widehat{x} = 2\\widehat{y}$"
+          ],
+          "answer": "B"
+        }
+      ]
+    },
+    {
+      "kind": "practice2",
+      "number": 4,
+      "title": "Luyện tập 2 — Thông hiểu, vận dụng",
+      "teacher_note": "- Ví dụ 1 làm mẫu cho Bài 10--11 (dùng góc nội tiếp chắn nửa đường tròn và góc chung/cùng phụ).[[br]]- Ví dụ 2 làm mẫu cho Bài 12 (bắc cầu góc qua tứ giác nội tiếp và góc nội tiếp).[[br]]- Bài 10--12 học sinh tự vẽ hình vào vở và trình bày lời giải đầy đủ như đi thi.",
+      "blocks": [
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Thông hiểu"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.67\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 1.} Cho đường tròn $(O)$ có dây $AB$ cố định ($AB$ không là đường kính). Kẻ đường kính $IK \\perp AB$ tại $N$ ($I$ thuộc cung lớn $AB$). Lấy $M$ bất kì trên cung lớn $AB$, $MK$ cắt $AB$ tại $D$; $IM$ và $AB$ cắt nhau tại $C$ (Hình 2). Chứng minh $IM \\cdot IC = IN \\cdot IK$. [[nguon:Đề giữa kì II Ban Mai School, 2024--2025, Bài 4]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.30\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.95\\linewidth,max totalheight=2.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.5);\\coordinate (O) at (0,0);\\coordinate (I) at (0,1.5);\\coordinate (K) at (0,-1.5);\\coordinate (N) at (0,-0.75);\\coordinate (A) at (-1.299,-0.75);\\coordinate (B) at (1.299,-0.75);\\coordinate (M) at (-1.494,-0.131);\\coordinate (C) at (-2.062,-0.75);\\coordinate (D) at (-0.818,-0.75);\\draw[ink] (C)--(B) (I)--(K) (I)--(C) (M)--(K);\\begin{scope}[brand]\\rightanglemark{N}{I}{B}\\rightanglemark{M}{I}{K}\\end{scope}\\foreach \\p in {O,I,K,N,A,B,M,C,D}{\\fill[ink] (\\p) circle (1.2pt);}\\node[right=2pt] at (O) {$O$}; \\node[above=1pt] at (I) {$I$}; \\node[below=1pt] at (K) {$K$};\\node[below right=1pt] at (N) {$N$}; \\node[below=2pt] at (A) {$A$}; \\node[below right=1pt] at (B) {$B$};\\node[above left=1pt] at (M) {$M$}; \\node[below=2pt] at (C) {$C$}; \\node[above right=1pt] at (D) {$D$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 2}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Xét $\\triangle IMK$ và $[[fill:\\triangle INC]]$ có:[[br]]$\\widehat{IMK} = [[fill:90^\\circ]]$ ([[fill:góc nội tiếp chắn nửa đường tròn]])[[br]]$[[fill:\\widehat{INC}]] = [[fill:90^\\circ]]$ ($IK \\perp AB$ tại $N$)[[br]]$\\widehat{MIK} = [[fill:\\widehat{NIC}]]$ ([[fill:góc chung]])[[br]]$\\Rightarrow \\triangle IMK \\backsim [[fill:\\triangle INC]]$ ([[fill:g.g]])[[br]]$\\Rightarrow \\dfrac{IM}{[[fill:IN]]} = \\dfrac{IK}{[[fill:IC]]}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow IM \\cdot [[fill:IC]] = [[fill:IN]] \\cdot IK$.[[br]]Vậy $IM \\cdot [[fill:IC]] = [[fill:IN]] \\cdot IK$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 10.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH1",
+          "statement": "[TH] Cho hai tiếp tuyến $AB$, $AC$ của đường tròn $(O)$ ($B$, $C$ là hai tiếp điểm). $AO$ cắt $BC$ tại $H$. Vẽ đường kính $BD$. Biết $OA \\perp BC$ tại $H$. Chứng minh $\\triangle DBC \\backsim \\triangle BAH$. [[nguon:Kiểm tra cuối học kì I TH\\&THCS Ngôi Sao Hà Nội, 2024--2025, Bài 4.2]]",
+          "solution": "$\\widehat{BCD} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn $(O)$ có đường kính $BD$).[[br]]$\\widehat{BHA} = 90^\\circ$ ($OA \\perp BC$ tại $H$).[[br]]Vì $AB$ là tiếp tuyến của $(O)$ tại $B$ nên $AB \\perp OB$, hay $\\triangle ABO$ vuông tại $B$.[[br]]$\\Rightarrow \\widehat{BAO} + \\widehat{BOA} = 90^\\circ$.[[br]]$\\triangle OBH$ vuông tại $H$ nên $\\widehat{OBH} + \\widehat{BOH} = 90^\\circ$.[[br]]$\\Rightarrow \\widehat{OBH} = \\widehat{BAO}$, tức là $\\widehat{DBC} = \\widehat{BAH}$ ($D$ thuộc tia $BO$, $H$ thuộc $BC$ và $AO$).[[br]]Xét $\\triangle DBC$ và $\\triangle BAH$ có:[[br]]$\\widehat{DCB} = \\widehat{BHA} = 90^\\circ$[[br]]$\\widehat{DBC} = \\widehat{BAH}$ (chứng minh trên)[[br]]$\\Rightarrow \\triangle DBC \\backsim \\triangle BAH$ (g.g).[[br]]Vậy $\\triangle DBC \\backsim \\triangle BAH$.",
+          "draw": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 11.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH2",
+          "statement": "[TH] Cho nửa đường tròn $(O)$ đường kính $AB$, kẻ tiếp tuyến $Ax$ cùng phía với nửa đường tròn. Trên tia $Ax$ lấy điểm $C$ sao cho $AC = AB$. Gọi $D$ là giao điểm của $BC$ với nửa đường tròn $(O)$. Lấy điểm $M$ bất kì thuộc đoạn thẳng $AD$. Kẻ $MH$ vuông góc với $AB$ tại $H$. Chứng minh $AD \\cdot AM = AH \\cdot AB$. [[nguon:Thi thử vào 10 lần 2 Phòng GD\\&ĐT Quốc Oai, 2024--2025, Câu 4]]",
+          "solution": "$\\widehat{ADB} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn $(O)$ có đường kính $AB$).[[br]]$\\widehat{AHM} = 90^\\circ$ ($MH \\perp AB$ tại $H$).[[br]]Xét $\\triangle AHM$ và $\\triangle ADB$ có:[[br]]$\\widehat{AHM} = \\widehat{ADB} = 90^\\circ$[[br]]$\\widehat{HAM} = \\widehat{DAB}$ (góc chung)[[br]]$\\Rightarrow \\triangle AHM \\backsim \\triangle ADB$ (g.g)[[br]]$\\Rightarrow \\dfrac{AH}{AD} = \\dfrac{AM}{AB}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow AD \\cdot AM = AH \\cdot AB$.[[br]]Vậy $AD \\cdot AM = AH \\cdot AB$.",
+          "draw": true
+        },
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Vận dụng"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.63\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 2.} Cho tam giác $ABC$ nhọn nội tiếp đường tròn $(O)$. Lấy điểm $P$ bất kì trên cung nhỏ $AC$ của đường tròn $(O)$. Gọi $D$ và $E$ theo thứ tự là chân đường vuông góc kẻ từ điểm $P$ đến các đường thẳng $AC$ và $BC$ (Hình 3). Biết tứ giác $PDEC$ nội tiếp. Chứng minh $PD \\cdot AB = PA \\cdot DE$. [[nguon:Đề giữa kì II THCS Mai Dịch, 2025--2026, Bài 4.2]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.34\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.95\\linewidth,max totalheight=2.6cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.5);\\draw[ink] (-0.2605,1.4772)--(-0.7500,-1.2990)--(1.1491,-0.9642)--cycle;\\draw[ink, dashed] (1.1491,-0.9642)--(1.6767,-0.8711) (1.4772,0.2605)--(1.1491,-0.9642);\\draw[ink] (1.4772,0.2605)--(0.7008,-0.1878) (1.4772,0.2605)--(1.6767,-0.8711) (0.7008,-0.1878)--(1.6767,-0.8711) (1.4772,0.2605)--(-0.2605,1.4772) (1.4772,0.2605)--(-0.7500,-1.2990);\\draw[brand, line width=0.6pt] (0.8221,-0.1178) -- (0.7521,0.0035) -- (0.6308,-0.0665);\\draw[brand, line width=0.6pt] (1.6524,-0.7333) -- (1.5146,-0.7576) -- (1.5389,-0.8954);\\fill[ink] (0.0000,0.0000) circle (1.2pt);\\fill[ink] (-0.2605,1.4772) circle (1.2pt);\\fill[ink] (-0.7500,-1.2990) circle (1.2pt);\\fill[ink] (1.1491,-0.9642) circle (1.2pt);\\fill[ink] (1.4772,0.2605) circle (1.2pt);\\fill[ink] (0.7008,-0.1878) circle (1.2pt);\\fill[ink] (1.6767,-0.8711) circle (1.2pt);\\node[inner sep=0pt] at (-0.1840,0.1380) {$O$};\\node[inner sep=0pt] at (-0.3352,1.7262) {$A$};\\node[inner sep=0pt] at (-0.9457,-1.4702) {$B$};\\node[inner sep=0pt] at (1.1491,-1.2242) {$C$};\\node[inner sep=0pt] at (1.7322,0.3115) {$P$};\\node[inner sep=0pt] at (0.4304,-0.1153) {$D$};\\node[inner sep=0pt] at (1.8649,-1.0358) {$E$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 3}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Đường tròn ngoại tiếp tứ giác $PDEC$: $\\widehat{PED} = [[fill:\\widehat{PCD}]]$ (cùng chắn cung $[[fill:PD]]$).[[br]]Đường tròn $(O)$: $\\widehat{PCA} = [[fill:\\widehat{PBA}]]$ (cùng chắn cung $[[fill:PA]]$).[[br]]Mà $[[fill:\\widehat{PCD}]] = \\widehat{PCA}$ ($D$ thuộc đoạn $AC$) nên $\\widehat{PED} = [[fill:\\widehat{PBA}]]$ (1).[[br]]Tứ giác $ABCP$ nội tiếp $(O)$: $\\widehat{PAB} + \\widehat{PCB} = [[fill:180^\\circ]]$ ([[fill:tổng hai góc đối của tứ giác nội tiếp]]).[[br]]$\\widehat{PCE} + \\widehat{PCB} = [[fill:180^\\circ]]$ ([[fill:hai góc kề bù]]) nên $\\widehat{PCE} = \\widehat{PAB}$.[[br]]Đường tròn $(PDEC)$: $\\widehat{PDE} = \\widehat{PCE}$ (cùng chắn cung $[[fill:PE]]$) nên $\\widehat{PDE} = [[fill:\\widehat{PAB}]]$ (2).[[br]]Xét $\\triangle PDE$ và $[[fill:\\triangle PAB]]$ có (1) và (2)[[br]]$\\Rightarrow \\triangle PDE \\backsim [[fill:\\triangle PAB]]$ ([[fill:g.g]])[[br]]$\\Rightarrow \\dfrac{PD}{[[fill:PA]]} = \\dfrac{[[fill:DE]]}{AB}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow PD \\cdot AB = [[fill:PA]] \\cdot [[fill:DE]]$.[[br]]Vậy $PD \\cdot AB = [[fill:PA]] \\cdot [[fill:DE]]$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 12.",
+          "level": 3,
+          "tier": "onclass",
+          "dang_id": "VD1",
+          "statement": "[VD] Cho đường tròn $(O; R)$ và dây $BC$ cố định không đi qua tâm. Gọi $A$ là một điểm bất kì trên cung lớn $BC$ sao cho tam giác $ABC$ nhọn ($AB < AC$). Kẻ đường cao $AD$ của tam giác $ABC$ và đường kính $AK$ của đường tròn $(O)$. Chứng minh $AB \\cdot AC = AK \\cdot AD$. [[nguon:Đề giữa kì II THCS Nguyễn Bỉnh Khiêm (Long Biên), 2024--2025, Bài IV.2]]",
+          "solution": "$\\widehat{ACK} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn $(O)$ có đường kính $AK$).[[br]]$\\widehat{ADB} = 90^\\circ$ ($AD \\perp BC$).[[br]]$\\widehat{ABC} = \\widehat{AKC}$ (hai góc nội tiếp cùng chắn cung $AC$ của $(O)$), hay $\\widehat{ABD} = \\widehat{AKC}$ ($D$ thuộc cạnh $BC$).[[br]]Xét $\\triangle ABD$ và $\\triangle AKC$ có:[[br]]$\\widehat{ADB} = \\widehat{ACK} = 90^\\circ$[[br]]$\\widehat{ABD} = \\widehat{AKC}$ (chứng minh trên)[[br]]$\\Rightarrow \\triangle ABD \\backsim \\triangle AKC$ (g.g)[[br]]$\\Rightarrow \\dfrac{AB}{AK} = \\dfrac{AD}{AC}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow AB \\cdot AC = AK \\cdot AD$.[[br]]Vậy $AB \\cdot AC = AK \\cdot AD$.",
+          "draw": true
+        }
+      ]
+    },
+    {
+      "kind": "reflection",
+      "number": 5,
+      "title": "Tổng kết",
+      "solution": "Đáp án sơ đồ tư duy: $\\dfrac{a}{b}=\\dfrac{c}{d}$ · tam giác đồng dạng · chắn nửa đường tròn · cùng chắn · g.g · nhân chéo",
+      "teacher_note": "Dành 2 phút hoàn thành sơ đồ tư duy cuối buổi để hệ thống các bước chứng minh. Giao phiếu BTVN gồm Bài 13--16 (khoảng 40 phút); nhắc học sinh tự vẽ hình Bài 15, 16 vào vở.",
+      "blocks": [
+        {
+          "type": "mindmap",
+          "caption": "Điền các ô trống để tự tóm tắt buổi học",
+          "root": "Hệ thức tích bằng đồng dạng",
+          "branches": [
+            {
+              "children": [
+                {
+                  "label": "Đưa $a \\cdot d = b \\cdot c$ về $[[blank:1.6cm]]$"
+                },
+                {
+                  "label": "Xác định đúng cặp [[blank:1.6cm]] cần chứng minh"
+                }
+              ],
+              "label": "Đổi tích thành tỉ số"
+            },
+            {
+              "children": [
+                {
+                  "label": "Góc $90^\\circ$: góc nội tiếp [[blank:1.6cm]]"
+                },
+                {
+                  "label": "Góc bằng nhau: [[blank:1.6cm]] một cung"
+                }
+              ],
+              "label": "Tìm hai cặp góc bằng nhau"
+            },
+            {
+              "children": [
+                {
+                  "label": "Chứng minh hai tam giác đồng dạng theo [[blank:1.6cm]]"
+                },
+                {
+                  "label": "Suy ra tỉ số rồi [[blank:1.6cm]] được hệ thức"
+                }
+              ],
+              "label": "Kết luận"
+            }
+          ]
+        },
+        {
+          "type": "para",
+          "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 13.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB9",
+          "statement": "[NB] Trong Hình 4, tứ giác $ABCD$ nội tiếp đường tròn có $\\widehat{BAD} = 56^\\circ$ và $\\widehat{BCD} = \\alpha$. Giá trị của $\\alpha$ là bao nhiêu? [[nguon:Tài liệu Mathtech «Tứ giác nội tiếp», Dạng 1, Ví dụ 1]]",
+          "solution": "Tứ giác $ABCD$ nội tiếp đường tròn nên $\\widehat{BAD} + \\widehat{BCD} = 180^\\circ$ (tổng hai góc đối của tứ giác nội tiếp).[[br]]$\\Rightarrow \\alpha = 180^\\circ - 56^\\circ = 124^\\circ$.[[br]]Vậy chọn D.",
+          "options": [
+            "$34^\\circ$",
+            "$56^\\circ$",
+            "$112^\\circ$",
+            "$124^\\circ$"
+          ],
+          "answer": "D",
+          "figure": {
+            "type": "figure",
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.25);\\coordinate (A) at (-0.217,1.231);\\coordinate (B) at (-0.958,-0.803);\\coordinate (C) at (0.217,-1.231);\\coordinate (D) at (1.104,-0.587);\\draw[ink] (A)--(B)--(C)--(D)--cycle;\\foreach \\p in {A,B,C,D}{\\fill[ink] (\\p) circle (1.2pt);}\\node[above=1pt] at (A) {$A$}; \\node[below left=1pt] at (B) {$B$};\\node[below=1pt] at (C) {$C$}; \\node[right=1pt] at (D) {$D$};\\node[brand, font=\\scriptsize] at (-0.109, 0.459) {$56^\\circ$};\\node[brand, font=\\scriptsize] at (0.175, -0.934) {$\\alpha$};\\end{tikzpicture}",
+            "caption": "Hình 4",
+            "width": "0.30",
+            "pos": "ben"
+          }
+        },
+        {
+          "type": "problem",
+          "label": "Bài 14.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB10",
+          "statement": "[NB] Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$, biết $\\triangle HBA \\backsim \\triangle ABC$. Hệ thức nào sau đây đúng?",
+          "solution": "Vì $\\triangle HBA \\backsim \\triangle ABC$ nên $\\dfrac{HB}{AB} = \\dfrac{BA}{BC}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow AB^2 = BH \\cdot BC$.[[br]]Vậy chọn B.",
+          "options": [
+            "$AB^2 = AH \\cdot BC$",
+            "$AB^2 = BH \\cdot BC$",
+            "$AB^2 = BH \\cdot HC$",
+            "$AB \\cdot BH = AH \\cdot BC$"
+          ],
+          "answer": "B"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 15.",
+          "level": 3,
+          "tier": "btvn",
+          "dang_id": "VD2",
+          "statement": "[VD] Cho đường tròn $(O; R)$ có hai đường kính $AB$ và $CD$ vuông góc với nhau tại $O$. Gọi $I$ là trung điểm của $OB$. Tia $CI$ cắt đường tròn $(O)$ tại $E$. Gọi $H$ là giao điểm của $AE$ và $CD$. Chứng minh $AH \\cdot AE = 2R^2$. [[nguon:Đề giữa kì II THCS Ngọc Lâm, 2025--2026, mã T901, Bài IV.2]]",
+          "solution": "$\\widehat{AEB} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn $(O)$ có đường kính $AB$).[[br]]$\\widehat{AOH} = 90^\\circ$ ($AB \\perp CD$ tại $O$).[[br]]Xét $\\triangle AOH$ và $\\triangle AEB$ có:[[br]]$\\widehat{AOH} = \\widehat{AEB} = 90^\\circ$[[br]]$\\widehat{OAH} = \\widehat{EAB}$ (góc chung)[[br]]$\\Rightarrow \\triangle AOH \\backsim \\triangle AEB$ (g.g)[[br]]$\\Rightarrow \\dfrac{AO}{AE} = \\dfrac{AH}{AB}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow AH \\cdot AE = AO \\cdot AB = R \\cdot 2R = 2R^2$.[[br]]Vậy $AH \\cdot AE = 2R^2$.",
+          "draw": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 16.",
+          "level": 3,
+          "tier": "btvn",
+          "dang_id": "VD3",
+          "statement": "[VD] Cho tam giác $ABC$ vuông tại $A$ có $AB < AC$. Vẽ đường tròn tâm $A$ bán kính $AB$ cắt $BC$ tại $D$, cắt $AC$ tại $E$. Chứng minh $DB \\cdot CB = EB^2$. [[nguon:Tài liệu Mathtech «Góc ở tâm. Góc nội tiếp», Dạng 2, Bài 6]]",
+          "solution": "Trong đường tròn $(A; AB)$, $\\widehat{BED}$ là góc nội tiếp và $\\widehat{BAD}$ là góc ở tâm cùng chắn cung $BD$ nên $\\widehat{BED} = \\dfrac{1}{2}\\widehat{BAD}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vì $AB = AD$ (cùng bằng bán kính) nên $\\triangle ABD$ cân tại $A$.[[br]]$\\Rightarrow \\widehat{BAD} = 180^\\circ - 2\\widehat{ABC}$[[br]]$\\Rightarrow \\widehat{BED} = \\dfrac{1}{2}\\widehat{BAD} = 90^\\circ - \\widehat{ABC}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\triangle ABC$ vuông tại $A$ nên $\\widehat{ACB} = 90^\\circ - \\widehat{ABC}$.[[br]]$\\Rightarrow \\widehat{BED} = \\widehat{BCE}$.[[br]]Xét $\\triangle BDE$ và $\\triangle BEC$ có:[[br]]$\\widehat{DBE} = \\widehat{EBC}$ (góc chung)[[br]]$\\widehat{BED} = \\widehat{BCE}$ (chứng minh trên)[[br]]$\\Rightarrow \\triangle BDE \\backsim \\triangle BEC$ (g.g)[[br]]$\\Rightarrow \\dfrac{BD}{BE} = \\dfrac{BE}{BC}$\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow DB \\cdot CB = EB^2$.[[br]]Vậy $DB \\cdot CB = EB^2$.",
+          "draw": true
+        }
+      ]
+    }
+  ]
+}

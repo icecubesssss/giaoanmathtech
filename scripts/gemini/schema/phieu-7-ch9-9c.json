@@ -1,0 +1,45 @@
+{
+ "type": "object",
+ "required": [
+  "muc",
+  "ghi_chu"
+ ],
+ "properties": {
+  "muc": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "statement",
+     "options",
+     "answer",
+     "solution"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "statement": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "answer": {
+      "type": "string"
+     },
+     "solution": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

@@ -7,7 +7,35 @@
   attach boxed title to top left={xshift=8pt,yshift=-7pt}, boxed title style={arc=1.5pt,boxrule=0pt,left=4pt,right=4pt,top=1pt,bottom=1pt},
   title={#1}}
 \newcommand{\nhanly}[1]{{\sffamily\bfseries\color{stage2}#1}}
-((* endif *))\stageneedspace{((* if _the *))8.5cm((* else *))4cm((* endif *))}\begin{stage}{((( stage.number )))}{((( stage.title )))}{stage2}{\iconconcept}
+((* if lesson is defined and lesson.don_trang *))\newtcolorbox{theorycarddau}[1]{enhanced, breakable, colback=stage2!3, colframe=stage2!45,
+  boxrule=0.5pt, top=9pt,bottom=2pt,left=8pt,right=8pt, before skip=11pt, after skip=0pt,
+  frame code={}, interior code={\fill[stage2!3] ([yshift=-0.5pt]frame.south west) -- ([yshift=-2pt]frame.north west)
+    arc[start angle=180,end angle=90,radius=2pt] -- ([xshift=-2pt]frame.north east)
+    arc[start angle=90,end angle=0,radius=2pt] -- ([yshift=-0.5pt]frame.south east) -- cycle;
+    \draw[stage2!45,line width=0.5pt] ([yshift=-0.3pt]frame.south west) -- ([yshift=-2pt]frame.north west)
+    arc[start angle=180,end angle=90,radius=2pt] -- ([xshift=-2pt]frame.north east)
+    arc[start angle=90,end angle=0,radius=2pt] -- ([yshift=-0.3pt]frame.south east);
+    \draw[stage2!45,line width=2.6pt] ([xshift=1.3pt,yshift=-0.3pt]frame.south west) -- ([xshift=1.3pt,yshift=-2pt]frame.north west);},
+  coltitle=white, colbacktitle=stage2, fonttitle=\sffamily\bfseries\footnotesize,
+  attach boxed title to top left={xshift=8pt,yshift=-7pt}, boxed title style={arc=1.5pt,boxrule=0pt,left=4pt,right=4pt,top=1pt,bottom=1pt},
+  title={#1}}
+\newtcolorbox{theorycardgiua}{enhanced, breakable, colback=stage2!3, colframe=stage2!45,
+  boxrule=0.5pt, top=3pt,bottom=2pt,left=8pt,right=8pt, before skip=0pt, after skip=0pt,
+  frame code={}, interior code={\fill[stage2!3] ([yshift=-0.5pt]frame.south west) rectangle ([yshift=0.5pt]frame.north east);},
+  overlay={\draw[stage2!45,line width=0.5pt] ([yshift=0.3pt]frame.north west) -- ([yshift=-0.3pt]frame.south west)
+    ([yshift=0.3pt]frame.north east) -- ([yshift=-0.3pt]frame.south east);
+    \draw[stage2!45,line width=2.6pt] ([xshift=1.3pt,yshift=0.3pt]frame.north west) -- ([xshift=1.3pt,yshift=-0.3pt]frame.south west);}}
+\newtcolorbox{theorycardtiep}{enhanced, breakable, colback=stage2!3, colframe=stage2!45,
+  boxrule=0.5pt, top=3pt,bottom=5pt,left=8pt,right=8pt, before skip=0pt, after skip=5pt,
+  frame code={}, interior code={\fill[stage2!3] ([yshift=0.5pt]frame.north west) -- ([yshift=2pt]frame.south west)
+    arc[start angle=180,end angle=270,radius=2pt] -- ([xshift=-2pt]frame.south east)
+    arc[start angle=270,end angle=360,radius=2pt] -- ([yshift=0.5pt]frame.north east) -- cycle;},
+  overlay={\draw[stage2!45,line width=0.5pt] ([yshift=0.3pt]frame.north west) -- ([yshift=2pt]frame.south west)
+    arc[start angle=180,end angle=270,radius=2pt] -- ([xshift=-2pt]frame.south east)
+    arc[start angle=270,end angle=360,radius=2pt] -- ([yshift=0.3pt]frame.north east);
+    \draw[stage2!45,line width=2.6pt] ([xshift=1.3pt,yshift=0.3pt]frame.north west) -- ([xshift=1.3pt,yshift=2pt]frame.south west);}}
+((* endif *))
+((* endif *))\stageneedspace{((* if (lesson is defined and lesson.don_trang) *))3cm((* elif _the *))8.5cm((* else *))4cm((* endif *))}\begin{stage}{((( stage.number )))}{((( stage.title )))}{stage2}{\iconconcept}
 \justifying\setlength{\parindent}{0pt}
 ((( B.render_blocks(stage.blocks) )))
 \end{stage}

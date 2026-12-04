@@ -281,7 +281,7 @@ class LessonIR:
             body = self.blocks(de, where)
             _prepend(body, lead)
             pos = fig_side(b)
-            if pos == "below":
+            if pos in ("below", "ben"):   # Word không cột: hình "ben" vẫn đặt dưới đề
                 thoang = self.L.trinh_bay == "thoang"
                 body.append(self.fig_of(b.figure, where, force=0.5 if thoang else 0.44,
                                         max_h=6.5 if thoang else 5.0))

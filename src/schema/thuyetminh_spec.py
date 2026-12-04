@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from src.schema.tier_spec import (
     BANDS, draw_minutes, khung_minutes, load_tier_spec, quick_minutes, rates_for, subject_block,
@@ -161,6 +161,16 @@ class ThuyetMinhSpec(BaseModel):
     # NB = câu nhỏ gắn đề ⇒ phần lớn NB là 'NB tách TH', mốc 30–40% của quy trình 30/10 không
     # còn đúng. Bật ⇒ `check_nb_theo_ppd` bỏ mốc đó. Khớp `LessonPackage.luat_16_11`.
     luat_16_11: bool = Field(False, description="Chương soạn theo luật hình thức câu 16/11/2026")
+    # LUẬT DỰNG PHIẾU 30/11/2026 (docs/luat-dung-phieu.md) — phiếu MỚI bật cờ này. Kéo theo
+    # `luat_16_11` (điền khuyết chỉ ở Ví dụ, VD chỉ đề, ẩn nguồn); BỎ tỉ lệ 40-40-20, nhãn §4b,
+    # giàn giáo NB và gợi ý bắt buộc ở TH; THÊM thứ tự NB→TH→VD và cấm ý [NB] trong bài TH/VD.
+    luat_30_11: bool = Field(False, description="Soạn theo luật dựng phiếu 30/11/2026")
+
+    @model_validator(mode="after")
+    def _luat_30_11_keo_theo_16_11(self):
+        if self.luat_30_11:
+            self.luat_16_11 = True
+        return self
     phieu: list[SpecPhieu] = Field(default_factory=list)
 
 

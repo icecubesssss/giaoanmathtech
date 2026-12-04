@@ -109,6 +109,9 @@ def check_co_luat(lesson: LessonPackage, spec: ThuyetMinhSpec, phieu) -> list[st
     if tm != ph:
         out.append(f"spec_gate: phiếu {phieu.code} — `luat_16_11` lệch thuyết minh (TM {tm}, phiếu {ph}). "
                    f"Chương theo luật hình thức câu 16/11/2026 thì bật ở CẢ HAI.")
+    if bool(getattr(spec, "luat_30_11", False)) != bool(getattr(lesson, "luat_30_11", False)):
+        out.append(f"spec_gate: phiếu {phieu.code} — `luat_30_11` lệch thuyết minh. "
+                   f"Bật ở CẢ HAI.")
     k_tm, k_ph = getattr(phieu, "khuon", "") or "", getattr(lesson, "khuon", "") or ""
     if k_tm != k_ph:
         out.append(f"spec_gate: phiếu {phieu.code} — `khuon` lệch thuyết minh (TM '{k_tm}', phiếu '{k_ph}'): "

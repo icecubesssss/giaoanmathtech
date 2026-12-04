@@ -190,3 +190,22 @@ def test_skeleton_mac_dinh_23_11():
     concept_blocks = sk_hinh["stages"][1]["blocks"]
     assert any(b.get("type") == "noted" and b.get("variant") == "theory" for b in concept_blocks)
     assert any(b.get("type") == "figure" for b in concept_blocks)
+
+
+def test_scaffold_rails_hinh_hoc_luat_16_11():
+    from src.schema.thuyetminh_spec import SpecPhieu, SpecRow, ThuyetMinhSpec
+    from src.validators.thuyetminh_gate import check_scaffold_rails
+
+    spec = ThuyetMinhSpec(
+        slug="thuyet-minh-lop-9c-chuong-09-test",
+        title="Chương IX test",
+        grade="lop-9",
+        subject="hinh-hoc",
+        tier="C",
+        luat_16_11=True,
+        phieu=[SpecPhieu(code="A", title="Phiếu A", rows=[
+            SpecRow(band="NB", dang="Vẽ tiếp", loai="NB ghép bài", gian_giao="ve-hinh", onclass=1, source_refs=["sgk-1"]),
+            SpecRow(band="TH", dang="Chứng minh", loai="TH ghép bài", vidu=1, onclass=1, source_refs=["sgk-2"]),
+        ])],
+    )
+    assert check_scaffold_rails(spec) == []

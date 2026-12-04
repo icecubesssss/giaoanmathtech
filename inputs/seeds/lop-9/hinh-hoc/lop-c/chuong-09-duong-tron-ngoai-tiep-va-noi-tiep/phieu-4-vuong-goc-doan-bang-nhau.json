@@ -1,0 +1,416 @@
+{
+ "slug": "phieu-4-vuong-goc-doan-bang-nhau",
+ "title": "Chứng minh vuông góc, đoạn thẳng bằng nhau",
+ "eyebrow": "HÌNH HỌC — CHƯƠNG IX · PHIẾU 4",
+ "grade_label": "Lớp 9 • Hình học",
+ "class_tier": "C",
+ "chuong": "chuong-09-duong-tron-ngoai-tiep-va-noi-tiep",
+ "btvn_phieu_rieng": true,
+ "luat_16_11": true,
+ "luat_30_11": true,
+ "ve_vao_vo": true,
+ "hinh_to": true,
+ "don_trang": true,
+ "stages": [
+  {
+   "kind": "review",
+   "number": 1,
+   "title": "Khám phá",
+   "solution": "",
+   "teacher_note": "Đáp án: 1) $\\widehat{BEC} = \\widehat{BFC} = 90^\\circ$; 2) Đường tròn đường kính $BC$; 3) $\\widehat{AFE} = \\widehat{ACB}$ vì cùng bù với $\\widehat{BFE}$ (hai góc kề bù và tổng hai góc đối của tứ giác nội tiếp $BFEC$).[[br]]GV chốt: câu 3 là chìa khoá của bài vận dụng hôm nay.",
+   "blocks": [
+    {
+     "type": "opener",
+     "title": "KIỂM TRA BÀI CŨ (3--5 phút)",
+     "text": "Trả lời nhanh (xem hình bên):[[br]]1) $\\widehat{BEC}$ và $\\widehat{BFC}$ bằng bao nhiêu độ?[[br]]2) Bốn điểm $B$, $C$, $E$, $F$ cùng thuộc đường tròn nào?[[br]]3) $\\widehat{AFE}$ bằng góc nào của $\\triangle ABC$? Vì sao?",
+     "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[brand, dashed] (1.8000,0.0000) circle (1.8);\n  \\draw[ink] (1.1000,2.8000) -- (0.0000,0.0000) -- (3.6000,0.0000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) -- (2.0031,1.7885);\n  \\draw[ink] (3.6000,0.0000) -- (0.4813,1.2252);\n  \\draw[ink, line width=0.6pt] (1.8838,1.6819) -- (1.9903,1.5626) -- (2.1097,1.6692);\n  \\draw[ink, line width=0.6pt] (0.6302,1.1667) -- (0.5717,1.0178) -- (0.4228,1.0763);\n  \\fill[ink] (1.1000,2.8000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.6000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.0031,1.7885) circle (1.3pt);\n  \\fill[ink] (0.4813,1.2252) circle (1.3pt);\n  \\fill[ink] (1.1000,0.9821) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.1000,3.0800) {$A$};\n  \\node[inner sep=0pt] at (-0.2682,-0.0805) {$B$};\n  \\node[inner sep=0pt] at (3.8682,-0.0805) {$C$};\n  \\node[inner sep=0pt] at (2.2631,1.8925) {$E$};\n  \\node[inner sep=0pt] at (0.2131,1.3057) {$F$};\n  \\node[inner sep=0pt] at (1.1000,0.7221) {$H$};\n\\end{tikzpicture}"
+    },
+    {
+     "type": "noted",
+     "variant": "note",
+     "text": "\\textbf{Nhắc lại kiến thức đã học.}[[br]]$\\bullet$\\; Tổng ba góc của một tam giác bằng $180^\\circ$. Trong tam giác vuông, hai góc nhọn phụ nhau (lớp 7).[[br]]$\\bullet$\\; Tam giác có hai góc bằng nhau là tam giác cân. Tam giác cân có đường cao ứng với cạnh đáy đồng thời là trung tuyến, phân giác (lớp 7).[[br]]$\\bullet$\\; Ba đường cao của một tam giác cùng đi qua một điểm (lớp 7). Đường trung bình của tam giác song song với cạnh thứ ba và bằng nửa cạnh ấy (lớp 8).[[br]]$\\bullet$\\; Góc nội tiếp chắn nửa đường tròn là góc vuông. Tứ giác nội tiếp có tổng hai góc đối bằng $180^\\circ$ (Bài 27, Bài 29)."
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "number": 2,
+   "title": "Kiến thức cần nhớ",
+   "teacher_note": "- Thời lượng: khoảng 6 phút, chốt 2 dạng bài theo câu nhớ.[[br]]- Muốn chứng minh vuông góc thì tìm góc $90^\\circ$ (góc nội tiếp chắn nửa đường tròn, trực tâm, tổng hai góc bằng $90^\\circ$).[[br]]- Muốn chứng minh hai đoạn thẳng bằng nhau thì đưa về tam giác cân hoặc đường cao của tam giác cân.",
+   "blocks": [
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "Dạng 1. Chứng minh hai đường thẳng vuông góc",
+     "text": "$\\bullet$\\; Góc nội tiếp chắn nửa đường tròn bằng $90^\\circ$.[[br]]$\\bullet$\\; Trực tâm: hai đường cao cắt nhau tại $H \\Rightarrow$ đường qua $H$ và đỉnh thứ ba vuông góc cạnh đối.[[br]]$\\bullet$\\; Bắc cầu góc (góc nội tiếp, tứ giác nội tiếp) $\\Rightarrow$ tam giác có tổng hai góc $90^\\circ$.",
+     "figure": {
+      "type": "tikz",
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.0000,2.0000) -- (0.0000,0.0000) -- (2.6000,0.0000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) -- (1.5854,1.2683);\n  \\draw[ink] (2.6000,0.0000) -- (0.5200,1.0400);\n  \\draw[brand, line width=0.95pt] (1.0000,2.0000) -- (1.0000,0.0000);\n  \\draw[ink, line width=0.6pt] (1.4604,1.1683) -- (1.5604,1.0434) -- (1.6853,1.1434);\n  \\draw[ink, line width=0.6pt] (0.6631,0.9684) -- (0.5916,0.8253) -- (0.4484,0.8969);\n  \\draw[ink, line width=0.6pt] (1.0000,0.1600) -- (1.1600,0.1600) -- (1.1600,0.0000);\n  \\fill[ink] (1.0000,2.0000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.6000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.5854,1.2683) circle (1.3pt);\n  \\fill[ink] (0.5200,1.0400) circle (1.3pt);\n  \\fill[ink] (1.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.0000,0.8000) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.0000,2.2800) {$A$};\n  \\node[inner sep=0pt] at (-0.2682,-0.0805) {$B$};\n  \\node[inner sep=0pt] at (2.8682,-0.0805) {$C$};\n  \\node[inner sep=0pt] at (1.8453,1.3723) {$D$};\n  \\node[inner sep=0pt] at (0.2518,1.1205) {$E$};\n  \\node[inner sep=0pt] at (1.0000,-0.2800) {$K$};\n  \\node[inner sep=0pt] at (1.3182,0.8337) {$H$};\n\\end{tikzpicture}",
+      "caption": "",
+      "pos": "right"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "Dạng 2. Chứng minh đoạn thẳng bằng nhau, trung điểm, tam giác cân",
+     "text": "$\\bullet$\\; Bắc cầu góc (cùng chắn cung) $\\Rightarrow$ hai góc bằng nhau $\\Rightarrow$ tam giác cân $\\Rightarrow$ hai cạnh bằng nhau.[[br]]$\\bullet$\\; Tam giác vuông có một góc $45^\\circ$ là tam giác vuông cân.[[br]]$\\bullet$\\; Đường cao ứng với đáy tam giác cân cũng là trung tuyến $\\Rightarrow$ trung điểm.",
+     "figure": {
+      "type": "tikz",
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.1500,1.9000) -- (0.0000,0.0000) -- (2.3000,0.0000) -- cycle;\n  \\draw[brand] (0.3800,0.0000) arc (0.0000:58.8150:0.38);\n  \\draw[brand] (2.1032,0.3251) arc (121.1850:180.0000:0.38);\n  \\draw[brand] (0.4894,1.0018) -- (0.6606,0.8982);\n  \\draw[brand] (1.6394,0.8982) -- (1.8106,1.0018);\n  \\fill[ink] (1.1500,1.9000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.3000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.1500,2.1800) {$A$};\n  \\node[inner sep=0pt] at (-0.2682,-0.0805) {$B$};\n  \\node[inner sep=0pt] at (2.5682,-0.0805) {$C$};\n\\end{tikzpicture}",
+      "caption": "",
+      "pos": "right"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "trap",
+     "text": "- Viết góc $90^\\circ$ mà không nêu rõ góc nội tiếp chắn nửa đường tròn nào.[[br]]- Kết luận trực tâm khi mới có một đường cao; kết luận tam giác cân mà thiếu đỉnh cân.[[br]]- Từ tổng hai góc $90^\\circ$ kết luận vuông góc mà chưa nêu xét tam giác nào."
+    }
+   ]
+  },
+  {
+   "kind": "practice1",
+   "number": 3,
+   "title": "Luyện tập 1 — Nhận biết",
+   "teacher_note": "- Thời lượng: khoảng 22 phút, HS làm Bài 1–9.[[br]]- Bài 1: góc nội tiếp chắn nửa đường tròn bằng $90^\\circ$.[[br]]- Bài 2: trực tâm của tam giác.[[br]]- Bài 3: tổng hai góc bằng $90^\\circ \\Rightarrow$ vuông góc.[[br]]- Bài 4: góc ngoài tứ giác nội tiếp.[[br]]- Bài 5: tam giác có hai góc bằng nhau là tam giác cân.[[br]]- Bài 6: tam giác vuông có một góc $45^\\circ$ là tam giác vuông cân ($AB = AC$).[[br]]- Bài 7: đường cao tam giác cân là đường trung tuyến (Đúng/Sai).[[br]]- Bài 8: đường trung bình của tam giác.[[br]]- Bài 9: $a \\parallel b$, $c \\perp a \\Rightarrow c \\perp b$.",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "\\textbf{Đích của buổi học:} Bài 12 --- chứng minh $AS \\perp EF$ bằng cách bắc cầu góc qua tứ giác nội tiếp và góc nội tiếp."
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 1.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB1",
+     "statement": "[NB] Góc nội tiếp chắn nửa đường tròn có số đo bằng bao nhiêu?",
+     "solution": "Góc nội tiếp chắn nửa đường tròn là góc vuông nên có số đo bằng $90^\\circ$.[[br]]Vậy chọn D.",
+     "options": [
+      "$45^\\circ$",
+      "$60^\\circ$",
+      "$180^\\circ$",
+      "$90^\\circ$"
+     ],
+     "answer": "D"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 2.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB2",
+     "statement": "[NB] Cho $\\triangle ABC$ có hai đường cao $BD$ và $CE$ cắt nhau tại $H$. Khẳng định nào sau đây đúng?",
+     "solution": "Xét $\\triangle ABC$ có hai đường cao $BD$ và $CE$ cắt nhau tại $H$ nên $H$ là trực tâm của $\\triangle ABC$.[[br]]$\\Rightarrow AH \\perp BC$ (ba đường cao của tam giác cùng đi qua một điểm).[[br]]Vậy chọn B.",
+     "options": [
+      "$AH \\parallel BC$",
+      "$AH \\perp BC$",
+      "$H$ là trung điểm của $BC$",
+      "$AH = BC$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 3.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB3",
+     "statement": "[NB] Cho $\\triangle MNP$ có $\\widehat{M} + \\widehat{N} = 90^\\circ$. Khẳng định nào đúng?",
+     "solution": "Xét $\\triangle MNP$ có $\\widehat{P} = 180^\\circ - (\\widehat{M} + \\widehat{N}) = 180^\\circ - 90^\\circ = 90^\\circ$ (tổng ba góc của tam giác).[[br]]$\\Rightarrow MP \\perp NP$.[[br]]Vậy chọn C.",
+     "options": [
+      "$MN \\perp NP$",
+      "$MN \\perp MP$",
+      "$MP \\perp NP$",
+      "$\\widehat{P} = 45^\\circ$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 4.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB4",
+     "statement": "[NB] Cho tứ giác $ABCD$ nội tiếp đường tròn $(O)$, điểm $E$ nằm trên tia đối của tia $BA$ (Hình 1). Góc nào sau đây bằng $\\widehat{CBE}$?",
+     "solution": "Ta có $\\widehat{CBE} + \\widehat{ABC} = 180^\\circ$ (hai góc kề bù).[[br]]Tứ giác $ABCD$ nội tiếp $(O)$ nên $\\widehat{ADC} + \\widehat{ABC} = 180^\\circ$ (tổng hai góc đối của tứ giác nội tiếp).[[br]]Vậy $\\widehat{CBE} = \\widehat{ADC}$ (cùng bù với $\\widehat{ABC}$), chọn B.",
+     "options": [
+      "$\\widehat{ABC}$",
+      "$\\widehat{ADC}$",
+      "$\\widehat{BCD}$",
+      "$\\widehat{BAD}$"
+     ],
+     "answer": "B",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0,0) circle (1.4);\n  \\draw[ink] (-1.3156,0.4788) -- (-0.8030,-1.1468) -- (1.0725,-0.8999) -- (0.7000,1.2124) -- cycle;\n  \\draw[ink] (-0.8030,-1.1468) -- (-0.5211,-2.0409);\n  \\draw[brand] (-0.7128,-1.4329) arc (-72.5000:7.5000:0.3);\n  \\draw[brand] (0.4181,1.1098) arc (-160.0000:-80.0000:0.3);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.3156,0.4788) circle (1.3pt);\n  \\fill[ink] (-0.8030,-1.1468) circle (1.3pt);\n  \\fill[ink] (1.0725,-0.8999) circle (1.3pt);\n  \\fill[ink] (0.7000,1.2124) circle (1.3pt);\n  \\fill[ink] (-0.5211,-2.0409) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.0690,0.2299) {$O$};\n  \\node[inner sep=0pt] at (-1.5787,0.5746) {$A$};\n  \\node[inner sep=0pt] at (1.2870,-1.0799) {$C$};\n  \\node[inner sep=0pt] at (0.8400,1.4549) {$D$};\n  \\node[inner sep=0pt] at (-1.0510,-1.2250) {$B$};\n  \\node[inner sep=0pt] at (-0.2529,-2.1214) {$E$};\n\\end{tikzpicture}",
+      "caption": "Hình 1",
+      "width": "0.24",
+      "pos": "ben"
+     }
+    },
+    {
+     "type": "problem",
+     "label": "Bài 5.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB5",
+     "statement": "[NB] Cho $\\triangle ABC$ có $\\widehat{ABC} = \\widehat{ACB}$. Khẳng định nào đúng?",
+     "solution": "Xét $\\triangle ABC$ có $\\widehat{ABC} = \\widehat{ACB}$ nên $\\triangle ABC$ cân tại $A$.[[br]]$\\Rightarrow AB = AC$.[[br]]Vậy chọn C.",
+     "options": [
+      "$AB = BC$",
+      "$AC = BC$",
+      "$AB = AC$",
+      "$\\widehat{BAC} = 90^\\circ$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 6.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB6",
+     "statement": "[NB] Cho $\\triangle ABC$ vuông tại $A$ có $\\widehat{B} = 45^\\circ$. Khẳng định nào đúng?",
+     "solution": "Xét $\\triangle ABC$ vuông tại $A$ có $\\widehat{C} = 90^\\circ - \\widehat{B} = 45^\\circ$ (hai góc nhọn của tam giác vuông phụ nhau).[[br]]Ta có $\\widehat{B} = \\widehat{C} = 45^\\circ \\Rightarrow \\triangle ABC$ vuông cân tại $A \\Rightarrow AB = AC$ (tính chất tam giác cân).[[br]]Vậy chọn B.",
+     "options": [
+      "$AB = BC$",
+      "$AB = AC$",
+      "$AC = BC$",
+      "$\\widehat{C} = 90^\\circ$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 7.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB7",
+     "statement": "[NB] Xét tính Đúng/Sai của khẳng định sau:",
+     "solution": "Theo tính chất tam giác cân, đường cao ứng với cạnh đáy đồng thời là đường trung tuyến và đường phân giác.[[br]]Vậy khẳng định \\textbf{Đúng}.",
+     "dung_sai": [
+      "Trong tam giác cân, đường cao ứng với đáy là đường trung tuyến."
+     ],
+     "answer": "Đúng"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 8.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB8",
+     "statement": "[NB] Cho $\\triangle ABC$, $M$, $N$ lần lượt là trung điểm của $AB$, $AC$. Khẳng định nào đúng?",
+     "solution": "$MN$ là đường trung bình của $\\triangle ABC$ ($M$ là trung điểm của $AB$, $N$ là trung điểm của $AC$)[[br]]$\\Rightarrow MN \\parallel BC$ và $MN = \\tfrac{1}{2}BC$ (tính chất đường trung bình của tam giác)[[br]]Vậy chọn B.",
+     "options": [
+      "$MN \\perp BC$",
+      "$MN \\parallel BC$ và $MN = \\tfrac{1}{2}BC$",
+      "$MN = BC$",
+      "$MN \\parallel AB$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 9.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB9",
+     "statement": "[NB] Cho $a \\parallel b$ và $c \\perp a$. Khẳng định nào đúng?",
+     "solution": "Vì $a \\parallel b$ và $c \\perp a$ (giả thiết)[[br]]$\\Rightarrow c \\perp b$ (một đường thẳng vuông góc với một trong hai đường thẳng song song thì vuông góc với đường thẳng kia)[[br]]Vậy chọn C.",
+     "options": [
+      "$c \\parallel b$",
+      "$c$ trùng $b$",
+      "$c \\perp b$",
+      "$c$ không cắt $b$"
+     ],
+     "answer": "C"
+    }
+   ]
+  },
+  {
+   "kind": "practice2",
+   "number": 4,
+   "title": "Luyện tập 2 — Thông hiểu, vận dụng",
+   "teacher_note": "- GV chữa Ví dụ 1 (trực tâm) và Ví dụ 2 (tam giác cân) theo dạng HS điền khuyết.[[br]]- HS tự vẽ hình và tự làm Bài 10, Bài 11.[[br]]- Trước khi làm Bài 10 ($OD \\perp AK$), GV hỏi HS \"góc vuông lấy từ đâu\" vì đây là cách khác chứng minh vuông góc (dùng đường trung bình và góc nội tiếp chắn nửa đường tròn).[[br]]- GV chữa Ví dụ 3 làm mẫu bắc cầu góc cho Bài 12 (bài đích $AS \\perp EF$).",
+   "blocks": [
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.62\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 1.} Cho tam giác $ABC$ nhọn. Đường tròn tâm $O$, đường kính $BC$ cắt các cạnh $AB$, $AC$ lần lượt tại $E$ và $D$. Gọi $H$ là giao điểm của $BD$ và $CE$. Chứng minh $AH \\perp BC$ (Hình 2). [[nguon:Tài liệu Chủ đề 8 --- Đường tròn ngoại tiếp và nội tiếp, Dạng 3, Ví dụ 4]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.35\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.95\\linewidth,max totalheight=2.1cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]  \\draw[ink] (2.0000,0.0000) circle (2);  \\draw[ink] (1.5000,3.2000) -- (0.0000,0.0000) -- (4.0000,0.0000) -- cycle;  \\draw[ink] (0.0000,0.0000) -- (2.4839,1.9406);  \\draw[ink] (4.0000,0.0000) -- (0.7206,1.5372);  \\draw[brand, line width=0.95pt] (1.5000,3.2000) -- (1.5000,0.0000);  \\draw[ink, line width=0.6pt] (0.8654,1.4693) -- (0.7975,1.3244) -- (0.6527,1.3924);  \\draw[ink, line width=0.6pt] (2.3578,1.8421) -- (2.4563,1.7160) -- (2.5824,1.8145);  \\draw[ink, line width=0.6pt] (1.5000,0.1600) -- (1.6600,0.1600) -- (1.6600,0.0000);  \\fill[ink] (1.5000,3.2000) circle (1.3pt);  \\fill[ink] (0.0000,0.0000) circle (1.3pt);  \\fill[ink] (4.0000,0.0000) circle (1.3pt);  \\fill[ink] (2.4839,1.9406) circle (1.3pt);  \\fill[ink] (0.7206,1.5372) circle (1.3pt);  \\fill[ink] (1.5000,1.1719) circle (1.3pt);  \\fill[ink] (2.0000,0.0000) circle (1.3pt);  \\fill[ink] (1.5000,0.0000) circle (1.3pt);  \\node[inner sep=0pt] at (1.5000,3.4800) {$A$};  \\node[inner sep=0pt] at (-0.2682,-0.0805) {$B$};  \\node[inner sep=0pt] at (4.2682,-0.0805) {$C$};  \\node[inner sep=0pt] at (0.4460,1.5921) {$E$};  \\node[inner sep=0pt] at (2.7521,2.0210) {$D$};  \\node[inner sep=0pt] at (1.7064,0.8528) {$H$};  \\node[inner sep=0pt] at (2.1040,-0.2600) {$O$};  \\node[inner sep=0pt] at (1.3960,-0.2600) {$K$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 2}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Xét $[[fill:(O)]]$ đường kính $[[fill:BC]]$ có $\\widehat{BEC} = [[fill:90^\\circ]]$ và $\\widehat{BDC} = [[fill:90^\\circ]]$ ([[fill:góc nội tiếp chắn nửa đường tròn]]).[[br]]$\\Rightarrow [[fill:CE \\perp AB]]$ và $[[fill:BD \\perp AC]]$.[[br]]Xét $[[fill:\\triangle ABC]]$ có hai đường cao $[[fill:BD]]$ và $[[fill:CE]]$ cắt nhau tại $H$.[[br]]$\\Rightarrow H$ là [[fill:trực tâm]] của $[[fill:\\triangle ABC]]$.[[br]]Vậy $[[fill:AH \\perp BC]]$ ([[fill:ba đường cao của tam giác cùng đi qua một điểm]])."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 10.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH1",
+     "statement": "[TH] Cho đường tròn $(O)$ đường kính $AB$, điểm $D$ thuộc $(O)$ ($D$ khác $A$, $B$). Gọi $E$ là điểm đối xứng với $A$ qua $D$. Gọi $K$ là giao điểm của $EB$ với $(O)$ ($K$ khác $B$). Chứng minh $OD \\perp AK$. [[nguon:Tài liệu Mathtech «Góc ở tâm. Góc nội tiếp», Dạng 3, Bài 1b]]",
+     "solution": "Xét $\\triangle ABE$ có $O$ là trung điểm của $AB$ ($AB$ là đường kính của đường tròn $(O)$)[[br]]$D$ là trung điểm của $AE$ ($E$ đối xứng với $A$ qua $D$)[[br]]$\\Rightarrow OD$ là đường trung bình của $\\triangle ABE$ (định nghĩa đường trung bình của tam giác)[[br]]$\\Rightarrow OD \\parallel BE$ (tính chất đường trung bình của tam giác)[[br]]Xét $(O)$ đường kính $AB$ có $\\widehat{AKB} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn)[[br]]$\\Rightarrow AK \\perp BE$[[br]]Vậy $OD \\perp AK$ ($AK \\perp BE$ và $OD \\parallel BE$).",
+     "draw": true
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.58\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 2.} Cho tam giác $ABC$ cân tại $A$ ($\\widehat{BAC} < 90^\\circ$), đường tròn tâm $O$ đường kính $AB$ cắt $BC$, $AC$ lần lượt tại $D$ và $E$. Chứng minh $DB = DE$ (Hình 3). [[nguon:Tài liệu Chủ đề 8 --- Đường tròn ngoại tiếp và nội tiếp, Dạng 5, Ví dụ 6]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.39\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.95\\linewidth,max totalheight=2.6cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]  \\draw[ink] (0.8000,1.8000) circle (1.9698);  \\draw[ink] (1.6000,3.6000) -- (0.0000,0.0000) -- (3.2000,0.0000) -- cycle;  \\draw[ink] (1.6000,3.6000) -- (1.6000,0.0000);  \\draw[ink] (0.0000,0.0000) -- (2.6722,1.1876);  \\draw[ink] (1.6000,0.0000) -- (2.6722,1.1876);  \\draw[ink, line width=0.6pt] (1.6000,0.1600) -- (1.7600,0.1600) -- (1.7600,0.0000);  \\fill[ink] (1.6000,3.6000) circle (1.3pt);  \\fill[ink] (0.0000,0.0000) circle (1.3pt);  \\fill[ink] (3.2000,0.0000) circle (1.3pt);  \\fill[ink] (1.6000,0.0000) circle (1.3pt);  \\fill[ink] (2.6722,1.1876) circle (1.3pt);  \\fill[ink] (0.8000,1.8000) circle (1.3pt);  \\node[inner sep=0pt] at (1.6000,3.8800) {$A$};  \\node[inner sep=0pt] at (-0.2682,-0.0805) {$B$};  \\node[inner sep=0pt] at (3.4682,-0.0805) {$C$};  \\node[inner sep=0pt] at (1.6805,-0.2682) {$D$};  \\node[inner sep=0pt] at (2.9404,1.2681) {$E$};  \\node[inner sep=0pt] at (0.5254,1.8549) {$O$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 3}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Xét $(O)$ đường kính $[[fill:AB]]$ có $\\widehat{ADB} = [[fill:90^\\circ]]$ ([[fill:góc nội tiếp chắn nửa đường tròn]]).[[br]]$\\Rightarrow [[fill:AD \\perp BC]]$, nên $AD$ là đường cao của $[[fill:\\triangle ABC]]$ cân tại $A$.[[br]]$\\Rightarrow AD$ cũng là [[fill:đường phân giác]], nên $\\widehat{BAD} = [[fill:\\widehat{DAE}]]$.[[br]]Xét $(O)$ có $\\widehat{DBE} = [[fill:\\widehat{DAE}]]$ ([[fill:hai góc nội tiếp cùng chắn cung DE]])[[br]]và $\\widehat{DEB} = [[fill:\\widehat{DAB}]]$ ([[fill:hai góc nội tiếp cùng chắn cung DB]]).[[br]]$\\Rightarrow [[fill:\\widehat{DBE} = \\widehat{DEB}]]$ (vì $\\widehat{DAE} = [[fill:\\widehat{DAB}]]$).[[br]]$\\Rightarrow [[fill:\\triangle DBE]]$ cân tại $[[fill:D]]$ ([[fill:tam giác có hai góc bằng nhau]]).[[br]]Vậy $[[fill:DB = DE]]$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 11.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH2",
+     "statement": "[TH] Cho tam giác nhọn $ABC$ có $\\widehat{B} = 45^\\circ$. Vẽ đường tròn tâm $O$ đường kính $AC$, đường tròn này cắt cạnh $BC$ tại $E$ ($E$ khác $C$). Chứng minh $AE = EB$. [[nguon:Tài liệu Mathtech «Góc ở tâm. Góc nội tiếp», Dạng 2, Bài 9a]]",
+     "solution": "Xét $(O)$ đường kính $AC$ có $\\widehat{AEC} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn).[[br]]$\\Rightarrow AE \\perp BC$ nên $\\triangle AEB$ vuông tại $E$.[[br]]Xét $\\triangle AEB$ vuông tại $E$ có $\\widehat{B} = 45^\\circ$ nên $\\widehat{BAE} = 90^\\circ - 45^\\circ = 45^\\circ$ (hai góc nhọn của tam giác vuông phụ nhau).[[br]]$\\Rightarrow \\widehat{BAE} = \\widehat{B}$ nên $\\triangle AEB$ vuông cân tại $E$.[[br]]Vậy $AE = EB$.",
+     "draw": true
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Vận dụng"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.60\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 3.} Cho đường tròn $(O)$ và dây $BC$ không đi qua tâm $O$. Điểm $A$ thuộc cung lớn $BC$ sao cho tam giác $ABC$ nhọn ($AB < AC$). Kẻ đường cao $AD$ của $\\triangle ABC$ và đường kính $AK$ của đường tròn $(O)$. Gọi $F$ là hình chiếu của điểm $B$ trên $AK$. Chứng minh $DF \\perp AC$ (Hình 4). [[nguon:Kiểm tra cuối kì II THCS Thăng Long (Giảng Võ), 2025--2026, Câu IV.2b]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.37\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.95\\linewidth,max totalheight=2.8cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]  \\draw[ink] (0,0) circle (2);  \\draw[ink] (-1.0000,1.7321) -- (-1.9319,-0.5176) -- (1.9319,-0.5176) -- cycle;  \\draw[ink] (-1.0000,1.7321) -- (1.0000,-1.7321);  \\draw[ink] (-1.0000,1.7321) -- (-1.0000,-0.5176);  \\draw[ink] (-1.9319,-0.5176) -- (-0.2588,0.4483);  \\draw[ink] (-1.9319,-0.5176) -- (1.0000,-1.7321);  \\draw[brand, line width=0.95pt] (-1.0000,-0.5176) -- (0.0865,0.8983);  \\draw[ink, line width=0.6pt] (-1.0000,-0.3576) -- (-0.8400,-0.3576) -- (-0.8400,-0.5176);  \\draw[ink, line width=0.6pt] (-0.3974,0.3683) -- (-0.3174,0.2297) -- (-0.1788,0.3097);  \\fill[ink] (0.0000,0.0000) circle (1.3pt);  \\fill[ink] (-1.0000,1.7321) circle (1.3pt);  \\fill[ink] (-1.9319,-0.5176) circle (1.3pt);  \\fill[ink] (1.9319,-0.5176) circle (1.3pt);  \\fill[ink] (1.0000,-1.7321) circle (1.3pt);  \\fill[ink] (-1.0000,-0.5176) circle (1.3pt);  \\fill[ink] (-0.2588,0.4483) circle (1.3pt);  \\fill[ink] (0.0865,0.8983) circle (1.3pt);  \\node[inner sep=0pt] at (-1.1400,1.9745) {$A$};  \\node[inner sep=0pt] at (-2.2023,-0.5901) {$B$};  \\node[inner sep=0pt] at (2.2023,-0.5901) {$C$};  \\node[inner sep=0pt] at (1.1400,-1.9745) {$K$};  \\node[inner sep=0pt] at (-0.9588,-0.7236) {$D$};  \\node[inner sep=0pt] at (0.0206,0.4300) {$F$};  \\node[inner sep=0pt] at (0.3465,1.0023) {$P$};  \\node[inner sep=0pt] at (0.1705,0.2221) {$O$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 4}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Ta có $\\widehat{ADB} = \\widehat{AFB} = [[fill:90^\\circ]]$ nên $D$, $F$ cùng thuộc đường tròn đường kính $[[fill:AB]]$.[[br]]$\\Rightarrow$ Tứ giác $[[fill:ABDF]]$ [[fill:nội tiếp]].[[br]]$\\Rightarrow \\widehat{BDF} + \\widehat{BAF} = [[fill:180^\\circ]]$ ([[fill:tổng hai góc đối của tứ giác nội tiếp]]).[[br]]Ta có $\\widehat{BDF} + \\widehat{FDC} = [[fill:180^\\circ]]$ (kề bù) $\\Rightarrow \\widehat{FDC} = [[fill:\\widehat{BAF}]] = [[fill:\\widehat{BAK}]]$.[[br]]Xét $(O)$ đường kính $AK$ có $\\widehat{ABK} = [[fill:90^\\circ]]$ ([[fill:góc nội tiếp chắn nửa đường tròn]]), nên $\\widehat{BAK} + \\widehat{AKB} = [[fill:90^\\circ]]$.[[br]]Xét $(O)$ có $\\widehat{AKB} = [[fill:\\widehat{ACB}]]$ ([[fill:hai góc nội tiếp cùng chắn cung AB]]).[[br]]$\\Rightarrow \\widehat{FDC} + [[fill:\\widehat{ACB}]] = [[fill:90^\\circ]]$.[[br]]Gọi $P = DF \\cap AC$, xét $\\triangle PDC$ có $\\widehat{DPC} = [[fill:90^\\circ]]$ (tổng ba góc tam giác).[[br]]Vậy $[[fill:DF \\perp AC]]$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 12.",
+     "level": 3,
+     "tier": "onclass",
+     "dang_id": "VD1",
+     "statement": "[VD] Cho $\\triangle ABC$ nhọn ($AB < AC$) nội tiếp đường tròn $(O)$ đường kính $AS$. Các đường cao $BE$, $CF$ của $\\triangle ABC$ cắt nhau tại $H$. Biết tứ giác $BFEC$ nội tiếp. Chứng minh $AS \\perp EF$. [[nguon:Thi thử vào 10 lần 4 THCS Thọ Lộc (Phúc Thọ), 2026--2027, Bài IV.2b]]",
+     "solution": "Tứ giác $BFEC$ nội tiếp nên $\\widehat{BFE} + \\widehat{BCE} = 180^\\circ$ (tổng hai góc đối của tứ giác nội tiếp).[[br]]Ta có $\\widehat{BFE} + \\widehat{AFE} = 180^\\circ$ (hai góc kề bù).[[br]]$\\Rightarrow \\widehat{AFE} = \\widehat{BCE} = \\widehat{ACB}$ (cùng bù với $\\widehat{BFE}$).[[br]]Xét $(O)$ có $\\widehat{ASB} = \\widehat{ACB}$ (hai góc nội tiếp cùng chắn cung $AB$).[[br]]$\\Rightarrow \\widehat{AFE} = \\widehat{ASB}$.[[br]]Xét $(O)$ đường kính $AS$ có $\\widehat{ABS} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn) nên $\\widehat{BAS} + \\widehat{ASB} = 90^\\circ$.[[br]]Gọi $I$ là giao điểm của $AS$ và $EF$, xét $\\triangle AFI$ có $\\widehat{FAI} + \\widehat{AFI} = \\widehat{BAS} + \\widehat{ASB} = 90^\\circ$.[[br]]$\\Rightarrow \\widehat{AIF} = 90^\\circ$ (tổng ba góc của tam giác).[[br]]Vậy $AS \\perp EF$.",
+     "draw": true
+    }
+   ]
+  },
+  {
+   "kind": "reflection",
+   "number": 5,
+   "title": "Tổng kết",
+   "teacher_note": "- Hệ thống kiến thức bằng sơ đồ tư duy trong 2 phút.[[br]]- BTVN Bài 13–17 in phiếu riêng, Bài 16, 17 HS tự vẽ hình vào vở.",
+   "solution": "Đáp án sơ đồ tư duy: bằng $90^\\circ$, bằng nhau, đường trung tuyến",
+   "blocks": [
+    {
+     "type": "mindmap",
+     "caption": "Điền các ô trống để tự tóm tắt buổi học",
+     "root": "Vuông góc, đoạn thẳng bằng nhau",
+     "branches": [
+      {
+       "label": "VUÔNG GÓC",
+       "children": [
+        {
+         "label": "Góc chắn nửa đường tròn"
+        },
+        {
+         "label": "Trực tâm, tổng hai góc [[blank:1.4cm]]"
+        }
+       ]
+      },
+      {
+       "label": "ĐOẠN BẰNG NHAU",
+       "children": [
+        {
+         "label": "Tam giác có hai góc [[blank:1.4cm]]"
+        },
+        {
+         "label": "Đường cao tam giác cân là [[blank:1.6cm]]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "para",
+     "text": "\\textbf{Bài tập về nhà} --- làm vào vở, buổi sau nộp."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 13.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB10",
+     "statement": "[NB] Trong Hình 5, hai góc nội tiếp $\\widehat{PMQ}$ và $\\widehat{PNQ}$ cùng chắn cung $PQ$ của đường tròn $(O)$. Khẳng định nào sau đây đúng?",
+     "solution": "Trong một đường tròn, hai góc nội tiếp cùng chắn một cung thì bằng nhau nên $\\widehat{PMQ} = \\widehat{PNQ}$.[[br]]Vậy chọn B.",
+     "options": [
+      "$\\widehat{PMQ} + \\widehat{PNQ} = 180^\\circ$",
+      "$\\widehat{PMQ} = \\widehat{PNQ}$",
+      "$\\widehat{PMQ} = 2\\widehat{PNQ}$",
+      "$\\widehat{PMQ} + \\widehat{PNQ} = 90^\\circ$"
+     ],
+     "answer": "B",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0,0) circle (1.4);\n  \\draw[ink] (-1.2124,0.7000) -- (-0.7000,-1.2124);\n  \\draw[ink] (-1.2124,0.7000) -- (1.0725,-0.8999);\n  \\draw[ink] (1.1468,0.8030) -- (-0.7000,-1.2124);\n  \\draw[ink] (1.1468,0.8030) -- (1.0725,-0.8999);\n  \\draw[brand] (-1.1218,0.3619) arc (-75.0000:-35.0000:0.35);\n  \\draw[brand] (0.9104,0.5450) arc (-132.5000:-92.5000:0.35);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.2124,0.7000) circle (1.3pt);\n  \\fill[ink] (1.1468,0.8030) circle (1.3pt);\n  \\fill[ink] (-0.7000,-1.2124) circle (1.3pt);\n  \\fill[ink] (1.0725,-0.8999) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.0000,0.2200) {$O$};\n  \\node[inner sep=0pt] at (-1.4549,0.8400) {$M$};\n  \\node[inner sep=0pt] at (1.3762,0.9636) {$N$};\n  \\node[inner sep=0pt] at (-0.8400,-1.4549) {$P$};\n  \\node[inner sep=0pt] at (1.2870,-1.0799) {$Q$};\n\\end{tikzpicture}",
+      "caption": "Hình 5",
+      "width": "0.30",
+      "pos": "ben"
+     }
+    },
+    {
+     "type": "problem",
+     "label": "Bài 14.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB11",
+     "statement": "[NB] Trong tam giác vuông, đường trung tuyến ứng với cạnh huyền có độ dài như thế nào?",
+     "solution": "Trong tam giác vuông, đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền.[[br]]Vậy chọn B.",
+     "options": [
+      "bằng cạnh huyền",
+      "bằng nửa cạnh huyền",
+      "bằng cạnh góc vuông nhỏ hơn",
+      "bằng hai lần cạnh huyền"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 15.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB12",
+     "statement": "[NB] Cho $\\triangle ABC$ vuông tại $A$, $\\widehat{B} = 35^\\circ$. Số đo $\\widehat{C}$ bằng bao nhiêu?",
+     "solution": "Xét $\\triangle ABC$ vuông tại $A$ có $\\widehat{C} = 90^\\circ - \\widehat{B} = 90^\\circ - 35^\\circ = 55^\\circ$ (hai góc nhọn của tam giác vuông phụ nhau).[[br]]Vậy chọn C.",
+     "options": [
+      "$35^\\circ$",
+      "$45^\\circ$",
+      "$55^\\circ$",
+      "$145^\\circ$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 16.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH3",
+     "statement": "[TH] Cho đường tròn tâm $O$ bán kính $OM$ và đường tròn tâm $I$ đường kính $OM$. Dây $MD$ của đường tròn $(O)$ cắt đường tròn $(I)$ tại $C$ ($C$ khác $M$). Chứng minh $MC = CD$. [[nguon:Giữa kì I Ban Mai School, 2024--2025, mã 001, Bài 4.2b]]",
+     "solution": "Xét $(I)$ đường kính $OM$ có $\\widehat{OCM} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn).[[br]]$\\Rightarrow OC \\perp MD$.[[br]]Xét $\\triangle OMD$ có $OM = OD$ (bán kính của $(O)$) nên $\\triangle OMD$ cân tại $O$.[[br]]Trong $\\triangle OMD$ cân tại $O$, đường cao $OC$ cũng là đường trung tuyến nên $C$ là trung điểm của $MD$.[[br]]Vậy $MC = CD$.",
+     "draw": true
+    },
+    {
+     "type": "problem",
+     "label": "Bài 17.",
+     "level": 3,
+     "tier": "btvn",
+     "dang_id": "VD2",
+     "statement": "[VD] Cho tam giác $ABC$ có ba góc nhọn. Kẻ các đường cao $AF$, $BD$, $CE$ cắt nhau tại $H$. Gọi $O$, $I$ thứ tự là trung điểm của $BC$, $AH$. Chứng minh $EI \\perp EO$. [[nguon:Thi thử vào 10 lần 2 Phòng GD\\&ĐT Chương Mỹ, 2025--2026, Bài IV.2b]]",
+     "solution": "Xét $\\triangle AEH$ vuông tại $E$ có $EI$ là đường trung tuyến ứng với cạnh huyền $AH$ nên $IE = IA$.[[br]]$\\Rightarrow \\triangle IAE$ cân tại $I$ nên $\\widehat{IEA} = \\widehat{IAE}$.[[br]]Xét $\\triangle ABF$ vuông tại $F$ có $\\widehat{IAE} = \\widehat{FAB} = 90^\\circ - \\widehat{ABC}$ (hai góc nhọn của tam giác vuông phụ nhau).[[br]]Xét $\\triangle BEC$ vuông tại $E$ có $EO$ là đường trung tuyến ứng với cạnh huyền $BC$ nên $OE = OB$.[[br]]$\\Rightarrow \\triangle OBE$ cân tại $O$ nên $\\widehat{OEB} = \\widehat{OBE} = \\widehat{ABC}$.[[br]]Vì $E$ nằm giữa $A$ và $B$ nên $\\widehat{IEA} + \\widehat{IEO} + \\widehat{OEB} = 180^\\circ$.[[br]]$\\Rightarrow \\widehat{IEO} = 180^\\circ - (90^\\circ - \\widehat{ABC}) - \\widehat{ABC} = 90^\\circ$.[[br]]Vậy $EI \\perp EO$.",
+     "draw": true
+    }
+   ]
+  }
+ ]
+}

@@ -166,12 +166,16 @@ def _la_dau_muc(dong: str, biet: set[str] | None) -> bool:
     return gon in biet if biet is not None else bool(_DAU_MUC.match(dong))
 
 
-def check_print_layout(pdf: str | Path, dau_muc: list[str] | None = None) -> list[str]:
+def check_print_layout(pdf: str | Path, dau_muc: list[str] | None = None, *,
+                       max_hut_cm: float | None = None,
+                       check_last_page: bool = False) -> list[str]:
     """Cảnh báo bố cục bản in. [] khi sạch hoặc không soi được.
 
     `dau_muc` = danh sách tiêu đề chặng THẬT của phiếu (vd "3. Luyện tập 1"), lấy từ
     lesson lúc build. Có nó thì cổng so khớp thẳng, khỏi đoán bằng mẫu số-chấm — mẫu
     đó ăn nhầm mục đánh số trong hộp kiến thức nên báo oan hàng loạt.
+    `max_hut_cm` = ngưỡng đáy trắng tối đa (cm) cho phiếu bật `don_trang` (mặc định dùng `_HUT_DAY`).
+    `check_last_page` = bắt trang cuối chỉ tràn vài dòng (> 21cm trắng) trên phiếu nhiều trang.
     """
     pdf = Path(pdf)
     trang = _text_tung_trang(pdf)
@@ -180,6 +184,7 @@ def check_print_layout(pdf: str | Path, dau_muc: list[str] | None = None) -> lis
     biet = {" ".join(d.split()) for d in dau_muc} if dau_muc is not None else None
     xml = _bbox_xml(pdf)
     hinh_hoc = _day_chu_tung_trang(pdf, xml) or []
+    hut_day = (max_hut_cm * 28.45) if max_hut_cm is not None else _HUT_DAY
 
     out: list[str] = []
     # CHỮ ĐÈ CHỮ — hỏng nặng nhất, báo trước.
@@ -203,10 +208,14 @@ def check_print_layout(pdf: str | Path, dau_muc: list[str] | None = None) -> lis
                 break
 
         # Đáy trang bỏ trắng một mảng to
-        if not cuoi_cung and i <= len(hinh_hoc):
+        if i <= len(hinh_hoc):
             day_chu, day_trang = hinh_hoc[i - 1]
             trong = day_trang - day_chu
-            if day_chu and trong > _HUT_DAY:
-                out.append(f"print_gate: trang {i}/{len(trang)} bỏ trắng "
-                           f"{trong / 28.45:.1f}cm ở đáy — phí giấy khi in.")
+            if not cuoi_cung:
+                if day_chu and trong > hut_day:
+                    out.append(f"print_gate: trang {i}/{len(trang)} bỏ trắng "
+                               f"{trong / 28.45:.1f}cm ở đáy — phí giấy khi in.")
+            elif check_last_page and len(trang) >= 2 and day_chu and trong > 21.0 * 28.45:
+                out.append(f"print_gate: trang cuối {i}/{len(trang)} chỉ có vài dòng "
+                           f"(trống {trong / 28.45:.1f}cm) — đẩy dịch nhẹ để bớt 1 trang.")
     return out

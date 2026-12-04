@@ -359,6 +359,8 @@ def check_duration(lesson: LessonPackage) -> list[str]:
         if seg != "onclass":            # 40-40-20 là tỉ lệ giờ TRÊN LỚP
             continue
         # Thầy chốt 10/11/2026: buổi có kiểm tra chương chỉ còn một bài đích — tỉ lệ vô nghĩa.
+        # Thầy 01/12/2026: "tỉ lệ thì vẫn giữ, chỉ không cố định" ⇒ phiếu luật 30/11 vẫn soi tỉ lệ
+        # của tầng làm MỐC (cảnh báo, không chặn); lệch có lý do theo bài thì ghi ở thuyết minh.
         if getattr(lesson, "kiem_tra_phut", 0):
             continue
         seg_min = dict(minutes[seg])
@@ -380,5 +382,7 @@ def check_duration(lesson: LessonPackage) -> list[str]:
                 ten = "VD+VDC" if (gop and band == "VD") else band
                 warns.append(
                     f"duration: {label[seg]} tỉ lệ {ten} = {share:.0f}% lệch chuẩn "
-                    f"{target:.0f}% quá ±{ratio_tol:.0f} điểm (tier_spec {tier}) — {detail}.")
+                    f"{target:.0f}% quá ±{ratio_tol:.0f} điểm (tier_spec {tier}) — {detail}."
+                    + (" Tỉ lệ là mốc, không cố định: lệch vì bài thì ghi lý do ở thuyết minh."
+                       if getattr(lesson, "luat_30_11", False) else ""))
     return warns

@@ -1,0 +1,443 @@
+{
+  "slug": "phieu-1-goc-noi-tiep",
+  "title": "Bài 27. Góc nội tiếp \\& Bài 28. Đường tròn ngoại tiếp tam giác vuông",
+  "eyebrow": "HÌNH HỌC — CHƯƠNG IX · PHIẾU 1",
+  "grade_label": "Lớp 9 • Hình học",
+  "class_tier": "C",
+  "chuong": "chuong-09-duong-tron-ngoai-tiep-va-noi-tiep",
+  "btvn_phieu_rieng": true,
+  "luat_16_11": true,
+  "luat_30_11": true,
+  "ve_vao_vo": true,
+  "hinh_to": true,
+  "stages": [
+    {
+      "kind": "review",
+      "number": 1,
+      "title": "Khám phá",
+      "blocks": [
+        {
+          "type": "opener",
+          "title": "KIỂM TRA BÀI CŨ (3--5 phút)",
+          "text": "Trả lời nhanh (xem hình bên):[[br]]1) Góc ở tâm $\\widehat{BOC}$ chắn cung nhỏ $BC$ có số đo $80^\\circ$. Cung nhỏ $BC$ có số đo bao nhiêu độ?[[br]]2) Tam giác $OBC$ là tam giác gì? Vì sao?[[br]]3) Điểm $A$ nằm trên đường tròn. Góc $\\widehat{BAC}$ có phải góc ở tâm không? Đoán xem nó lớn hơn hay nhỏ hơn $\\widehat{BOC}$.",
+          "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0,0) circle (1.5);\n  \\coordinate (O) at (0,0); \\coordinate (B) at (-1.149,-0.964); \\coordinate (C) at (1.149,-0.964);\n  \\coordinate (A) at (-0.513,1.410);\n  \\draw[ink] (B)--(C); \\draw[ink] (O)--(B) (O)--(C);\n  \\draw[brand, dashed] (A)--(B) (A)--(C);\n  \\draw[brand] (-0.30,-0.25) arc[start angle=220, end angle=320, radius=0.39];\n  \\node[font=\\scriptsize] at (0,-0.62) {$80^\\circ$};\n  \\node[brand] at (-0.42,0.90) {?};\n  \\foreach \\p in {O,A,B,C}{\\fill[ink] (\\p) circle (1.3pt);}\n  \\node[above=2pt] at (O) {$O$}; \\node[above left=1pt] at (A) {$A$};\n  \\node[below left=1pt] at (B) {$B$}; \\node[below right=1pt] at (C) {$C$};\n\\end{tikzpicture}"
+        },
+        {
+          "type": "noted",
+          "variant": "note",
+          "text": "\\textbf{Nhắc lại kiến thức đã học.}[[br]]$\\bullet$\\; Số đo cung nhỏ bằng số đo của góc ở tâm chắn cung đó; số đo nửa đường tròn bằng $180^\\circ$ (Chương V).[[br]]$\\bullet$\\; Trong tam giác vuông, đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền (lớp 8).[[br]]$\\bullet$\\; Định lí Pythagore và định lí đảo: tam giác có $a^2+b^2=c^2$ là tam giác vuông tại đỉnh đối diện cạnh $c$ (lớp 8).[[br]]$\\bullet$\\; Tổng ba góc trong một tam giác bằng $180^\\circ$; góc ngoài tam giác bằng tổng hai góc trong không kề với nó (lớp 7)."
+        }
+      ],
+      "solution": "",
+      "teacher_note": "3--5 phút: HS trả lời miệng (cung nhỏ $BC$ bằng $80^\\circ$; $\\triangle OBC$ cân tại $O$ vì $OB=OC$; $\\widehat{BAC}$ không phải góc ở tâm vì đỉnh không trùng tâm). Câu 3 để ngỏ, dẫn vào định lí góc nội tiếp."
+    },
+    {
+      "kind": "concept",
+      "number": 2,
+      "title": "Kiến thức cần nhớ",
+      "blocks": [
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "1. Góc nội tiếp và tính chất",
+          "text": "\\nhanly{Định nghĩa.} Góc nội tiếp là góc có đỉnh nằm trên đường tròn và hai cạnh chứa hai dây cung của đường tròn đó; cung nằm bên trong góc gọi là cung bị chắn.[[br]]\\nhanly{Định lí.} Trong một đường tròn, số đo của góc nội tiếp bằng nửa số đo của cung bị chắn: $\\widehat{BAC}=\\frac{1}{2}\\text{sđ}\\overset{\\frown}{BC}=\\frac{1}{2}\\widehat{BOC}$.[[br]]\\nhanly{Hệ quả quan trọng.} Các góc nội tiếp cùng chắn một cung (hoặc chắn hai cung bằng nhau) thì bằng nhau.[[br]]Góc nội tiếp chắn nửa đường tròn là góc vuông ($90^\\circ$).[[br]]\\textit{(SGK Toán 9 tập hai, Bài 27, tr.68--70)}",
+          "figure": {
+            "type": "tikz",
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=1.35]\\draw[ink] (0,0) circle (1.2);\\coordinate (O) at (0,0);\\coordinate (A) at (-0.688,0.983);\\coordinate (B) at (-0.983,-0.688);\\coordinate (C) at (1.039,-0.600);\\draw[ink] (A)--(B) (A)--(C);\\draw[ink, dashed] (O)--(B) (O)--(C);\\draw[brand, line width=1.1pt] (215:1.2) arc[start angle=215, end angle=330, radius=1.2];\\foreach \\p in {O,A,B,C}{\\fill[ink] (\\p) circle (1.3pt);}\\node[below=3pt] at (O) {$O$};\\node[above left=1pt] at (A) {$A$};\\node[below left=1pt] at (B) {$B$};\\node[below right=1pt] at (C) {$C$};\\end{tikzpicture}",
+            "caption": "",
+            "pos": "below"
+          }
+        },
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "2. Đường tròn ngoại tiếp tam giác vuông và hình chữ nhật",
+          "text": "\\nhanly{Tam giác vuông.} Tam giác $ABC$ vuông tại $A$ thì ba đỉnh $A$, $B$, $C$ cùng thuộc đường tròn đường kính $BC$ (tâm là trung điểm $O$ của cạnh huyền $BC$, bán kính $R = \\frac{BC}{2}$).[[br]]\\nhanly{Hình chữ nhật, hình vuông.} Bốn đỉnh của hình chữ nhật (hoặc hình vuông) cùng thuộc một đường tròn có tâm là giao điểm hai đường chéo, bán kính bằng nửa độ dài đường chéo.[[br]]\\textit{(SGK Toán 9 tập hai, Bài 28, tr.73 \\& Bài 29, tr.82)}",
+          "figure": {
+            "type": "tikz",
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=1.35]\\draw[ink] (0,0) circle (1.15);\\coordinate (O) at (0,0);\\coordinate (A) at (-0.660,0.942);\\coordinate (B) at (-1.15,0); \\coordinate (C) at (1.15,0);\\draw[ink] (A)--(B)--(C)--cycle;\\draw[ink, dashed] (O)--(A);\\draw[ink, line width=0.55pt] (-0.733,0.800) -- (-0.592,0.726) -- (-0.518,0.868);\\foreach \\p in {O,A,B,C}{\\fill[ink] (\\p) circle (1.3pt);}\\node[below=2pt] at (O) {$O$};\\node[above left=1pt] at (A) {$A$};\\node[left=1pt] at (B) {$B$};\\node[right=1pt] at (C) {$C$};\\end{tikzpicture}",
+            "caption": "",
+            "pos": "below"
+          }
+        }
+      ],
+      "teacher_note": "Khoảng 8 phút: chốt hai điều kiện của góc nội tiếp, định lí nửa số đo, hai hệ quả (cùng chắn một cung thì bằng nhau, chắn nửa đường tròn bằng $90^\\circ$); tam giác vuông thì tâm đường tròn ngoại tiếp là trung điểm cạnh huyền."
+    },
+    {
+      "kind": "practice1",
+      "number": 3,
+      "title": "Luyện tập 1 — Nhận biết",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "\\textbf{Đích của buổi học:} Bài 11 — tính số đo góc nội tiếp $\\widehat{APB}$ qua góc ở tâm cùng chắn một cung."
+        },
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Nhận biết"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\textbf{Ví dụ 1.} Trong các góc $A$, $B$, $C$, $D$ ở Hình 1, góc nào là góc nội tiếp, góc nào không phải góc nội tiếp của đường tròn vẽ trong hình? Vì sao? [[nguon:SGK Toán 9 tập hai, Bài 27, Ví dụ 1]]\\par\\nopagebreak\\smallskip\\nopagebreak{\\centering\\adjustbox{max totalheight=3.6cm,max width=0.95\\linewidth}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\begin{scope}[xshift=0cm]\\draw[ink] (0,0) circle (0.95); \\fill[ink] (0,0) circle (1.1pt);\\coordinate (A) at (-0.401,0.861);\\coordinate (P1) at (-0.778,-0.545);\\coordinate (P2) at (0.861,-0.401);\\draw[ink] (P1)--(A)--(P2); \\fill[ink] (A) circle (1.2pt);\\node[above left=1pt] at (A) {$A$};\\node[below=2pt] at (0,-1.05) {a)};\\end{scope}\\begin{scope}[xshift=2.55cm]\\draw[ink] (0,0) circle (0.95);\\coordinate (B) at (0,0.32);\\coordinate (Q1) at (-0.672,-0.672);\\coordinate (Q2) at (0.672,-0.672);\\draw[ink] (Q1)--(B)--(Q2); \\fill[ink] (B) circle (1.2pt);\\node[below=3pt] at (B) {$B$};\\node[below=2pt] at (0,-1.05) {b)};\\end{scope}\\begin{scope}[xshift=5.1cm]\\draw[ink] (0,0) circle (0.95); \\fill[ink] (0,0) circle (1.1pt);\\coordinate (C) at (0,0.95);\\coordinate (R1) at (-0.545,-0.778);\\draw[ink] (R1)--(C)--(0.98,0.95); \\fill[ink] (C) circle (1.2pt);\\node[above=1pt] at (C) {$C$};\\node[below=2pt] at (0,-1.05) {c)};\\end{scope}\\begin{scope}[xshift=7.75cm]\\draw[ink] (0,0) circle (0.95); \\fill[ink] (0,0) circle (1.1pt);\\coordinate (D) at (-1.28,0.82);\\coordinate (S1) at (0.545,-0.778);\\coordinate (S2) at (0.904,0.294);\\draw[ink] (S1)--(D)--(S2); \\fill[ink] (D) circle (1.2pt);\\node[above left=1pt] at (D) {$D$};\\node[below=2pt] at (0,-1.05) {d)};\\end{scope}\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 1}\\par}\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]$\\bullet$\\; Hình a): góc $A$ [[fill:là góc nội tiếp]] vì đỉnh $A$ [[fill:nằm trên đường tròn]] và hai cạnh [[fill:chứa hai dây cung]].[[br]]$\\bullet$\\; Hình b): góc $B$ [[fill:không phải góc nội tiếp]] vì đỉnh $B$ [[fill:nằm bên trong đường tròn]].[[br]]$\\bullet$\\; Hình c): góc $C$ [[fill:không phải góc nội tiếp]] vì [[fill:một cạnh không chứa dây cung]] của đường tròn.[[br]]$\\bullet$\\; Hình d): góc $D$ [[fill:không phải góc nội tiếp]] vì đỉnh $D$ [[fill:nằm bên ngoài đường tròn]].[[br]]Vậy chỉ có góc $[[fill:A]]$ ở Hình [[fill:a)]] là [[fill:góc nội tiếp]]."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 1.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB1",
+          "statement": "[NB] Xét tính Đúng/Sai của các khẳng định sau: [[nguon:SGK Toán 9 tập hai, Bài 27, Bài tập 9.1]][[br]]a) Hai góc nội tiếp bằng nhau thì chắn cùng một cung.[[br]]b) Góc nội tiếp chắn cung nhỏ có số đo bằng số đo của góc ở tâm chắn cùng một cung.[[br]]c) Hai góc nội tiếp bằng nhau thì chắn hai cung bằng nhau.",
+          "solution": "a) \\textbf{Sai} (hai góc nội tiếp bằng nhau có thể chắn hai cung khác nhau nhưng bằng nhau).[[br]]b) \\textbf{Sai} (góc nội tiếp có số đo bằng \\emph{nửa} số đo góc ở tâm chắn cùng một cung).[[br]]c) \\textbf{Đúng} (trong một đường tròn, hai góc nội tiếp bằng nhau chắn hai cung bằng nhau).[[br]]Vậy a) Sai, b) Sai, c) Đúng."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 2.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB6",
+          "statement": "[NB] Trong một đường tròn, góc nội tiếp (nhỏ hơn hoặc bằng $90^\\circ$) có số đo như thế nào so với góc ở tâm cùng chắn một cung?",
+          "solution": "Trong một đường tròn, góc nội tiếp (nhỏ hơn hoặc bằng $90^\\circ$) có số đo bằng nửa số đo của góc ở tâm cùng chắn một cung.[[br]]Vậy chọn B.",
+          "options": [
+            "Bằng số đo góc ở tâm",
+            "Bằng một nửa số đo góc ở tâm",
+            "Bằng hai lần số đo góc ở tâm",
+            "Bằng một phần tư số đo góc ở tâm"
+          ],
+          "answer": "B"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.62\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 2.} Cho đường tròn $(O)$ và các điểm $A$, $B$, $C$, $D$ trên $(O)$ như Hình 2. Biết rằng $\\widehat{BAC}=60^\\circ$, hãy tính số đo của các góc $\\widehat{BOC}$ và $\\widehat{BDC}$. [[nguon:SGK Toán 9 tập hai, Bài 27, Ví dụ 2]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.35\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.9\\linewidth,max totalheight=4.3cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.25);\\coordinate (O) at (0,0);\\coordinate (A) at (-0.803,0.958);\\coordinate (D) at (0.803,0.958);\\coordinate (B) at (-1.083,-0.625);\\coordinate (C) at (1.083,-0.625);\\draw[ink] (B)--(A)--(C) (B)--(D)--(C) (B)--(O)--(C);\\foreach \\p in {O,A,B,C,D}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=3pt] at (O) {$O$};\\node[above left=1pt] at (A) {$A$};\\node[above right=1pt] at (D) {$D$};\\node[left=4pt] at (B) {$B$};\\node[below right=1pt] at (C) {$C$};\\node[brand, font=\\scriptsize] at (-0.581,0.347) {$60^\\circ$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 2}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Trong $(O)$, [[fill:góc nội tiếp]] $\\widehat{BAC}$ và [[fill:góc ở tâm]] $\\widehat{BOC}$ cùng chắn cung nhỏ $[[fill:BC]]$:[[br]]$\\Rightarrow \\widehat{BOC} = [[fill:2]]\\widehat{BAC} = [[fill:2 \\cdot 60^\\circ]] = [[fill:120^\\circ]]$.[[br]]Hai [[fill:góc nội tiếp]] $\\widehat{BDC}$ và $\\widehat{BAC}$ cùng chắn cung nhỏ $[[fill:BC]]$:[[br]]$\\Rightarrow \\widehat{BDC} = [[fill:\\widehat{BAC}]] = [[fill:60^\\circ]]$.[[br]]Vậy $\\widehat{BOC} = [[fill:120^\\circ]]$ và $\\widehat{BDC} = [[fill:60^\\circ]]$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 3.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB2",
+          "statement": "[NB] Khẳng định nào sau đây là đúng? [[nguon:SGK Toán 9 tập hai, Bài tập cuối chương IX, Câu 9.37]]",
+          "solution": "Theo định lí góc nội tiếp, số đo góc nội tiếp bằng nửa số đo cung bị chắn.[[br]]Vậy chọn C.",
+          "options": [
+            "Góc nội tiếp có số đo bằng số đo cung bị chắn.",
+            "Góc có hai cạnh chứa các dây cung của đường tròn là góc nội tiếp đường tròn đó.",
+            "Góc nội tiếp có số đo bằng một nửa số đo cung bị chắn.",
+            "Góc có đỉnh nằm trên đường tròn là góc nội tiếp đường tròn đó."
+          ],
+          "answer": "C"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 4.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB7",
+          "statement": "[NB] Góc nội tiếp chắn nửa đường tròn có số đo bằng bao nhiêu?",
+          "solution": "Góc nội tiếp chắn nửa đường tròn là góc vuông nên có số đo bằng $90^\\circ$.[[br]]Vậy chọn C.",
+          "options": [
+            "$45^\\circ$",
+            "$60^\\circ$",
+            "$90^\\circ$",
+            "$180^\\circ$"
+          ],
+          "answer": "C"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 5.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB8",
+          "statement": "[NB] Tam giác $ABC$ vuông tại $A$ nội tiếp đường tròn tâm $O$. Khẳng định nào sau đây đúng về tâm $O$ và bán kính $R$ của đường tròn ngoại tiếp tam giác $ABC$?",
+          "solution": "Tam giác $ABC$ vuông tại $A$ nội tiếp đường tròn tâm $O$ nên tâm $O$ là trung điểm của cạnh huyền $BC$ và bán kính $R = \\dfrac{BC}{2}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy chọn A.",
+          "options": [
+            "$O$ là trung điểm của $BC$, $R = \\dfrac{BC}{2}$",
+            "$O$ là trung điểm của $BC$, $R = BC$",
+            "$O$ là trung điểm của $AB$, $R = \\dfrac{AB}{2}$",
+            "$O$ là trọng tâm $\\triangle ABC$, $R = \\dfrac{BC}{2}$"
+          ],
+          "answer": "A"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.60\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 3.} Cho tam giác $ABC$ (Hình 3) có độ dài ba cạnh $AC = 3$ cm, $AB = 4$ cm và $BC = 5$ cm. Chứng tỏ tam giác $ABC$ vuông và xác định bán kính đường tròn ngoại tiếp tam giác đó. [[nguon:SGK Toán 9 tập hai, Bài 28, Luyện tập 1]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.37\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.9\\linewidth,max totalheight=4.3cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.25);\\coordinate (O) at (0,0); \\coordinate (B) at (-1.25,0); \\coordinate (C) at (1.25,0); \\coordinate (A) at (0.35,1.2);\\draw[ink] (A)--(B)--(C)--cycle;\\foreach \\p in {O,A,B,C}{\\fill[ink] (\\p) circle (1.2pt);}\\node[above=1pt] at (A) {$A$}; \\node[left=1pt] at (B) {$B$}; \\node[right=1pt] at (C) {$C$};\\node[below=3pt] at (O) {$O$};\\node[brand, font=\\scriptsize] at (-0.62,0.83) {$4$};\\node[brand, font=\\scriptsize] at (1.12,0.86) {$3$};\\node[brand, font=\\scriptsize] at (-0.62,-0.22) {$5$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 3}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Ta có $AC^2 + AB^2 = [[fill:3^2 + 4^2]] = [[fill:25]]$,[[br]]$BC^2 = [[fill:5^2]] = [[fill:AC^2 + AB^2]]$.[[br]]Theo [[fill:định lí Pythagore đảo]] $\\Rightarrow \\triangle ABC$ [[fill:vuông]] tại $[[fill:A]]$.[[br]]Đường tròn ngoại tiếp nhận [[fill:cạnh huyền]] $[[fill:BC]]$ làm [[fill:đường kính]].[[br]]Bán kính $R = [[fill:\\dfrac{BC}{2}]] = [[fill:2{,}5]]$ (cm).\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy $\\triangle ABC$ [[fill:vuông]] tại $[[fill:A]]$ và bán kính đường tròn ngoại tiếp là $[[fill:2{,}5]]$ cm."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 6.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB5",
+          "statement": "[NB] Cho tam giác $ABC$ vuông tại $A$ có cạnh huyền $BC = 5$ cm. Tâm và bán kính đường tròn ngoại tiếp tam giác $ABC$ là phương án nào sau đây? [[nguon:GK1 THCS Ngọc Lâm, 2025--2026, mã T901, Bài 4.2b]]",
+          "solution": "$\\triangle ABC$ vuông tại $A$ nên tâm đường tròn ngoại tiếp là trung điểm của cạnh huyền $BC$.[[br]]Bán kính đường tròn ngoại tiếp là $R = \\dfrac{BC}{2} = \\dfrac{5}{2} = 2{,}5$ cm.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy chọn D.",
+          "options": [
+            "Tâm là trung điểm của $BC$, bán kính $5$ cm",
+            "Tâm là trung điểm của $AB$, bán kính $2{,}5$ cm",
+            "Tâm là đỉnh $A$, bán kính $5$ cm",
+            "Tâm là trung điểm của $BC$, bán kính $2{,}5$ cm"
+          ],
+          "answer": "D"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 7.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB4",
+          "statement": "[NB] Cho tam giác $ABC$ vuông tại $A$ có $AB = 6$ cm và cạnh huyền $BC = 10$ cm. Bán kính $R$ của đường tròn ngoại tiếp tam giác $ABC$ bằng bao nhiêu? [[nguon:GK1 THCS Ngọc Lâm, 2024--2025, Mã T901, Bài 4.2]]",
+          "solution": "$\\triangle ABC$ vuông tại $A$ có cạnh huyền $BC = 10$ cm nên bán kính đường tròn ngoại tiếp là $R = \\dfrac{BC}{2} = \\dfrac{10}{2} = 5$ cm.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy chọn B.",
+          "options": [
+            "$R = 3$ cm",
+            "$R = 5$ cm",
+            "$R = 6$ cm",
+            "$R = 10$ cm"
+          ],
+          "answer": "B"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 8.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB3",
+          "statement": "[NB] Cho đường tròn $(O)$ ngoại tiếp tam giác $ABC$ vuông cân tại $A$ có độ dài cạnh bên bằng $2\\sqrt{2}$ cm. Bán kính của đường tròn $(O)$ bằng bao nhiêu? [[nguon:SGK Toán 9 tập hai, Bài 28, Bài tập 9.7]]",
+          "solution": "$\\triangle ABC$ vuông cân tại $A$ có $AB = AC = 2\\sqrt{2}$ cm, theo định lí Pythagore ta có $BC = \\sqrt{AB^2 + AC^2} = \\sqrt{8 + 8} = 4$ cm.[[br]]Bán kính đường tròn $(O)$ là $R = \\dfrac{BC}{2} = \\dfrac{4}{2} = 2$ cm.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy chọn C.",
+          "options": [
+            "$R = \\sqrt{2}$ cm",
+            "$R = 2\\sqrt{2}$ cm",
+            "$R = 2$ cm",
+            "$R = 4$ cm"
+          ],
+          "answer": "C"
+        }
+      ],
+      "teacher_note": "Khoảng 20 phút: Ví dụ 1 làm mẫu cho Bài 1--2, Ví dụ 2 cho Bài 3--4; Bài 5 nhắc vị trí tâm, Ví dụ 3 làm mẫu cho Bài 6--8 và Bài 18 ở nhà. HS trả lời miệng hoặc viết nhanh đáp số."
+    },
+    {
+      "kind": "practice2",
+      "number": 4,
+      "title": "Luyện tập 2 — Thông hiểu, vận dụng",
+      "blocks": [
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Thông hiểu"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.62\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 4.} Cho các điểm $A$, $B$, $C$ thuộc đường tròn $(O)$ như Hình 4. Tính số đo các góc của tam giác $ABC$, biết rằng $\\widehat{AOB}=120^\\circ$, $\\widehat{BOC}=80^\\circ$. [[nguon:SGK Toán 9 tập hai, Bài 27, Bài tập 9.2]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.35\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.9\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.25);\\coordinate (O) at (0,0);\\coordinate (A) at (-0.958,0.803);\\coordinate (B) at (1.175,0.428);\\coordinate (C) at (0.625,-1.083);\\draw[ink] (A)--(B)--(C)--cycle;\\draw[ink, dashed] (O)--(A) (O)--(B) (O)--(C);\\foreach \\p in {O,A,B,C}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below left=2pt] at (O) {$O$};\\node[above left=1pt] at (A) {$A$};\\node[right=1pt] at (B) {$B$};\\node[below right=1pt] at (C) {$C$};\\node[brand, font=\\scriptsize] at (80:0.46) {$120^\\circ$};\\node[brand, font=\\scriptsize] at (-20:0.48) {$80^\\circ$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 4}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Xét [[fill:đường tròn]] $(O)$:[[br]]$\\widehat{ACB} = [[fill:\\dfrac{1}{2}]][[fill:\\widehat{AOB}]] = [[fill:60^\\circ]]$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\widehat{BAC} = [[fill:\\dfrac{1}{2}]][[fill:\\widehat{BOC}]] = [[fill:40^\\circ]]$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\triangle ABC$ có $\\widehat{ABC} = [[fill:180^\\circ]] - ([[fill:\\widehat{BAC}+\\widehat{ACB}]]) = [[fill:80^\\circ]]$.[[br]]Vậy $\\widehat{BAC}=[[fill:40^\\circ]]$, $\\widehat{ABC}=[[fill:80^\\circ]]$, $\\widehat{ACB}=[[fill:60^\\circ]]$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 9.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH1",
+          "statement": "[TH] Cho tam giác $ABC$ nội tiếp đường tròn $(O)$, tâm $O$ nằm trong tam giác $ABC$. Biết rằng $\\widehat{BOC}=120^\\circ$ và $\\widehat{OCA}=20^\\circ$. Tính số đo các góc của tam giác $ABC$. [[nguon:SGK Toán 9 tập hai, Luyện tập chung, Bài tập 9.13]]",
+          "solution": "Xét đường tròn $(O)$, góc nội tiếp $\\widehat{BAC}$ và góc ở tâm $\\widehat{BOC}$ cùng chắn cung nhỏ $BC$ nên theo định lí góc nội tiếp:[[br]]$\\widehat{BAC} = \\dfrac{1}{2}\\widehat{BOC} = 60^\\circ$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\triangle OBC$ cân tại $O$ ($OB=OC$), $\\widehat{BOC}=120^\\circ \\Rightarrow \\widehat{OCB} = \\dfrac{180^\\circ - 120^\\circ}{2} = 30^\\circ$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\widehat{ACB} = \\widehat{OCA} + \\widehat{OCB} = 20^\\circ + 30^\\circ = 50^\\circ$.[[br]]$\\triangle ABC$ có $\\widehat{ABC} = 180^\\circ - (60^\\circ + 50^\\circ) = 70^\\circ$.[[br]]Vậy $\\widehat{BAC} = 60^\\circ$, $\\widehat{ACB} = 50^\\circ$, $\\widehat{ABC} = 70^\\circ$.",
+          "draw": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 10.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH2",
+          "statement": "[TH] Cho đường tròn $(O)$ và hai dây cung $AC$, $BD$ cắt nhau tại $X$. Tính số đo góc $\\widehat{AXB}$, biết rằng $\\widehat{ADB}=30^\\circ$ và $\\widehat{DBC}=50^\\circ$. [[nguon:SGK Toán 9 tập hai, Bài 27, Bài tập 9.3]]",
+          "solution": "Xét đường tròn $(O)$, hai góc nội tiếp $\\widehat{ACB}$ và $\\widehat{ADB}$ cùng chắn cung nhỏ $AB$ nên $ \\widehat{ACB} = \\widehat{ADB} = 30^\\circ$.[[br]]$\\widehat{AXB}$ là góc ngoài tại đỉnh $X$ của $\\triangle XBC \\Rightarrow \\widehat{AXB} = \\widehat{DBC} + \\widehat{ACB} = 50^\\circ + 30^\\circ = 80^\\circ$.[[br]]Vậy $\\widehat{AXB} = 80^\\circ$.",
+          "draw": true
+        },
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Vận dụng"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.60\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 5.} Cho tam giác $ABC$ nội tiếp đường tròn $(O)$ có bán kính $2$ cm, tâm $O$ nằm trong tam giác (Hình 5). Biết dây $BC = 2\\sqrt{2}$ cm, tính số đo góc $\\widehat{BAC}$. [[nguon:SGK Toán 9 tập hai, Bài 27, Vận dụng]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.37\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.9\\linewidth,max totalheight=3.3cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.5);\\coordinate (O) at (0,0); \\coordinate (B) at (-1.061,-1.061); \\coordinate (C) at (1.061,-1.061);\\coordinate (A) at (-0.513,1.410);\\draw[ink] (A)--(B)--(C)--cycle; \\draw[ink, dashed] (O)--(B) (O)--(C);\\foreach \\p in {O,A,B,C}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=3pt] at (O) {$O$}; \\node[above left=1pt] at (A) {$A$};\\node[below left=1pt] at (B) {$B$}; \\node[below right=1pt] at (C) {$C$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 5}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Xét $[[fill:\\triangle BOC]]$ có $OB = OC = 2$ cm ([[fill:cùng bằng bán kính]] của $(O)$) và $BC = 2\\sqrt{2}$ cm.[[br]]Ta có $OB^2 + OC^2 = [[fill:2^2 + 2^2]] = [[fill:8]]$,[[br]]$BC^2 = [[fill:(2\\sqrt{2})^2]] = [[fill:8]]$ nên $OB^2 + OC^2 = [[fill:BC^2]]$.[[br]]Theo [[fill:định lí Pythagore đảo]], $[[fill:\\triangle BOC]]$ [[fill:vuông]] tại $[[fill:O]]$, hay $\\widehat{BOC} = [[fill:90^\\circ]]$.[[br]]Trong đường tròn $(O)$, [[fill:góc nội tiếp]] $\\widehat{BAC}$ và [[fill:góc ở tâm]] $\\widehat{BOC}$ cùng chắn cung nhỏ $[[fill:BC]]$ nên $\\widehat{BAC} = [[fill:\\dfrac{1}{2}]][[fill:\\widehat{BOC}]] = [[fill:45^\\circ]]$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy $[[fill:\\widehat{BAC}]] = [[fill:45^\\circ]]$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 11.",
+          "level": 3,
+          "tier": "onclass",
+          "dang_id": "VD1",
+          "statement": "[VD] Cho đường tròn $(O; R)$ đường kính $PQ$. Gọi $D$ là trung điểm của đoạn $OQ$. Từ $D$ kẻ dây $AB$ của đường tròn $(O)$ vuông góc với đường kính $PQ$. Tính số đo góc $\\widehat{APB}$. [[nguon:Thi thử vào 10 lần 4 Phòng GD\\&ĐT Chương Mỹ, 2025--2026, Bài IV.2b]]",
+          "solution": "$D$ là trung điểm $OQ \\Rightarrow OD = \\dfrac{R}{2}$, còn $OA = R$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\triangle ODA$ vuông tại $D$ có $\\cos\\widehat{AOD} = \\dfrac{OD}{OA} = \\dfrac{1}{2} \\Rightarrow \\widehat{AOD} = 60^\\circ$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Tương tự, $\\triangle ODB$ vuông tại $D$ có $\\cos\\widehat{BOD} = \\dfrac{OD}{OB} = \\dfrac{1}{2} \\Rightarrow \\widehat{BOD} = 60^\\circ$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow \\widehat{AOB} = \\widehat{AOD} + \\widehat{BOD} = 60^\\circ + 60^\\circ = 120^\\circ$.[[br]]Trong $(O)$, góc nội tiếp $\\widehat{APB}$ và góc ở tâm $\\widehat{AOB}$ cùng chắn cung nhỏ $AB$:[[br]]$\\Rightarrow \\widehat{APB} = \\dfrac{1}{2}\\widehat{AOB} = 60^\\circ$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy $\\widehat{APB} = 60^\\circ$.",
+          "draw": true
+        }
+      ],
+      "teacher_note": "Khoảng 36 phút: Ví dụ 4 mẫu cho Bài 9--10 (HS tự làm, không gợi ý); Ví dụ 5 mẫu dùng góc nội tiếp, rồi HS tự giải Bài 11 như đi thi."
+    },
+    {
+      "kind": "reflection",
+      "number": 5,
+      "title": "Tổng kết",
+      "blocks": [
+        {
+          "type": "mindmap",
+          "caption": "Điền các ô trống để tự tóm tắt buổi học",
+          "root": "Góc nội tiếp \\& ĐT ngoại tiếp $\\triangle$ vuông",
+          "branches": [
+            {
+              "label": "Góc nội tiếp",
+              "children": [
+                {
+                  "label": "Đỉnh nằm trên [[blank:1.8cm]]"
+                },
+                {
+                  "label": "Số đo bằng [[blank:1.5cm]] số đo cung bị chắn"
+                }
+              ]
+            },
+            {
+              "label": "Hệ quả",
+              "children": [
+                {
+                  "label": "Cùng chắn 1 cung thì [[blank:1.6cm]]"
+                },
+                {
+                  "label": "Chắn nửa đường tròn bằng [[blank:1.2cm]]"
+                }
+              ]
+            },
+            {
+              "label": "$\\triangle$ vuông / HCN",
+              "children": [
+                {
+                  "label": "Tâm là [[blank:1.8cm]] cạnh huyền"
+                },
+                {
+                  "label": "Bán kính $R = [[blank:1.5cm]]$"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "para",
+          "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 12.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB9",
+          "statement": "[NB] Góc nội tiếp nhỏ hơn hoặc bằng $90^\\circ$ có số đo [[nguon:Đề kiểm tra HK1 Toán 9, Đề 2, Câu 7]]",
+          "solution": "Góc nội tiếp nhỏ hơn hoặc bằng $90^\\circ$ có số đo bằng nửa số đo góc ở tâm cùng chắn cung đó.[[br]]Vậy chọn B.",
+          "options": [
+            "bằng số đo góc ở tâm.",
+            "bằng nửa số đo góc ở tâm cùng chắn cung đó.",
+            "bằng số đo cung bị chắn.",
+            "bằng nửa số đo cung lớn."
+          ],
+          "answer": "B"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 13.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB10",
+          "statement": "[NB] Trong một đường tròn, cho góc $\\widehat{AMB}$ là góc nội tiếp chắn nửa đường tròn. Khẳng định nào sau đây đúng? [[nguon:Đề kiểm tra HK1 Toán 9, Đề 1, Câu 5]]",
+          "solution": "Góc nội tiếp chắn nửa đường tròn bằng $90^\\circ$.[[br]]Vậy chọn B.",
+          "options": [
+            "$\\widehat{AMB}$ là góc nhọn.",
+            "$\\widehat{AMB}=90^\\circ$.",
+            "$\\widehat{AMB}$ là góc tù.",
+            "$\\widehat{AMB}=180^\\circ$."
+          ],
+          "answer": "B"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 14.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB12",
+          "statement": "[NB] Trong một đường tròn, hai góc nội tiếp cùng chắn một cung thì",
+          "solution": "Trong một đường tròn, các góc nội tiếp cùng chắn một cung thì bằng nhau.[[br]]Vậy chọn C.",
+          "options": [
+            "phụ nhau.",
+            "bù nhau.",
+            "bằng nhau.",
+            "có tổng bằng $90^\\circ$."
+          ],
+          "answer": "C"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 15.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB11",
+          "statement": "[NB] Cho hình chữ nhật $ABCD$ có hai kích thước $AB = 3$ cm, $AD = 4$ cm. Bán kính $R$ của đường tròn ngoại tiếp hình chữ nhật $ABCD$ bằng bao nhiêu? [[nguon:SGK Toán 9 tập hai, Bài 29, Ví dụ 3]]",
+          "solution": "Áp dụng định lí Pythagore trong $\\triangle ABD$ vuông tại $A$ ta có $BD = \\sqrt{AB^2 + AD^2} = \\sqrt{3^2 + 4^2} = 5$ cm.[[br]]Đường tròn ngoại tiếp hình chữ nhật $ABCD$ nhận đường chéo $BD$ làm đường kính nên bán kính $R = \\dfrac{BD}{2} = 2{,}5$ cm.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy chọn D.",
+          "options": [
+            "$R = 1{,}5$ cm",
+            "$R = 2$ cm",
+            "$R = 5$ cm",
+            "$R = 2{,}5$ cm"
+          ],
+          "answer": "D"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 16.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB13",
+          "statement": "[NB] Xét tính Đúng/Sai của khẳng định sau:",
+          "solution": "Hai đường chéo của hình chữ nhật bằng nhau và cắt nhau tại trung điểm mỗi đường, nên giao điểm cách đều bốn đỉnh.[[br]]Vậy khẳng định \\textbf{Đúng}.",
+          "dung_sai": [
+            "Giao điểm hai đường chéo của hình chữ nhật là tâm đường tròn ngoại tiếp hình chữ nhật đó."
+          ],
+          "answer": "Đúng"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 17.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB14",
+          "statement": "[NB] Cho hai điểm $A$, $B$ thuộc đường tròn $(O)$ ($O$, $A$, $B$ không thẳng hàng). Khẳng định nào sau đây đúng về $\\triangle OAB$?",
+          "solution": "Vì $A$, $B$ thuộc đường tròn $(O)$ nên $OA = OB$ (cùng bằng bán kính).[[br]]Tam giác $OAB$ có $OA = OB$ nên $\\triangle OAB$ cân tại $O$ và $\\widehat{OAB} = \\widehat{OBA}$.[[br]]Vậy chọn A.",
+          "options": [
+            "$\\triangle OAB$ cân tại $O$, $\\widehat{OAB} = \\widehat{OBA}$",
+            "$\\triangle OAB$ cân tại $A$, $\\widehat{AOB} = \\widehat{ABO}$",
+            "$\\triangle OAB$ cân tại $O$, $\\widehat{AOB} = \\widehat{OAB}$",
+            "$\\triangle OAB$ đều, $\\widehat{OAB} = \\widehat{OBA} = 60^\\circ$"
+          ],
+          "answer": "A"
+        },
+        {
+          "type": "problem",
+          "label": "Bài 18.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH3",
+          "statement": "[TH] Tính diện tích của một hình chữ nhật, biết rằng hình chữ nhật đó có chiều dài gấp hai lần chiều rộng và bán kính đường tròn ngoại tiếp bằng $2{,}5$ cm. [[nguon:SGK Toán 9 tập hai, Bài 29, Bài tập 9.22]]",
+          "solution": "Gọi chiều rộng là $x$ (cm, $x > 0$) $\\Rightarrow$ chiều dài là $2x$ (cm).[[br]]Đường chéo hình chữ nhật bằng đường kính đường tròn ngoại tiếp: $2R = 5$ (cm).[[br]]Theo định lí Pythagore: $x^2 + (2x)^2 = 5^2 \\Rightarrow 5x^2 = 25 \\Rightarrow x^2 = 5$.[[br]]Diện tích hình chữ nhật là $S = x\\cdot 2x = 2x^2 = 10$ (cm$^2$).[[br]]Vậy diện tích hình chữ nhật là $10$ cm$^2$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 19.",
+          "level": 3,
+          "tier": "btvn",
+          "dang_id": "VD2",
+          "statement": "[VD] Cho hình thoi $ABCD$ có các cạnh bằng $3$ cm. Gọi $M$, $N$, $P$, $Q$ lần lượt là trung điểm của $AB$, $BC$, $CD$, $DA$. Chứng tỏ rằng tứ giác $MNPQ$ là hình chữ nhật và tìm bán kính đường tròn ngoại tiếp của tứ giác đó. [[nguon:SGK Toán 9 tập hai, Bài 29, Luyện tập 2]]",
+          "solution": "$MN$ là đường trung bình của $\\triangle ABC$ nên $MN \\parallel AC$ và $MN = \\dfrac{AC}{2}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$QP$ là đường trung bình của $\\triangle ADC$ nên $QP \\parallel AC$ và $QP = \\dfrac{AC}{2}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]$\\Rightarrow MN \\parallel QP$ và $MN = QP$ nên tứ giác $MNPQ$ là hình bình hành.[[br]]$MQ$ là đường trung bình của $\\triangle ABD$ nên $MQ \\parallel BD$ và $MQ = \\dfrac{BD}{2}$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Hình thoi $ABCD$ có $AC \\perp BD$, mà $MN \\parallel AC$, $MQ \\parallel BD$ nên $MN \\perp MQ$.[[br]]Hình bình hành $MNPQ$ có $\\widehat{NMQ} = 90^\\circ$ nên $MNPQ$ là hình chữ nhật.[[br]]Gọi $O$ là giao điểm của $AC$ và $BD$.[[br]]Xét $\\triangle AOB$ vuông tại $O$, theo định lí Pythagore: $OA^2 + OB^2 = AB^2 = 9$.[[br]]Ta có $MN = \\dfrac{AC}{2} = OA$ và $MQ = \\dfrac{BD}{2} = OB$.\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Xét $\\triangle QMN$ vuông tại $M$, theo định lí Pythagore: $QN^2 = MN^2 + MQ^2 = OA^2 + OB^2 = 9$.[[br]]$\\Rightarrow QN = 3$ (cm).[[br]]Đường tròn ngoại tiếp hình chữ nhật $MNPQ$ có đường kính là đường chéo $QN$ nên $R = \\dfrac{QN}{2} = 1{,}5$ (cm).\\rule[-1.2ex]{0pt}{3.7ex}[[br]]Vậy $MNPQ$ là hình chữ nhật và bán kính đường tròn ngoại tiếp của nó bằng $1{,}5$ cm.",
+          "draw": true
+        }
+      ],
+      "solution": "Đáp án sơ đồ tư duy: đường tròn · nửa · bằng nhau · $90^\\circ$ · trung điểm · $\\frac{\\text{cạnh huyền}}{2}$.",
+      "teacher_note": "Sơ đồ tư duy 2 phút cuối buổi. Bài tập về nhà (Bài 12--19) in thành phiếu riêng, khoảng 40 phút; Bài 19 HS tự vẽ hình vào vở."
+    }
+  ]
+}

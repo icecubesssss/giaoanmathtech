@@ -5,6 +5,8 @@ vào inputs/seeds/lop-9/bo-de/de-on-tap-cuoi-ki-1/.
 Tất cả các đề bốc từ đề thi thật của các trường/quận Hà Nội chưa dùng ở 3 đề ôn tập.
 Tỉ lệ: NB 20% · TH 55-60% · VD 17-20% · VDC 5% (bám sát thống kê 11 đề CK1 Hà Nội 2025-2026).
 11/11/2026: thêm 2 ý căn thức dạng số vào Bài III (2,5đ), Bài II còn 1,5đ — xem ck1_lop9_can_bo_sung.py.
+02/12/2026: KHUNG A (Thầy duyệt) — 12 ý, I 2,5 · II 2,0 · III 1,0 · IV 4,0 · V 0,5; ma trận ≤ 90′
+  — xem ck1_ct_lop9_khung_a.py (chạy sau ap_dung).
 Đề HS căn chỉnh đúng 2 trang (Trang 1: Bài I, II, III; Trang 2: Bài IV, V).
 """
 import json
@@ -18,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from de_chinh_thuc_ck1_lop9_hinh import TOA_DO as T  # noqa: E402
 from ck1_lop9_can_bo_sung import QUAN_MOI, ap_dung, ban_do_dang  # noqa: E402
+from ck1_ct_lop9_khung_a import NHOM_BAN_DO_A, THEO_DOI_A, ap_khung_a  # noqa: E402
 
 OUT = ROOT / "inputs/seeds/lop-9/de-on-tap-cuoi-ki-1"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -963,9 +966,10 @@ TIEN_BO_CT = [
 
 def bang_tien_bo_ct():
     s = (
-        "\\noindent\\textbf{BẢN ĐỒ DẠNG BÀI QUA 3 ĐỀ KIỂM TRA CHÍNH THỨC:} [[br]] \\par\\vspace{-6pt}\n"
+        # 02/12: tiêu đề nằm TRONG bảng (dòng đầu) ⇒ không mồ côi cuối trang
         "\\begin{center}\\footnotesize\\renewcommand{\\arraystretch}{1.15}\n"
         "\\begin{tabular}{|p{2.6cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}\n\\hline\n"
+        "\\multicolumn{4}{|l|}{\\textbf{BẢN ĐỒ DẠNG BÀI QUA 3 ĐỀ KIỂM TRA CHÍNH THỨC}} \\\\ \\hline\n"
         "\\textbf{Mạch kiến thức} & \\textbf{Đề chính thức 1} & \\textbf{Đề chính thức 2} & \\textbf{Đề chính thức 3} \\\\ \\hline\n"
     )
     for r in TIEN_BO_CT:
@@ -976,20 +980,14 @@ def bang_tien_bo_ct():
 
 def bang_theo_doi_ct():
     s = (
-        "\\noindent\\textbf{PHIẾU THEO DÕI ĐÁNH GIÁ NĂNG LỰC HỌC SINH:} [[br]] "
-        "\\textit{\\footnotesize Đánh giá tổng thể qua 3 đề kiểm tra chuẩn hoá; đối chiếu với 3 đề ôn tập để xác định các lỗ hổng kiến thức cần bù đắp trước kì thi thật.} [[br]] \\par\\vspace{-6pt}\n"
+        # 02/12: tiêu đề + chú thích nằm TRONG bảng ⇒ không mồ côi cuối trang
         "\\begin{center}\\footnotesize\\renewcommand{\\arraystretch}{1.3}\n"
         "\\begin{tabular}{|p{7.2cm}|c|c|c|c|}\n\\hline\n"
+        "\\multicolumn{5}{|p{13.2cm}|}{\\textbf{PHIẾU THEO DÕI ĐÁNH GIÁ NĂNG LỰC HỌC SINH} \\newline "
+        "\\textit{Đánh giá tổng thể qua 3 đề kiểm tra chuẩn hoá; đối chiếu với 3 đề ôn tập để xác định các lỗ hổng kiến thức cần bù đắp trước kì thi thật.}} \\\\ \\hline\n"
         "\\textbf{Bài (điểm tối đa)} & \\textbf{Đề CT 1} & \\textbf{Đề CT 2} & \\textbf{Đề CT 3} & \\textbf{Đạt chuẩn?} \\\\ \\hline\n"
     )
-    for b in [
-        "Bài I -- Căn thức và câu hỏi phụ (2,0đ)",
-        "Bài II -- Toán thực tế lập hệ PT (1,5đ)",
-        "Bài III -- Phương trình, BPT, Hệ PT, căn thức dạng số (2,5đ)",
-        "Bài IV -- Lượng giác \\& Hình đường tròn (3,5đ)",
-        "Bài V -- Cực trị / Bất đẳng thức VDC (0,5đ)",
-        "\\textbf{Tổng điểm (10,0đ)}",
-    ]:
+    for b in THEO_DOI_A:
         s += b + " & & & & \\\\ \\hline\n"
     s += "\\end{tabular}\\end{center}"
     return s
@@ -1100,7 +1098,7 @@ def mt_json(k, D):
                     type="para",
                     text="\\textbf{ĐẶC TẢ TỔNG KẾT NĂNG LỰC}"
                     + BR
-                    + f"• Tỉ lệ cấp độ: Nhận biết ${round(tot['NB']*10)}\\%$ (${d(tot['NB'])}đ) -- Thông hiểu ${round(tot['TH']*10)}\\%$ (${d(tot['TH'])}đ) -- Vận dụng ${round(tot['VD']*10)}\\%$ (${d(tot['VD'])}đ) -- Vận dụng cao ${round(tot['VDC']*10)}\\%$ (${d(tot['VDC'])}đ)."
+                    + f"• Tỉ lệ cấp độ: Nhận biết ${round(tot['NB']*10)}\\%$ ({d(tot['NB'])}đ) -- Thông hiểu ${round(tot['TH']*10)}\\%$ ({d(tot['TH'])}đ) -- Vận dụng ${round(tot['VD']*10)}\\%$ ({d(tot['VD'])}đ) -- Vận dụng cao ${round(tot['VDC']*10)}\\%$ ({d(tot['VDC'])}đ)."
                     + BR
                     + "• Đề chính thức đo lường chính xác mức độ sẵn sàng của học sinh cho kì thi tuyển sinh vào 10.",
                 )
@@ -1116,7 +1114,8 @@ def mt_json(k, D):
 def main():
     QUAN.update(QUAN_MOI)
     ap_dung(DE_CT, y, BR)
-    TIEN_BO_CT[:] = ban_do_dang(DE_CT)
+    ap_khung_a(DE_CT, y, BR)
+    TIEN_BO_CT[:] = ban_do_dang(DE_CT, NHOM_BAN_DO_A)
     NGUON, NGUON_BO = kiem_nguon()
     print("✓ Kiểm tra rải nguồn 3 Đề Chính thức thành công:")
     for _k, (_n, _q) in NGUON.items():

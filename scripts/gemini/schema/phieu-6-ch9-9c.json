@@ -1,0 +1,161 @@
+{
+ "type": "object",
+ "required": [
+  "nb",
+  "bai",
+  "vidu",
+  "ktbc",
+  "ktbc_gv",
+  "nhac_lai",
+  "the",
+  "mindmap",
+  "ghi_chu"
+ ],
+ "properties": {
+  "nb": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "statement": {
+      "type": "string"
+     },
+     "solution": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "dung_sai": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "bai": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "statement": {
+      "type": "string"
+     },
+     "solution": {
+      "type": "string"
+     },
+     "answer": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "dung_sai": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "vidu": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "solution"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "solution": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ktbc": {
+   "type": "string"
+  },
+  "ktbc_gv": {
+   "type": "string"
+  },
+  "nhac_lai": {
+   "type": "string"
+  },
+  "the": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "text"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "mindmap": {
+   "type": "object",
+   "properties": {
+    "root": {
+     "type": "string"
+    },
+    "branches": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "children": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "label": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "label"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

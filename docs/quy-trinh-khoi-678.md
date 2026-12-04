@@ -1,5 +1,7 @@
 # Quy trình soạn KHỐI 6, 7, 8 — lớp B và lớp C (đội agent)
 
+> **30/11/2026:** **mọi phiếu mới (mọi lớp, mọi tầng A/B/C/X, đại số và hình — Thầy mở rộng 01/12/2026)** theo [luat-dung-phieu.md](luat-dung-phieu.md); §4b và gợi ý ở câu TH dưới đây không áp; tỉ lệ vẫn là mốc, không cố định.
+
 > Dựng 15/10/2026. Mọi agent soạn/tra nguồn/kiểm duyệt khối 6-8 ĐỌC FILE NÀY TRƯỚC, rồi
 > [AGENTS.md](../AGENTS.md), [HUONG-DAN-SOAN-PHIEU-B.md](../HUONG-DAN-SOAN-PHIEU-B.md) (tầng B),
 > [HUONG-DAN-THUYET-MINH-LOP-C.md](../HUONG-DAN-THUYET-MINH-LOP-C.md) (tầng C).

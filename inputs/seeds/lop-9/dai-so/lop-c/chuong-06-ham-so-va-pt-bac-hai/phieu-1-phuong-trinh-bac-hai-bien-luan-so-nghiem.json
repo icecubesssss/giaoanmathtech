@@ -1,719 +1,737 @@
 {
-  "slug": "phieu-1-phuong-trinh-bac-hai-bien-luan-so-nghiem",
-  "title": "Bài 19. Phương trình bậc hai một ẩn — biện luận số nghiệm",
-  "eyebrow": "ĐẠI SỐ — CHƯƠNG VI · PHIẾU 1",
-  "grade_label": "Lớp 9 • Ôn vào 10",
-  "class_tier": "C",
-  "chuong": "chuong-06-ham-so-va-pt-bac-hai",
-  "btvn_phieu_rieng": true,
-  "stages": [
+ "slug": "phieu-1-phuong-trinh-bac-hai-bien-luan-so-nghiem",
+ "title": "Bài 19. Phương trình bậc hai một ẩn — biện luận số nghiệm",
+ "eyebrow": "ĐẠI SỐ — CHƯƠNG VI · PHIẾU 1",
+ "grade_label": "Lớp 9 • Ôn vào 10",
+ "class_tier": "C",
+ "chuong": "chuong-06-ham-so-va-pt-bac-hai",
+ "btvn_phieu_rieng": true,
+ "luat_16_11": true,
+ "khuon": "khong_vd",
+ "luat_30_11": true,
+ "don_trang": true,
+ "stages": [
+  {
+   "kind": "review",
+   "number": 1,
+   "title": "Khám phá",
+   "blocks": [
     {
-      "kind": "review",
-      "number": 1,
-      "title": "Khám phá",
-      "blocks": [
-        {
-          "type": "opener",
-          "text": "Một mảnh vườn hình chữ nhật có chiều dài hơn chiều rộng $4$ m và diện tích bằng $60\\ \\text{m}^2$. Nếu gọi chiều rộng là $x$ (m, $x>0$) thì chiều dài là $x+4$ (m), ta có phương trình $x(x+4)=60$, hay $x^2+4x-60=0$.[[br]]Phương trình này khác gì phương trình bậc nhất $ax+b=0$ đã học ở lớp 8? Làm thế nào để tìm $x$ mà không cần thử từng giá trị?",
-          "title": "MỞ MÀN THỰC TẾ (3--5 phút)"
-        },
-        {
-          "type": "para",
-          "text": "\\textbf{Nhắc lại kiến thức đã học.}"
-        },
-        {
-          "type": "noted",
-          "variant": "note",
-          "text": "$\\bullet$\\; Hằng đẳng thức (Toán 8): $(A+B)^2=A^2+2AB+B^2$, $(A-B)^2=A^2-2AB+B^2$, $A^2-B^2=(A-B)(A+B)$.[[br]]$\\bullet$\\; Quy tắc chuyển vế: chuyển một hạng tử từ vế này sang vế kia thì đổi dấu hạng tử đó.[[br]]$\\bullet$\\; Phương trình tích (Toán 9 tập một, Chương II): $A\\cdot B=0$ khi $A=0$ hoặc $B=0$.[[br]]$\\bullet$\\; Căn bậc hai (Toán 9 tập một, Chương III): $x^2=k$ với $k>0$ thì $x=\\sqrt{k}$ hoặc $x=-\\sqrt{k}$."
-        }
-      ],
-      "solution": "",
-      "teacher_note": "Mở màn 3--5 phút: dẫn từ bài toán diện tích hình chữ nhật (kiến thức cũ) ra phương trình có $x^2$; chỉ đặt câu hỏi gợi mở, chưa nêu công thức nghiệm. Nhắc nhanh hằng đẳng thức và quy tắc chuyển vế."
+     "type": "opener",
+     "text": "Một mảnh vườn hình chữ nhật có chiều dài hơn chiều rộng $4$ m và diện tích bằng $60\\ \\text{m}^2$. Nếu gọi chiều rộng là $x$ (m, $x>0$) thì chiều dài là $x+4$ (m), ta có phương trình $x(x+4)=60$, hay $x^2+4x-60=0$.[[br]]Phương trình này khác gì phương trình bậc nhất $ax+b=0$ đã học ở lớp 8? Làm thế nào để tìm $x$ mà không cần thử từng giá trị?",
+     "title": "MỞ MÀN THỰC TẾ (3--5 phút)"
     },
     {
-      "kind": "concept",
-      "number": 2,
-      "title": "Kiến thức cần nhớ",
-      "blocks": [
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "1. Định nghĩa phương trình bậc hai một ẩn",
-          "text": "Phương trình bậc hai một ẩn (nói gọn là phương trình bậc hai) là phương trình có dạng $ax^2+bx+c=0$, trong đó $x$ là ẩn, $a$, $b$, $c$ là những số cho trước gọi là hệ số và $a\\ne 0$. \\textit{(SGK Toán 9 tập hai, tr.10)}"
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "2. Giải phương trình bậc hai dạng khuyết",
-          "text": "$\\bullet$\\; Khuyết $c$: $ax^2+bx=0$ đưa về $x(ax+b)=0$, nên $x=0$ hoặc $x=-\\dfrac{b}{a}$.[[br]]$\\bullet$\\; Khuyết $b$: $ax^2+c=0$ đưa về $x^2=k$ (hoặc $(x+p)^2=k$), nếu $k>0$ thì $x=\\sqrt{k}$ hoặc $x=-\\sqrt{k}$, nếu $k<0$ thì phương trình vô nghiệm. \\textit{(SGK Toán 9 tập hai, tr.11--12)}"
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "3. Công thức nghiệm của phương trình bậc hai",
-          "text": "Xét phương trình bậc hai một ẩn $ax^2+bx+c=0$ ($a\\ne 0$).[[br]]Tính $\\Delta=b^2-4ac$ ($\\Delta$ đọc là \\textquotedblleft đenta\\textquotedblright).[[br]]$\\bullet$\\; Nếu $\\Delta>0$ thì phương trình có hai nghiệm phân biệt: $x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$.[[br]]$\\bullet$\\; Nếu $\\Delta=0$ thì phương trình có nghiệm kép $x_1=x_2=-\\dfrac{b}{2a}$.[[br]]$\\bullet$\\; Nếu $\\Delta<0$ thì phương trình vô nghiệm. \\textit{(SGK Toán 9 tập hai, tr.13)}"
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "4. Nhận xét khi $a$ và $c$ trái dấu",
-          "text": "Nếu $a$ và $c$ trái dấu ($ac<0$) thì phương trình có hai nghiệm phân biệt. \\textit{(trả lời Thử thách nhỏ, SGK Toán 9 tập hai, tr.14)}"
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "5. Tính nhẩm nghiệm",
-          "text": "$\\bullet$\\; Nếu $a+b+c=0$ thì phương trình có một nghiệm là $x_1=1$, còn nghiệm kia là $x_2=\\dfrac{c}{a}$.[[br]]$\\bullet$\\; Nếu $a-b+c=0$ thì phương trình có một nghiệm là $x_1=-1$, còn nghiệm kia là $x_2=-\\dfrac{c}{a}$. \\textit{(SGK Toán 9 tập hai, tr.22)}"
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "6. Biện luận nghiệm theo $m$",
-          "text": "$\\bullet$\\; Nếu $\\Delta>0$ thì phương trình có hai nghiệm phân biệt.[[br]]$\\bullet$\\; Nếu $\\Delta=0$ thì phương trình có nghiệm kép.[[br]]$\\bullet$\\; Nếu $\\Delta<0$ thì phương trình vô nghiệm.[[br]]$\\bullet$\\; Phương trình có nghiệm khi $\\Delta\\ge 0$. \\textit{(suy ra từ công thức nghiệm)}"
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "7. Biết một nghiệm của phương trình",
-          "text": "Số $x_0$ là nghiệm của phương trình $ax^2+bx+c=0$ khi $ax_0^2+bx_0+c=0$."
-        }
-      ],
-      "teacher_note": "20 phút — Mục 3 và mục 6 là trọng tâm, cho học sinh tự tính $\\Delta$ của một phương trình ngay khi giảng."
+     "type": "para",
+     "text": "\\textbf{Nhắc lại kiến thức đã học.}"
     },
     {
-      "kind": "practice1",
-      "number": 3,
-      "title": "Luyện tập 1 — Nhận biết",
-      "blocks": [
-        {
-          "text": "\\textbf{Đích của buổi học:} Bài 26 — giải phương trình với $m=5$ và chứng minh phương trình luôn có hai nghiệm với mọi $m$. Mạch 1--4 chuẩn bị cho ý a), Mạch 5--7 chuẩn bị cho ý b).",
-          "type": "para"
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 1. Nhận biết phương trình bậc hai, hệ số và số nghiệm"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 1.} Trong hai phương trình sau, phương trình nào là phương trình bậc hai ẩn $x$? Chỉ rõ hệ số $a$, $b$, $c$. [[nguon:SGK Ví dụ 1 tr.11]][[br]]a) $2x^2-3x+1=0$[[br]]b) $\\left(\\dfrac{1}{x}\\right)^2+3\\cdot\\dfrac{1}{x}+2=0$[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Phương trình $2x^2-3x+1=0$ là phương trình bậc hai ẩn $x$ với $a=[[fill:2]]$, $b=[[fill:-3]]$, $c=[[fill:1]]$.[[br]]\\hspace*{1.4em}Vậy phương trình ở câu a) là phương trình bậc hai ẩn $x$.[[br]]\\hspace*{1.4em}b) Phương trình $\\left(\\dfrac{1}{x}\\right)^2+3\\cdot\\dfrac{1}{x}+2=0$ chứa $\\dfrac{1}{x}$ ([[fill:ẩn ở mẫu]]) nên [[fill:không phải]] là phương trình bậc hai ẩn $x$.[[br]]\\hspace*{1.4em}Vậy phương trình ở câu b) [[fill:không phải]] là phương trình bậc hai ẩn $x$."
-        },
-        {
-          "dang_id": "NB2",
-          "dung_sai": [
-            "Với $m$ là một số cho trước, phương trình (ẩn $x$) $mx^2+2x+1=0$ là phương trình bậc hai với $a=m$, $b=2$, $c=1$."
-          ],
-          "hints": [],
-          "label": "Bài 1.",
-          "level": 1,
-          "solution": "Sai. Phương trình $mx^2+2x+1=0$ chỉ là phương trình bậc hai khi $m\\ne 0$ (khi $m=0$, phương trình trở thành $2x+1=0$, không phải phương trình bậc hai).",
-          "statement": "[NB] Khẳng định sau đúng hay sai? Vì sao?",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "dang_id": "NB2",
-          "hints": [],
-          "label": "Bài 2.",
-          "level": 1,
-          "options": [
-            "vô nghiệm",
-            "có nghiệm kép",
-            "có hai nghiệm phân biệt",
-            "chưa kết luận được"
-          ],
-          "solution": "Chọn C. Vì $a$ và $c$ trái dấu nên $ac<0$, suy ra $-4ac>0$, do đó $\\Delta=b^2-4ac>0$.",
-          "statement": "[NB] Phương trình bậc hai $ax^2+bx+c=0$ ($a\\ne 0$) có $a$ và $c$ trái dấu thì phương trình",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 3.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Phương trình $x^2+7x+12=0$ có $\\Delta$ bằng [[nguon:tách từ SGK 6{.}41]]",
-          "solution": "Chọn C. Ta có $\\Delta=7^2-4\\cdot 1\\cdot 12=49-48=1$.",
-          "hints": [],
-          "options": [
-            "$49$",
-            "$97$",
-            "$1$",
-            "$-1$"
-          ]
-        },
-        {
-          "dang_id": "NB1",
-          "hints": [],
-          "label": "Bài 4.",
-          "level": 1,
-          "solution": "a) Ta có $3x^2+2x-1=x^2-x$[[br]]\\hspace*{1.4em}$2x^2+3x-1=0$.[[br]]\\hspace*{1.4em}Vậy $a=2$, $b=3$, $c=-1$.[[br]]b) Ta có $(2x+1)^2=x^2+1$[[br]]\\hspace*{1.4em}$4x^2+4x+1=x^2+1$[[br]]\\hspace*{1.4em}$3x^2+4x=0$.[[br]]\\hspace*{1.4em}Vậy $a=3$, $b=4$, $c=0$.",
-          "statement": "Đưa các phương trình sau về dạng $ax^2+bx+c=0$ rồi xác định các hệ số $a$, $b$, $c$:[[br]]a) [NB] $3x^2+2x-1=x^2-x$[[br]]b) [NB] $(2x+1)^2=x^2+1$",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "dang_id": "NB2",
-          "hints": [],
-          "label": "Bài 5.",
-          "level": 1,
-          "solution": "a) Phương trình $11x^2+13x-1=0$ có $a=11$, $b=13$, $c=-1$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=13^2-4\\cdot 11\\cdot(-1)=169+44=213>0$ nên phương trình có hai nghiệm phân biệt.[[br]]b) Phương trình $9x^2+42x+49=0$ có $a=9$, $b=42$, $c=49$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=42^2-4\\cdot 9\\cdot 49=1764-1764=0$ nên phương trình có nghiệm kép.[[br]]c) Phương trình $x^2-2x+3=0$ có $a=1$, $b=-2$, $c=3$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-2)^2-4\\cdot 1\\cdot 3=4-12=-8<0$ nên phương trình vô nghiệm.",
-          "statement": "Không giải phương trình, hãy xác định các hệ số $a$, $b$, $c$, tính $\\Delta$ và cho biết số nghiệm của mỗi phương trình sau:[[br]]a) [NB] $11x^2+13x-1=0$[[br]]b) [NB] $9x^2+42x+49=0$[[br]]c) [NB] $x^2-2x+3=0$",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 2. Phương trình khuyết $b$, khuyết $c$"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 2.} Giải các phương trình sau: a) $2x^2-4x=0$, b) $x^2-9=0$, c) $(x+1)^2=3$. [[nguon:SGK Ví dụ 2 tr.11, Ví dụ 3 tr.12]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Ta có $2x^2-4x=0$[[br]]\\hspace*{1.4em}$[[fill:2x]](x-2)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $[[fill:x-2]]=0$[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=[[fill:2]]$.[[br]]\\hspace*{1.4em}b) Ta có $x^2-9=0$[[br]]\\hspace*{1.4em}$x^2=[[fill:9]]$[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=[[fill:3]]$ và $x=[[fill:-3]]$.[[br]]\\hspace*{1.4em}c) Ta có $(x+1)^2=3$[[br]]\\hspace*{1.4em}$x+1=[[fill:\\sqrt{3}]]$ hoặc $x+1=[[fill:-\\sqrt{3}]]$[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=[[fill:-1+\\sqrt{3}]]$ và $x=[[fill:-1-\\sqrt{3}]]$."
-        },
-        {
-          "dang_id": "NB3",
-          "hints": [],
-          "label": "Bài 6.",
-          "level": 1,
-          "options": [
-            "$x_1=0$, $x_2=-\\dfrac12$",
-            "$x_1=0$, $x_2=-2$",
-            "$x_1=0$, $x_2=2$",
-            "$x_1=0$, $x_2=\\dfrac12$"
-          ],
-          "solution": "Chọn C. Ta có $x^2-2x=x(x-2)=0$, suy ra $x=0$ hoặc $x=2$.",
-          "statement": "[NB] Phương trình $x^2-2x=0$ có các nghiệm là: [[nguon:CK2 THCS Phan Đình Phùng, Đà Nẵng, 2025--2026]]",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "dang_id": "NB3",
-          "hints": [],
-          "label": "Bài 7.",
-          "level": 1,
-          "solution": "a) Ta có $8x^2-4x=0$[[br]]\\hspace*{1.4em}$4x(2x-1)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $2x-1=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=\\dfrac12$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=\\dfrac12$.[[br]]b) Ta có $x^2-25=0$[[br]]\\hspace*{1.4em}$x^2=25$[[br]]\\hspace*{1.4em}$x=5$ hoặc $x=-5$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=5$ và $x=-5$.[[br]]c) Ta có $(x+3)^2=5$[[br]]\\hspace*{1.4em}$x+3=\\sqrt{5}$ hoặc $x+3=-\\sqrt{5}$[[br]]\\hspace*{1.4em}$x=-3+\\sqrt{5}$ hoặc $x=-3-\\sqrt{5}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=-3+\\sqrt{5}$ và $x=-3-\\sqrt{5}$.[[br]]d) Ta có $x^2-15=3(x-5)$[[br]]\\hspace*{1.4em}$x^2-15=3x-15$[[br]]\\hspace*{1.4em}$x^2-3x=0$[[br]]\\hspace*{1.4em}$x(x-3)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=3$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=3$.",
-          "statement": "Giải các phương trình sau:[[br]]a) [NB] $8x^2-4x=0$ [[nguon:GK1 THCS Thạch Bàn, 2024--2025]][[br]]b) [NB] $x^2-25=0$[[br]]c) [NB] $(x+3)^2=5$[[br]]d) [NB] $x^2-15=3(x-5)$ [[nguon:GK1 THCS Nghĩa Tân, 2025--2026]]",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 3. Công thức nghiệm và nhận xét về nghiệm"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 8.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB5",
-          "statement": "[NB] Phương trình $ax^2+bx+c=0$ ($a\\ne 0$) có $\\Delta>0$. Hai nghiệm phân biệt của phương trình là",
-          "solution": "Chọn B. Theo công thức nghiệm của phương trình bậc hai, khi $\\Delta>0$ thì phương trình có hai nghiệm phân biệt $x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$.",
-          "hints": [],
-          "options": [
-            "$x_1=\\dfrac{b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{b-\\sqrt{\\Delta}}{2a}$",
-            "$x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$",
-            "$x_1=\\dfrac{-b+\\sqrt{\\Delta}}{a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{a}$",
-            "$x_1=\\dfrac{-b+\\Delta}{2a}$ và $x_2=\\dfrac{-b-\\Delta}{2a}$"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 9.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB5",
-          "statement": "[NB] Phương trình $ax^2+bx+c=0$ ($a\\ne 0$) có $\\Delta=0$. Nghiệm kép của phương trình là",
-          "solution": "Chọn D. Theo công thức nghiệm của phương trình bậc hai, khi $\\Delta=0$ thì phương trình có nghiệm kép $x_1=x_2=-\\dfrac{b}{2a}$.",
-          "hints": [],
-          "options": [
-            "$x_1=x_2=\\dfrac{b}{2a}$",
-            "$x_1=x_2=-\\dfrac{b}{a}$",
-            "$x_1=x_2=-\\dfrac{c}{a}$",
-            "$x_1=x_2=-\\dfrac{b}{2a}$"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 10.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB6",
-          "statement": "[NB] Cho phương trình $ax^2+bx+c=0$ ($a\\ne 0$). Mỗi khẳng định sau đúng hay sai?",
-          "solution": "a) Đúng. Khi $\\Delta>0$ thì phương trình có hai nghiệm phân biệt.[[br]]b) Sai. Khi $\\Delta=0$ thì phương trình có nghiệm kép $x_1=x_2=-\\dfrac{b}{2a}$.[[br]]c) Sai. Khi $\\Delta=0$ phương trình vẫn có nghiệm kép, nên điều kiện để phương trình có nghiệm là $\\Delta\\ge 0$.[[br]]d) Đúng. Phương trình có nghiệm khi $\\Delta>0$ hoặc $\\Delta=0$, tức là $\\Delta\\ge 0$.",
-          "hints": [],
-          "dung_sai": [
-            "Nếu $\\Delta>0$ thì phương trình có hai nghiệm phân biệt.",
-            "Nếu $\\Delta=0$ thì phương trình vô nghiệm.",
-            "Điều kiện để phương trình có nghiệm là $\\Delta>0$.",
-            "Điều kiện để phương trình có nghiệm là $\\Delta\\ge 0$."
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 11.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB8",
-          "statement": "[NB] Biết $x=1$ là một nghiệm của phương trình $x^2+x+m=0$. Thay $x=1$ vào phương trình, ta được [[nguon:tách từ GK2 THCS Phan Đình Giót, 2024--2025]]",
-          "solution": "Chọn A. Thay $x=1$ vào phương trình $x^2+x+m=0$, ta được $1^2+1+m=0$.",
-          "hints": [],
-          "options": [
-            "$1^2+1+m=0$",
-            "$1^2-1+m=0$",
-            "$1^2+1-m=0$",
-            "$1+m=0$"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 12.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB7",
-          "statement": "[NB] Thay $m=5$ vào phương trình $x^2+2(m-3)x-2m+5=0$, ta được phương trình [[nguon:tách từ GK2 THCS Nguyễn Trường Tộ, 2025--2026]]",
-          "solution": "Chọn D. Thay $m=5$ vào phương trình, ta được $x^2+2(5-3)x-2\\cdot 5+5=0$, tức là $x^2+4x-5=0$.",
-          "hints": [],
-          "options": [
-            "$x^2+4x+5=0$",
-            "$x^2-4x-5=0$",
-            "$x^2+2x-5=0$",
-            "$x^2+4x-5=0$"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 13.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB7",
-          "statement": "[NB] Phương trình nào sau đây luôn có hai nghiệm phân biệt với mọi giá trị của $m$?",
-          "solution": "Chọn C. Phương trình $x^2+mx-5=0$ có $a=1$, $c=-5$ nên $a\\cdot c=-5<0$, tức là $a$ và $c$ trái dấu.",
-          "hints": [],
-          "options": [
-            "$x^2+mx+5=0$",
-            "$x^2+5x+m=0$",
-            "$x^2+mx-5=0$",
-            "$-x^2+mx-5=0$"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 14.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB7",
-          "statement": "[NB] Một phương trình bậc hai ẩn $x$ ($m$ là tham số) có $\\Delta=(2m-1)^2$. Phương trình đó",
-          "solution": "Chọn B. Vì $(2m-1)^2\\ge 0$ với mọi $m$ nên $\\Delta\\ge 0$ với mọi $m$, tức là phương trình luôn có nghiệm với mọi $m$.",
-          "hints": [],
-          "options": [
-            "có hai nghiệm phân biệt với mọi $m$",
-            "có nghiệm với mọi $m$",
-            "vô nghiệm khi $m=\\dfrac12$",
-            "có nghiệm kép với mọi $m$"
-          ]
-        },
-        {
-          "dang_id": "NB4",
-          "hints": [],
-          "label": "Bài 15.",
-          "level": 1,
-          "solution": "a) Ta có $a+b+c=2+(-9)+7=0$ nên phương trình có hai nghiệm $x_1=1$ và $x_2=\\dfrac72$.[[br]]b) Ta có $a+b+c=3+(-1)+(-2)=0$ nên phương trình có hai nghiệm $x_1=1$ và $x_2=-\\dfrac23$.[[br]]c) Ta có $a-b+c=3-11+8=0$ nên phương trình có hai nghiệm $x_1=-1$ và $x_2=-\\dfrac83$.[[br]]d) Ta có $a-b+c=-4-1+5=0$ nên phương trình có hai nghiệm $x_1=-1$ và $x_2=\\dfrac54$.",
-          "statement": "Tính $a+b+c$ hoặc $a-b+c$ rồi nhẩm hai nghiệm của mỗi phương trình sau:[[br]]a) [NB] $2x^2-9x+7=0$ [[nguon:SGK 6{.}24]][[br]]b) [NB] $3x^2-x-2=0$ [[nguon:tài liệu Mathtech, Dạng 3, Bài 1]][[br]]c) [NB] $3x^2+11x+8=0$ [[nguon:SGK 6{.}24]][[br]]d) [NB] $-4x^2+x+5=0$ [[nguon:tài liệu Mathtech, Dạng 3, Bài 1]]",
-          "tier": "onclass",
-          "type": "problem"
-        }
-      ],
-      "teacher_note": "Khoảng 35 phút — Câu nhỏ trắc nghiệm, Đúng/Sai, trả lời ngắn, gọi nhiều học sinh trả lời miệng, chữa nhanh. Ví dụ 1, 2 giáo viên làm cùng lớp, học sinh điền ô."
-    },
-    {
-      "kind": "practice2",
-      "number": 4,
-      "title": "Luyện tập 2 — Thông hiểu",
-      "blocks": [
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 4. Giải phương trình bằng công thức nghiệm"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 3.} Giải các phương trình sau bằng công thức nghiệm: a) $3x^2+7x-1=0$, b) $x^2-6x+9=0$, c) $2x^2+3x+5=0$. [[nguon:SGK Ví dụ 5, Ví dụ 6 tr.14]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Ta có $a=3$, $b=7$, $c=-1$.[[br]]\\hspace*{1.4em}$\\Delta=7^2-4\\cdot 3\\cdot(-1)=49+12=[[fill:61]]>0$ nên phương trình có [[fill:hai nghiệm phân biệt]][[br]]\\hspace*{1.4em}$x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=[[fill:\\dfrac{-7+\\sqrt{61}}{6}]]$ và $x_2=[[fill:\\dfrac{-7-\\sqrt{61}}{6}]]$.[[br]]\\hspace*{1.4em}b) Ta có $a=1$, $b=-6$, $c=9$.[[br]]\\hspace*{1.4em}$\\Delta=[[fill:(-6)^2-4\\cdot 1\\cdot 9]]=36-36=[[fill:0]]$ nên phương trình có nghiệm kép.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm kép $x_1=x_2=[[fill:3]]$.[[br]]\\hspace*{1.4em}c) Ta có $a=2$, $b=3$, $c=5$.[[br]]\\hspace*{1.4em}$\\Delta=[[fill:3^2-4\\cdot 2\\cdot 5]]=9-40=[[fill:-31]]<0$.[[br]]\\hspace*{1.4em}Vậy phương trình [[fill:vô nghiệm]]."
-        },
-        {
-          "dang_id": "NB5+TH1",
-          "hints": [],
-          "label": "Bài 16.",
-          "level": 2,
-          "solution": "a) Các hệ số là $a=3$, $b=-4$, $c=5$.[[br]]b) Ta có $\\Delta=(-4)^2-4\\cdot 3\\cdot 5=16-60=-44<0$.[[br]]c) Vì $\\Delta=-44<0$ nên phương trình vô nghiệm.[[br]]\\hspace*{1.4em}Vậy phương trình vô nghiệm.",
-          "statement": "Chỉ rõ các hệ số $a$, $b$, $c$ và giải phương trình bậc hai $3x^2-4x+5=0$. [[nguon:CK2 THCS Hát Môn, 2025--2026]][[br]]a) [NB] Chỉ rõ các hệ số $a$, $b$, $c$.[[br]]b) [NB] Tính $\\Delta$ và so sánh với $0$.[[br]]c) [TH] Giải phương trình.",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 17.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB5+TH1",
-          "statement": "Sử dụng công thức nghiệm để giải phương trình $x^2-6x-14=0$. [[nguon:HK2 Phòng GD\\&ĐT Ba Đình, 2024--2025]][[br]]a) [NB] Tính $\\Delta$.[[br]]b) [TH] Giải phương trình.",
-          "solution": "a) Ta có $a=1$, $b=-6$, $c=-14$.[[br]]\\hspace*{1.4em}$\\Delta=(-6)^2-4\\cdot 1\\cdot(-14)=36+56=92$.[[br]]\\hspace*{1.4em}Vậy $\\Delta=92$.[[br]]b) Vì $\\Delta=92>0$ nên phương trình có hai nghiệm phân biệt.[[br]]\\hspace*{1.4em}Ta có $\\sqrt{\\Delta}=\\sqrt{92}=2\\sqrt{23}$.[[br]]\\hspace*{1.4em}Hai nghiệm của phương trình là $x_1=\\dfrac{6+2\\sqrt{23}}{2}=3+\\sqrt{23}$ và $x_2=\\dfrac{6-2\\sqrt{23}}{2}=3-\\sqrt{23}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=3+\\sqrt{23}$ và $x_2=3-\\sqrt{23}$.",
-          "hints": []
-        },
-        {
-          "dang_id": "NB5+TH1",
-          "hints": [],
-          "label": "Bài 18.",
-          "level": 2,
-          "solution": "a) Phương trình $5x^2+2\\sqrt{10}\\,x+2=0$ có $a=5$, $b=2\\sqrt{10}$, $c=2$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(2\\sqrt{10})^2-4\\cdot 5\\cdot 2=40-40=0$.[[br]]b) Vì $\\Delta=0$ nên phương trình có nghiệm kép[[br]]\\hspace*{1.4em}$x_1=x_2=-\\dfrac{2\\sqrt{10}}{2\\cdot 5}=-\\dfrac{\\sqrt{10}}{5}$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm kép $x_1=x_2=-\\dfrac{\\sqrt{10}}{5}$.",
-          "statement": "Giải phương trình $5x^2+2\\sqrt{10}\\,x+2=0$. [[nguon:GK2 THCS Phan Đình Giót, 2024--2025]][[br]]a) [NB] Tính $\\Delta$.[[br]]b) [TH] Giải phương trình.",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 19.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB5+TH1",
-          "statement": "Giải các phương trình: (1) $6x^2-4x-1=0$, (2) $x^2-\\sqrt{3}\\,x+\\sqrt{3}-1=0$. [[nguon:GK2 xã Đông Anh, 2025--2026]][[br]]a) [TH] Giải phương trình (1).[[br]]b) [NB] Tính $a+b+c$ của phương trình (2) rồi viết hai nghiệm.",
-          "solution": "a) Ta có $a=6$, $b=-4$, $c=-1$.[[br]]\\hspace*{1.4em}$\\Delta=(-4)^2-4\\cdot 6\\cdot(-1)=16+24=40>0$ nên phương trình (1) có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{4+\\sqrt{40}}{12}=\\dfrac{4+2\\sqrt{10}}{12}=\\dfrac{2+\\sqrt{10}}{6}$ và $x_2=\\dfrac{4-\\sqrt{40}}{12}=\\dfrac{4-2\\sqrt{10}}{12}=\\dfrac{2-\\sqrt{10}}{6}$.[[br]]\\hspace*{1.4em}Vậy phương trình (1) có hai nghiệm $x_1=\\dfrac{2+\\sqrt{10}}{6}$ và $x_2=\\dfrac{2-\\sqrt{10}}{6}$.[[br]]b) Phương trình (2) có $a=1$, $b=-\\sqrt{3}$, $c=\\sqrt{3}-1$.[[br]]\\hspace*{1.4em}Ta có $a+b+c=1-\\sqrt{3}+\\sqrt{3}-1=0$.[[br]]\\hspace*{1.4em}Vậy phương trình (2) có hai nghiệm $x_1=1$ và $x_2=\\sqrt{3}-1$.",
-          "hints": []
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 4.} Giải các phương trình sau:[[br]]a) $(x+1)^2-3(x-2)=7$ [[nguon:GK1 THCS Giảng Võ, 2024--2025]][[br]]b) $x^2-1=5(x+1)$ [[nguon:GK1 THCS Nguyễn Du, 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Ta có $(x+1)^2-3(x-2)=7$[[br]]\\hspace*{1.4em}$[[fill:x^2+2x+1]]-3x+6=7$[[br]]\\hspace*{1.4em}$x^2-x=0$[[br]]\\hspace*{1.4em}$x([[fill:x-1]])=0$[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=[[fill:0]]$ và $x=[[fill:1]]$.[[br]]\\hspace*{1.4em}b) Ta có $x^2-1=5(x+1)$[[br]]\\hspace*{1.4em}$x^2-1=5x+5$[[br]]\\hspace*{1.4em}$[[fill:x^2-5x-6]]=0$[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-5$, $c=-6$.[[br]]\\hspace*{1.4em}$\\Delta=(-5)^2-4\\cdot 1\\cdot(-6)=25+24=[[fill:49]]>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=[[fill:6]]$ và $x_2=[[fill:-1]]$."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 20.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "TH1",
-          "statement": "[TH] Giải phương trình $(x+2)(x-10)=-36$. [[nguon:GK1 THCS Thành Công, 2025--2026]]",
-          "solution": "Ta có $(x+2)(x-10)=-36$[[br]]\\hspace*{1.4em}$x^2-10x+2x-20=-36$[[br]]\\hspace*{1.4em}$x^2-8x+16=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-8$, $c=16$.[[br]]\\hspace*{1.4em}$\\Delta=(-8)^2-4\\cdot 1\\cdot 16=64-64=0$ nên phương trình có nghiệm kép $x_1=x_2=-\\dfrac{-8}{2\\cdot 1}=4$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm kép $x_1=x_2=4$.",
-          "hints": []
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 5. Tìm $m$ theo số nghiệm của phương trình"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 5.} Cho phương trình $x^2-2(m+3)x+m^2-5=0$ ($m$ là tham số). Tìm điều kiện của $m$ để phương trình[[br]]a) có hai nghiệm phân biệt[[br]]b) có nghiệm kép[[br]]c) vô nghiệm.[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-2(m+3)$, $c=m^2-5$.[[br]]\\hspace*{1.4em}$\\Delta=\\left[-2(m+3)\\right]^2-4\\cdot 1\\cdot(m^2-5)=[[fill:4m^2+24m+36]]-4m^2+20=24m+56$.[[br]]\\hspace*{1.4em}a) Phương trình có hai nghiệm phân biệt khi $[[fill:\\Delta>0]]$[[br]]\\hspace*{1.4em}$24m+56>0$[[br]]\\hspace*{1.4em}$24m>[[fill:-56]]$[[br]]\\hspace*{1.4em}Vậy $[[fill:m>-\\dfrac73]]$.[[br]]\\hspace*{1.4em}b) Phương trình có nghiệm kép khi $[[fill:\\Delta=0]]$[[br]]\\hspace*{1.4em}$24m+56=0$[[br]]\\hspace*{1.4em}$24m=[[fill:-56]]$[[br]]\\hspace*{1.4em}Vậy $[[fill:m=-\\dfrac73]]$.[[br]]\\hspace*{1.4em}c) Phương trình vô nghiệm khi $[[fill:\\Delta<0]]$[[br]]\\hspace*{1.4em}$24m+56<0$[[br]]\\hspace*{1.4em}$24m<[[fill:-56]]$[[br]]\\hspace*{1.4em}Vậy $[[fill:m<-\\dfrac73]]$."
-        },
-        {
-          "dang_id": "NB6+TH2",
-          "hints": [],
-          "label": "Bài 21.",
-          "level": 2,
-          "solution": "a) Phương trình có hai nghiệm phân biệt khi $\\Delta>0$.[[br]]b) Ta có $\\Delta=\\left[-(2m-1)\\right]^2-4\\cdot 1\\cdot(m^2-1)=4m^2-4m+1-4m^2+4=-4m+5$.[[br]]c) Phương trình có hai nghiệm phân biệt khi $\\Delta>0$[[br]]\\hspace*{1.4em}$-4m+5>0$[[br]]\\hspace*{1.4em}$-4m>-5$[[br]]\\hspace*{1.4em}$m<\\dfrac54$.[[br]]\\hspace*{1.4em}Vậy $m<\\dfrac54$.",
-          "statement": "Cho phương trình $x^2-(2m-1)x+m^2-1=0$. [[nguon:CK2 THCS Cầu Diễn, 2025--2026]][[br]]a) [NB] Phương trình có hai nghiệm phân biệt khi $\\Delta$ thoả mãn điều kiện gì?[[br]]b) [NB] Tính $\\Delta$ theo $m$.[[br]]c) [TH] Tìm $m$ để phương trình có hai nghiệm phân biệt.",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "dang_id": "NB6+TH2",
-          "hints": [],
-          "label": "Bài 22.",
-          "level": 2,
-          "solution": "a) Phương trình vô nghiệm khi $\\Delta<0$.[[br]]b) Ta có $\\Delta=\\left[-(2m-1)\\right]^2-4\\cdot 1\\cdot(m^2-2)=4m^2-4m+1-4m^2+8=-4m+9$.[[br]]\\hspace*{1.4em}Phương trình vô nghiệm khi $\\Delta<0$[[br]]\\hspace*{1.4em}$-4m+9<0$[[br]]\\hspace*{1.4em}$-4m<-9$[[br]]\\hspace*{1.4em}$m>\\dfrac94$.[[br]]\\hspace*{1.4em}Vậy $m>\\dfrac94$.",
-          "statement": "Cho phương trình $x^2-(2m-1)x+m^2-2=0$. [[nguon:đề minh hoạ tuyển sinh 10, THCS Tam Khương, 2025--2026]][[br]]a) [NB] Phương trình vô nghiệm khi $\\Delta$ thoả mãn điều kiện gì?[[br]]b) [TH] Tìm $m$ để phương trình vô nghiệm.",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 23.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB6+TH2",
-          "statement": "Cho phương trình $x^2+(m-5)x-3(m-2)=0$ ($m$ là tham số).[[br]]a) [NB] Chứng minh rằng phương trình luôn có nghiệm $x=3$ với mọi $m$.[[br]]b) [TH] Tìm $m$ để phương trình có nghiệm kép.",
-          "solution": "a) Thay $x=3$ vào vế trái của phương trình, ta được[[br]]\\hspace*{1.4em}$3^2+(m-5)\\cdot 3-3(m-2)=9+3m-15-3m+6=0$ với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình luôn có nghiệm $x=3$ với mọi $m$.[[br]]b) Ta có $a=1$, $b=m-5$, $c=-3(m-2)$.[[br]]\\hspace*{1.4em}$\\Delta=(m-5)^2-4\\cdot 1\\cdot\\left[-3(m-2)\\right]=m^2-10m+25+12m-24=m^2+2m+1=(m+1)^2$.[[br]]\\hspace*{1.4em}Phương trình có nghiệm kép khi $\\Delta=0$[[br]]\\hspace*{1.4em}$(m+1)^2=0$[[br]]\\hspace*{1.4em}$m+1=0$[[br]]\\hspace*{1.4em}$m=-1$.[[br]]\\hspace*{1.4em}Vậy $m=-1$.",
-          "hints": []
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 6. Biết một nghiệm, tìm $m$"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 6.} Cho phương trình $x^2+(2m+3)x+3m=0$.[[br]]a) Tìm $m$ để phương trình có nghiệm $x=3$ và tìm nghiệm còn lại.[[br]]b) Chứng minh phương trình luôn có nghiệm với mọi $m$.[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Thay $x=3$ vào phương trình, ta được $9+3(2m+3)+3m=0$[[br]]\\hspace*{1.4em}$[[fill:9m+18]]=0$[[br]]\\hspace*{1.4em}$m=[[fill:-2]]$.[[br]]\\hspace*{1.4em}Khi đó phương trình trở thành $x^2-x-6=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-1$, $c=-6$.[[br]]\\hspace*{1.4em}$\\Delta=(-1)^2-4\\cdot 1\\cdot(-6)=25>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{1+5}{2}=3$ và $x_2=\\dfrac{1-5}{2}=[[fill:-2]]$.[[br]]\\hspace*{1.4em}Vậy $m=[[fill:-2]]$ và nghiệm còn lại là $x=[[fill:-2]]$.[[br]]\\hspace*{1.4em}b) Ta có $a=1$, $b=2m+3$, $c=3m$.[[br]]\\hspace*{1.4em}$\\Delta=(2m+3)^2-4\\cdot 1\\cdot 3m=[[fill:4m^2+9]]$.[[br]]\\hspace*{1.4em}Vì $4m^2\\ge 0$ với mọi $m$ nên $\\Delta[[fill:>0]]$ với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình [[fill:luôn có nghiệm]] với mọi $m$."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 24.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "TH4",
-          "statement": "[TH] Biết rằng phương trình bậc hai $x^2+x+m=0$ có hai nghiệm là $x_1=1$ và $x_2$. Tính giá trị của biểu thức $A=2024x_1+2025x_2$. [[nguon:GK2 THCS Phan Đình Giót, 2024--2025]]",
-          "solution": "Thay $x_1=1$ vào phương trình $x^2+x+m=0$, ta được[[br]]\\hspace*{1.4em}$1^2+1+m=0$[[br]]\\hspace*{1.4em}$2+m=0$[[br]]\\hspace*{1.4em}$m=-2$.[[br]]\\hspace*{1.4em}Với $m=-2$, phương trình trở thành $x^2+x-2=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=1$, $c=-2$.[[br]]\\hspace*{1.4em}$\\Delta=1^2-4\\cdot 1\\cdot(-2)=1+8=9>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-1+\\sqrt{9}}{2}=\\dfrac{-1+3}{2}=1$ và $x_2=\\dfrac{-1-\\sqrt{9}}{2}=\\dfrac{-1-3}{2}=-2$.[[br]]\\hspace*{1.4em}Khi đó $A=2024\\cdot 1+2025\\cdot(-2)=2024-4050=-2026$.[[br]]\\hspace*{1.4em}Vậy $A=-2026$.",
-          "hints": []
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 7. Chứng minh phương trình luôn có nghiệm"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 7.} Cho phương trình $x^2+ax-1=0$ ($a$ là số thực). Chứng minh phương trình luôn có hai nghiệm phân biệt. [[nguon:HK2 Phòng GD\\&ĐT Hai Bà Trưng, 2024--2025]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Phương trình có hệ số của $x^2$ là $[[fill:1]]$, hệ số tự do là $[[fill:-1]]$.[[br]]\\hspace*{1.4em}Tích hai hệ số đó bằng $[[fill:1\\cdot(-1)]]=[[fill:-1]]<0$, tức là hai hệ số [[fill:trái dấu]].[[br]]\\hspace*{1.4em}Vậy phương trình $x^2+ax-1=0$ [[fill:luôn có hai nghiệm phân biệt]] với mọi $a$."
-        },
-        {
-          "dang_id": "NB7+TH3",
-          "hints": [],
-          "label": "Bài 25.",
-          "level": 2,
-          "solution": "a) Phương trình có hệ số $a=1$, $c=-1$ nên $a\\cdot c=1\\cdot(-1)=-1<0$ (âm).[[br]]b) Vì $a\\cdot c=-1<0$ nên $a$ và $c$ trái dấu với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình luôn có hai nghiệm phân biệt với mọi $m$.",
-          "statement": "Cho phương trình $x^2-2mx-1=0$ ($m$ là tham số). [[nguon:HK2 THCS Xuân Đỉnh, 2025--2026]][[br]]a) [NB] Tính tích $a\\cdot c$ và cho biết dấu của tích đó.[[br]]b) [TH] Chứng minh phương trình luôn có hai nghiệm phân biệt với mọi $m$.",
-          "tier": "onclass",
-          "type": "problem"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 26.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "TH3",
-          "statement": "Cho phương trình $x^2+2(m-3)x-2m+5=0$. [[nguon:GK2 THCS Nguyễn Trường Tộ, 2025--2026]][[br]]a) [TH] Giải phương trình với $m=5$.[[br]]b) [TH] Chứng minh phương trình luôn có hai nghiệm với mọi $m$.",
-          "solution": "a) Thay $m=5$ vào phương trình, ta được[[br]]\\hspace*{1.4em}$x^2+2(5-3)x-2\\cdot 5+5=0$[[br]]\\hspace*{1.4em}$x^2+4x-5=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=4$, $c=-5$.[[br]]\\hspace*{1.4em}$\\Delta=4^2-4\\cdot 1\\cdot(-5)=16+20=36>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-4+\\sqrt{36}}{2}=\\dfrac{-4+6}{2}=1$ và $x_2=\\dfrac{-4-\\sqrt{36}}{2}=\\dfrac{-4-6}{2}=-5$.[[br]]\\hspace*{1.4em}Vậy với $m=5$, phương trình có hai nghiệm $x_1=1$ và $x_2=-5$.[[br]]b) Ta có $a=1$, $b=2(m-3)$, $c=-2m+5$.[[br]]\\hspace*{1.4em}$\\Delta=\\left[2(m-3)\\right]^2-4\\cdot 1\\cdot(-2m+5)=4m^2-24m+36+8m-20=4m^2-16m+16=4(m-2)^2$.[[br]]\\hspace*{1.4em}Vì $(m-2)^2\\ge 0$ với mọi $m$ nên $\\Delta=4(m-2)^2\\ge 0$ với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình luôn có hai nghiệm với mọi $m$ (khi $m=2$ thì $\\Delta=0$, hai nghiệm trùng nhau).",
-          "hints": []
-        }
-      ],
-      "teacher_note": "Khoảng 95 phút — Mỗi mạch giáo viên làm ví dụ cùng lớp rồi học sinh làm bài ngay sau, câu hỏi dẫn trả lời miệng, ý chính tự trình bày vào vở. Bài 26 (đề đích) làm cá nhân rồi gọi lên bảng."
-    },
-    {
-      "kind": "reflection",
-      "number": 5,
-      "title": "Tổng kết",
-      "blocks": [
-        {
-          "type": "mindmap",
-          "caption": "Điền các ô trống để tự tóm tắt buổi học",
-          "root": "$ax^2+bx+c=0$ ($a\\ne 0$)[[br]]$\\Delta=b^2-4ac$",
-          "branches": [
-            {
-              "label": "$\\Delta>0$",
-              "children": [
-                {
-                  "label": "Phương trình có [[blank:3cm]]"
-                },
-                {
-                  "label": "$x_1=[[blank:2.2cm]]$, $x_2=[[blank:2.2cm]]$"
-                }
-              ]
-            },
-            {
-              "label": "$\\Delta=0$",
-              "children": [
-                {
-                  "label": "Phương trình có [[blank:3cm]]"
-                },
-                {
-                  "label": "$x_1=x_2=[[blank:2cm]]$"
-                }
-              ]
-            },
-            {
-              "label": "$\\Delta<0$",
-              "children": [
-                {
-                  "label": "Phương trình [[blank:3cm]]"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "para",
-          "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
-        },
-        {
-          "dang_id": "NB2",
-          "hints": [],
-          "label": "Bài 27.",
-          "level": 1,
-          "solution": "a) $x^2+5=0$ là phương trình bậc hai ẩn $x$ với $a=1$, $b=0$, $c=5$.[[br]]b) $2x^2+7x=0$ là phương trình bậc hai ẩn $x$ với $a=2$, $b=7$, $c=0$.[[br]]c) $\\dfrac{x^2-2x+5}{x}=0$ không phải là phương trình bậc hai ẩn $x$ (do có chứa ẩn ở mẫu).[[br]]d) $0{,}5x^2=0$ là phương trình bậc hai ẩn $x$ với $a=0{,}5$, $b=0$, $c=0$.",
-          "statement": "Trong các phương trình sau, phương trình nào là phương trình bậc hai ẩn $x$? Với phương trình bậc hai, chỉ rõ các hệ số $a$, $b$, $c$.[[br]]a) [NB] $x^2+5=0$[[br]]b) [NB] $2x^2+7x=0$[[br]]c) [NB] $\\dfrac{x^2-2x+5}{x}=0$[[br]]d) [NB] $0{,}5x^2=0$",
-          "tier": "btvn",
-          "type": "problem"
-        },
-        {
-          "dang_id": "NB2",
-          "hints": [],
-          "label": "Bài 28.",
-          "level": 1,
-          "solution": "a) Ta có $a=2$, $b=-7$, $c=5$.[[br]]\\hspace*{1.4em}$a+b+c=2+(-7)+5=0$.[[br]]b) Thay $x=1$ vào vế trái của phương trình, ta được[[br]]\\hspace*{1.4em}$2\\cdot 1^2-7\\cdot 1+5=2-7+5=0$.[[br]]\\hspace*{1.4em}Vậy $x=1$ là một nghiệm của phương trình.",
-          "statement": "Cho phương trình $2x^2-7x+5=0$.[[br]]a) [NB] Xác định các hệ số $a$, $b$, $c$ rồi tính $a+b+c$.[[br]]b) [NB] Chứng tỏ $x=1$ là một nghiệm của phương trình.",
-          "tier": "btvn",
-          "type": "problem"
-        },
-        {
-          "dang_id": "NB3",
-          "hints": [],
-          "label": "Bài 29.",
-          "level": 1,
-          "solution": "a) $2x^2+6x=0$[[br]]\\hspace*{1.4em}$2x(x+3)=0$[[br]]\\hspace*{1.4em}$2x=0$ hoặc $x+3=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=-3$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=-3$.[[br]]b) $5x^2+11x=0$[[br]]\\hspace*{1.4em}$x(5x+11)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $5x+11=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=-\\dfrac{11}{5}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=-\\dfrac{11}{5}$.[[br]]c) $2x^2+\\dfrac{1}{3}x=0$[[br]]\\hspace*{1.4em}$x\\left(2x+\\dfrac{1}{3}\\right)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $2x+\\dfrac{1}{3}=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=-\\dfrac{1}{6}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=-\\dfrac{1}{6}$.[[br]]d) $(3x+2)^2=5$[[br]]\\hspace*{1.4em}$3x+2=\\sqrt{5}$ hoặc $3x+2=-\\sqrt{5}$[[br]]\\hspace*{1.4em}$3x=-2+\\sqrt{5}$ hoặc $3x=-2-\\sqrt{5}$[[br]]\\hspace*{1.4em}$x=\\dfrac{-2+\\sqrt{5}}{3}$ hoặc $x=\\dfrac{-2-\\sqrt{5}}{3}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=\\dfrac{-2+\\sqrt{5}}{3}$ và $x_2=\\dfrac{-2-\\sqrt{5}}{3}$.",
-          "statement": "Giải các phương trình sau:[[br]]a) [NB] $2x^2+6x=0$[[br]]b) [NB] $5x^2+11x=0$[[br]]c) [NB] $2x^2+\\dfrac{1}{3}x=0$[[br]]d) [NB] $(3x+2)^2=5$",
-          "tier": "btvn",
-          "type": "problem"
-        },
-        {
-          "dang_id": "NB4",
-          "hints": [],
-          "label": "Bài 30.",
-          "level": 1,
-          "solution": "a) Phương trình $x^2-6x+5=0$ có $a=1$, $b=-6$, $c=5$.[[br]]\\hspace*{1.4em}Ta có $a+b+c=1+(-6)+5=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=1$ và $x_2=5$.[[br]]b) Phương trình $5x^2+14x+9=0$ có $a=5$, $b=14$, $c=9$.[[br]]\\hspace*{1.4em}Ta có $a-b+c=5-14+9=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=-1$ và $x_2=-\\dfrac{9}{5}$.[[br]]c) Phương trình $3x^2-x-2=0$ có $a=3$, $b=-1$, $c=-2$.[[br]]\\hspace*{1.4em}Ta có $a+b+c=3+(-1)+(-2)=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=1$ và $x_2=-\\dfrac{2}{3}$.[[br]]d) Phương trình $-4x^2+x+5=0$ có $a=-4$, $b=1$, $c=5$.[[br]]\\hspace*{1.4em}Ta có $a-b+c=-4-1+5=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=-1$ và $x_2=\\dfrac{5}{4}$.[[br]]e) Phương trình $x^2-(1+\\sqrt{2})x+\\sqrt{2}=0$ có $a=1$, $b=-(1+\\sqrt{2})$, $c=\\sqrt{2}$.[[br]]\\hspace*{1.4em}Ta có $a+b+c=1-(1+\\sqrt{2})+\\sqrt{2}=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=1$ và $x_2=\\sqrt{2}$.",
-          "statement": "Tính nhẩm nghiệm của các phương trình sau:[[br]]a) [NB] $x^2-6x+5=0$[[br]]b) [NB] $5x^2+14x+9=0$[[br]]c) [NB] $3x^2-x-2=0$[[br]]d) [NB] $-4x^2+x+5=0$[[br]]e) [NB] $x^2-(1+\\sqrt{2})x+\\sqrt{2}=0$",
-          "tier": "btvn",
-          "type": "problem"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 31.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB5",
-          "statement": "Tính $\\Delta$ của mỗi phương trình sau:[[br]]a) [NB] $2x^2-5x+1=0$[[br]]b) [NB] $x^2+8x+16=0$[[br]]c) [NB] $x^2-x+1=0$ [[nguon:tách từ SGK Luyện tập 5 tr.14]][[br]]d) [NB] $x^2-2\\sqrt{5}\\,x+2=0$[[br]]e) [NB] $4x^2+28x+49=0$[[br]]f) [NB] $3x^2-3\\sqrt{2}\\,x+1=0$ [[nguon:tách từ SGK 6{.}11]]",
-          "solution": "a) $\\Delta=(-5)^2-4\\cdot 2\\cdot 1=25-8=17$.[[br]]b) $\\Delta=8^2-4\\cdot 1\\cdot 16=64-64=0$.[[br]]c) $\\Delta=(-1)^2-4\\cdot 1\\cdot 1=1-4=-3$.[[br]]d) $\\Delta=\\left(-2\\sqrt{5}\\right)^2-4\\cdot 1\\cdot 2=20-8=12$.[[br]]e) $\\Delta=28^2-4\\cdot 4\\cdot 49=784-784=0$.[[br]]f) $\\Delta=\\left(-3\\sqrt{2}\\right)^2-4\\cdot 3\\cdot 1=18-12=6$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 32.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB6",
-          "statement": "Cho phương trình $ax^2+bx+c=0$ ($a\\ne 0$). Viết điều kiện của $\\Delta$ để phương trình:[[br]]a) [NB] có nghiệm kép[[br]]b) [NB] vô nghiệm[[br]]c) [NB] có nghiệm",
-          "solution": "a) $\\Delta=0$.[[br]]b) $\\Delta<0$.[[br]]c) $\\Delta\\ge 0$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 33.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB7",
-          "statement": "Trả lời các câu hỏi sau:[[br]]a) [NB] Phương trình $x^2-2mx-3=0$ có $a$ và $c$ cùng dấu hay trái dấu? [[nguon:tách từ GK2 THCS Cầu Diễn, 2025--2026]][[br]]b) [NB] Một phương trình bậc hai ẩn $x$ có $\\Delta=(m+3)^2$. Phương trình đó có nghiệm với mọi $m$ không? Vì sao?",
-          "solution": "a) Ta có $a=1$, $c=-3$ nên $a\\cdot c=-3<0$.[[br]]\\hspace*{1.4em}Vậy $a$ và $c$ trái dấu.[[br]]b) Vì $\\Delta=(m+3)^2\\ge 0$ với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình đó có nghiệm với mọi $m$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 34.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH1",
-          "statement": "[TH] Giải phương trình $3x^2+7x+2=0$. [[nguon:GK2 Ban Mai School, 2025--2026]]",
-          "solution": "Ta có $a=3$, $b=7$, $c=2$.[[br]]\\hspace*{1.4em}$\\Delta=7^2-4\\cdot 3\\cdot 2=49-24=25>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-7+\\sqrt{25}}{2\\cdot 3}=-\\dfrac{1}{3}$ và $x_2=\\dfrac{-7-\\sqrt{25}}{2\\cdot 3}=-2$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=-\\dfrac{1}{3}$ và $x_2=-2$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 35.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH1",
-          "statement": "[TH] Giải phương trình $3x^2-x-5=0$. [[nguon:GK2 THCS Tây Mỗ 3, 2025--2026]]",
-          "solution": "Ta có $a=3$, $b=-1$, $c=-5$.[[br]]\\hspace*{1.4em}$\\Delta=(-1)^2-4\\cdot 3\\cdot(-5)=1+60=61>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{1+\\sqrt{61}}{6}$ và $x_2=\\dfrac{1-\\sqrt{61}}{6}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=\\dfrac{1+\\sqrt{61}}{6}$ và $x_2=\\dfrac{1-\\sqrt{61}}{6}$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 36.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH1",
-          "statement": "[TH] Cho phương trình bậc hai $x^2+3x+m=0$. Giải phương trình trên khi $m=2$. [[nguon:CK2 THCS Bế Văn Đàn, 2025--2026]]",
-          "solution": "Thay $m=2$ vào phương trình, ta được $x^2+3x+2=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=3$, $c=2$.[[br]]\\hspace*{1.4em}$\\Delta=3^2-4\\cdot 1\\cdot 2=9-8=1>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-3+\\sqrt{1}}{2}=-1$ và $x_2=\\dfrac{-3-\\sqrt{1}}{2}=-2$.[[br]]\\hspace*{1.4em}Vậy khi $m=2$, phương trình có hai nghiệm $x_1=-1$ và $x_2=-2$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 37.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH1",
-          "statement": "[TH] Giải phương trình $2x^2-(x+1)^2=x-3$. [[nguon:GK2 Ban Mai School, 2025--2026]]",
-          "solution": "$2x^2-(x+1)^2=x-3$[[br]]\\hspace*{1.4em}$2x^2-(x^2+2x+1)=x-3$[[br]]\\hspace*{1.4em}$2x^2-x^2-2x-1-x+3=0$[[br]]\\hspace*{1.4em}$x^2-3x+2=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-3$, $c=2$.[[br]]\\hspace*{1.4em}$\\Delta=(-3)^2-4\\cdot 1\\cdot 2=9-8=1>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{3+\\sqrt{1}}{2}=2$ và $x_2=\\dfrac{3-\\sqrt{1}}{2}=1$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=2$ và $x_2=1$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 38.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH1",
-          "statement": "[TH] Giải phương trình $(2x+3)^2=(x-5)^2$. [[nguon:GK1 THCS Thạch Bàn, 2024--2025]]",
-          "solution": "$(2x+3)^2=(x-5)^2$[[br]]\\hspace*{1.4em}$4x^2+12x+9=x^2-10x+25$[[br]]\\hspace*{1.4em}$4x^2+12x+9-x^2+10x-25=0$[[br]]\\hspace*{1.4em}$3x^2+22x-16=0$.[[br]]\\hspace*{1.4em}Ta có $a=3$, $b=22$, $c=-16$.[[br]]\\hspace*{1.4em}$\\Delta=22^2-4\\cdot 3\\cdot(-16)=484+192=676>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-22+\\sqrt{676}}{2\\cdot 3}=\\dfrac{-22+26}{6}=\\dfrac{2}{3}$ và $x_2=\\dfrac{-22-\\sqrt{676}}{2\\cdot 3}=\\dfrac{-22-26}{6}=-8$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=\\dfrac{2}{3}$ và $x_2=-8$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 39.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH1",
-          "statement": "[TH] Giải phương trình $4x^2=(x-12)^2$. [[nguon:GK1 THCS Giảng Võ, 2024--2025]]",
-          "solution": "$4x^2=(x-12)^2$[[br]]\\hspace*{1.4em}$4x^2=x^2-24x+144$[[br]]\\hspace*{1.4em}$3x^2+24x-144=0$[[br]]\\hspace*{1.4em}$x^2+8x-48=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=8$, $c=-48$.[[br]]\\hspace*{1.4em}$\\Delta=8^2-4\\cdot 1\\cdot(-48)=64+192=256>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-8+\\sqrt{256}}{2}=\\dfrac{-8+16}{2}=4$ và $x_2=\\dfrac{-8-\\sqrt{256}}{2}=\\dfrac{-8-16}{2}=-12$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=4$ và $x_2=-12$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 40.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH2",
-          "statement": "[TH] Cho phương trình $4x^2+4mx+m+6=0$. Tìm $m$ để phương trình có nghiệm kép.",
-          "solution": "Ta có $a=4$, $b=4m$, $c=m+6$.[[br]]\\hspace*{1.4em}$\\Delta=(4m)^2-4\\cdot 4\\cdot(m+6)=16m^2-16m-96=16(m^2-m-6)$.[[br]]\\hspace*{1.4em}Phương trình có nghiệm kép khi $\\Delta=0$[[br]]\\hspace*{1.4em}$16(m^2-m-6)=0$[[br]]\\hspace*{1.4em}$m^2-m-6=0$[[br]]\\hspace*{1.4em}$(m-3)(m+2)=0$[[br]]\\hspace*{1.4em}$m-3=0$ hoặc $m+2=0$[[br]]\\hspace*{1.4em}$m=3$ hoặc $m=-2$.[[br]]\\hspace*{1.4em}Vậy $m=3$ hoặc $m=-2$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 41.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH2",
-          "statement": "[TH] Cho phương trình $x^2-2(m+3)x+m^2+3=0$. Tìm $m$ để phương trình có hai nghiệm phân biệt.",
-          "solution": "Ta có $a=1$, $b=-2(m+3)$, $c=m^2+3$.[[br]]\\hspace*{1.4em}$\\Delta=\\left[-2(m+3)\\right]^2-4\\cdot 1\\cdot(m^2+3)=4(m^2+6m+9)-4m^2-12=24m+24$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm phân biệt khi $\\Delta>0$[[br]]\\hspace*{1.4em}$24m+24>0$[[br]]\\hspace*{1.4em}$24m>-24$[[br]]\\hspace*{1.4em}$m>-1$.[[br]]\\hspace*{1.4em}Vậy $m>-1$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 42.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH3",
-          "statement": "[TH] Cho phương trình $x^2-2mx-3=0$. Chứng minh phương trình luôn có hai nghiệm phân biệt với mọi $m$. [[nguon:GK2 THCS Cầu Diễn, 2025--2026]]",
-          "solution": "Ta có $a=1$, $c=-3$ nên $a\\cdot c=1\\cdot(-3)=-3<0$.[[br]]\\hspace*{1.4em}Vì $a\\cdot c<0$ nên $a$ và $c$ trái dấu với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình luôn có hai nghiệm phân biệt với mọi $m$.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 43.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH3",
-          "statement": "[TH] Cho phương trình $x^2-mx+m-1=0$ ($m$ là tham số). Chứng minh rằng phương trình luôn có nghiệm với mọi $m$. [[nguon:thi thử vào 10 lần 1, Phòng GD\\&ĐT Thanh Oai, 2024--2025]]",
-          "solution": "Ta có $a=1$, $b=-m$, $c=m-1$.[[br]]\\hspace*{1.4em}$\\Delta=(-m)^2-4\\cdot 1\\cdot(m-1)=m^2-4m+4=(m-2)^2$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(m-2)^2\\ge 0$ với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình luôn có nghiệm với mọi $m$.",
-          "hints": []
-        }
-      ],
-      "solution": "Đáp án sơ đồ tư duy: $\\Delta>0$: hai nghiệm phân biệt, $x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$, $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$ · $\\Delta=0$: nghiệm kép, $x_1=x_2=-\\dfrac{b}{2a}$ · $\\Delta<0$: vô nghiệm.",
-      "teacher_note": "Sơ đồ tư duy 5 phút cuối buổi. Bài tập về nhà Bài 27--43 in thành phiếu riêng, khoảng 85 phút. Buổi sau chữa Bài 40, Bài 41 trước."
+     "type": "noted",
+     "variant": "note",
+     "text": "$\\bullet$\\; Hằng đẳng thức (Toán 8): $(A+B)^2=A^2+2AB+B^2$, $(A-B)^2=A^2-2AB+B^2$, $A^2-B^2=(A-B)(A+B)$.[[br]]$\\bullet$\\; Quy tắc chuyển vế: chuyển một hạng tử từ vế này sang vế kia thì đổi dấu hạng tử đó.[[br]]$\\bullet$\\; Phương trình tích (Toán 9 tập một, Chương II): $A\\cdot B=0$ khi $A=0$ hoặc $B=0$.[[br]]$\\bullet$\\; Căn bậc hai (Toán 9 tập một, Chương III): $x^2=k$ với $k>0$ thì $x=\\sqrt{k}$ hoặc $x=-\\sqrt{k}$.[[br]]$\\bullet$\\; Bất phương trình bậc nhất (Toán 9 tập một, Chương II): nhân hoặc chia hai vế với cùng một số âm thì phải đổi chiều bất đẳng thức, ví dụ $-2x>6$ khi $x<-3$."
     }
-  ],
-  "luat_16_11": true,
-  "khuon": "khong_vd"
+   ],
+   "solution": "",
+   "teacher_note": "Mở màn 3--5 phút: dẫn từ bài toán diện tích hình chữ nhật (kiến thức cũ) ra phương trình có $x^2$; chỉ đặt câu hỏi gợi mở, chưa nêu công thức nghiệm. Nhắc nhanh hằng đẳng thức và quy tắc chuyển vế."
+  },
+  {
+   "kind": "concept",
+   "number": 2,
+   "title": "Kiến thức cần nhớ",
+   "blocks": [
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "1. Định nghĩa phương trình bậc hai một ẩn",
+     "text": "Phương trình bậc hai một ẩn (nói gọn là phương trình bậc hai) là phương trình có dạng $ax^2+bx+c=0$, trong đó $x$ là ẩn, $a$, $b$, $c$ là những số cho trước gọi là hệ số và $a\\ne 0$. \\textit{(SGK Toán 9 tập hai, tr.10)}"
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "2. Giải phương trình bậc hai dạng khuyết",
+     "text": "$\\bullet$\\; Khuyết $c$: $ax^2+bx=0$ đưa về $x(ax+b)=0$, nên $x=0$ hoặc $x=-\\dfrac{b}{a}$.[[br]]$\\bullet$\\; Khuyết $b$: $ax^2+c=0$ đưa về $x^2=k$ (hoặc $(x+p)^2=k$), nếu $k>0$ thì $x=\\sqrt{k}$ hoặc $x=-\\sqrt{k}$, nếu $k<0$ thì phương trình vô nghiệm. \\textit{(SGK Toán 9 tập hai, tr.11--12)}"
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "3. Công thức nghiệm của phương trình bậc hai",
+     "text": "Xét phương trình bậc hai một ẩn $ax^2+bx+c=0$ ($a\\ne 0$).[[br]]Tính $\\Delta=b^2-4ac$ ($\\Delta$ đọc là \\textquotedblleft đenta\\textquotedblright).[[br]]$\\bullet$\\; Nếu $\\Delta>0$ thì phương trình có hai nghiệm phân biệt: $x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$.[[br]]$\\bullet$\\; Nếu $\\Delta=0$ thì phương trình có nghiệm kép $x_1=x_2=-\\dfrac{b}{2a}$.[[br]]$\\bullet$\\; Nếu $\\Delta<0$ thì phương trình vô nghiệm. \\textit{(SGK Toán 9 tập hai, tr.13)}"
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "4. Nhận xét khi $a$ và $c$ trái dấu",
+     "text": "Nếu $a$ và $c$ trái dấu ($ac<0$) thì phương trình có hai nghiệm phân biệt. \\textit{(trả lời Thử thách nhỏ, SGK Toán 9 tập hai, tr.14)}"
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "5. Tính nhẩm nghiệm",
+     "text": "$\\bullet$\\; Nếu $a+b+c=0$ thì phương trình có một nghiệm là $x_1=1$, còn nghiệm kia là $x_2=\\dfrac{c}{a}$.[[br]]$\\bullet$\\; Nếu $a-b+c=0$ thì phương trình có một nghiệm là $x_1=-1$, còn nghiệm kia là $x_2=-\\dfrac{c}{a}$. \\textit{(SGK Toán 9 tập hai, tr.22)}"
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "6. Biện luận nghiệm theo $m$",
+     "text": "$\\bullet$\\; Nếu $\\Delta>0$ thì phương trình có hai nghiệm phân biệt.[[br]]$\\bullet$\\; Nếu $\\Delta=0$ thì phương trình có nghiệm kép.[[br]]$\\bullet$\\; Nếu $\\Delta<0$ thì phương trình vô nghiệm.[[br]]$\\bullet$\\; Phương trình có nghiệm khi $\\Delta\\ge 0$. \\textit{(SGK Toán 9 tập hai, tr.13)}"
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "7. Biết một nghiệm của phương trình",
+     "text": "Số $x_0$ là nghiệm của phương trình $ax^2+bx+c=0$ khi $ax_0^2+bx_0+c=0$."
+    }
+   ],
+   "teacher_note": "20 phút — Mục 3 và mục 6 là trọng tâm, cho học sinh tự tính $\\Delta$ của một phương trình ngay khi giảng."
+  },
+  {
+   "kind": "practice1",
+   "number": 3,
+   "title": "Luyện tập 1 — Nhận biết",
+   "blocks": [
+    {
+     "text": "\\textbf{Đích của buổi học:} Bài 29 — giải phương trình với $m=5$ và chứng minh phương trình luôn có hai nghiệm với mọi $m$. Mạch 1--4 chuẩn bị cho ý a), Mạch 5--7 chuẩn bị cho ý b).",
+     "type": "para"
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — phương trình bậc hai, công thức nghiệm"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 1.} Trong hai phương trình sau, phương trình nào là phương trình bậc hai ẩn $x$? Chỉ rõ hệ số $a$, $b$, $c$. [[nguon:SGK Ví dụ 1 tr.11]][[br]]a) $2x^2-3x+1=0$[[br]]b) $\\left(\\dfrac{1}{x}\\right)^2+3\\cdot\\dfrac{1}{x}+2=0$[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Phương trình $2x^2-3x+1=0$ là phương trình bậc hai ẩn $x$ với $a=[[fill:2]]$, $b=[[fill:-3]]$, $c=[[fill:1]]$.[[br]]\\hspace*{1.4em}Vậy phương trình ở câu a) là phương trình bậc hai ẩn $x$.[[br]]\\hspace*{1.4em}b) Phương trình $\\left(\\dfrac{1}{x}\\right)^2+3\\cdot\\dfrac{1}{x}+2=0$ chứa $\\dfrac{1}{x}$ ([[fill:ẩn ở mẫu]]) nên [[fill:không phải]] là phương trình bậc hai ẩn $x$.[[br]]\\hspace*{1.4em}Vậy phương trình ở câu b) [[fill:không phải]] là phương trình bậc hai ẩn $x$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 1.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB3",
+     "statement": "[NB] Các nghiệm của phương trình $x^2+7x+12=0$ là [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}41]]",
+     "solution": "Ta có $a=1$, $b=7$, $c=12$.[[br]]\\hspace*{1.4em}$\\Delta=7^2-4\\cdot 1\\cdot 12=49-48=1>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-7+1}{2}=-3$ và $x_2=\\dfrac{-7-1}{2}=-4$.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$x_1=3$; $x_2=4$.",
+      "$x_1=-3$; $x_2=-4$.",
+      "$x_1=3$; $x_2=-4$.",
+      "$x_1=-3$; $x_2=4$."
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 2.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB8",
+     "statement": "[NB] Phương trình $ax^2+bx+c=0$ ($a\\ne 0$) có $\\Delta>0$. Hai nghiệm phân biệt của phương trình là:",
+     "solution": "Chọn B. Theo công thức nghiệm của phương trình bậc hai, khi $\\Delta>0$ thì phương trình có hai nghiệm phân biệt $x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$.",
+     "hints": [],
+     "options": [
+      "$x_1=\\dfrac{b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{b-\\sqrt{\\Delta}}{2a}$",
+      "$x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$",
+      "$x_1=\\dfrac{-b+\\sqrt{\\Delta}}{a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{a}$",
+      "$x_1=\\dfrac{-b+\\Delta}{2a}$ và $x_2=\\dfrac{-b-\\Delta}{2a}$"
+     ]
+    },
+    {
+     "type": "problem",
+     "label": "Bài 3.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB9",
+     "statement": "[NB] Phương trình $ax^2+bx+c=0$ ($a\\ne 0$) có $\\Delta=0$. Nghiệm kép của phương trình là:",
+     "solution": "Chọn D. Theo công thức nghiệm của phương trình bậc hai, khi $\\Delta=0$ thì phương trình có nghiệm kép $x_1=x_2=-\\dfrac{b}{2a}$.",
+     "hints": [],
+     "options": [
+      "$x_1=x_2=\\dfrac{b}{2a}$",
+      "$x_1=x_2=-\\dfrac{b}{a}$",
+      "$x_1=x_2=-\\dfrac{c}{a}$",
+      "$x_1=x_2=-\\dfrac{b}{2a}$"
+     ]
+    },
+    {
+     "type": "problem",
+     "label": "Bài 4.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB10",
+     "statement": "[NB] Cho phương trình $4x^2-4x+1=0$. Kết luận nào sau đây là đúng về phương trình đã cho?",
+     "solution": "Ta có $a=4$, $b=-4$, $c=1$.[[br]]\\hspace*{1.4em}$\\Delta=(-4)^2-4\\cdot 4\\cdot 1=16-16=0$ nên phương trình có nghiệm kép.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "Phương trình vô nghiệm.",
+      "Phương trình có nghiệm kép.",
+      "Phương trình có hai nghiệm phân biệt.",
+      "Phương trình vô số nghiệm."
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 5.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB11",
+     "statement": "[NB] Phương trình $x^2-7x+m=0$ ($m$ là tham số) nhận $x=2$ là nghiệm thì giá trị $m$ là:",
+     "solution": "Thay $x=2$ vào phương trình, ta được $2^2-7\\cdot 2+m=0$[[br]]\\hspace*{1.4em}$-10+m=0$[[br]]\\hspace*{1.4em}$m=10$.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$m=-10$.",
+      "$m=18$.",
+      "$m=10$.",
+      "$m=-18$."
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 6.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB13",
+     "statement": "[NB] Phương trình nào sau đây luôn có hai nghiệm phân biệt với mọi giá trị của $m$?",
+     "solution": "Chọn C. Phương trình $x^2+mx-5=0$ có $a=1$, $c=-5$ nên $a\\cdot c=-5<0$, tức là $a$ và $c$ trái dấu.",
+     "hints": [],
+     "options": [
+      "$x^2+mx+5=0$",
+      "$x^2+5x+m=0$",
+      "$x^2+mx-5=0$",
+      "$-x^2+mx-5=0$"
+     ]
+    },
+    {
+     "type": "problem",
+     "label": "Bài 7.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB1",
+     "statement": "[NB] Tròn nói: ``Phương trình (ẩn $x$) $mx^2+2x+1=0$ ($m$ là một số cho trước) là một phương trình bậc hai với $a=m$, $b=2$, $c=1$''. Tròn nói như vậy có đúng không? Vì sao? [[nguon:SGK Toán 9 tập hai, Bài 19, Tranh luận]]",
+     "solution": "Ý kiến của Tròn chưa đúng.[[br]]\\hspace*{1.4em}Phương trình $mx^2+2x+1=0$ chỉ là phương trình bậc hai khi $m\\ne 0$, khi đó $a=m$, $b=2$, $c=1$.[[br]]\\hspace*{1.4em}Khi $m=0$, phương trình trở thành $2x+1=0$, không phải là phương trình bậc hai.[[br]]\\hspace*{1.4em}Vậy phương trình đã cho là phương trình bậc hai khi $m\\ne 0$.",
+     "hints": [],
+     "answer": "Chưa đúng: cần thêm $m\\ne 0$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 8.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB2",
+     "statement": "[NB] Anh Pi hỏi: ``Có thể nói gì về nghiệm của phương trình bậc hai $ax^2+bx+c=0$ nếu $a$ và $c$ trái dấu?'' [[nguon:SGK Toán 9 tập hai, Bài 19, Thử thách nhỏ]]",
+     "solution": "Vì $a$ và $c$ trái dấu nên $ac<0$, tức là $-4ac>0$.[[br]]\\hspace*{1.4em}Mà $b^2\\ge 0$ nên $\\Delta=b^2-4ac>0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm phân biệt.",
+     "hints": [],
+     "answer": "Có hai nghiệm phân biệt"
+    },
+    {
+     "dang_id": "NB4",
+     "hints": [],
+     "label": "Bài 9.",
+     "level": 1,
+     "solution": "a) Ta có $3x^2+2x-1=x^2-x$[[br]]\\hspace*{1.4em}$2x^2+3x-1=0$.[[br]]\\hspace*{1.4em}Vậy $a=2$, $b=3$, $c=-1$.[[br]]b) Ta có $(2x+1)^2=x^2+1$[[br]]\\hspace*{1.4em}$4x^2+4x+1=x^2+1$[[br]]\\hspace*{1.4em}$3x^2+4x=0$.[[br]]\\hspace*{1.4em}Vậy $a=3$, $b=4$, $c=0$.",
+     "statement": "Đưa các phương trình sau về dạng $ax^2+bx+c=0$ và xác định các hệ số $a$, $b$, $c$ của phương trình đó. [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}8]][[br]]a) [NB] $3x^2+2x-1=x^2-x$;[[br]]b) [NB] $(2x+1)^2=x^2+1$.",
+     "tier": "onclass",
+     "type": "problem"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 10.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB5",
+     "statement": "Không cần giải phương trình, hãy xác định các hệ số $a$, $b$, $c$, tính $\\Delta$ và xác định số nghiệm của mỗi phương trình sau: [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}10]][[br]]a) [NB] $11x^2+13x-1=0$;[[br]]b) [NB] $9x^2+42x+49=0$;[[br]]c) [NB] $x^2-2x+3=0$.",
+     "solution": "a) Ta có $a=11$, $b=13$, $c=-1$.[[br]]\\hspace*{1.4em}$\\Delta=13^2-4\\cdot 11\\cdot(-1)=169+44=213>0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm phân biệt.[[br]]b) Ta có $a=9$, $b=42$, $c=49$.[[br]]\\hspace*{1.4em}$\\Delta=42^2-4\\cdot 9\\cdot 49=1764-1764=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm kép.[[br]]c) Ta có $a=1$, $b=-2$, $c=3$.[[br]]\\hspace*{1.4em}$\\Delta=(-2)^2-4\\cdot 1\\cdot 3=4-12=-8<0$.[[br]]\\hspace*{1.4em}Vậy phương trình vô nghiệm.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 11.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB12",
+     "statement": "[NB] Cho phương trình $x^2-2(m+1)x+m^2-3=0$. Giải phương trình với $m=0$.",
+     "solution": "Thay $m=0$ vào phương trình, ta được $x^2-2x-3=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-2$, $c=-3$.[[br]]\\hspace*{1.4em}$\\Delta=(-2)^2-4\\cdot 1\\cdot(-3)=4+12=16>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{2+\\sqrt{16}}{2}=3$ và $x_2=\\dfrac{2-\\sqrt{16}}{2}=-1$.[[br]]\\hspace*{1.4em}Vậy với $m=0$, phương trình có hai nghiệm $x_1=3$ và $x_2=-1$.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — phương trình khuyết, nhẩm nghiệm, kiến thức cho phần tìm $m$"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 2.} Giải các phương trình sau: a) $2x^2-4x=0$, b) $x^2-9=0$, c) $(x+1)^2=3$. [[nguon:SGK Ví dụ 2 tr.11, Ví dụ 3 tr.12]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Ta có $2x^2-4x=0$[[br]]\\hspace*{1.4em}$[[fill:2x]](x-2)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $[[fill:x-2]]=0$[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=[[fill:2]]$.[[br]]\\hspace*{1.4em}b) Ta có $x^2-9=0$[[br]]\\hspace*{1.4em}$x^2=[[fill:9]]$[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=[[fill:3]]$ và $x=[[fill:-3]]$.[[br]]\\hspace*{1.4em}c) Ta có $(x+1)^2=3$[[br]]\\hspace*{1.4em}$x+1=[[fill:\\sqrt{3}]]$ hoặc $x+1=[[fill:-\\sqrt{3}]]$[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=[[fill:-1+\\sqrt{3}]]$ và $x=[[fill:-1-\\sqrt{3}]]$."
+    },
+    {
+     "dang_id": "NB6",
+     "hints": [],
+     "label": "Bài 12.",
+     "level": 1,
+     "options": [
+      "$x_1=0$, $x_2=-\\dfrac12$",
+      "$x_1=0$, $x_2=-2$",
+      "$x_1=0$, $x_2=2$",
+      "$x_1=0$, $x_2=\\dfrac12$"
+     ],
+     "solution": "Chọn C. Ta có $x^2-2x=x(x-2)=0$ nên $x=0$ hoặc $x=2$.",
+     "statement": "[NB] Phương trình $x^2-2x=0$ có các nghiệm là: [[nguon:CK2 THCS Phan Đình Phùng, Đà Nẵng, 2025--2026]]",
+     "tier": "onclass",
+     "type": "problem"
+    },
+    {
+     "dang_id": "NB7",
+     "hints": [],
+     "label": "Bài 13.",
+     "level": 1,
+     "solution": "a) Ta có $8x^2-4x=0$[[br]]\\hspace*{1.4em}$4x(2x-1)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $2x-1=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=\\dfrac12$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=\\dfrac12$.[[br]]b) Ta có $x^2-25=0$[[br]]\\hspace*{1.4em}$x^2=25$[[br]]\\hspace*{1.4em}$x=5$ hoặc $x=-5$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=5$ và $x=-5$.[[br]]c) Ta có $(x+3)^2=5$[[br]]\\hspace*{1.4em}$x+3=\\sqrt{5}$ hoặc $x+3=-\\sqrt{5}$[[br]]\\hspace*{1.4em}$x=-3+\\sqrt{5}$ hoặc $x=-3-\\sqrt{5}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=-3+\\sqrt{5}$ và $x=-3-\\sqrt{5}$.[[br]]d) Ta có $x^2-15=3(x-5)$[[br]]\\hspace*{1.4em}$x^2-15=3x-15$[[br]]\\hspace*{1.4em}$x^2-3x=0$[[br]]\\hspace*{1.4em}$x(x-3)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=3$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=3$.",
+     "statement": "Giải các phương trình sau:[[br]]a) [NB] $8x^2-4x=0$ [[nguon:GK1 THCS Thạch Bàn, 2024--2025]][[br]]b) [NB] $x^2-25=0$[[br]]c) [NB] $(x+3)^2=5$[[br]]d) [NB] $x^2-15=3(x-5)$ [[nguon:GK1 THCS Nghĩa Tân, 2025--2026]]",
+     "tier": "onclass",
+     "type": "problem"
+    },
+    {
+     "dang_id": "NB14",
+     "hints": [],
+     "label": "Bài 14.",
+     "level": 1,
+     "solution": "a) Ta có $a+b+c=2+(-9)+7=0$ nên phương trình có hai nghiệm $x_1=1$ và $x_2=\\dfrac72$.[[br]]b) Ta có $a+b+c=3+(-1)+(-2)=0$ nên phương trình có hai nghiệm $x_1=1$ và $x_2=-\\dfrac23$.[[br]]c) Ta có $a-b+c=3-11+8=0$ nên phương trình có hai nghiệm $x_1=-1$ và $x_2=-\\dfrac83$.[[br]]d) Ta có $a-b+c=-4-1+5=0$ nên phương trình có hai nghiệm $x_1=-1$ và $x_2=\\dfrac54$.",
+     "statement": "Tính nhẩm nghiệm của các phương trình sau:[[br]]a) [NB] $2x^2-9x+7=0$ [[nguon:SGK 6{.}24]][[br]]b) [NB] $3x^2-x-2=0$ [[nguon:tài liệu Mathtech, Dạng 3, Bài 1]][[br]]c) [NB] $3x^2+11x+8=0$ [[nguon:SGK 6{.}24]][[br]]d) [NB] $-4x^2+x+5=0$ [[nguon:tài liệu Mathtech, Dạng 3, Bài 1]]",
+     "tier": "onclass",
+     "type": "problem"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 15.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB15",
+     "statement": "Chọn phương án đúng.[[br]]a) [NB] Điều kiện của tham số $m$ để phương trình $x^2+2mx+m^2-m=0$ có hai nghiệm phân biệt là: [[nguon:tài liệu tham khảo Chủ đề 5, trắc nghiệm Câu 3]][[br]]\\hspace*{1.4em}A. $m\\ge 0$.\\qquad B. $m\\le 0$.\\qquad C. $m>0$.\\qquad D. $m<0$.[[br]]b) [NB] Các giá trị của tham số $m$ để phương trình $x^2-mx+m=0$ có nghiệm kép là: [[nguon:tài liệu tham khảo Chủ đề 5, trắc nghiệm Câu 4]][[br]]\\hspace*{1.4em}A. $m=0$; $m=-4$.\\qquad B. $m=0$.\\qquad C. $m=4$.\\qquad D. $m=0$; $m=4$.",
+     "solution": "a) Ta có $a=1$, $b=2m$, $c=m^2-m$.[[br]]\\hspace*{1.4em}$\\Delta=(2m)^2-4\\cdot 1\\cdot(m^2-m)=4m^2-4m^2+4m=4m$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm phân biệt khi $\\Delta>0$, tức là $4m>0$ hay $m>0$.[[br]]\\hspace*{1.4em}Vậy chọn C.[[br]]b) Ta có $a=1$, $b=-m$, $c=m$.[[br]]\\hspace*{1.4em}$\\Delta=(-m)^2-4\\cdot 1\\cdot m=m^2-4m=m(m-4)$.[[br]]\\hspace*{1.4em}Phương trình có nghiệm kép khi $\\Delta=0$, tức là $m(m-4)=0$ hay $m=0$ hoặc $m=4$.[[br]]\\hspace*{1.4em}Vậy chọn D.",
+     "hints": [],
+     "answer": "a) C · b) D"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 16.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB16",
+     "statement": "Thay $\\fbox{?}$ bằng biểu thức thích hợp. [[nguon:SGK Toán 8 tập một, Bài tập 2{.}2c, d]][[br]]a) [NB] $x^2+8xy+\\fbox{?}=(\\fbox{?}+4y)^2$;[[br]]b) [NB] $\\fbox{?}-12xy+9y^2=(2x-\\fbox{?})^2$.",
+     "solution": "a) Ta có $8xy=2\\cdot x\\cdot 4y$ nên $x^2+8xy+16y^2=(x+4y)^2$.[[br]]\\hspace*{1.4em}Vậy hai ô cần điền là $16y^2$ và $x$.[[br]]b) Ta có $9y^2=(3y)^2$ và $12xy=2\\cdot 2x\\cdot 3y$ nên $4x^2-12xy+9y^2=(2x-3y)^2$.[[br]]\\hspace*{1.4em}Vậy hai ô cần điền là $4x^2$ và $3y$.",
+     "hints": [],
+     "answer": "a) $16y^2$; $x$ · b) $4x^2$; $3y$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 17.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB17",
+     "statement": "Giải các bất phương trình sau: [[nguon:SGK Toán 9 tập một, Bài tập 2{.}16c, d]][[br]]a) [NB] $-2x-6>0$;[[br]]b) [NB] $4x-12<0$.",
+     "solution": "a) Ta có $-2x-6>0$[[br]]\\hspace*{1.4em}$-2x>6$[[br]]\\hspace*{1.4em}$x<-3$.[[br]]\\hspace*{1.4em}Vậy nghiệm của bất phương trình là $x<-3$.[[br]]b) Ta có $4x-12<0$[[br]]\\hspace*{1.4em}$4x<12$[[br]]\\hspace*{1.4em}$x<3$.[[br]]\\hspace*{1.4em}Vậy nghiệm của bất phương trình là $x<3$.",
+     "hints": [],
+     "answer": "a) $x<-3$ · b) $x<3$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 18.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB18",
+     "statement": "[NB] Cho phương trình: $x^2-(m-1)x-m=0$ ($m$ là tham số) (1). Chứng tỏ phương trình (1) luôn có hai nghiệm $x_1$; $x_2$ với mọi $m$. [[nguon:tài liệu tham khảo Chủ đề 5, Bài 7a]]",
+     "solution": "Ta có $a=1$, $b=-(m-1)$, $c=-m$.[[br]]\\hspace*{1.4em}$\\Delta=\\left[-(m-1)\\right]^2-4\\cdot 1\\cdot(-m)=m^2-2m+1+4m=m^2+2m+1=(m+1)^2$.[[br]]\\hspace*{1.4em}Vì $(m+1)^2\\ge 0$ với mọi $m$ nên $\\Delta\\ge 0$ với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình (1) luôn có hai nghiệm $x_1$; $x_2$ với mọi $m$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 19.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB19",
+     "statement": "[NB] Viết biểu thức sau dưới dạng bình phương của một tổng hoặc một hiệu: ${x^2+4x+4}$. [[nguon:SGK Toán 8 tập một, Bài tập 2{.}4a]]",
+     "solution": "Ta có $x^2+4x+4=x^2+2\\cdot x\\cdot 2+2^2=(x+2)^2$.[[br]]\\hspace*{1.4em}Vậy $x^2+4x+4=(x+2)^2$.",
+     "hints": [],
+     "answer": "$(x+2)^2$"
+    }
+   ],
+   "teacher_note": "Khoảng 50 phút — Bài 1--19 là câu nhận biết, ôn kiến thức vừa học và kiến thức lớp 8: HS trả lời miệng hoặc viết nhanh đáp số, chữa nhanh. Ví dụ 1 làm mẫu cho Bài 7, 9, 10; Ví dụ 2 cho Bài 12--13. Bài 15--19 nhắc trước kiến thức cần cho phần tìm $m$ (tính $\\Delta$ có tham số, hằng đẳng thức, bất phương trình bậc nhất)."
+  },
+  {
+   "kind": "practice2",
+   "number": 4,
+   "title": "Luyện tập 2 — Thông hiểu",
+   "blocks": [
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 3.} Giải các phương trình sau bằng công thức nghiệm: a) $3x^2+7x-1=0$, b) $x^2-6x+9=0$, c) $2x^2+3x+5=0$. [[nguon:SGK Ví dụ 5, Ví dụ 6 tr.14]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Ta có $a=3$, $b=7$, $c=-1$.[[br]]\\hspace*{1.4em}$\\Delta=7^2-4\\cdot 3\\cdot(-1)=49+12=[[fill:61]]>0$ nên phương trình có [[fill:hai nghiệm phân biệt]][[br]]\\hspace*{1.4em}$x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=[[fill:\\dfrac{-7+\\sqrt{61}}{6}]]$ và $x_2=[[fill:\\dfrac{-7-\\sqrt{61}}{6}]]$.[[br]]\\hspace*{1.4em}b) Ta có $a=1$, $b=-6$, $c=9$.[[br]]\\hspace*{1.4em}$\\Delta=[[fill:(-6)^2-4\\cdot 1\\cdot 9]]=36-36=[[fill:0]]$ nên phương trình có nghiệm kép.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm kép $x_1=x_2=[[fill:3]]$.[[br]]\\hspace*{1.4em}c) Ta có $a=2$, $b=3$, $c=5$.[[br]]\\hspace*{1.4em}$\\Delta=[[fill:3^2-4\\cdot 2\\cdot 5]]=9-40=[[fill:-31]]<0$.[[br]]\\hspace*{1.4em}Vậy phương trình [[fill:vô nghiệm]]."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 20.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH1",
+     "statement": "[TH] Chỉ rõ các hệ số $a$, $b$, $c$ và giải phương trình bậc hai $3x^2-4x+5=0$. [[nguon:CK2 THCS Hát Môn, 2025--2026]]",
+     "solution": "Ta có $a=3$, $b=-4$, $c=5$.[[br]]\\hspace*{1.4em}$\\Delta=(-4)^2-4\\cdot 3\\cdot 5=16-60=-44<0$.[[br]]\\hspace*{1.4em}Vậy phương trình vô nghiệm.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 21.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH2",
+     "statement": "[TH] Sử dụng công thức nghiệm để giải phương trình $x^2-6x-14=0$. [[nguon:HK2 Phòng GD\\&ĐT Ba Đình, 2024--2025]]",
+     "solution": "Ta có $a=1$, $b=-6$, $c=-14$.[[br]]\\hspace*{1.4em}$\\Delta=(-6)^2-4\\cdot 1\\cdot(-14)=36+56=92>0$ nên phương trình có hai nghiệm phân biệt.[[br]]\\hspace*{1.4em}Ta có $\\sqrt{\\Delta}=\\sqrt{92}=2\\sqrt{23}$.[[br]]\\hspace*{1.4em}$x_1=\\dfrac{6+2\\sqrt{23}}{2}=3+\\sqrt{23}$ và $x_2=\\dfrac{6-2\\sqrt{23}}{2}=3-\\sqrt{23}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=3+\\sqrt{23}$ và $x_2=3-\\sqrt{23}$.",
+     "hints": []
+    },
+    {
+     "dang_id": "TH3",
+     "hints": [],
+     "label": "Bài 22.",
+     "level": 2,
+     "solution": "Ta có $a=5$, $b=2\\sqrt{10}$, $c=2$.[[br]]\\hspace*{1.4em}$\\Delta=(2\\sqrt{10})^2-4\\cdot 5\\cdot 2=40-40=0$ nên phương trình có nghiệm kép[[br]]\\hspace*{1.4em}$x_1=x_2=-\\dfrac{2\\sqrt{10}}{2\\cdot 5}=-\\dfrac{\\sqrt{10}}{5}$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm kép $x_1=x_2=-\\dfrac{\\sqrt{10}}{5}$.",
+     "statement": "[TH] Giải phương trình $5x^2+2\\sqrt{10}\\,x+2=0$. [[nguon:GK2 THCS Phan Đình Giót, 2024--2025]]",
+     "tier": "onclass",
+     "type": "problem"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 23.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH4",
+     "statement": "Giải phương trình. [[nguon:GK2 xã Đông Anh, 2025--2026]][[br]]a) [TH] $6x^2-4x-1=0$[[br]]b) [TH] $x^2-\\sqrt{3}\\,x+\\sqrt{3}-1=0$",
+     "solution": "a) Ta có $a=6$, $b=-4$, $c=-1$.[[br]]\\hspace*{1.4em}$\\Delta=(-4)^2-4\\cdot 6\\cdot(-1)=16+24=40>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{4+\\sqrt{40}}{12}=\\dfrac{4+2\\sqrt{10}}{12}=\\dfrac{2+\\sqrt{10}}{6}$ và $x_2=\\dfrac{4-\\sqrt{40}}{12}=\\dfrac{4-2\\sqrt{10}}{12}=\\dfrac{2-\\sqrt{10}}{6}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=\\dfrac{2+\\sqrt{10}}{6}$ và $x_2=\\dfrac{2-\\sqrt{10}}{6}$.[[br]]b) Phương trình $x^2-\\sqrt{3}\\,x+\\sqrt{3}-1=0$ có $a=1$, $b=-\\sqrt{3}$, $c=\\sqrt{3}-1$.[[br]]\\hspace*{1.4em}Ta có $a+b+c=1-\\sqrt{3}+\\sqrt{3}-1=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=1$ và $x_2=\\sqrt{3}-1$.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 4.} Giải các phương trình sau:[[br]]a) $(x+1)^2-3(x-2)=7$ [[nguon:GK1 THCS Giảng Võ, 2024--2025]][[br]]b) $x^2-1=5(x+1)$ [[nguon:GK1 THCS Nguyễn Du, 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Ta có $(x+1)^2-3(x-2)=7$[[br]]\\hspace*{1.4em}$[[fill:x^2+2x+1]]-3x+6=7$[[br]]\\hspace*{1.4em}$x^2-x=0$[[br]]\\hspace*{1.4em}$x([[fill:x-1]])=0$[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=[[fill:0]]$ và $x=[[fill:1]]$.[[br]]\\hspace*{1.4em}b) Ta có $x^2-1=5(x+1)$[[br]]\\hspace*{1.4em}$x^2-1=5x+5$[[br]]\\hspace*{1.4em}$[[fill:x^2-5x-6]]=0$[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-5$, $c=-6$.[[br]]\\hspace*{1.4em}$\\Delta=(-5)^2-4\\cdot 1\\cdot(-6)=25+24=[[fill:49]]>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$ và $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=[[fill:6]]$ và $x_2=[[fill:-1]]$."
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 5.} Cho phương trình $x^2-2(m+3)x+m^2-5=0$ ($m$ là tham số). Tìm điều kiện của $m$ để phương trình[[br]]a) có hai nghiệm phân biệt[[br]]b) có nghiệm kép[[br]]c) vô nghiệm.[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-2(m+3)$, $c=m^2-5$.[[br]]\\hspace*{1.4em}$\\Delta=\\left[-2(m+3)\\right]^2-4\\cdot 1\\cdot(m^2-5)=[[fill:4m^2+24m+36]]-4m^2+20=24m+56$.[[br]]\\hspace*{1.4em}a) Phương trình có hai nghiệm phân biệt khi $[[fill:\\Delta>0]]$[[br]]\\hspace*{1.4em}$24m+56>0$[[br]]\\hspace*{1.4em}$24m>[[fill:-56]]$[[br]]\\hspace*{1.4em}Vậy $[[fill:m>-\\dfrac73]]$.[[br]]\\hspace*{1.4em}b) Phương trình có nghiệm kép khi $[[fill:\\Delta=0]]$[[br]]\\hspace*{1.4em}$24m+56=0$[[br]]\\hspace*{1.4em}$24m=[[fill:-56]]$[[br]]\\hspace*{1.4em}Vậy $[[fill:m=-\\dfrac73]]$.[[br]]\\hspace*{1.4em}c) Phương trình vô nghiệm khi $[[fill:\\Delta<0]]$[[br]]\\hspace*{1.4em}$24m+56<0$[[br]]\\hspace*{1.4em}$24m<[[fill:-56]]$[[br]]\\hspace*{1.4em}Vậy $[[fill:m<-\\dfrac73]]$."
+    },
+    {
+     "dang_id": "TH5",
+     "hints": [],
+     "label": "Bài 24.",
+     "level": 2,
+     "solution": "Ta có $a=1$, $b=-(2m-1)$, $c=m^2-1$.[[br]]\\hspace*{1.4em}$\\Delta=\\left[-(2m-1)\\right]^2-4\\cdot 1\\cdot(m^2-1)=4m^2-4m+1-4m^2+4=-4m+5$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm phân biệt khi $\\Delta>0$[[br]]\\hspace*{1.4em}$-4m+5>0$[[br]]\\hspace*{1.4em}$-4m>-5$[[br]]\\hspace*{1.4em}$m<\\dfrac54$.[[br]]\\hspace*{1.4em}Vậy $m<\\dfrac54$.",
+     "statement": "[TH] Cho phương trình $x^2-(2m-1)x+m^2-1=0$. Tìm $m$ để phương trình có hai nghiệm phân biệt. [[nguon:CK2 THCS Cầu Diễn, 2025--2026]]",
+     "tier": "onclass",
+     "type": "problem"
+    },
+    {
+     "dang_id": "TH6",
+     "hints": [],
+     "label": "Bài 25.",
+     "level": 2,
+     "solution": "Ta có $a=1$, $b=-(2m-1)$, $c=m^2-2$.[[br]]\\hspace*{1.4em}$\\Delta=\\left[-(2m-1)\\right]^2-4\\cdot 1\\cdot(m^2-2)=4m^2-4m+1-4m^2+8=-4m+9$.[[br]]\\hspace*{1.4em}Phương trình vô nghiệm khi $\\Delta<0$[[br]]\\hspace*{1.4em}$-4m+9<0$[[br]]\\hspace*{1.4em}$-4m<-9$[[br]]\\hspace*{1.4em}$m>\\dfrac94$.[[br]]\\hspace*{1.4em}Vậy $m>\\dfrac94$.",
+     "statement": "[TH] Cho phương trình (ẩn $x$): $x^2-(2m-1)x+m^2-2=0$. Tìm $m$ để phương trình vô nghiệm. [[nguon:đề minh hoạ tuyển sinh 10, THCS Tam Khương, 2025--2026]]",
+     "tier": "onclass",
+     "type": "problem"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 26.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH7",
+     "statement": "[TH] Cho phương trình $x^2+(m-5)x-3(m-2)=0$ ($m$ là tham số). Tìm $m$ để phương trình có nghiệm kép. [[nguon:tài liệu Mathtech `Phương trình bậc hai một ẩn', Dạng 2, Bài 9]]",
+     "solution": "Ta có $a=1$, $b=m-5$, $c=-3(m-2)$.[[br]]\\hspace*{1.4em}$\\Delta=(m-5)^2-4\\cdot 1\\cdot\\left[-3(m-2)\\right]=m^2-10m+25+12m-24=m^2+2m+1=(m+1)^2$.[[br]]\\hspace*{1.4em}Phương trình có nghiệm kép khi $\\Delta=0$[[br]]\\hspace*{1.4em}$(m+1)^2=0$[[br]]\\hspace*{1.4em}$m+1=0$[[br]]\\hspace*{1.4em}$m=-1$.[[br]]\\hspace*{1.4em}Vậy $m=-1$.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 6.} Cho phương trình $x^2+(2m+3)x+3m=0$.[[br]]a) Tìm $m$ để phương trình có nghiệm $x=3$ và tìm nghiệm còn lại.[[br]]b) Chứng minh phương trình luôn có nghiệm với mọi $m$.[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Thay $x=3$ vào phương trình, ta được $9+3(2m+3)+3m=0$[[br]]\\hspace*{1.4em}$[[fill:9m+18]]=0$[[br]]\\hspace*{1.4em}$m=[[fill:-2]]$.[[br]]\\hspace*{1.4em}Khi đó phương trình trở thành $x^2-x-6=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-1$, $c=-6$.[[br]]\\hspace*{1.4em}$\\Delta=(-1)^2-4\\cdot 1\\cdot(-6)=25>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{1+5}{2}=3$ và $x_2=\\dfrac{1-5}{2}=[[fill:-2]]$.[[br]]\\hspace*{1.4em}Vậy $m=[[fill:-2]]$ và nghiệm còn lại là $x=[[fill:-2]]$.[[br]]\\hspace*{1.4em}b) Ta có $a=1$, $b=2m+3$, $c=3m$.[[br]]\\hspace*{1.4em}$\\Delta=(2m+3)^2-4\\cdot 1\\cdot 3m=[[fill:4m^2+9]]$.[[br]]\\hspace*{1.4em}Vì $4m^2\\ge 0$ với mọi $m$ nên $\\Delta[[fill:>0]]$ với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình [[fill:luôn có nghiệm]] với mọi $m$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 27.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH8",
+     "statement": "[TH] Biết rằng phương trình bậc hai $x^2+x+m=0$ có hai nghiệm là $x_1=1$ và $x_2$. Tính giá trị của biểu thức $A=2024x_1+2025x_2$. [[nguon:GK2 THCS Phan Đình Giót, 2024--2025]]",
+     "solution": "Thay $x_1=1$ vào phương trình $x^2+x+m=0$, ta được[[br]]\\hspace*{1.4em}$1^2+1+m=0$[[br]]\\hspace*{1.4em}$2+m=0$[[br]]\\hspace*{1.4em}$m=-2$.[[br]]\\hspace*{1.4em}Với $m=-2$, phương trình trở thành $x^2+x-2=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=1$, $c=-2$.[[br]]\\hspace*{1.4em}$\\Delta=1^2-4\\cdot 1\\cdot(-2)=1+8=9>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-1+\\sqrt{9}}{2}=\\dfrac{-1+3}{2}=1$ và $x_2=\\dfrac{-1-\\sqrt{9}}{2}=\\dfrac{-1-3}{2}=-2$.[[br]]\\hspace*{1.4em}Khi đó $A=2024\\cdot 1+2025\\cdot(-2)=2024-4050=-2026$.[[br]]\\hspace*{1.4em}Vậy $A=-2026$.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 7.} Cho phương trình $x^2+ax-1=0$ ($a$ là số thực). Chứng minh phương trình luôn có hai nghiệm phân biệt. [[nguon:HK2 Phòng GD\\&ĐT Hai Bà Trưng, 2024--2025]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Phương trình có hệ số của $x^2$ là $[[fill:1]]$, hệ số tự do là $[[fill:-1]]$.[[br]]\\hspace*{1.4em}Tích hai hệ số đó bằng $[[fill:1\\cdot(-1)]]=[[fill:-1]]<0$, tức là hai hệ số [[fill:trái dấu]].[[br]]\\hspace*{1.4em}Vậy phương trình $x^2+ax-1=0$ [[fill:luôn có hai nghiệm phân biệt]] với mọi $a$."
+    },
+    {
+     "dang_id": "TH9",
+     "hints": [],
+     "label": "Bài 28.",
+     "level": 2,
+     "solution": "Phương trình có $a=1$, $c=-1$ nên $a\\cdot c=1\\cdot(-1)=-1<0$.[[br]]\\hspace*{1.4em}Vì $a\\cdot c<0$ nên $a$ và $c$ trái dấu với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình luôn có hai nghiệm phân biệt với mọi $m$.",
+     "statement": "[TH] Cho phương trình $x^2-2mx-1=0$ ($m$ là tham số). Chứng minh rằng phương trình luôn có hai nghiệm phân biệt với mọi $m$. [[nguon:HK2 THCS Xuân Đỉnh, 2025--2026]]",
+     "tier": "onclass",
+     "type": "problem"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 29.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH10",
+     "statement": "Cho phương trình $x^2+2(m-3)x-2m+5=0$. [[nguon:GK2 THCS Nguyễn Trường Tộ, 2025--2026]][[br]]a) [TH] Giải phương trình với $m=5$.[[br]]b) [TH] Chứng minh phương trình luôn có hai nghiệm với mọi $m$.",
+     "solution": "a) Thay $m=5$ vào phương trình, ta được[[br]]\\hspace*{1.4em}$x^2+2(5-3)x-2\\cdot 5+5=0$[[br]]\\hspace*{1.4em}$x^2+4x-5=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=4$, $c=-5$.[[br]]\\hspace*{1.4em}$\\Delta=4^2-4\\cdot 1\\cdot(-5)=16+20=36>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-4+\\sqrt{36}}{2}=\\dfrac{-4+6}{2}=1$ và $x_2=\\dfrac{-4-\\sqrt{36}}{2}=\\dfrac{-4-6}{2}=-5$.[[br]]\\hspace*{1.4em}Vậy với $m=5$, phương trình có hai nghiệm $x_1=1$ và $x_2=-5$.[[br]]b) Ta có $a=1$, $b=2(m-3)$, $c=-2m+5$.[[br]]\\hspace*{1.4em}$\\Delta=\\left[2(m-3)\\right]^2-4\\cdot 1\\cdot(-2m+5)=4m^2-24m+36+8m-20=4m^2-16m+16=4(m-2)^2$.[[br]]\\hspace*{1.4em}Vì $(m-2)^2\\ge 0$ với mọi $m$ nên $\\Delta=4(m-2)^2\\ge 0$ với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình luôn có hai nghiệm với mọi $m$ (khi $m=2$ thì $\\Delta=0$, hai nghiệm trùng nhau).",
+     "hints": []
+    }
+   ],
+   "teacher_note": "Khoảng 72 phút — GV làm ví dụ cùng lớp (HS điền ô), rồi HS TỰ làm các bài ngay sau, không gợi ý: Ví dụ 3 cho Bài 20--23; Ví dụ 4 (đưa về dạng chuẩn) cho BTVN Bài 37, 41--43; Ví dụ 5 cho Bài 24--26; Ví dụ 6 cho Bài 27; Ví dụ 7 cho Bài 28--29. Bài 29 (đề đích) làm cá nhân rồi gọi lên bảng."
+  },
+  {
+   "kind": "reflection",
+   "number": 5,
+   "title": "Tổng kết",
+   "blocks": [
+    {
+     "type": "mindmap",
+     "caption": "Điền các ô trống để tự tóm tắt buổi học",
+     "root": "$ax^2+bx+c=0$ ($a\\ne 0$)[[br]]$\\Delta=b^2-4ac$",
+     "branches": [
+      {
+       "label": "$\\Delta>0$",
+       "children": [
+        {
+         "label": "Phương trình có [[blank:3cm]]"
+        },
+        {
+         "label": "$x_1=[[blank:2.2cm]]$, $x_2=[[blank:2.2cm]]$"
+        }
+       ]
+      },
+      {
+       "label": "$\\Delta=0$",
+       "children": [
+        {
+         "label": "Phương trình có [[blank:3cm]]"
+        },
+        {
+         "label": "$x_1=x_2=[[blank:2cm]]$"
+        }
+       ]
+      },
+      {
+       "label": "$\\Delta<0$",
+       "children": [
+        {
+         "label": "Phương trình [[blank:3cm]]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "para",
+     "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 30.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB25",
+     "statement": "[NB] Cho phương trình $x^2+x+1=0$. Kết luận nào sau đây là đúng về phương trình đã cho?",
+     "solution": "Ta có $a=1$, $b=1$, $c=1$.[[br]]\\hspace*{1.4em}$\\Delta=1^2-4\\cdot 1\\cdot 1=1-4=-3<0$ nên phương trình vô nghiệm.[[br]]\\hspace*{1.4em}Vậy chọn A.",
+     "hints": [],
+     "options": [
+      "Phương trình vô nghiệm.",
+      "Phương trình có nghiệm kép.",
+      "Phương trình có hai nghiệm phân biệt.",
+      "Phương trình vô số nghiệm."
+     ],
+     "answer": "A"
+    },
+    {
+     "dang_id": "NB20",
+     "hints": [],
+     "label": "Bài 31.",
+     "level": 1,
+     "solution": "a) $x^2+5=0$ là phương trình bậc hai ẩn $x$ với $a=1$, $b=0$, $c=5$.[[br]]b) $2x^2+7x=0$ là phương trình bậc hai ẩn $x$ với $a=2$, $b=7$, $c=0$.[[br]]c) $\\dfrac{x^2-2x+5}{x}=0$ không phải là phương trình bậc hai ẩn $x$ (do có chứa ẩn ở mẫu).[[br]]d) $0{,}5x^2=0$ là phương trình bậc hai ẩn $x$ với $a=0{,}5$, $b=0$, $c=0$.",
+     "statement": "Trong các phương trình sau, những phương trình nào là phương trình bậc hai ẩn $x$? Chỉ rõ các hệ số $a$, $b$, $c$ của mỗi phương trình bậc hai đó. [[nguon:SGK Toán 9 tập hai, Bài 19, Luyện tập 1]][[br]]a) [NB] $x^2+5=0$;[[br]]b) [NB] $2x^2+7x=0$;[[br]]c) [NB] $\\dfrac{x^2-2x+5}{x}=0$;[[br]]d) [NB] $0{,}5x^2=0$.",
+     "tier": "btvn",
+     "type": "problem"
+    },
+    {
+     "dang_id": "NB21",
+     "hints": [],
+     "label": "Bài 32.",
+     "level": 1,
+     "solution": "a) Ta có $a=2$, $b=-7$, $c=5$.[[br]]\\hspace*{1.4em}$a+b+c=2+(-7)+5=0$.[[br]]b) Thay $x=1$ vào vế trái của phương trình, ta được[[br]]\\hspace*{1.4em}$2\\cdot 1^2-7\\cdot 1+5=2-7+5=0$.[[br]]\\hspace*{1.4em}Vậy $x_1=1$ là một nghiệm của phương trình.",
+     "statement": "Cho phương trình $2x^2-7x+5=0$. [[nguon:SGK Toán 9 tập hai, Bài 20, HĐ3]][[br]]a) [NB] Xác định các hệ số $a$, $b$, $c$ rồi tính $a+b+c$.[[br]]b) [NB] Chứng tỏ rằng $x_1=1$ là một nghiệm của phương trình.",
+     "tier": "btvn",
+     "type": "problem"
+    },
+    {
+     "dang_id": "NB22",
+     "hints": [],
+     "label": "Bài 33.",
+     "level": 1,
+     "solution": "a) $2x^2+6x=0$[[br]]\\hspace*{1.4em}$2x(x+3)=0$[[br]]\\hspace*{1.4em}$2x=0$ hoặc $x+3=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=-3$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=-3$.[[br]]b) $5x^2+11x=0$[[br]]\\hspace*{1.4em}$x(5x+11)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $5x+11=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=-\\dfrac{11}{5}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=-\\dfrac{11}{5}$.[[br]]c) $2x^2+\\dfrac{1}{3}x=0$[[br]]\\hspace*{1.4em}$x\\left(2x+\\dfrac{1}{3}\\right)=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $2x+\\dfrac{1}{3}=0$[[br]]\\hspace*{1.4em}$x=0$ hoặc $x=-\\dfrac{1}{6}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=-\\dfrac{1}{6}$.[[br]]d) $(3x+2)^2=5$[[br]]\\hspace*{1.4em}$3x+2=\\sqrt{5}$ hoặc $3x+2=-\\sqrt{5}$[[br]]\\hspace*{1.4em}$3x=-2+\\sqrt{5}$ hoặc $3x=-2-\\sqrt{5}$[[br]]\\hspace*{1.4em}$x=\\dfrac{-2+\\sqrt{5}}{3}$ hoặc $x=\\dfrac{-2-\\sqrt{5}}{3}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=\\dfrac{-2+\\sqrt{5}}{3}$ và $x_2=\\dfrac{-2-\\sqrt{5}}{3}$.",
+     "statement": "Giải các phương trình sau: [[nguon:SGK Toán 9 tập hai, Bài 19, Luyện tập 2 và Bài tập 6{.}9]][[br]]a) [NB] $2x^2+6x=0$;[[br]]b) [NB] $5x^2+11x=0$;[[br]]c) [NB] $2x^2+\\dfrac{1}{3}x=0$;[[br]]d) [NB] $(3x+2)^2=5$.",
+     "tier": "btvn",
+     "type": "problem"
+    },
+    {
+     "dang_id": "NB23",
+     "hints": [],
+     "label": "Bài 34.",
+     "level": 1,
+     "solution": "a) Phương trình $x^2-6x+5=0$ có $a=1$, $b=-6$, $c=5$.[[br]]\\hspace*{1.4em}Ta có $a+b+c=1+(-6)+5=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=1$ và $x_2=5$.[[br]]b) Phương trình $5x^2+14x+9=0$ có $a=5$, $b=14$, $c=9$.[[br]]\\hspace*{1.4em}Ta có $a-b+c=5-14+9=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=-1$ và $x_2=-\\dfrac{9}{5}$.[[br]]c) Phương trình $2x^2+7x+5=0$ có $a=2$, $b=7$, $c=5$.[[br]]\\hspace*{1.4em}Ta có $a-b+c=2-7+5=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=-1$ và $x_2=-\\dfrac{5}{2}$.[[br]]d) Phương trình $7x^2-9x+2=0$ có $a=7$, $b=-9$, $c=2$.[[br]]\\hspace*{1.4em}Ta có $a+b+c=7+(-9)+2=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=1$ và $x_2=\\dfrac{2}{7}$.[[br]]e) Phương trình $x^2-(1+\\sqrt{2})x+\\sqrt{2}=0$ có $a=1$, $b=-(1+\\sqrt{2})$, $c=\\sqrt{2}$.[[br]]\\hspace*{1.4em}Ta có $a+b+c=1-(1+\\sqrt{2})+\\sqrt{2}=0$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=1$ và $x_2=\\sqrt{2}$.",
+     "statement": "Bằng cách nhẩm nghiệm, hãy giải các phương trình sau: [[nguon:SGK Toán 9 tập hai, Bài 20, Ví dụ 2 (ý a, b)]][[br]]a) [NB] $x^2-6x+5=0$;[[br]]b) [NB] $5x^2+14x+9=0$;[[br]]c) [NB] $2x^2+7x+5=0$;[[br]]d) [NB] $7x^2-9x+2=0$;[[br]]e) [NB] $x^2-(1+\\sqrt{2})x+\\sqrt{2}=0$.",
+     "tier": "btvn",
+     "type": "problem"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 35.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB24",
+     "statement": "Tính $\\Delta$ của mỗi phương trình sau:[[br]]a) [NB] $2x^2-5x+1=0$[[br]]b) [NB] $x^2+8x+16=0$[[br]]c) [NB] $x^2-x+1=0$ [[nguon:tách từ SGK Luyện tập 5 tr.14]][[br]]d) [NB] $x^2-2\\sqrt{5}\\,x+2=0$[[br]]e) [NB] $4x^2+28x+49=0$[[br]]f) [NB] $3x^2-3\\sqrt{2}\\,x+1=0$ [[nguon:tách từ SGK 6{.}11]]",
+     "solution": "a) $\\Delta=(-5)^2-4\\cdot 2\\cdot 1=25-8=17$.[[br]]b) $\\Delta=8^2-4\\cdot 1\\cdot 16=64-64=0$.[[br]]c) $\\Delta=(-1)^2-4\\cdot 1\\cdot 1=1-4=-3$.[[br]]d) $\\Delta=\\left(-2\\sqrt{5}\\right)^2-4\\cdot 1\\cdot 2=20-8=12$.[[br]]e) $\\Delta=28^2-4\\cdot 4\\cdot 49=784-784=0$.[[br]]f) $\\Delta=\\left(-3\\sqrt{2}\\right)^2-4\\cdot 3\\cdot 1=18-12=6$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 36.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB26",
+     "statement": "Chọn phương án đúng.[[br]]a) [NB] Các giá trị của tham số $m$ để phương trình $x^2-2mx+m+2=0$ có nghiệm kép là:[[br]]\\hspace*{1.4em}A. $m=1$; $m=-2$.\\qquad B. $m=2$.\\qquad C. $m=-1$.\\qquad D. $m=2$; $m=-1$.[[br]]b) [NB] Điều kiện của tham số $m$ để phương trình $x^2-2x+m=0$ có hai nghiệm phân biệt là:[[br]]\\hspace*{1.4em}A. $m<1$.\\qquad B. $m\\le 1$.\\qquad C. $m>1$.\\qquad D. $m\\ge 1$.",
+     "solution": "a) Ta có $a=1$, $b=-2m$, $c=m+2$.[[br]]\\hspace*{1.4em}$\\Delta=(-2m)^2-4\\cdot 1\\cdot(m+2)=4m^2-4m-8=4(m-2)(m+1)$.[[br]]\\hspace*{1.4em}Phương trình có nghiệm kép khi $\\Delta=0$, tức là $(m-2)(m+1)=0$ hay $m=2$ hoặc $m=-1$.[[br]]\\hspace*{1.4em}Vậy chọn D.[[br]]b) Ta có $a=1$, $b=-2$, $c=m$.[[br]]\\hspace*{1.4em}$\\Delta=(-2)^2-4\\cdot 1\\cdot m=4-4m$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm phân biệt khi $\\Delta>0$, tức là $4-4m>0$ hay $m<1$.[[br]]\\hspace*{1.4em}Vậy chọn A.",
+     "hints": [],
+     "answer": "a) D · b) A"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 37.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH11",
+     "statement": "[TH] Giải phương trình $(x+2)(x-10)=-36$. [[nguon:GK1 THCS Thành Công, 2025--2026]]",
+     "solution": "Ta có $(x+2)(x-10)=-36$[[br]]\\hspace*{1.4em}$x^2-10x+2x-20=-36$[[br]]\\hspace*{1.4em}$x^2-8x+16=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-8$, $c=16$.[[br]]\\hspace*{1.4em}$\\Delta=(-8)^2-4\\cdot 1\\cdot 16=64-64=0$ nên phương trình có nghiệm kép $x_1=x_2=-\\dfrac{-8}{2\\cdot 1}=4$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm kép $x_1=x_2=4$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 38.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH12",
+     "statement": "[TH] Giải phương trình $3x^2+7x+2=0$. [[nguon:GK2 Ban Mai School, 2025--2026]]",
+     "solution": "Ta có $a=3$, $b=7$, $c=2$.[[br]]\\hspace*{1.4em}$\\Delta=7^2-4\\cdot 3\\cdot 2=49-24=25>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-7+\\sqrt{25}}{2\\cdot 3}=-\\dfrac{1}{3}$ và $x_2=\\dfrac{-7-\\sqrt{25}}{2\\cdot 3}=-2$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=-\\dfrac{1}{3}$ và $x_2=-2$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 39.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH13",
+     "statement": "[TH] Giải phương trình $3x^2-x-5=0$. [[nguon:GK2 THCS Tây Mỗ 3, 2025--2026]]",
+     "solution": "Ta có $a=3$, $b=-1$, $c=-5$.[[br]]\\hspace*{1.4em}$\\Delta=(-1)^2-4\\cdot 3\\cdot(-5)=1+60=61>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{1+\\sqrt{61}}{6}$ và $x_2=\\dfrac{1-\\sqrt{61}}{6}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=\\dfrac{1+\\sqrt{61}}{6}$ và $x_2=\\dfrac{1-\\sqrt{61}}{6}$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 40.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH14",
+     "statement": "[TH] Cho phương trình bậc hai $x^2+3x+m=0$. Giải phương trình trên khi $m=2$. [[nguon:CK2 THCS Bế Văn Đàn, 2025--2026]]",
+     "solution": "Thay $m=2$ vào phương trình, ta được $x^2+3x+2=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=3$, $c=2$.[[br]]\\hspace*{1.4em}$\\Delta=3^2-4\\cdot 1\\cdot 2=9-8=1>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-3+\\sqrt{1}}{2}=-1$ và $x_2=\\dfrac{-3-\\sqrt{1}}{2}=-2$.[[br]]\\hspace*{1.4em}Vậy khi $m=2$, phương trình có hai nghiệm $x_1=-1$ và $x_2=-2$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 41.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH15",
+     "statement": "[TH] Giải phương trình $2x^2-(x+1)^2=x-3$. [[nguon:GK2 Ban Mai School, 2025--2026]]",
+     "solution": "$2x^2-(x+1)^2=x-3$[[br]]\\hspace*{1.4em}$2x^2-(x^2+2x+1)=x-3$[[br]]\\hspace*{1.4em}$2x^2-x^2-2x-1-x+3=0$[[br]]\\hspace*{1.4em}$x^2-3x+2=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-3$, $c=2$.[[br]]\\hspace*{1.4em}$\\Delta=(-3)^2-4\\cdot 1\\cdot 2=9-8=1>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{3+\\sqrt{1}}{2}=2$ và $x_2=\\dfrac{3-\\sqrt{1}}{2}=1$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=2$ và $x_2=1$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 42.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH16",
+     "statement": "[TH] Giải phương trình $(2x+3)^2=(x-5)^2$. [[nguon:GK1 THCS Thạch Bàn, 2024--2025]]",
+     "solution": "$(2x+3)^2=(x-5)^2$[[br]]\\hspace*{1.4em}$4x^2+12x+9=x^2-10x+25$[[br]]\\hspace*{1.4em}$4x^2+12x+9-x^2+10x-25=0$[[br]]\\hspace*{1.4em}$3x^2+22x-16=0$.[[br]]\\hspace*{1.4em}Ta có $a=3$, $b=22$, $c=-16$.[[br]]\\hspace*{1.4em}$\\Delta=22^2-4\\cdot 3\\cdot(-16)=484+192=676>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-22+\\sqrt{676}}{2\\cdot 3}=\\dfrac{-22+26}{6}=\\dfrac{2}{3}$ và $x_2=\\dfrac{-22-\\sqrt{676}}{2\\cdot 3}=\\dfrac{-22-26}{6}=-8$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=\\dfrac{2}{3}$ và $x_2=-8$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 43.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH17",
+     "statement": "[TH] Giải phương trình $4x^2=(x-12)^2$. [[nguon:GK1 THCS Giảng Võ, 2024--2025]]",
+     "solution": "$4x^2=(x-12)^2$[[br]]\\hspace*{1.4em}$4x^2=x^2-24x+144$[[br]]\\hspace*{1.4em}$3x^2+24x-144=0$[[br]]\\hspace*{1.4em}$x^2+8x-48=0$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=8$, $c=-48$.[[br]]\\hspace*{1.4em}$\\Delta=8^2-4\\cdot 1\\cdot(-48)=64+192=256>0$ nên phương trình có hai nghiệm phân biệt[[br]]\\hspace*{1.4em}$x_1=\\dfrac{-8+\\sqrt{256}}{2}=\\dfrac{-8+16}{2}=4$ và $x_2=\\dfrac{-8-\\sqrt{256}}{2}=\\dfrac{-8-16}{2}=-12$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=4$ và $x_2=-12$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 44.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH18",
+     "statement": "[TH] Cho phương trình $4x^2+4mx+m+6=0$. Tìm $m$ để phương trình có nghiệm kép. [[nguon:tài liệu Mathtech `Phương trình bậc hai một ẩn', Dạng 2, Bài 1]]",
+     "solution": "Ta có $a=4$, $b=4m$, $c=m+6$.[[br]]\\hspace*{1.4em}$\\Delta=(4m)^2-4\\cdot 4\\cdot(m+6)=16m^2-16m-96=16(m^2-m-6)$.[[br]]\\hspace*{1.4em}Phương trình có nghiệm kép khi $\\Delta=0$[[br]]\\hspace*{1.4em}$16(m^2-m-6)=0$[[br]]\\hspace*{1.4em}$m^2-m-6=0$[[br]]\\hspace*{1.4em}$(m-3)(m+2)=0$[[br]]\\hspace*{1.4em}$m-3=0$ hoặc $m+2=0$[[br]]\\hspace*{1.4em}$m=3$ hoặc $m=-2$.[[br]]\\hspace*{1.4em}Vậy $m=3$ hoặc $m=-2$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 45.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH19",
+     "statement": "[TH] Cho phương trình $x^2-2(m+3)x+m^2+3=0$. Tìm $m$ để phương trình có hai nghiệm phân biệt. [[nguon:tài liệu Mathtech `Phương trình bậc hai một ẩn', Dạng 2, Bài 11c]]",
+     "solution": "Ta có $a=1$, $b=-2(m+3)$, $c=m^2+3$.[[br]]\\hspace*{1.4em}$\\Delta=\\left[-2(m+3)\\right]^2-4\\cdot 1\\cdot(m^2+3)=4(m^2+6m+9)-4m^2-12=24m+24$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm phân biệt khi $\\Delta>0$[[br]]\\hspace*{1.4em}$24m+24>0$[[br]]\\hspace*{1.4em}$24m>-24$[[br]]\\hspace*{1.4em}$m>-1$.[[br]]\\hspace*{1.4em}Vậy $m>-1$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 46.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH20",
+     "statement": "[TH] Cho phương trình $x^2-2mx-3=0$. Chứng minh phương trình luôn có hai nghiệm phân biệt với mọi $m$. [[nguon:GK2 THCS Cầu Diễn, 2025--2026]]",
+     "solution": "Ta có $a=1$, $c=-3$ nên $a\\cdot c=1\\cdot(-3)=-3<0$.[[br]]\\hspace*{1.4em}Vì $a\\cdot c<0$ nên $a$ và $c$ trái dấu với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình luôn có hai nghiệm phân biệt với mọi $m$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 47.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH21",
+     "statement": "[TH] Cho phương trình $x^2-mx+m-1=0$ ($m$ là tham số). Chứng minh rằng phương trình luôn có nghiệm với mọi $m$. [[nguon:thi thử vào 10 lần 1, Phòng GD\\&ĐT Thanh Oai, 2024--2025]]",
+     "solution": "Ta có $a=1$, $b=-m$, $c=m-1$.[[br]]\\hspace*{1.4em}$\\Delta=(-m)^2-4\\cdot 1\\cdot(m-1)=m^2-4m+4=(m-2)^2$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(m-2)^2\\ge 0$ với mọi $m$.[[br]]\\hspace*{1.4em}Vậy phương trình luôn có nghiệm với mọi $m$.",
+     "hints": []
+    }
+   ],
+   "solution": "Đáp án sơ đồ tư duy: $\\Delta>0$: hai nghiệm phân biệt, $x_1=\\dfrac{-b+\\sqrt{\\Delta}}{2a}$, $x_2=\\dfrac{-b-\\sqrt{\\Delta}}{2a}$ · $\\Delta=0$: nghiệm kép, $x_1=x_2=-\\dfrac{b}{2a}$ · $\\Delta<0$: vô nghiệm.",
+   "teacher_note": "Sơ đồ tư duy 5 phút cuối buổi. Bài tập về nhà Bài 30--47 in thành phiếu riêng, khoảng 85 phút. Buổi sau chữa Bài 44, Bài 45 trước."
+  }
+ ]
 }

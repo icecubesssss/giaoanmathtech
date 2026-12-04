@@ -1,5 +1,7 @@
 # Quy trình soạn phiếu **tầng B**
 
+> **01/12/2026:** phiếu B mới theo [docs/luat-dung-phieu.md](docs/luat-dung-phieu.md) (Thầy: "Tất cả các phiếu luôn"): hết NB → hết TH → VD, một bài một mức, TH/VD chỉ đề, tỉ lệ theo chương (15-30-55, 30-70) **vẫn giữ làm mốc, không cố định** (cổng chỉ cảnh báo). Các đoạn dưới nói tách ý NB/TH trong bài chỉ còn để đọc phiếu cũ đã duyệt.
+
 > Nguồn sự thật cho phiếu tầng B. Bổ trợ [AGENTS.md](AGENTS.md) (gốc quy trình),
 > [HUONG-DAN-PHAN-TANG-LOP.md](HUONG-DAN-PHAN-TANG-LOP.md) (phân tầng & chuẩn giờ) và
 > [HUONG-DAN-SOAN-BAI.md](HUONG-DAN-SOAN-BAI.md) (luật soạn chi tiết).

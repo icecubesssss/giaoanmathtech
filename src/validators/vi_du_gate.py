@@ -182,7 +182,7 @@ def check_goi_y_thong_hieu(lesson: LessonPackage) -> list[str]:
                 out.append(
                     f"vi_du_gate: {nhan} (Thông hiểu) còn gợi ý — phiếu ôn tập giữa kì / cuối kì "
                     f"phải BỎ gợi ý để HS tự làm như đi thi.")
-            elif not on_tap and not co_goi_y:
+            elif not on_tap and not co_goi_y and not getattr(lesson, "luat_30_11", False):
                 cach = ("câu hỏi gợi ý bước gắn [NB] ngay trong đề (luật 16/11/2026) hoặc \"hints\""
                         if getattr(lesson, "luat_16_11", False) else "\"hints\"")
                 out.append(

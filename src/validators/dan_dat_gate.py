@@ -222,7 +222,9 @@ def _la_phieu_hinh(lesson: LessonPackage) -> bool:
 
 
 def check_khung_bai_giai(lesson: LessonPackage) -> list[str]:
-    if getattr(lesson, "theme", "") == "de_thi" or not _la_phieu_hinh(lesson):
+    # luat_30_11: bài tập không có ô điền (check_dien_khuyet_chi_vi_du chặn) ⇒ không đòi khung bài giải.
+    if (getattr(lesson, "theme", "") == "de_thi" or not _la_phieu_hinh(lesson)
+            or getattr(lesson, "luat_30_11", False)):
         return []
     out: list[str] = []
     for st in lesson.stages:
@@ -402,6 +404,14 @@ def _gia_thiet(b) -> str:
     return re.sub(r"\s+", " ", s[:m.start()] if m else s).strip()
 
 
+def _yeu_cau(b) -> str:
+    """Phần YÊU CẦU của đề (sau giả thiết): "Chứng minh tứ giác BFEC nội tiếp." …"""
+    s = _THE.sub("", _TIKZ.sub(" ", _de(b)))
+    s = _NHAN_NGUON.sub("", s, count=1)
+    m = _HET_GIA_THIET.search(s)
+    return re.sub(r"\s+", " ", s[m.start():] if m else "").strip()
+
+
 def _gia_thiet_an_ten(s: str) -> str:
     return re.sub(r"\$[^$]*\$", "$", s)
 
@@ -416,6 +426,13 @@ def _giong_ky_hieu(s1: str, s2: str) -> float:
     return len(a & b) / len(a | b) if a and b else 0.0
 
 
+def _muc_bai(b) -> int:
+    """Mức của bài (0 với ví dụ): thẻ cao nhất trong đề, không thẻ thì `level`."""
+    if getattr(b, "type", "") != "problem":
+        return 0
+    return max((_BAC[t] for t in _the_cua_bai(b)), default=getattr(b, "level", 0) or 0)
+
+
 def check_khong_trung_de(lesson: LessonPackage) -> list[str]:
     """Hai bài (hoặc ví dụ và bài) trong một phiếu không được cùng một đề.
 
@@ -424,13 +441,20 @@ def check_khong_trung_de(lesson: LessonPackage) -> list[str]:
     """
     from difflib import SequenceMatcher as _SM
     out: list[str] = []
-    bai = [(n, _gia_thiet(b)) for st, _i, b, n in _problems_and_examples(lesson)
+    luat_30_11 = bool(getattr(lesson, "luat_30_11", False))
+    bai = [(n, _gia_thiet(b), _muc_bai(b), _yeu_cau(b)) for st, _i, b, n in _problems_and_examples(lesson)
            if st.kind not in ("review", "concept") and not getattr(b, "options", None)]
     # Đề quá ngắn ("Tính độ dài đường tròn (lấy π ≈ 3,14).") không đủ ký hiệu để gọi là trùng cấu hình.
-    bai = [(n, gt) for n, gt in bai if len(gt) >= 40 and len(_ky_hieu(gt)) >= 4]
+    bai = [(n, gt, m, yc) for n, gt, m, yc in bai if len(gt) >= 40 and len(_ky_hieu(gt)) >= 4]
     hinh = _la_phieu_hinh(lesson)
-    for i, (n1, s1) in enumerate(bai):
-        for n2, s2 in bai[i + 1:]:
+    for i, (n1, s1, m1, y1) in enumerate(bai):
+        for n2, s2, m2, y2 in bai[i + 1:]:
+            # Luật 01/12/2026: bài VD được tách thành 1–3 bài TH riêng (ý TH của đề, hoặc từng bước làm /
+            # cách giải), mỗi bài ghi đủ giả thiết ⇒ chung đề gốc nhưng KHÁC yêu cầu thì không tính trùng
+            # (hai bài khác mức, hoặc ít nhất một bài là TH). Cùng yêu cầu vẫn là trùng.
+            if (luat_30_11 and m1 and m2 and (m1 != m2 or min(m1, m2) <= 2)
+                    and _SM(None, y1, y2).ratio() < NGUONG_TRUNG_CHU):
+                continue
             chu = _SM(None, s1, s2).ratio()
             ten = _SM(None, _gia_thiet_an_ten(s1), _gia_thiet_an_ten(s2)).ratio()
             toan = _giong_ky_hieu(s1, s2)
@@ -545,8 +569,10 @@ def check_vd_chi_de(lesson: LessonPackage) -> list[str]:
             if getattr(b, "type", "") != "problem":
                 continue
             the = _the_cua_bai(b)
-            la_vd = (all(t in ("VD", "VDC") for t in the) if the
-                     else (getattr(b, "level", 0) or 0) >= 3)
+            # luat_30_11 (Thầy 01/12/2026): TH cũng chỉ đề — "vào bài TH hay VD thì HS cần tự tư duy và tự làm".
+            nguong = 2 if getattr(lesson, "luat_30_11", False) else 3
+            la_vd = (all(_BAC[t] >= nguong for t in the) if the
+                     else (getattr(b, "level", 0) or 0) >= nguong)
             if not la_vd:
                 continue
             loi = []
@@ -558,6 +584,11 @@ def check_vd_chi_de(lesson: LessonPackage) -> list[str]:
                 loi.append("đề có lời gợi ý/hướng dẫn")
             if loi:
                 nhan = (getattr(b, "label", "") or "?").rstrip(".")
+                if getattr(lesson, "luat_30_11", False):
+                    out.append(f"dan_dat: {nhan} (TH/VD) — {', '.join(loi)}. Luật 01/12/2026: bài TH và VD "
+                               f"CHỈ CÓ ĐỀ, HS tự tư duy và tự làm. Cách nghĩ đặt ở Ví dụ (GV làm mẫu) "
+                               f"trước nhóm bài, không đặt trong bài.")
+                    continue
                 out.append(f"dan_dat: {nhan} (VD) — {', '.join(loi)}. Luật 16/11/2026: VD = CHỈ ĐỀ, HS tự "
                            f"giải như đi thi. Muốn dẫn thì tách lẻ thành các bước [TH] bằng câu hỏi định "
                            f"hướng (khi đó bài là TH, không phải VD).")
@@ -705,8 +736,60 @@ def check_de_thi_de_den_kho(lesson: LessonPackage) -> list[str]:
     return out
 
 
+# ── Luật 30/11/2026: NB xong → TH → VD; bài TH/VD không tách ý [NB] ───────────
+_BAC = {"NB": 1, "TH": 2, "VD": 3, "VDC": 4}
+
+
+_TEN_BAC = {1: "NB", 2: "TH", 3: "VD", 4: "VDC"}
+
+
+def check_nb_th_vd_30_11(lesson: LessonPackage) -> list[str]:
+    """CHẶN (luat_30_11): trên cả phiếu (riêng phần trên lớp, riêng BTVN) đi hết NB rồi TH
+    rồi VD, không quay lại theo mạch. MỘT BÀI MỘT MỨC (Thầy 01/12/2026: "Bài 1, 2, 3 là NB,
+    bài 4, 5, 6 là TH, bài 7 là VD, chỉ thế thôi"): mọi thẻ trong đề cùng một mức và khớp
+    `level`; `dang_id` không gộp mã khác mức ('TH2+VD1'). Ý TH của đề VD tách thành bài TH riêng."""
+    if not getattr(lesson, "luat_30_11", False) or getattr(lesson, "theme", "") == "de_thi":
+        return []
+    out: list[str] = []
+    cao_nhat: dict[str, tuple[int, str]] = {}
+    for st in lesson.stages:
+        if st.kind in ("review", "concept"):
+            continue
+        for b in st.blocks:
+            if getattr(b, "type", "") != "problem" or getattr(b, "tier", "") == "extend":
+                continue
+            the = _the_cua_bai(b)
+            lv = getattr(b, "level", 0) or 0
+            bac = max((_BAC[t] for t in the), default=lv)
+            if not bac:
+                continue
+            nhan = (getattr(b, "label", "") or "?").rstrip(".")
+            muc = sorted({_BAC[t] for t in the})
+            if len(muc) > 1:
+                ten = " + ".join(f"[{_TEN_BAC[m]}]" for m in muc)
+                out.append(f"dan_dat: {nhan} — một bài lẫn nhiều mức ({ten}). Luật 01/12/2026: một bài "
+                           f"một mức. Ý mức thấp của đề gốc tách thành bài riêng xếp vào nhóm của mức đó "
+                           f"(ghi đủ giả thiết); bài VD chỉ còn các ý VD. NB là câu ôn kiến thức, không "
+                           f"phải bước của bài TH/VD.")
+            elif muc and lv and muc[0] != lv:
+                out.append(f"dan_dat: {nhan} — thẻ [{_TEN_BAC[muc[0]]}] trong đề lệch `level: {lv}`.")
+            ma = [m.strip() for m in re.split(r"[+,]", getattr(b, "dang_id", "") or "") if m.strip()]
+            band_ma = {re.match(r"[A-Z]+", m).group(0) for m in ma if re.match(r"[A-Z]+", m)}
+            if len(band_ma) > 1:
+                out.append(f"dan_dat: {nhan} — `dang_id` {getattr(b, 'dang_id', '')!r} gộp mã khác mức. "
+                           f"Luật 01/12/2026: một bài một mức, tách ý khác mức thành bài riêng.")
+            doan = "BTVN" if getattr(b, "tier", "") == "btvn" else "Trên lớp"
+            truoc = cao_nhat.get(doan, (0, ""))
+            if bac < truoc[0]:
+                out.append(f"dan_dat: {doan} — {nhan} (mức {bac}) đứng sau {truoc[1]} (mức "
+                           f"{truoc[0]}). Luật 30/11: hết NB mới tới TH, hết TH mới tới VD.")
+            else:
+                cao_nhat[doan] = (bac, nhan)
+    return out
+
+
 def check_dan_dat_chan(lesson: LessonPackage) -> list[str]:
-    return (check_dien_khuyet_chi_vi_du(lesson) + check_vd_chi_de(lesson) + check_an_nguon_hs(lesson)
+    return (check_nb_th_vd_30_11(lesson) + check_dien_khuyet_chi_vi_du(lesson) + check_vd_chi_de(lesson) + check_an_nguon_hs(lesson)
             + check_muon_hinh(lesson) + check_de_den_kho(lesson) + check_khuon_bon_diem(lesson)
             + check_khung_bai_giai(lesson) + check_tieu_de_truoc_btvn(lesson) + check_loi_xung_ho(lesson)
             + (check_phieu_btvn(lesson) if la_khuon_moi(lesson) else [])

@@ -1,5 +1,7 @@
 # QUY TRÌNH & HỆ THỐNG TEMPLATE SHEETS MẪU CHUẨN MATHTECH
 
+> **30/11/2026:** **mọi phiếu mới (mọi lớp, mọi tầng A/B/C/X, đại số và hình — Thầy mở rộng 01/12/2026)** theo [luat-dung-phieu.md](luat-dung-phieu.md); cột "Loại câu §4b" không áp; tỉ lệ 40-40-20 vẫn là mốc, không cố định.
+
 > **Tài liệu đặc tả kỹ thuật & hướng dẫn nghiệp vụ dành cho Giáo viên và Trợ lý AI**  
 > **Người biên soạn:** Trương Đình Thái — Tổ Học Liệu MathTech  
 > **Link Google Sheets trực tiếp (Template Mẫu Chuẩn 4 Tab):**  

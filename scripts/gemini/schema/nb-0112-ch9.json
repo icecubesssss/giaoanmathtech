@@ -1,0 +1,72 @@
+{
+ "type": "object",
+ "required": [
+  "phieu",
+  "ghi_chu"
+ ],
+ "properties": {
+  "phieu": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "code",
+     "tren_lop",
+     "btvn"
+    ],
+    "properties": {
+     "code": {
+      "type": "string"
+     },
+     "tren_lop": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "cau",
+        "dap_an",
+        "kien_thuc"
+       ],
+       "properties": {
+        "cau": {
+         "type": "string"
+        },
+        "dap_an": {
+         "type": "string"
+        },
+        "kien_thuc": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     "btvn": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "cau",
+        "dap_an",
+        "kien_thuc"
+       ],
+       "properties": {
+        "cau": {
+         "type": "string"
+        },
+        "dap_an": {
+         "type": "string"
+        },
+        "kien_thuc": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

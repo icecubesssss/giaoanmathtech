@@ -343,7 +343,7 @@ def plainlen(s: str) -> int:
     return len(_STRIP_TEX.sub("", s or "").strip())
 
 
-def mcq_cols(options) -> int:
+def mcq_cols(options, rong: float = 1.0) -> int:
     """SỐ CỘT xếp phương án trắc nghiệm, chọn theo phương án DÀI NHẤT.
 
     Cột chữ trong hộp \\begin{stage} rộng ~16,2cm; font 12pt ⇒ bề ngang trung bình một
@@ -354,7 +354,9 @@ def mcq_cols(options) -> int:
     ⇒ 4 cột, MỘT hàng thay vì hai hàng + đệm."""
     if not options:
         return 0
-    n = max(plainlen(o) for o in options)
+    # `rong` = bề ngang cột đặt phương án so với cả dòng (phiếu `don_trang`: phương án nằm
+    # trong cột đề cạnh hình, ~0,6 dòng) — ngưỡng ký tự co theo. Mặc định 1,0 ⇒ y như cũ.
+    n = max(plainlen(o) for o in options) / rong
     if n <= 14:
         return 4
     if n <= 34:
@@ -405,6 +407,36 @@ def manh_loi_giai(lg: str) -> list[str]:
     if len(dong) >= 2:
         dong = [dong[0] + "[[br]]" + dong[1]] + dong[2:]
     return dong
+
+
+def manh_ly_thuyet(text: str) -> list[str]:
+    """Thẻ lý thuyết (khi `don_trang`) → các MẢNH theo `[[br]]` ngoài minipage/tikzpicture.
+    Mảnh đầu giữ tiêu đề (`\\nhanly{...}`) + mục đầu tiên để tiêu đề không trơ cuối trang."""
+    parts: list[str] = []
+    buf: list[str] = []
+    depth = 0
+    i = 0
+    s = text or ""
+    while i < len(s):
+        if s.startswith("\\begin{minipage}", i) or s.startswith("\\begin{tikzpicture}", i):
+            depth += 1
+        elif s.startswith("\\end{minipage}", i) or s.startswith("\\end{tikzpicture}", i):
+            depth = max(0, depth - 1)
+        if depth == 0 and s.startswith("[[br]]", i):
+            chunk = "".join(buf).strip()
+            if chunk:
+                parts.append(chunk)
+            buf = []
+            i += 6
+            continue
+        buf.append(s[i])
+        i += 1
+    tail = "".join(buf).strip()
+    if tail:
+        parts.append(tail)
+    if len(parts) >= 2 and parts[0].startswith("\\nhanly{") and len(parts[0]) < 80:
+        parts = [parts[0] + "[[br]]" + parts[1]] + parts[2:]
+    return parts
 
 
 _Y_CON = re.compile(r"\[\[br\]\]\s*(?=\\textbf\{?a\)|a\))")
@@ -463,6 +495,8 @@ def fig_side(prob) -> str:
     f = getattr(prob, "figure", None)
     if f is None or f.pos == "none" or not (f.tikz or f.image):
         return "none"
+    if f.pos == "ben":
+        return "ben"
     return "below"
 
 
@@ -485,6 +519,7 @@ def _env(show_solution: bool = False) -> Environment:
     env.globals["tach_loi_giai"] = tach_loi_giai
     env.globals["tach_vi_du"] = tach_vi_du
     env.globals["manh_loi_giai"] = manh_loi_giai
+    env.globals["manh_ly_thuyet"] = manh_ly_thuyet
     env.globals["so_do_nguoc_chu_thich"] = SO_DO_NGUOC_CHU_THICH
     env.globals["tach_y_con"] = tach_y_con
     return env

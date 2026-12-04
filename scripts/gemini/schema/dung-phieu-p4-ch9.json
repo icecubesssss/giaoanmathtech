@@ -1,0 +1,64 @@
+{
+ "type": "object",
+ "required": [
+  "sua",
+  "khoi",
+  "ghi_chu"
+ ],
+ "properties": {
+  "sua": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "statement",
+     "options",
+     "answer",
+     "solution"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "statement": {
+      "type": "string"
+     },
+     "options": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "answer": {
+      "type": "string"
+     },
+     "solution": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "khoi": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "ten",
+     "text"
+    ],
+    "properties": {
+     "ten": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}
