@@ -1,629 +1,597 @@
 {
-  "slug": "phieu-4-giai-bai-toan-bang-cach-lap-phuong-trinh",
-  "title": "Bài 21. Giải bài toán bằng cách lập phương trình",
-  "eyebrow": "ĐẠI SỐ — CHƯƠNG VI · PHIẾU 4",
-  "grade_label": "Lớp 9 • Ôn vào 10",
-  "class_tier": "C",
-  "chuong": "chuong-06-ham-so-va-pt-bac-hai",
-  "btvn_phieu_rieng": true,
-  "stages": [
+ "slug": "phieu-4-giai-bai-toan-bang-cach-lap-phuong-trinh",
+ "title": "Bài 21. Giải bài toán bằng cách lập phương trình",
+ "eyebrow": "ĐẠI SỐ — CHƯƠNG VI · PHIẾU 4",
+ "grade_label": "Lớp 9 • Ôn vào 10",
+ "class_tier": "C",
+ "chuong": "chuong-06-ham-so-va-pt-bac-hai",
+ "btvn_phieu_rieng": true,
+ "luat_30_11": true,
+ "don_trang": true,
+ "stages": [
+  {
+   "kind": "review",
+   "number": 1,
+   "title": "Khám phá",
+   "blocks": [
     {
-      "kind": "review",
-      "number": 1,
-      "title": "Khám phá",
-      "blocks": [
-        {
-          "type": "opener",
-          "text": "1) Giải phương trình $x^2+4x-60=0$ bằng công thức nghiệm.[[br]]2) Một xe đi quãng đường $60$ km với vận tốc $x$ (km/h, $x>0$) thì thời gian đi là bao nhiêu? Nếu vận tốc tăng thêm $4$ km/h thì thời gian đi viết theo $x$ như thế nào?[[br]]Nhiều bài toán chuyển động, năng suất thực tế dẫn tới phương trình bậc hai thay vì bậc nhất như ở lớp 8.",
-          "title": "KIỂM TRA BÀI CŨ (3--5 phút)"
-        },
-        {
-          "type": "noted",
-          "variant": "note",
-          "text": "\\textbf{Nhắc lại kiến thức đã học.}[[br]]$\\bullet$\\; Công thức nghiệm của phương trình bậc hai $ax^2+bx+c=0$ ($a\\ne0$): $\\Delta=b^2-4ac$, nếu $\\Delta>0$ thì phương trình có hai nghiệm phân biệt $x_{1,2}=\\dfrac{-b\\pm\\sqrt\\Delta}{2a}$ (Phiếu 1).[[br]]$\\bullet$\\; Khử mẫu: nhân hai vế của phương trình với mẫu chung (lớp 8).[[br]]$\\bullet$\\; Đổi đơn vị thời gian: $1$ phút $=\\dfrac{1}{60}$ giờ (Toán 5)."
-        }
-      ],
-      "solution": "",
-      "teacher_note": "Kiểm tra bài cũ 3--5 phút: nhắc nhanh cách giải phương trình bậc hai và cách biểu diễn đại lượng $t=\\dfrac{s}{v}$ theo ẩn $x$, không đi sâu vào bài lập phương trình mới."
+     "type": "opener",
+     "text": "1) Giải phương trình $x^2+4x-60=0$ bằng công thức nghiệm.[[br]]2) Một xe đi quãng đường $60$ km với vận tốc $x$ (km/h, $x>0$) thì thời gian đi là bao nhiêu? Nếu vận tốc tăng thêm $4$ km/h thì thời gian đi viết theo $x$ như thế nào?[[br]]Nhiều bài toán chuyển động, năng suất thực tế dẫn tới phương trình bậc hai thay vì bậc nhất như ở lớp 8.",
+     "title": "KIỂM TRA BÀI CŨ (3--5 phút)"
     },
     {
-      "kind": "concept",
-      "number": 2,
-      "title": "Kiến thức cần nhớ",
-      "blocks": [
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "Các bước giải bài toán bằng cách lập phương trình",
-          "text": "\\textit{Bước 1.} Lập phương trình:[[br]]-- Chọn ẩn số và đặt điều kiện thích hợp cho ẩn số.[[br]]-- Biểu diễn các đại lượng chưa biết theo ẩn và các đại lượng đã biết.[[br]]-- Lập phương trình biểu thị mối quan hệ giữa các đại lượng.[[br]]\\textit{Bước 2.} Giải phương trình.[[br]]\\textit{Bước 3.} Trả lời: Kiểm tra xem trong các nghiệm của phương trình, nghiệm nào thoả mãn điều kiện của ẩn, nghiệm nào không, rồi kết luận. \\textit{(SGK Toán 9 tập hai, tr.25)}"
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "Các công thức thường dùng",
-          "text": "\\textit{Năng suất.} Khối lượng công việc $=$ năng suất $\\times$ thời gian.[[br]]\\hspace*{1.4em}Năng suất $=\\dfrac{\\text{khối lượng công việc}}{\\text{thời gian}}$, \\quad thời gian $=\\dfrac{\\text{khối lượng công việc}}{\\text{năng suất}}$.[[br]]\\hspace*{1.4em}Chia đều: tổng khối lượng $A$ chia đều cho $k$ xe (người) thì mỗi xe (người) làm $\\dfrac{A}{k}$.[[br]]\\textit{Làm chung, làm riêng.} Làm một mình xong công việc trong $t$ giờ thì trong $1$ giờ làm được $\\dfrac{1}{t}$ công việc.[[br]]\\textit{Chuyển động.} $s=v\\cdot t$, \\quad $v=\\dfrac{s}{t}$, \\quad $t=\\dfrac{s}{v}$ ($s$ quãng đường, $v$ vận tốc, $t$ thời gian).[[br]]\\hspace*{1.4em}Trên dòng nước: vận tốc xuôi dòng $=$ vận tốc thực $+$ vận tốc dòng nước, vận tốc ngược dòng $=$ vận tốc thực $-$ vận tốc dòng nước.[[br]]\\textit{Hình chữ nhật.} Chiều dài $a$, chiều rộng $b$: diện tích $S=a\\cdot b$, chu vi $P=2(a+b)$. \\textit{(Toán 4, Toán 5, SGK Toán 9 tập hai tr.26)}"
-        }
-      ],
-      "teacher_note": "5 phút — đọc to ba bước SGK, nhấn Bước 3 đối chiếu nghiệm với điều kiện của ẩn."
-    },
-    {
-      "kind": "practice1",
-      "number": 3,
-      "title": "Luyện tập 1 — Hình chữ nhật, năng suất",
-      "blocks": [
-        {
-          "type": "para",
-          "text": "\\textbf{Đích của buổi học:} Bài 21 — bài toán chuyển động hai giai đoạn, phương trình lập được đưa về phương trình bậc hai.[[br]]Mạch 1--4 luyện ba bước giải bài toán bằng cách lập phương trình (hình chữ nhật, năng suất, chuyển động, làm chung), Mạch 5 là bài toán hai giai đoạn."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 1.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB1",
-          "statement": "[NB] Với $x>0$, nhân hai vế của phương trình $\\dfrac{240}{x}-\\dfrac{240}{x+10}=2$ với $x(x+10)$, ta được phương trình [[nguon:GK2 THCS Cầu Diễn, 2025--2026]]",
-          "solution": "Mẫu chung là $x(x+10)$. Nhân hai vế với $x(x+10)$, ta được $240(x+10)-240x=2x(x+10)$.[[br]]Chọn A.",
-          "hints": [],
-          "options": [
-            "$240(x+10)-240x=2x(x+10)$",
-            "$240x-240(x+10)=2x(x+10)$",
-            "$240(x+10)-240x=2$",
-            "$240-240=2x(x+10)$"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 2.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Công thức tính thời gian hoàn thành công việc theo khối lượng công việc và năng suất là công thức nào sau đây? [[nguon:tách từ đề minh họa tuyển sinh lớp 10, Sở GD\\&ĐT Hà Nội]]",
-          "solution": "Thời gian hoàn thành công việc bằng khối lượng công việc chia cho năng suất nên công thức đúng là $\\dfrac{\\text{khối lượng công việc}}{\\text{năng suất}}$. Chọn C.",
-          "hints": [],
-          "options": [
-            "$\\text{khối lượng công việc}\\times\\text{năng suất}$",
-            "$\\dfrac{\\text{năng suất}}{\\text{khối lượng công việc}}$",
-            "$\\dfrac{\\text{khối lượng công việc}}{\\text{năng suất}}$",
-            "$\\text{khối lượng công việc}+\\text{năng suất}$"
-          ],
-          "answer": "C"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 3.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Có $A$ tấn hàng chia đều cho $k$ xe ($k\\in\\mathbb N^*$). Biểu thức biểu thị số tấn hàng mỗi xe phải chở là [[nguon:tách từ GK2 THCS Ba Đình, 2024--2025]]",
-          "solution": "Chia đều $A$ tấn hàng cho $k$ xe thì mỗi xe chở $\\dfrac{A}{k}$ tấn hàng. Chọn D.",
-          "hints": [],
-          "options": [
-            "$A\\cdot k$",
-            "$\\dfrac{k}{A}$",
-            "$A-k$",
-            "$\\dfrac{A}{k}$"
-          ],
-          "answer": "D"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 4.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Một công ty vận tải dự định dùng một số xe tải cùng loại để chở $60$ tấn hàng, nhưng trước ngày xuất phát có $5$ xe được điều đi làm việc khác. Khẳng định sau đúng hay sai? Vì sao?",
-          "solution": "Sai. Trước ngày xuất phát có $5$ xe được điều đi làm việc khác nên số xe còn lại là $x-5$ phải dương, điều kiện đúng là $x\\in\\mathbb N$, $x>5$.",
-          "hints": [],
-          "answer": "Sai",
-          "dung_sai": [
-            "Gọi số xe tải công ty dự định sử dụng là $x$ (xe) thì điều kiện của $x$ là $x\\in\\mathbb N^*$. [[nguon:tách từ GK2 THCS Trưng Vương, 2025--2026]]"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 5.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "Viết các đại lượng sau theo $x$.[[br]]a) [NB] Một đội tình nguyện dự định dùng $x$ xe cùng loại để chở hết $120$ tấn hàng, nhưng lúc sắp khởi hành được bổ sung thêm $5$ xe cùng loại. Viết số tấn hàng mỗi xe thực tế phải chở theo $x$. [[nguon:tách từ HK2 THCS Văn Điển, 2024--2025]][[br]]b) [NB] Một tổ sản xuất có kế hoạch làm $360$ sản phẩm, mỗi ngày dự định làm $x$ sản phẩm, nhưng thực tế mỗi ngày làm thêm $15$ sản phẩm. Viết số ngày tổ làm xong $360$ sản phẩm trong thực tế theo $x$. [[nguon:tách từ HK2 Phòng GD\\&ĐT Cầu Giấy, 2024--2025]]",
-          "solution": "a) Số xe thực tế là $x+5$ (xe) nên số tấn hàng mỗi xe thực tế phải chở là $\\dfrac{120}{x+5}$ (tấn).[[br]]b) Năng suất thực tế mỗi ngày là $x+15$ (sản phẩm) nên số ngày tổ làm xong $360$ sản phẩm trong thực tế là $\\dfrac{360}{x+15}$ (ngày).",
-          "hints": []
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 1. Bài toán về hình chữ nhật"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 1.} Một sân bóng đá 7 người có chiều rộng nhỏ hơn chiều dài $30$ m và có diện tích bằng $1\\,800\\ \\text{m}^2$. Tính chiều dài và chiều rộng của sân bóng đó. [[nguon:SGK Toán 9 tập hai, Bài 21, Ví dụ 1]][[br]]{\\sffamily\\bfseries\\color{brand}Phân tích}[[br]]\\hspace*{1.4em}Đề hỏi gì? [[fill:chiều dài và chiều rộng]][[br]]\\hspace*{1.4em}Chọn ẩn: gọi chiều rộng là $x$ (m), chiều dài là $[[fill:x+30]]$ (m)[[br]]\\hspace*{1.4em}Đại lượng nào cho phương trình? [[fill:diện tích]] bằng $1\\,800\\ \\text{m}^2$[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (m) là chiều rộng của sân bóng. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Khi đó, chiều dài của sân bóng là $[[fill:x+30]]$ (m).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $x(x+30)=[[fill:1\\,800]]$.[[br]]\\hspace*{1.4em}Thu gọn: $[[fill:x^2+30x-1\\,800=0]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Ta có $\\Delta=30^2-4\\cdot 1\\cdot (-1\\,800)=900+7\\,200=[[fill:8\\,100]]$, $\\sqrt\\Delta=90$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:30]]$, $x_2=[[fill:-60]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy chiều rộng của sân bóng là [[fill:30]] m, chiều dài là [[fill:60]] m."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 6.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB2+TH1",
-          "statement": "Một mảnh vườn hình chữ nhật có chiều rộng nhỏ hơn chiều dài $6$ m và có diện tích bằng $280\\ \\text{m}^2$. Tính các kích thước của mảnh vườn đó. [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}15]][[br]]a) [NB] Gọi chiều rộng của mảnh vườn là $x$ (m, $x>0$). Viết chiều dài của mảnh vườn theo $x$.[[br]]b) [NB] Viết diện tích của mảnh vườn theo $x$.[[br]]c) [TH] Lập phương trình, giải phương trình và trả lời.",
-          "solution": "a) $x+6$ (m).[[br]]b) $x(x+6)$ ($\\text{m}^2$).[[br]]c) Theo câu b), ta có phương trình $x(x+6)=280$[[br]]\\hspace*{1.4em}$x^2+6x-280=0$[[br]]\\hspace*{1.4em}$\\Delta=6^2-4\\cdot 1\\cdot (-280)=36+1\\,120=1\\,156$, $\\sqrt\\Delta=34$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=14$, $x_2=-20$.[[br]]\\hspace*{1.4em}Giá trị $x_1=14$ thỏa mãn điều kiện $x>0$, $x_2=-20$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó, chiều dài mảnh vườn là $14+6=20$ (m).[[br]]\\hspace*{1.4em}Vậy chiều rộng mảnh vườn là $14$ m, chiều dài là $20$ m.",
-          "hints": []
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 2. Bài toán năng suất"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 2.} Một xưởng có kế hoạch in xong $2\\,000$ quyển sách giống nhau trong một thời gian quy định, biết số quyển sách in được trong mỗi ngày là bằng nhau. Để hoàn thành sớm kế hoạch, mỗi ngày xưởng đã in nhiều hơn $100$ quyển sách so với số quyển phải in trong một ngày theo kế hoạch nên xưởng đã in xong $2\\,000$ quyển sách nói trên sớm hơn kế hoạch một ngày. Tính số quyển sách xưởng dự định in trong một ngày theo kế hoạch. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 14 (THCS Thái Thịnh), 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (quyển) là số quyển sách xưởng dự định in trong một ngày theo kế hoạch. Điều kiện: $[[fill:x\\in\\mathbb N^*]]$.[[br]]\\hspace*{1.4em}Số ngày in theo kế hoạch là $[[fill:\\dfrac{2\\,000}{x}]]$ (ngày).[[br]]\\hspace*{1.4em}Thực tế mỗi ngày xưởng in được $x+100$ (quyển) nên số ngày in thực tế là $[[fill:\\dfrac{2\\,000}{x+100}]]$ (ngày).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:\\dfrac{2\\,000}{x}-\\dfrac{2\\,000}{x+100}=1]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $[[fill:2\\,000(x+100)-2\\,000x=x(x+100)]]$[[br]]\\hspace*{1.4em}$x^2+100x-200\\,000=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=100^2-4\\cdot 1\\cdot (-200\\,000)=[[fill:810\\,000]]$, $\\sqrt\\Delta=900$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:400]]$, $x_2=[[fill:-500]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy theo kế hoạch, mỗi ngày xưởng dự định in [[fill:400]] quyển sách."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 7.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB2+TH1",
-          "statement": "Một tổ sản xuất có kế hoạch làm $300$ sản phẩm cùng loại trong một số ngày quy định. Thực tế, mỗi ngày tổ đã làm được nhiều hơn $10$ sản phẩm so với số sản phẩm dự định làm trong một ngày theo kế hoạch. Vì thế tổ đã hoàn thành công việc sớm hơn kế hoạch $1$ ngày. Hỏi theo kế hoạch, mỗi ngày tổ sản xuất phải làm bao nhiêu sản phẩm? (Giả định rằng số sản phẩm mà tổ đó làm được trong mỗi ngày là bằng nhau). [[nguon:đề minh họa tuyển sinh lớp 10 THPT, Sở GD\\&ĐT Hà Nội]][[br]]a) [NB] Gọi số sản phẩm tổ phải làm mỗi ngày theo kế hoạch là $x$ (sản phẩm, $x\\in\\mathbb N^*$). Viết số ngày tổ làm xong $300$ sản phẩm theo kế hoạch theo $x$.[[br]]b) [NB] Viết số ngày tổ làm xong $300$ sản phẩm trong thực tế theo $x$.[[br]]c) [TH] Lập phương trình, giải phương trình và trả lời.",
-          "solution": "a) $\\dfrac{300}{x}$ (ngày).[[br]]b) $\\dfrac{300}{x+10}$ (ngày).[[br]]c) Theo câu a) và b), ta có phương trình $\\dfrac{300}{x}-\\dfrac{300}{x+10}=1$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $300(x+10)-300x=x(x+10)$[[br]]\\hspace*{1.4em}$x^2+10x-3\\,000=0$[[br]]\\hspace*{1.4em}$\\Delta=10^2-4\\cdot 1\\cdot (-3\\,000)=100+12\\,000=12\\,100$, $\\sqrt\\Delta=110$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=50$, $x_2=-60$.[[br]]\\hspace*{1.4em}Giá trị $x_1=50$ thỏa mãn điều kiện, $x_2=-60$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy theo kế hoạch, mỗi ngày tổ sản xuất phải làm $50$ sản phẩm.",
-          "hints": []
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 3.} Một đội xe gồm các xe tải cùng loại, cần phải chở $120$ tấn hàng. Tuy nhiên khi làm việc, có hai xe phải điều chuyển đi nơi khác nên mỗi xe phải chở thêm $3$ tấn hàng. Hỏi đội xe đó có bao nhiêu chiếc xe tải? [[nguon:SGK Toán 9 tập hai, Bài 21, Luyện tập]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (xe) là số xe tải của đội. Điều kiện: $[[fill:x\\in\\mathbb N, x>2]]$.[[br]]\\hspace*{1.4em}Theo dự định, mỗi xe phải chở $[[fill:\\dfrac{120}{x}]]$ (tấn).[[br]]\\hspace*{1.4em}Thực tế còn $x-2$ (xe), mỗi xe phải chở $[[fill:\\dfrac{120}{x-2}]]$ (tấn).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:\\dfrac{120}{x-2}-\\dfrac{120}{x}=3]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $120x-120(x-2)=3x(x-2)$[[br]]\\hspace*{1.4em}$[[fill:x^2-2x-80=0]]$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-2)^2-4\\cdot 1\\cdot (-80)=[[fill:324]]$, $\\sqrt\\Delta=18$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:10]]$, $x_2=[[fill:-8]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy đội xe đó có [[fill:10]] chiếc xe tải."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 8.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Để chở hết $60$ tấn quà tặng đồng bào nghèo ở vùng cao, một đội xe dự định sử dụng một số xe cùng loại. Trước khi khởi hành, có $2$ xe phải điều đi làm việc khác. Vì vậy, mỗi xe còn lại phải chở nhiều hơn so với dự định $1$ tấn hàng mới hết. Hỏi theo kế hoạch đội dự định sử dụng bao nhiêu xe để vận chuyển? [[nguon:GK2 THCS Ba Đình, 2024--2025]]",
-          "solution": "Gọi số xe đội dự định sử dụng là $x$ (xe). Điều kiện: $x\\in\\mathbb N$, $x>2$.[[br]]\\hspace*{1.4em}Số tấn hàng mỗi xe phải chở theo dự định là $\\dfrac{60}{x}$ (tấn).[[br]]\\hspace*{1.4em}Số tấn hàng mỗi xe còn lại phải chở trong thực tế là $\\dfrac{60}{x-2}$ (tấn).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{60}{x-2}-\\dfrac{60}{x}=1$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $60x-60(x-2)=x(x-2)$[[br]]\\hspace*{1.4em}$x^2-2x-120=0$[[br]]\\hspace*{1.4em}$\\Delta=(-2)^2-4\\cdot 1\\cdot (-120)=4+480=484$, $\\sqrt\\Delta=22$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=12$, $x_2=-10$.[[br]]\\hspace*{1.4em}Giá trị $x_1=12$ thỏa mãn điều kiện, $x_2=-10$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy theo kế hoạch đội dự định sử dụng $12$ xe.",
-          "hints": []
-        }
-      ],
-      "teacher_note": "Khoảng 45 phút: cho cả lớp trả lời nhanh Bài 1--5 để ôn khử mẫu, công thức thời gian, chia đều, đặt điều kiện ẩn và biểu diễn đại lượng. Ví dụ 1 làm chậm, đủ đoạn phân tích. Ở mỗi mạch giáo viên giải mẫu ví dụ cùng lớp rồi học sinh làm ngay bài tiếp theo (Bài 6, Bài 7). Kẻ bảng đại lượng (dự định, thực tế) trên bảng cho bài năng suất. Bài 8 học sinh tự trình bày trọn ba bước."
-    },
-    {
-      "kind": "practice2",
-      "number": 4,
-      "title": "Luyện tập 2 — Chuyển động, làm chung",
-      "blocks": [
-        {
-          "type": "problem",
-          "label": "Bài 9.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Trong chuyển động đều, công thức tính thời gian $t$ theo quãng đường $s$ và vận tốc $v$ là [[nguon:tách từ đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 18, 2025--2026]]",
-          "solution": "Trong chuyển động đều, thời gian bằng quãng đường chia cho vận tốc nên $t=\\dfrac{s}{v}$. Chọn B.",
-          "hints": [],
-          "options": [
-            "$t=s\\cdot v$",
-            "$t=\\dfrac{s}{v}$",
-            "$t=\\dfrac{v}{s}$",
-            "$t=s+v$"
-          ],
-          "answer": "B"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 10.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Một người làm một mình xong một công việc trong $t$ giờ ($t>0$). Trong $1$ giờ, người đó làm được bao nhiêu phần công việc? [[nguon:tách từ thi thử vào 10 lần 3, Phòng GD\\&ĐT Ứng Hòa, 2024--2025]]",
-          "solution": "Cả công việc hoàn thành trong $t$ giờ nên trong $1$ giờ người đó làm được $\\dfrac{1}{t}$ công việc. Chọn A.",
-          "hints": [],
-          "options": [
-            "$\\dfrac{1}{t}$",
-            "$t$",
-            "$1-t$",
-            "$\\dfrac{t}{2}$"
-          ],
-          "answer": "A"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 11.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Một ca nô đi xuôi dòng từ bến A đến bến B dài $48$ km rồi ngược dòng từ B về A, biết vận tốc dòng nước là $3$ km/h. Khẳng định sau đúng hay sai? Vì sao?",
-          "solution": "Sai. Ca nô đi ngược dòng với vận tốc $x-3$ (km/h) phải dương nên điều kiện đúng là $x>3$.",
-          "hints": [],
-          "answer": "Sai",
-          "dung_sai": [
-            "Gọi vận tốc riêng của ca nô (khi nước yên lặng) là $x$ (km/h) thì điều kiện của $x$ là $x>0$. [[nguon:tách từ đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 08 (THCS Láng Thượng), 2025--2026]]"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 12.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Hai vòi nước cùng chảy vào một bể cạn, nếu chảy một mình thì vòi thứ nhất chảy đầy bể nhanh hơn vòi thứ hai là $2$ giờ. Khẳng định sau đúng hay sai? Vì sao?",
-          "solution": "Sai. Vòi thứ nhất chảy đầy bể nhanh hơn nên vòi thứ hai chảy chậm hơn và cần nhiều thời gian hơn, tức là $x+2$ (giờ).",
-          "hints": [],
-          "answer": "Sai",
-          "dung_sai": [
-            "Gọi thời gian vòi thứ nhất chảy một mình đầy bể là $x$ (giờ) thì thời gian vòi thứ hai chảy một mình đầy bể là $x-2$ (giờ). [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]]"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 13.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "Đổi các khoảng thời gian sau ra giờ. [[nguon:số liệu tách từ các đề thi trong ngân hàng đề]][[br]]a) [NB] $15$ phút[[br]]b) [NB] $6$ phút[[br]]c) [NB] $20$ phút[[br]]d) [NB] $1$ giờ $30$ phút[[br]]e) [NB] $4$ giờ $6$ phút",
-          "solution": "a) $15$ phút $=\\dfrac{15}{60}=\\dfrac{1}{4}$ giờ.[[br]]b) $6$ phút $=\\dfrac{6}{60}=\\dfrac{1}{10}$ giờ.[[br]]c) $20$ phút $=\\dfrac{20}{60}=\\dfrac{1}{3}$ giờ.[[br]]d) $1$ giờ $30$ phút $=1+\\dfrac{30}{60}=\\dfrac{3}{2}$ giờ.[[br]]e) $4$ giờ $6$ phút $=4+\\dfrac{6}{60}=\\dfrac{41}{10}$ giờ.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 14.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "Viết các đại lượng sau theo $x$.[[br]]a) [NB] Một người đi xe đạp từ A đến B cách nhau $30$ km với vận tốc lúc đi là $x$ (km/h). Viết thời gian đi từ A đến B theo $x$. [[nguon:tách từ HK2 THCS Phúc Đồng, mã đề 902, 2024--2025]][[br]]b) [NB] Với người đi xe đạp ở câu a), lúc về đi đường khác dài hơn đường cũ $6$ km với vận tốc lớn hơn lúc đi $3$ km/h. Viết thời gian về theo $x$. [[nguon:tách từ HK2 THCS Phúc Đồng, mã đề 902, 2024--2025]][[br]]c) [NB] Một ca nô đi trên đoạn sông AB dài $144$ km, vận tốc dòng nước là $7$ km/h, vận tốc ca nô khi nước yên lặng là $x$ (km/h). Viết thời gian ca nô xuôi dòng từ A đến B theo $x$. [[nguon:tách từ đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 17 (THCS Tô Vĩnh Diện), 2025--2026]][[br]]d) [NB] Với ca nô ở câu c), viết thời gian ca nô ngược dòng từ B về A theo $x$. [[nguon:tách từ đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 17 (THCS Tô Vĩnh Diện), 2025--2026]][[br]]e) [NB] Ô tô và xe máy cùng đi quãng đường AB dài $100$ km, vận tốc ô tô lớn hơn vận tốc xe máy $10$ km/h, vận tốc xe máy là $x$ (km/h). Viết thời gian ô tô đi hết quãng đường AB theo $x$. [[nguon:tách từ HK2 THCS\\&THPT M.V. Lômônôxốp, 2024--2025]][[br]]f) [NB] Hai vòi nước cùng chảy vào một bể, nếu chảy riêng thì vòi thứ nhất đầy bể ít hơn vòi thứ hai $10$ giờ, biết vòi thứ nhất chảy riêng đầy bể trong $x$ (giờ). Viết thời gian vòi thứ hai chảy riêng đầy bể theo $x$. [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]][[br]]g) [NB] Hai vòi nước cùng chảy vào một bể thì $12$ giờ đầy bể. Trong $1$ giờ cả hai vòi chảy được bao nhiêu phần bể? [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]]",
-          "solution": "a) Thời gian đi từ A đến B là $\\dfrac{30}{x}$ (giờ).[[br]]b) Quãng đường lúc về là $30+6=36$ (km), vận tốc lúc về là $x+3$ (km/h) nên thời gian về là $\\dfrac{36}{x+3}$ (giờ).[[br]]c) Vận tốc xuôi dòng là $x+7$ (km/h) nên thời gian xuôi dòng từ A đến B là $\\dfrac{144}{x+7}$ (giờ).[[br]]d) Vận tốc ngược dòng là $x-7$ (km/h) nên thời gian ngược dòng từ B về A là $\\dfrac{144}{x-7}$ (giờ).[[br]]e) Vận tốc ô tô là $x+10$ (km/h) nên thời gian ô tô đi hết quãng đường AB là $\\dfrac{100}{x+10}$ (giờ).[[br]]f) Thời gian vòi thứ hai chảy riêng đầy bể là $x+10$ (giờ).[[br]]g) Trong $1$ giờ cả hai vòi chảy được $\\dfrac{1}{12}$ (bể).",
-          "hints": []
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 3. Bài toán chuyển động"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 4.} Khoảng cách giữa hai bến sông A và B là $36$ km. Một tàu du lịch đi từ bến A đến bến B, nghỉ $30$ phút ở bến B rồi quay lại bến A. Thời gian kể từ lúc khởi hành đến khi về đến bến A là $5{,}5$ giờ. Hãy tìm vận tốc thực của tàu du lịch (tức là vận tốc của tàu khi nước yên lặng), biết rằng vận tốc của dòng nước là $3$ km/h. [[nguon:SGK Toán 9 tập hai, Bài 21, Ví dụ 2]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (km/h) là vận tốc thực của tàu du lịch. Điều kiện: $[[fill:x>3]]$.[[br]]\\hspace*{1.4em}Vận tốc của tàu khi xuôi dòng là $x+3$ (km/h), thời gian để tàu đi xuôi dòng là $\\dfrac{36}{x+3}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc của tàu khi ngược dòng là $x-3$ (km/h), thời gian để tàu đi ngược dòng là $\\dfrac{36}{x-3}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian tàu nghỉ tại bến B là $30$ phút $= [[fill:\\dfrac{1}{2}]]$ giờ.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{36}{x+3}+\\dfrac{36}{x-3}+\\dfrac{1}{2}=5{,}5$ hay $[[fill:\\dfrac{36}{x+3}+\\dfrac{36}{x-3}=5]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $[[fill:36(x-3)+36(x+3)=5(x^2-9)]]$[[br]]\\hspace*{1.4em}$5x^2-72x-45=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-72)^2-4\\cdot 5\\cdot (-45)=[[fill:6\\,084]]$, $\\sqrt\\Delta=78$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:15]]$, $x_2=[[fill:-\\dfrac{3}{5}]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc thực của tàu du lịch là [[fill:15]] km/h."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 15.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB2+TH1",
-          "statement": "Một ca nô chuyển động xuôi dòng từ bến A đến bến B sau đó chuyển động ngược dòng từ B về A hết tổng thời gian là $4$ giờ. Biết quãng đường sông từ A đến B dài $30$ km và vận tốc dòng nước là $4$ km/h. Tính vận tốc của ca nô khi nước yên lặng. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 18, 2025--2026]][[br]]a) [NB] Gọi vận tốc của ca nô khi nước yên lặng là $x$ (km/h, $x>4$). Viết vận tốc xuôi dòng và vận tốc ngược dòng của ca nô theo $x$.[[br]]b) [NB] Viết thời gian ca nô xuôi dòng từ A đến B và thời gian ngược dòng từ B về A theo $x$.[[br]]c) [TH] Lập phương trình, giải phương trình và trả lời.",
-          "solution": "a) Vận tốc xuôi dòng là $x+4$ (km/h), vận tốc ngược dòng là $x-4$ (km/h).[[br]]b) Thời gian xuôi dòng là $\\dfrac{30}{x+4}$ (giờ), thời gian ngược dòng là $\\dfrac{30}{x-4}$ (giờ).[[br]]c) Theo câu b), ta có phương trình $\\dfrac{30}{x+4}+\\dfrac{30}{x-4}=4$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $30(x-4)+30(x+4)=4(x^2-16)$[[br]]\\hspace*{1.4em}$4x^2-60x-64=0$ nên $x^2-15x-16=0$[[br]]\\hspace*{1.4em}$\\Delta=(-15)^2-4\\cdot 1\\cdot (-16)=225+64=289$, $\\sqrt\\Delta=17$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=16$, $x_2=-1$.[[br]]\\hspace*{1.4em}Giá trị $x_1=16$ thỏa mãn điều kiện $x>4$, $x_2=-1$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của ca nô khi nước yên lặng là $16$ km/h.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 16.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB2+TH1",
-          "statement": "Một máy bay khởi hành từ Hà Nội vào Thành phố Hồ Chí Minh, sau đó nghỉ $96$ phút và tiếp tục bay về Hà Nội với vận tốc lớn hơn vận tốc lúc đi là $100$ km/h. Tổng thời gian của cả hành trình, kể từ khi xuất phát từ Hà Nội đến khi quay về Hà Nội là $6$ giờ. Tính vận tốc của máy bay lúc đi, biết quãng đường bay Hà Nội -- Thành phố Hồ Chí Minh dài khoảng $1\\,200$ km. [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}31]][[br]]a) [NB] Gọi vận tốc của máy bay lúc đi là $x$ (km/h, $x>0$). Viết thời gian bay lúc về theo $x$.[[br]]b) [TH] Lập phương trình, giải phương trình và trả lời.",
-          "solution": "a) $\\dfrac{1\\,200}{x+100}$ (giờ).[[br]]b) Đổi $96$ phút $=\\dfrac{8}{5}$ giờ.[[br]]\\hspace*{1.4em}Thời gian bay lúc đi là $\\dfrac{1\\,200}{x}$ (giờ).[[br]]\\hspace*{1.4em}Theo câu a), ta có phương trình $\\dfrac{1\\,200}{x}+\\dfrac{8}{5}+\\dfrac{1\\,200}{x+100}=6$[[br]]\\hspace*{1.4em}$\\dfrac{1\\,200}{x}+\\dfrac{1\\,200}{x+100}=\\dfrac{22}{5}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu chung $5x(x+100)$ rồi khử mẫu, ta được $6\\,000(x+100)+6\\,000x=22x(x+100)$[[br]]\\hspace*{1.4em}$22x^2-9\\,800x-600\\,000=0$ nên $11x^2-4\\,900x-300\\,000=0$[[br]]\\hspace*{1.4em}$\\Delta=(-4\\,900)^2-4\\cdot 11\\cdot (-300\\,000)=24\\,010\\,000+13\\,200\\,000=37\\,210\\,000$, $\\sqrt\\Delta=6\\,100$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=500$, $x_2=-\\dfrac{600}{11}$.[[br]]\\hspace*{1.4em}Giá trị $x_1=500$ thỏa mãn điều kiện, $x_2=-\\dfrac{600}{11}$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của máy bay lúc đi là $500$ km/h.",
-          "hints": []
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 5.} Quãng đường AB dài $108$ km. Hai ô tô cùng khởi hành một lúc để đi từ A đến B. Biết ô tô thứ nhất chạy nhanh hơn ô tô thứ hai là $6$ km/h nên ô tô thứ hai đến muộn hơn ô tô thứ nhất là $12$ phút. Tính vận tốc của mỗi xe. [[nguon:GK1 THCS Nguyễn Bỉnh Khiêm, 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (km/h) là vận tốc của ô tô thứ hai. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Vận tốc của ô tô thứ nhất là $x+6$ (km/h).[[br]]\\hspace*{1.4em}Thời gian ô tô thứ hai đi hết quãng đường AB là $[[fill:\\dfrac{108}{x}]]$ (giờ), thời gian ô tô thứ nhất đi là $[[fill:\\dfrac{108}{x+6}]]$ (giờ).[[br]]\\hspace*{1.4em}Đổi $12$ phút $= [[fill:\\dfrac{1}{5}]]$ giờ.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:\\dfrac{108}{x}-\\dfrac{108}{x+6}=\\dfrac{1}{5}]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $540(x+6)-540x=x(x+6)$[[br]]\\hspace*{1.4em}$x^2+6x-3\\,240=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=6^2-4\\cdot 1\\cdot (-3\\,240)=[[fill:12\\,996]]$, $\\sqrt\\Delta=114$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:54]]$, $x_2=[[fill:-60]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của ô tô thứ hai là [[fill:54]] km/h, vận tốc của ô tô thứ nhất là [[fill:60]] km/h."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 17.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB2+TH1",
-          "statement": "Một ô tô và một xe máy cùng khởi hành để đi từ A đến B. Do vận tốc của ô tô lớn hơn vận tốc xe máy là $20$ km/h nên ô tô đến B sớm hơn xe máy $30$ phút. Tính vận tốc mỗi xe biết quãng đường AB dài $120$ km. [[nguon:GK2 THCS Nguyễn Du, 2024--2025]][[br]]a) [NB] Gọi vận tốc của xe máy là $x$ (km/h, $x>0$). Viết thời gian ô tô đi hết quãng đường AB theo $x$.[[br]]b) [TH] Lập phương trình, giải phương trình và trả lời.",
-          "solution": "a) Vận tốc của ô tô là $x+20$ (km/h) nên thời gian ô tô đi hết quãng đường AB là $\\dfrac{120}{x+20}$ (giờ).[[br]]b) Đổi $30\\ \\text{phút}=\\dfrac{1}{2}\\ \\text{giờ}$.[[br]]\\hspace*{1.4em}Thời gian xe máy đi hết quãng đường AB là $\\dfrac{120}{x}$ (giờ).[[br]]\\hspace*{1.4em}Vì ô tô đến B sớm hơn xe máy $\\dfrac{1}{2}$ giờ nên theo câu a), ta có phương trình $\\dfrac{120}{x}-\\dfrac{120}{x+20}=\\dfrac{1}{2}$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $240(x+20)-240x=x(x+20)$.[[br]]\\hspace*{1.4em}Khai triển và thu gọn, ta được $x^2+20x-4\\,800=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=20^2-4\\cdot 1\\cdot(-4\\,800)=400+19\\,200=19\\,600$, $\\sqrt{\\Delta}=140$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-20+140}{2}=60$, $x_2=\\dfrac{-20-140}{2}=-80$.[[br]]\\hspace*{1.4em}Giá trị $x_1=60$ thỏa mãn điều kiện, $x_2=-80$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó, vận tốc của ô tô là $60+20=80$ (km/h).[[br]]\\hspace*{1.4em}Vậy vận tốc xe máy là $60$ km/h, vận tốc ô tô là $80$ km/h.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 18.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Một người dự định đi xe máy từ A đến B với quãng đường dài $100$ km. Do có công việc đột xuất ở B nên người đó đã tăng vận tốc thêm $10$ km/h và đã đến B sớm hơn dự định $30$ phút. Hỏi người đó dự định đi với vận tốc là bao nhiêu km/h? [[nguon:HK2 THCS\\&THPT M.V. Lômônôxốp, 2025--2026]]",
-          "solution": "Gọi vận tốc dự định là $x$ (km/h). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Đổi $30$ phút $=\\dfrac{1}{2}$ giờ.[[br]]\\hspace*{1.4em}Thời gian đi theo dự định là $\\dfrac{100}{x}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian người đó đã đi trong thực tế là $\\dfrac{100}{x+10}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{100}{x}-\\dfrac{100}{x+10}=\\dfrac{1}{2}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $200(x+10)-200x=x(x+10)$[[br]]\\hspace*{1.4em}$x^2+10x-2\\,000=0$[[br]]\\hspace*{1.4em}$\\Delta=10^2-4\\cdot 1\\cdot (-2\\,000)=100+8\\,000=8\\,100$, $\\sqrt\\Delta=90$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=40$, $x_2=-50$.[[br]]\\hspace*{1.4em}Giá trị $x_1=40$ thỏa mãn điều kiện, $x_2=-50$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy người đó dự định đi với vận tốc là $40$ km/h.",
-          "hints": []
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 4. Bài toán làm chung, làm riêng"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 6.} Hai đội công nhân cùng làm một công việc thì làm xong trong $4$ giờ. Nếu mỗi đội làm một mình xong công việc đó thì đội thứ nhất cần ít thời gian hơn đội thứ hai là $6$ giờ. Hỏi mỗi đội làm một mình xong công việc đó trong bao lâu? [[nguon:HK1 THCS Cầu Diễn, 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (giờ) là thời gian đội thứ nhất làm một mình xong công việc. Điều kiện: $[[fill:x>4]]$.[[br]]\\hspace*{1.4em}Thời gian đội thứ hai làm một mình xong công việc là $x+6$ (giờ).[[br]]\\hspace*{1.4em}Trong một giờ, đội thứ nhất làm được $[[fill:\\dfrac{1}{x}]]$ công việc, đội thứ hai làm được $[[fill:\\dfrac{1}{x+6}]]$ công việc, cả hai đội cùng làm được $\\dfrac{1}{4}$ công việc.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:\\dfrac{1}{x}+\\dfrac{1}{x+6}=\\dfrac{1}{4}]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $4(x+6)+4x=x(x+6)$[[br]]\\hspace*{1.4em}$x^2-2x-24=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-2)^2-4\\cdot 1\\cdot (-24)=[[fill:100]]$, $\\sqrt\\Delta=10$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:6]]$, $x_2=[[fill:-4]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy đội thứ nhất làm một mình xong trong [[fill:6]] giờ, đội thứ hai làm một mình xong trong [[fill:12]] giờ."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 19.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "NB2+TH1",
-          "statement": "Hai người cùng làm chung một công việc thì sau $3$ giờ $36$ phút làm xong. Nếu làm một mình thì người thứ nhất hoàn thành công việc sớm hơn người thứ hai là $3$ giờ. Hỏi nếu mỗi người làm một mình thì bao lâu xong công việc. [[nguon:thi thử vào 10 lần 3, Phòng GD\\&ĐT Ứng Hòa, 2024--2025]][[br]]a) [NB] Gọi thời gian người thứ nhất làm một mình xong công việc là $x$ (giờ, $x>\\dfrac{18}{5}$). Viết thời gian người thứ hai làm một mình xong công việc theo $x$.[[br]]b) [NB] Trong $1$ giờ, cả hai người cùng làm được bao nhiêu phần công việc?[[br]]c) [TH] Lập phương trình, giải phương trình và trả lời.",
-          "solution": "a) Thời gian người thứ hai làm một mình xong công việc là $x+3$ (giờ).[[br]]b) Đổi $3\\ \\text{giờ}\\ 36\\ \\text{phút}=\\dfrac{18}{5}\\ \\text{giờ}$ nên trong $1$ giờ, cả hai người cùng làm được $1:\\dfrac{18}{5}=\\dfrac{5}{18}$ (công việc).[[br]]c) Trong $1$ giờ, người thứ nhất làm được $\\dfrac{1}{x}$ (công việc), người thứ hai làm được $\\dfrac{1}{x+3}$ (công việc).[[br]]\\hspace*{1.4em}Theo câu b), ta có phương trình $\\dfrac{1}{x}+\\dfrac{1}{x+3}=\\dfrac{5}{18}$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu chung $18x(x+3)$ rồi khử mẫu, ta được $18(x+3)+18x=5x(x+3)$.[[br]]\\hspace*{1.4em}Khai triển và thu gọn, ta được $5x^2-21x-54=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-21)^2-4\\cdot 5\\cdot(-54)=441+1\\,080=1\\,521$, $\\sqrt{\\Delta}=39$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{21+39}{10}=6$, $x_2=\\dfrac{21-39}{10}=-\\dfrac{9}{5}$.[[br]]\\hspace*{1.4em}Giá trị $x_1=6$ thỏa mãn điều kiện, $x_2=-\\dfrac{9}{5}$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó, thời gian người thứ hai làm một mình xong công việc là $6+3=9$ (giờ).[[br]]\\hspace*{1.4em}Vậy người thứ nhất làm một mình xong công việc trong $6$ giờ, người thứ hai trong $9$ giờ.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 20.",
-          "level": 3,
-          "tier": "onclass",
-          "dang_id": "NB2+VD1",
-          "statement": "[VD] Hai vòi nước cùng chảy vào một bể cạn trong $2$ giờ $40$ phút thì đầy bể. Nếu chảy riêng để đầy bể đó thì vòi I chảy đầy bể trước vòi II là $4$ giờ. Hỏi nếu chảy riêng thì mỗi vòi chảy đầy bể trong bao lâu? [[nguon:thi thử vào 10 lần 2, Phòng GD\\&ĐT Quốc Oai, 2024--2025]]",
-          "solution": "Gọi thời gian vòi I chảy riêng đầy bể là $x$ (giờ). Điều kiện: $x>\\dfrac{8}{3}$.[[br]]\\hspace*{1.4em}Đổi $2$ giờ $40$ phút $=\\dfrac{8}{3}$ giờ.[[br]]\\hspace*{1.4em}Thời gian vòi II chảy riêng đầy bể là $x+4$ (giờ).[[br]]\\hspace*{1.4em}Trong một giờ, vòi I chảy được $\\dfrac{1}{x}$ bể, vòi II chảy được $\\dfrac{1}{x+4}$ bể và cả hai vòi chảy được $\\dfrac{3}{8}$ bể.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{1}{x}+\\dfrac{1}{x+4}=\\dfrac{3}{8}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $8(x+4)+8x=3x(x+4)$[[br]]\\hspace*{1.4em}$3x^2-4x-32=0$[[br]]\\hspace*{1.4em}$\\Delta=(-4)^2-4\\cdot 3\\cdot (-32)=16+384=400$, $\\sqrt\\Delta=20$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=4$, $x_2=-\\dfrac{8}{3}$.[[br]]\\hspace*{1.4em}Giá trị $x_1=4$ thỏa mãn điều kiện, $x_2=-\\dfrac{8}{3}$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Thời gian vòi II chảy riêng đầy bể là $4+4=8$ (giờ).[[br]]\\hspace*{1.4em}Vậy nếu chảy riêng thì vòi I chảy đầy bể trong $4$ giờ, vòi II chảy đầy bể trong $8$ giờ.",
-          "hints": []
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 5. Bài toán hai giai đoạn"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 7.} Một ô tô dự định đi từ A đến B cách nhau $120$ km trong một thời gian quy định. Sau khi đi được $1$ giờ thì ô tô bị chặn bởi xe cứu hỏa $10$ phút. Do đó để đến B đúng hạn xe phải tăng vận tốc thêm $6$ km/h trên quãng đường còn lại. Tính vận tốc lúc đầu của ô tô. [[nguon:GK2 THCS Lê Ngọc Hân, 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (km/h) là vận tốc lúc đầu của ô tô. Điều kiện: $0<x<120$.[[br]]\\hspace*{1.4em}Thời gian dự định đi hết quãng đường AB là $[[fill:\\dfrac{120}{x}]]$ (giờ).[[br]]\\hspace*{1.4em}Sau $1$ giờ, ô tô đi được $x$ (km) nên quãng đường còn lại là $[[fill:120-x]]$ (km).[[br]]\\hspace*{1.4em}Thời gian ô tô đi quãng đường còn lại với vận tốc $x+6$ (km/h) là $[[fill:\\dfrac{120-x}{x+6}]]$ (giờ).[[br]]\\hspace*{1.4em}Đổi $10$ phút $= [[fill:\\dfrac{1}{6}]]$ giờ.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:1+\\dfrac{1}{6}+\\dfrac{120-x}{x+6}=\\dfrac{120}{x}]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $6x(x+6)+x(x+6)+6x(120-x)=720(x+6)$[[br]]\\hspace*{1.4em}$x^2+42x-4\\,320=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=42^2-4\\cdot 1\\cdot (-4\\,320)=19\\,044$, $\\sqrt\\Delta=138$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:48]]$, $x_2=[[fill:-90]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc lúc đầu của ô tô là [[fill:48]] km/h."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 21.",
-          "level": 3,
-          "tier": "onclass",
-          "dang_id": "NB2+VD1",
-          "statement": "[VD] Hàng ngày, bạn Nam đi học từ nhà đến trường trên quãng đường $12$ km bằng xe máy điện với vận tốc không đổi. Một hôm, vẫn trên đoạn đường đó, $3$ km đầu bạn Nam đi với vận tốc như thường ngày, sau đó vì xe non hơi nên bạn đã dừng lại $3$ phút để bơm. Để đến trường đúng giờ, bạn Nam phải tăng vận tốc lên thêm $6$ km/h. Tính vận tốc xe máy điện của bạn Nam khi tăng tốc. Với vận tốc đó, bạn Nam có vi phạm luật giao thông hay không? Tại sao? Biết rằng đoạn đường bạn Nam đi giới hạn tốc độ tối đa là $40$ km/h. [[nguon:thi thử vào 10, THCS Tự Lập, 2025--2026]]",
-          "solution": "Gọi vận tốc xe máy điện thường ngày của bạn Nam là $x$ (km/h). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Đổi $3$ phút $=\\dfrac{1}{20}$ giờ.[[br]]\\hspace*{1.4em}Thời gian bạn Nam đi hết $12$ km thường ngày là $\\dfrac{12}{x}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian bạn Nam đi $3$ km đầu là $\\dfrac{3}{x}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian bạn Nam đi $9$ km còn lại sau khi tăng tốc là $\\dfrac{9}{x+6}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, vì bạn Nam đến trường đúng giờ nên ta có phương trình $\\dfrac{3}{x}+\\dfrac{1}{20}+\\dfrac{9}{x+6}=\\dfrac{12}{x}$[[br]]\\hspace*{1.4em}$\\dfrac{9}{x}-\\dfrac{9}{x+6}=\\dfrac{1}{20}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu chung $20x(x+6)$ rồi khử mẫu, ta được $180(x+6)-180x=x(x+6)$[[br]]\\hspace*{1.4em}$x^2+6x-1\\,080=0$[[br]]\\hspace*{1.4em}$\\Delta=6^2-4\\cdot 1\\cdot (-1\\,080)=36+4\\,320=4\\,356$, $\\sqrt\\Delta=66$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=30$, $x_2=-36$.[[br]]\\hspace*{1.4em}Giá trị $x_1=30$ thỏa mãn điều kiện $x>0$, $x_2=-36$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vận tốc xe máy điện của bạn Nam khi tăng tốc là $30+6=36$ (km/h).[[br]]\\hspace*{1.4em}Vì $36<40$ nên bạn Nam không vi phạm luật giao thông.[[br]]\\hspace*{1.4em}Vậy vận tốc xe máy điện của bạn Nam khi tăng tốc là $36$ km/h và bạn Nam không vi phạm luật giao thông vì $36<40$.",
-          "hints": []
-        }
-      ],
-      "teacher_note": "Khoảng 90 phút: hỏi nhanh Bài 9--14. Kẻ bảng quãng đường, vận tốc, thời gian cho bài chuyển động. Hướng dẫn Ví dụ 4--7 rồi học sinh làm Bài 15--17, Bài 19 theo câu dẫn. Bài 18, Bài 20, Bài 21 học sinh tự trình bày trọn ba bước như đi thi, giáo viên không gợi ý thêm. Riêng Bài 21 làm cá nhân rồi gọi học sinh lên bảng trình bày."
-    },
-    {
-      "kind": "reflection",
-      "number": 5,
-      "title": "Tổng kết",
-      "blocks": [
-        {
-          "type": "mindmap",
-          "caption": "Điền các ô trống để tự tóm tắt buổi học",
-          "root": "Giải bài toán[[br]]bằng cách lập phương trình",
-          "branches": [
-            {
-              "label": "Bước 1. Lập phương trình",
-              "children": [
-                {
-                  "label": "Chọn ẩn, đặt [[blank:1.8cm]] cho ẩn"
-                },
-                {
-                  "label": "Thời gian $=\\dfrac{\\text{quãng đường}}{[[blank:1.4cm]]}$"
-                }
-              ]
-            },
-            {
-              "label": "Bước 2. Giải phương trình",
-              "children": [
-                {
-                  "label": "Nhân hai vế với [[blank:1.6cm]] để khử mẫu"
-                },
-                {
-                  "label": "Giải phương trình bậc hai bằng công thức nghiệm"
-                }
-              ]
-            },
-            {
-              "label": "Bước 3. Trả lời",
-              "children": [
-                {
-                  "label": "Đối chiếu nghiệm với [[blank:1.8cm]] rồi kết luận"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "para",
-          "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 22.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "[NB] Công thức tính năng suất theo khối lượng công việc và thời gian hoàn thành là [[nguon:tách từ GK1 THCS Sơn Đồng, 2024--2025]]",
-          "solution": "Năng suất bằng khối lượng công việc chia cho thời gian hoàn thành. Chọn D.",
-          "hints": [],
-          "options": [
-            "$\\text{khối lượng công việc} \\times \\text{thời gian}$",
-            "$\\dfrac{\\text{thời gian}}{\\text{khối lượng công việc}}$",
-            "$\\text{khối lượng công việc} - \\text{thời gian}$",
-            "$\\dfrac{\\text{khối lượng công việc}}{\\text{thời gian}}$"
-          ],
-          "answer": "D"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 23.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "[NB] Một ca nô có vận tốc khi nước yên lặng là $x$ (km/h), vận tốc dòng nước là $y$ (km/h) với $x>y>0$. Vận tốc ngược dòng của ca nô (tính theo km/h) là [[nguon:tách từ SGK Toán 9 tập hai, Bài 21, Ví dụ 2]]",
-          "solution": "Khi đi ngược dòng, vận tốc ngược dòng bằng vận tốc khi nước yên lặng trừ vận tốc dòng nước, tức là $x-y$ (km/h). Chọn B.",
-          "hints": [],
-          "options": [
-            "$x+y$",
-            "$x-y$",
-            "$y-x$",
-            "$x\\cdot y$"
-          ],
-          "answer": "B"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 24.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "[NB] Một công ty điều một số xe tải để chở $67{,}5$ tấn hàng, khi đến kho hàng thì có $3$ xe bị hỏng. Khẳng định sau đúng hay sai? Vì sao?",
-          "solution": "Sai. Khi đến kho có $3$ xe bị hỏng nên số xe còn lại là $x-3$ phải dương, vì vậy điều kiện là $x\\in\\mathbb N$, $x>3$.",
-          "hints": [],
-          "answer": "Sai",
-          "dung_sai": [
-            "Gọi số xe được điều đến là $x$ (xe) thì điều kiện của $x$ là $x\\in\\mathbb N^*$. [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]]"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 25.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "[NB] Một người đi xe đạp từ A đến B rồi từ B về A, thời gian đi ít hơn thời gian về là $6$ phút. Khẳng định sau đúng hay sai? Vì sao?",
-          "solution": "Sai. Đơn vị của $t_1$, $t_2$ là giờ nên $6$ phút $=\\dfrac{1}{10}$ giờ, khi đó $t_2-t_1=\\dfrac{1}{10}$.",
-          "hints": [],
-          "answer": "Sai",
-          "dung_sai": [
-            "Gọi thời gian đi và thời gian về lần lượt là $t_1$ và $t_2$ (giờ) thì $t_2-t_1=6$. [[nguon:tách từ GK2 THCS Mỹ Đình 2, 2025--2026]]"
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "Bài 26.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "Đổi các khoảng thời gian sau ra giờ. [[nguon:số liệu tách từ các đề thi trong ngân hàng đề]][[br]]a) [NB] $12$ phút.[[br]]b) [NB] $18$ phút.[[br]]c) [NB] $44$ phút.[[br]]d) [NB] $54$ phút.",
-          "solution": "a) $12$ phút $=\\dfrac{12}{60}=\\dfrac{1}{5}$ (giờ).[[br]]b) $18$ phút $=\\dfrac{18}{60}=\\dfrac{3}{10}$ (giờ).[[br]]c) $44$ phút $=\\dfrac{44}{60}=\\dfrac{11}{15}$ (giờ).[[br]]d) $54$ phút $=\\dfrac{54}{60}=\\dfrac{9}{10}$ (giờ).",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 27.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "Trả lời các câu hỏi sau.[[br]]a) [NB] Quả bóng được ném lên thẳng đứng từ mặt đất, độ cao $h=-4{,}9t^2+14{,}7t$ (m) sau $t$ giây ($t\\ge 0$). Khi quả bóng rơi tiếp đất thì $h$ bằng bao nhiêu? [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]][[br]]b) [NB] Với quả bóng ở câu a), viết phương trình ẩn $t$ ứng với lúc quả bóng rơi tiếp đất. [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]][[br]]c) [NB] Mảnh đất hình chữ nhật có chiều dài hơn chiều rộng $2$ m, gọi chiều rộng là $x$ (m, $x>0$). Viết chiều dài của mảnh đất theo $x$. [[nguon:tách từ HK2 Phòng GD\\&ĐT Gia Lâm, 2024--2025]][[br]]d) [NB] Với mảnh đất ở câu c), viết diện tích của mảnh đất theo $x$. [[nguon:tách từ HK2 Phòng GD\\&ĐT Gia Lâm, 2024--2025]][[br]]e) [NB] Mảnh đất hình chữ nhật có diện tích $600\\ \\text{m}^2$, gọi chiều rộng là $x$ (m, $x>0$). Viết chiều dài của mảnh đất theo $x$. [[nguon:tách từ đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 10 (THCS Nguyễn Trường Tộ), 2025--2026]][[br]]f) [NB] Với mảnh đất ở câu e), khi tăng chiều rộng thêm $4$ m và giảm chiều dài đi $5$ m, viết chiều rộng và chiều dài lúc sau theo $x$. [[nguon:tách từ đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 10 (THCS Nguyễn Trường Tộ), 2025--2026]][[br]]g) [NB] Tổ công nhân dự định làm $240$ sản phẩm, gọi số sản phẩm mỗi ngày dự định làm là $x$ (sản phẩm, $x\\in\\mathbb N^*$). Viết số ngày dự định làm xong theo $x$. [[nguon:tách từ GK1 THCS Kim Sơn, 2024--2025]][[br]]h) [NB] Với tổ công nhân ở câu g), thực tế mỗi ngày tổ làm tăng thêm $10$ sản phẩm. Viết số ngày thực tế làm xong theo $x$. [[nguon:tách từ GK1 THCS Kim Sơn, 2024--2025]][[br]]i) [NB] Công ty điều $x$ xe tải ($x\\in\\mathbb N$, $x>2$) chở $90$ tấn hàng, đến kho có $2$ xe bị hỏng. Viết số tấn hàng mỗi xe còn lại phải chở theo $x$ (khối lượng hàng mỗi xe chở là như nhau). [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]]",
-          "solution": "a) Khi quả bóng rơi tiếp đất thì $h=0$.[[br]]b) Phương trình ẩn $t$ ứng với lúc quả bóng rơi tiếp đất là $-4{,}9t^2+14{,}7t=0$.[[br]]c) Chiều dài của mảnh đất là $x+2$ (m).[[br]]d) Diện tích của mảnh đất là $x(x+2)$ ($\\text{m}^2$).[[br]]e) Chiều dài của mảnh đất là $\\dfrac{600}{x}$ (m).[[br]]f) Chiều rộng và chiều dài lúc sau lần lượt là $x+4$ (m) và $\\dfrac{600}{x}-5$ (m).[[br]]g) Số ngày dự định làm xong là $\\dfrac{240}{x}$ (ngày).[[br]]h) Số ngày thực tế làm xong là $\\dfrac{240}{x+10}$ (ngày).[[br]]i) Số tấn hàng mỗi xe còn lại phải chở là $\\dfrac{90}{x-2}$ (tấn).",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 28.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "Viết các đại lượng sau theo $x$.[[br]]a) [NB] Bạn Hoa đi xe đạp từ nhà đến địa điểm A dài $12$ km với vận tốc lúc đi $x$ (km/h, $x>0$). Viết thời gian đi theo $x$. [[nguon:tách từ GK2 THCS Cổ Đông, 2024--2025]][[br]]b) [NB] Với bài toán ở câu a), lúc về vẫn đường đó bạn Hoa tăng vận tốc thêm $4$ km/h. Viết thời gian về theo $x$. [[nguon:tách từ GK2 THCS Cổ Đông, 2024--2025]][[br]]c) [NB] Ô tô khách đi từ Hà Nội đến Hải Phòng dài $120$ km với vận tốc $x$ (km/h, $x>0$). Viết thời gian ô tô khách đi theo $x$. [[nguon:tách từ SGK Toán 9 tập hai, Bài tập 6{.}32]][[br]]d) [NB] Với bài toán ở câu c), ô tô con đi cùng tuyến đường đó với vận tốc lớn hơn ô tô khách $20$ km/h. Viết thời gian ô tô con đi theo $x$. [[nguon:tách từ SGK Toán 9 tập hai, Bài tập 6{.}32]][[br]]e) [NB] Ca nô có vận tốc khi nước yên lặng là $x$ (km/h), vận tốc dòng nước là $4$ km/h ($x>4$). Viết vận tốc xuôi dòng và vận tốc ngược dòng theo $x$. [[nguon:tách từ thi thử vào 10, THCS Thái Thịnh, 2026--2027]][[br]]f) [NB] Với ca nô ở câu e), khoảng cách giữa hai bến A và B là $48$ km. Viết thời gian ca nô xuôi dòng từ A đến B theo $x$. [[nguon:tách từ thi thử vào 10, THCS Thái Thịnh, 2026--2027]][[br]]g) [NB] Hai người thợ cùng làm chung một công việc thì $6$ giờ xong. Trong $1$ giờ cả hai người làm được bao nhiêu phần công việc? [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]][[br]]h) [NB] Làm riêng thì người thứ nhất xong nhanh hơn người thứ hai $5$ giờ, gọi thời gian người thứ nhất làm riêng xong là $x$ (giờ, $x>0$). Viết thời gian người thứ hai làm riêng xong theo $x$. [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]][[br]]i) [NB] Với hai người thợ ở câu h), trong $1$ giờ người thứ hai làm được bao nhiêu phần công việc? [[nguon:tách từ tài liệu Mathtech \\textquotedblleft Giải bài toán bằng cách lập phương trình\\textquotedblright]]",
-          "solution": "a) Thời gian bạn Hoa đi từ nhà đến địa điểm A là $\\dfrac{12}{x}$ (giờ).[[br]]b) Thời gian bạn Hoa đi về từ địa điểm A đến nhà là $\\dfrac{12}{x+4}$ (giờ).[[br]]c) Thời gian ô tô khách đi từ Hà Nội đến Hải Phòng là $\\dfrac{120}{x}$ (giờ).[[br]]d) Thời gian ô tô con đi từ Hà Nội đến Hải Phòng là $\\dfrac{120}{x+20}$ (giờ).[[br]]e) Vận tốc xuôi dòng là $x+4$ (km/h) và vận tốc ngược dòng là $x-4$ (km/h).[[br]]f) Thời gian ca nô xuôi dòng từ A đến B là $\\dfrac{48}{x+4}$ (giờ).[[br]]g) Trong $1$ giờ cả hai người làm được $\\dfrac{1}{6}$ (công việc).[[br]]h) Thời gian người thứ hai làm riêng xong công việc là $x+5$ (giờ).[[br]]i) Trong $1$ giờ người thứ hai làm được $\\dfrac{1}{x+5}$ (công việc).",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 29.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Độ cao $h$ (mét) so với mặt đất của một vật được phóng thẳng đứng lên trên từ mặt đất với vận tốc ban đầu $v_0=19{,}6$ m/s cho bởi công thức $h=19{,}6t-4{,}9t^2$, ở đó $t$ (giây) là thời gian kể từ khi phóng (theo Vật lí đại cương, NXB Giáo dục Việt Nam, 2016). Hỏi sau bao lâu kể từ khi phóng, vật sẽ rơi trở lại mặt đất? [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}13]]",
-          "solution": "Vật rơi trở lại mặt đất khi $h=0$, ta có phương trình $19{,}6t-4{,}9t^2=0$[[br]]\\hspace*{1.4em}$4{,}9t(4-t)=0$[[br]]\\hspace*{1.4em}$t=0$ hoặc $4-t=0$[[br]]\\hspace*{1.4em}$t=0$ hoặc $t=4$.[[br]]\\hspace*{1.4em}Giá trị $t=0$ là thời điểm bắt đầu phóng (không phải lúc rơi trở lại), giá trị $t=4$ thỏa mãn yêu cầu bài toán.[[br]]\\hspace*{1.4em}Vậy sau $4$ giây kể từ khi phóng, vật sẽ rơi trở lại mặt đất.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 30.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Một mảnh đất hình chữ nhật có diện tích $360\\ \\text{m}^2$. Nếu tăng chiều rộng $3$ m và giảm chiều dài $4$ m thì diện tích mảnh đất không đổi. Tìm các kích thước của mảnh đất đó. [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}28]]",
-          "solution": "Gọi $x$ (m) là chiều rộng của mảnh đất. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Chiều dài của mảnh đất là $\\dfrac{360}{x}$ (m).[[br]]\\hspace*{1.4em}Chiều rộng và chiều dài của mảnh đất sau khi thay đổi lần lượt là $x+3$ (m) và $\\dfrac{360}{x}-4$ (m).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $(x+3)\\left(\\dfrac{360}{x}-4\\right)=360$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $(x+3)(360-4x)=360x$[[br]]\\hspace*{1.4em}$360x-4x^2+1\\,080-12x=360x$[[br]]\\hspace*{1.4em}$-4x^2-12x+1\\,080=0$[[br]]\\hspace*{1.4em}$x^2+3x-270=0$.[[br]]\\hspace*{1.4em}$\\Delta=3^2-4\\cdot 1\\cdot (-270)=9+1\\,080=1\\,089>0$, $\\sqrt\\Delta=33$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-3+33}{2}=15$, $x_2=\\dfrac{-3-33}{2}=-18$.[[br]]\\hspace*{1.4em}Giá trị $x_1=15$ thỏa mãn điều kiện (khi đó chiều dài ban đầu là $\\dfrac{360}{15}=24$ m và chiều dài lúc sau là $24-4=20>0$), $x_2=-18$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy chiều rộng của mảnh đất là $15$ m, chiều dài của mảnh đất là $24$ m.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 31.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Một mảnh đất hình chữ nhật có chiều rộng ngắn hơn chiều dài $11$ m và diện tích là $180\\ \\text{m}^2$. Tính các kích thước của mảnh đất đó. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 03 (THCS Cát Linh), 2025--2026]]",
-          "solution": "Gọi $x$ (m) là chiều rộng của mảnh đất. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Chiều dài của mảnh đất là $x+11$ (m).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $x(x+11)=180$[[br]]\\hspace*{1.4em}$x^2+11x-180=0$.[[br]]\\hspace*{1.4em}$\\Delta=11^2-4\\cdot 1\\cdot(-180)=121+720=841>0$, $\\sqrt\\Delta=29$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-11+29}{2}=9$, $x_2=\\dfrac{-11-29}{2}=-20$.[[br]]\\hspace*{1.4em}Giá trị $x_1=9$ thỏa mãn điều kiện, $x_2=-20$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó chiều dài của mảnh đất là $9+11=20$ (m).[[br]]\\hspace*{1.4em}Vậy mảnh đất có chiều rộng là $9$ m, chiều dài là $20$ m.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 32.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Một tổ công nhân dự định làm xong $600$ sản phẩm trong một thời gian nhất định. Nhưng khi thực hiện, nhờ cải tiến kĩ thuật nên mỗi ngày tổ đã làm tăng thêm $30$ sản phẩm so với dự định. Do đó tổ đã hoàn thành công việc sớm hơn dự định $1$ ngày. Hỏi theo kế hoạch, mỗi ngày tổ phải làm được bao nhiêu sản phẩm? [[nguon:GK1 THCS Sơn Đồng, 2024--2025]]",
-          "solution": "Gọi $x$ (sản phẩm) là số sản phẩm tổ phải làm mỗi ngày theo kế hoạch. Điều kiện: $x\\in\\mathbb N^*$.[[br]]\\hspace*{1.4em}Số ngày tổ làm xong $600$ sản phẩm theo kế hoạch là $\\dfrac{600}{x}$ (ngày).[[br]]\\hspace*{1.4em}Thực tế mỗi ngày tổ làm được $x+30$ (sản phẩm) nên số ngày tổ làm xong $600$ sản phẩm trong thực tế là $\\dfrac{600}{x+30}$ (ngày).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{600}{x}-\\dfrac{600}{x+30}=1$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $600(x+30)-600x=x(x+30)$[[br]]\\hspace*{1.4em}$600x+18\\,000-600x=x^2+30x$[[br]]\\hspace*{1.4em}$x^2+30x-18\\,000=0$.[[br]]\\hspace*{1.4em}$\\Delta=30^2-4\\cdot 1\\cdot (-18\\,000)=900+72\\,000=72\\,900>0$, $\\sqrt\\Delta=270$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-30+270}{2}=120$, $x_2=\\dfrac{-30-270}{2}=-150$.[[br]]\\hspace*{1.4em}Giá trị $x_1=120$ thỏa mãn điều kiện, $x_2=-150$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy theo kế hoạch, mỗi ngày tổ phải làm $120$ sản phẩm.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 33.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Một tổ công nhân phải làm $144$ dụng cụ. Do $3$ công nhân chuyển đi làm việc khác nên mỗi người còn lại phải làm thêm $4$ dụng cụ. Tính số công nhân lúc đầu của tổ nếu năng suất của mỗi người là như nhau. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 11 (THCS Phương Mai), 2025--2026]]",
-          "solution": "Gọi $x$ (người) là số công nhân lúc đầu của tổ. Điều kiện: $x\\in\\mathbb N$, $x>3$.[[br]]\\hspace*{1.4em}Số dụng cụ mỗi người phải làm theo dự định là $\\dfrac{144}{x}$ (dụng cụ).[[br]]\\hspace*{1.4em}Số công nhân còn lại là $x-3$ (người) nên số dụng cụ mỗi người còn lại phải làm trong thực tế là $\\dfrac{144}{x-3}$ (dụng cụ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{144}{x-3}-\\dfrac{144}{x}=4$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $144x-144(x-3)=4x(x-3)$[[br]]\\hspace*{1.4em}$144x-144x+432=4x^2-12x$[[br]]\\hspace*{1.4em}$4x^2-12x-432=0$[[br]]\\hspace*{1.4em}$x^2-3x-108=0$.[[br]]\\hspace*{1.4em}$\\Delta=(-3)^2-4\\cdot 1\\cdot (-108)=9+432=441>0$, $\\sqrt\\Delta=21$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{3+21}{2}=12$, $x_2=\\dfrac{3-21}{2}=-9$.[[br]]\\hspace*{1.4em}Giá trị $x_1=12$ thỏa mãn điều kiện, $x_2=-9$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy lúc đầu tổ có $12$ công nhân.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 34.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Một ô tô và một xe máy khởi hành cùng một lúc để đi từ A đến B. Biết quãng đường AB dài $90$ km và vận tốc của ô tô lớn hơn vận tốc xe máy $15$ km/h nên ô tô đến B sớm hơn xe máy $30$ phút (biết vận tốc mỗi xe không đổi trên toàn bộ quãng đường). Tính vận tốc mỗi xe? [[nguon:HK2 THCS Thái Thịnh, 2025--2026]]",
-          "solution": "Đổi $30$ phút $=\\dfrac{1}{2}$ giờ.[[br]]\\hspace*{1.4em}Gọi $x$ (km/h) là vận tốc của xe máy. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Vận tốc của ô tô là $x+15$ (km/h).[[br]]\\hspace*{1.4em}Thời gian xe máy đi hết quãng đường AB là $\\dfrac{90}{x}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian ô tô đi hết quãng đường AB là $\\dfrac{90}{x+15}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{90}{x}-\\dfrac{90}{x+15}=\\dfrac{1}{2}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $180(x+15)-180x=x(x+15)$[[br]]\\hspace*{1.4em}$180x+2\\,700-180x=x^2+15x$[[br]]\\hspace*{1.4em}$x^2+15x-2\\,700=0$.[[br]]\\hspace*{1.4em}$\\Delta=15^2-4\\cdot 1\\cdot (-2\\,700)=225+10\\,800=11\\,025>0$, $\\sqrt\\Delta=105$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-15+105}{2}=45$, $x_2=\\dfrac{-15-105}{2}=-60$.[[br]]\\hspace*{1.4em}Giá trị $x_1=45$ thỏa mãn điều kiện, $x_2=-60$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó vận tốc của ô tô là $45+15=60$ (km/h).[[br]]\\hspace*{1.4em}Vậy vận tốc xe máy là $45$ km/h, vận tốc ô tô là $60$ km/h.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 35.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Một người đi xe đạp từ A đến B cách nhau $36$ km. Khi đi từ B trở về A, người đó tăng vận tốc thêm $3$ km/h, vì vậy thời gian về ít hơn thời gian đi là $36$ phút. Tính vận tốc của người đi xe đạp khi đi từ A đến B. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 15 (THCS Thái Thịnh), 2025--2026]]",
-          "solution": "Đổi $36$ phút $=\\dfrac{3}{5}$ giờ.[[br]]\\hspace*{1.4em}Gọi $x$ (km/h) là vận tốc của người đi xe đạp khi đi từ A đến B. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Thời gian đi từ A đến B là $\\dfrac{36}{x}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc lúc về là $x+3$ (km/h) nên thời gian về từ B đến A là $\\dfrac{36}{x+3}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{36}{x}-\\dfrac{36}{x+3}=\\dfrac{3}{5}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế (mẫu chung $5x(x+3)$) rồi khử mẫu, ta được $180(x+3)-180x=3x(x+3)$[[br]]\\hspace*{1.4em}$180x+540-180x=3x^2+9x$[[br]]\\hspace*{1.4em}$3x^2+9x-540=0$[[br]]\\hspace*{1.4em}$x^2+3x-180=0$.[[br]]\\hspace*{1.4em}$\\Delta=3^2-4\\cdot 1\\cdot (-180)=9+720=729>0$, $\\sqrt\\Delta=27$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-3+27}{2}=12$, $x_2=\\dfrac{-3-27}{2}=-15$.[[br]]\\hspace*{1.4em}Giá trị $x_1=12$ thỏa mãn điều kiện, $x_2=-15$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của người đi xe đạp khi đi từ A đến B là $12$ km/h.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 36.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "NB2+TH1",
-          "statement": "[TH] Một ô tô và một xe máy cùng khởi hành để đi từ A đến B. Do vận tốc của ô tô lớn hơn vận tốc của xe máy là $25$ km/h nên ô tô đến B sớm hơn xe máy $60$ phút. Tính vận tốc mỗi xe biết quãng đường AB dài $150$ km. [[nguon:GK2 THCS Tây Mỗ 3, 2025--2026]]",
-          "solution": "Đổi $60$ phút $=1$ giờ.[[br]]\\hspace*{1.4em}Gọi $x$ (km/h) là vận tốc của xe máy. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Thời gian xe máy đi hết quãng đường AB là $\\dfrac{150}{x}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc của ô tô là $x+25$ (km/h) nên thời gian ô tô đi hết quãng đường AB là $\\dfrac{150}{x+25}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{150}{x}-\\dfrac{150}{x+25}=1$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $150(x+25)-150x=x(x+25)$[[br]]\\hspace*{1.4em}$150x+3\\,750-150x=x^2+25x$[[br]]\\hspace*{1.4em}$x^2+25x-3\\,750=0$.[[br]]\\hspace*{1.4em}$\\Delta=25^2-4\\cdot 1\\cdot(-3\\,750)=625+15\\,000=15\\,625>0$, $\\sqrt\\Delta=125$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-25+125}{2}=50$, $x_2=\\dfrac{-25-125}{2}=-75$.[[br]]\\hspace*{1.4em}Giá trị $x_1=50$ thỏa mãn điều kiện, $x_2=-75$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó vận tốc của ô tô là $50+25=75$ (km/h).[[br]]\\hspace*{1.4em}Vậy vận tốc xe máy là $50$ km/h, vận tốc ô tô là $75$ km/h.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 37.",
-          "level": 3,
-          "tier": "btvn",
-          "dang_id": "NB2+VD1",
-          "statement": "[VD] Một đội công nhân theo kế hoạch làm $480$ sản phẩm trong một thời gian nhất định. Khi làm được $60$ sản phẩm, do yêu cầu đẩy nhanh tiến độ công việc nên mỗi ngày đội đã làm thêm được nhiều hơn dự kiến $5$ sản phẩm, vì vậy đội hoàn thành sớm hơn so với dự kiến $2$ ngày. Hỏi ban đầu đội dự định mỗi ngày làm bao nhiêu sản phẩm? [[nguon:thi thử vào 10 lần 5, THCS Thọ Lộc, 2025--2026]]",
-          "solution": "Gọi $x$ (sản phẩm) là số sản phẩm đội dự định làm mỗi ngày. Điều kiện: $x\\in\\mathbb N^*$.[[br]]\\hspace*{1.4em}Số ngày đội dự định làm xong $480$ sản phẩm là $\\dfrac{480}{x}$ (ngày).[[br]]\\hspace*{1.4em}Số ngày đội làm $60$ sản phẩm đầu tiên là $\\dfrac{60}{x}$ (ngày).[[br]]\\hspace*{1.4em}Số sản phẩm còn lại là $480-60=420$ (sản phẩm) và mỗi ngày làm được $x+5$ (sản phẩm) nên số ngày đội làm số sản phẩm còn lại là $\\dfrac{420}{x+5}$ (ngày).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{480}{x}-\\left(\\dfrac{60}{x}+\\dfrac{420}{x+5}\\right)=2$[[br]]\\hspace*{1.4em}$\\dfrac{420}{x}-\\dfrac{420}{x+5}=2$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $420(x+5)-420x=2x(x+5)$[[br]]\\hspace*{1.4em}$420x+2\\,100-420x=2x^2+10x$[[br]]\\hspace*{1.4em}$2x^2+10x-2\\,100=0$[[br]]\\hspace*{1.4em}$x^2+5x-1\\,050=0$.[[br]]\\hspace*{1.4em}$\\Delta=5^2-4\\cdot 1\\cdot (-1\\,050)=25+4\\,200=4\\,225>0$, $\\sqrt\\Delta=65$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-5+65}{2}=30$, $x_2=\\dfrac{-5-65}{2}=-35$.[[br]]\\hspace*{1.4em}Giá trị $x_1=30$ thỏa mãn điều kiện, $x_2=-35$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy ban đầu đội dự định mỗi ngày làm $30$ sản phẩm.",
-          "hints": []
-        },
-        {
-          "type": "problem",
-          "label": "Bài 38.",
-          "level": 3,
-          "tier": "btvn",
-          "dang_id": "NB2+VD1",
-          "statement": "[VD] Quãng đường AB dài $180$ km. Một xe máy khởi hành từ A đến B với vận tốc không đổi. Sau đó $24$ phút một ô tô cũng khởi hành từ A nhưng đi với vận tốc lớn hơn vận tốc xe máy là $5$ km/h nên đã đến B cùng lúc với xe máy. Tính vận tốc của xe máy. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 07 (THCS Khương Thượng), 2025--2026]]",
-          "solution": "Đổi $24$ phút $=\\dfrac{2}{5}$ giờ.[[br]]\\hspace*{1.4em}Gọi $x$ (km/h) là vận tốc của xe máy. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Thời gian xe máy đi hết quãng đường AB là $\\dfrac{180}{x}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc của ô tô là $x+5$ (km/h) nên thời gian ô tô đi hết quãng đường AB là $\\dfrac{180}{x+5}$ (giờ).[[br]]\\hspace*{1.4em}Vì ô tô khởi hành sau xe máy $24$ phút và đến B cùng lúc với xe máy nên thời gian xe máy đi nhiều hơn thời gian ô tô đi là $\\dfrac{2}{5}$ giờ, ta có phương trình $\\dfrac{180}{x}-\\dfrac{180}{x+5}=\\dfrac{2}{5}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế (mẫu chung $5x(x+5)$) rồi khử mẫu, ta được $900(x+5)-900x=2x(x+5)$[[br]]\\hspace*{1.4em}$900x+4\\,500-900x=2x^2+10x$[[br]]\\hspace*{1.4em}$2x^2+10x-4\\,500=0$[[br]]\\hspace*{1.4em}$x^2+5x-2\\,250=0$.[[br]]\\hspace*{1.4em}$\\Delta=5^2-4\\cdot 1\\cdot (-2\\,250)=25+9\\,000=9\\,025>0$, $\\sqrt\\Delta=95$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-5+95}{2}=45$, $x_2=\\dfrac{-5-95}{2}=-50$.[[br]]\\hspace*{1.4em}Giá trị $x_1=45$ thỏa mãn điều kiện, $x_2=-50$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của xe máy là $45$ km/h.",
-          "hints": []
-        }
-      ],
-      "solution": "Đáp án sơ đồ tư duy: điều kiện · vận tốc · mẫu chung · điều kiện của ẩn.",
-      "teacher_note": "Dành 5 phút cuối buổi tổng kết bằng sơ đồ tư duy ba bước giải bài toán bằng cách lập phương trình. Bài tập về nhà Bài 22--38 in thành phiếu riêng. Buổi sau chữa Bài 37, Bài 38 trước."
+     "type": "noted",
+     "variant": "note",
+     "text": "\\textbf{Nhắc lại kiến thức đã học.}[[br]]$\\bullet$\\; Công thức nghiệm của phương trình bậc hai $ax^2+bx+c=0$ ($a\\ne0$): $\\Delta=b^2-4ac$, nếu $\\Delta>0$ thì phương trình có hai nghiệm phân biệt $x_{1,2}=\\dfrac{-b\\pm\\sqrt\\Delta}{2a}$ (Phiếu 1).[[br]]$\\bullet$\\; Khử mẫu: nhân hai vế của phương trình với mẫu chung (lớp 8).[[br]]$\\bullet$\\; Đổi đơn vị thời gian: $1$ phút $=\\dfrac{1}{60}$ giờ (Toán 5)."
     }
-  ],
-  "luat_16_11": true
+   ],
+   "solution": "",
+   "teacher_note": "Kiểm tra bài cũ 3--5 phút: nhắc nhanh cách giải phương trình bậc hai và cách biểu diễn đại lượng $t=\\dfrac{s}{v}$ theo ẩn $x$, không đi sâu vào bài lập phương trình mới."
+  },
+  {
+   "kind": "concept",
+   "number": 2,
+   "title": "Kiến thức cần nhớ",
+   "blocks": [
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "Các bước giải bài toán bằng cách lập phương trình",
+     "text": "\\textit{Bước 1.} Lập phương trình:[[br]]-- Chọn ẩn số và đặt điều kiện thích hợp cho ẩn số.[[br]]-- Biểu diễn các đại lượng chưa biết theo ẩn và các đại lượng đã biết.[[br]]-- Lập phương trình biểu thị mối quan hệ giữa các đại lượng.[[br]]\\textit{Bước 2.} Giải phương trình.[[br]]\\textit{Bước 3.} Trả lời: Kiểm tra xem trong các nghiệm của phương trình, nghiệm nào thoả mãn điều kiện của ẩn, nghiệm nào không, rồi kết luận. \\textit{(SGK Toán 9 tập hai, tr.25)}"
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "Các công thức thường dùng",
+     "text": "\\textit{Năng suất.} Khối lượng công việc $=$ năng suất $\\times$ thời gian.[[br]]\\hspace*{1.4em}Năng suất $=\\dfrac{\\text{khối lượng công việc}}{\\text{thời gian}}$, \\quad thời gian $=\\dfrac{\\text{khối lượng công việc}}{\\text{năng suất}}$.[[br]]\\hspace*{1.4em}Chia đều: tổng khối lượng $A$ chia đều cho $k$ xe (người) thì mỗi xe (người) làm $\\dfrac{A}{k}$.[[br]]\\textit{Làm chung, làm riêng.} Làm một mình xong công việc trong $t$ giờ thì trong $1$ giờ làm được $\\dfrac{1}{t}$ công việc.[[br]]\\textit{Chuyển động.} $s=v\\cdot t$, \\quad $v=\\dfrac{s}{t}$, \\quad $t=\\dfrac{s}{v}$ ($s$ quãng đường, $v$ vận tốc, $t$ thời gian).[[br]]\\hspace*{1.4em}Trên dòng nước: vận tốc xuôi dòng $=$ vận tốc thực $+$ vận tốc dòng nước, vận tốc ngược dòng $=$ vận tốc thực $-$ vận tốc dòng nước.[[br]]\\textit{Hình chữ nhật.} Chiều dài $a$, chiều rộng $b$: diện tích $S=a\\cdot b$, chu vi $P=2(a+b)$. \\textit{(Toán 4, Toán 5, SGK Toán 9 tập hai tr.26)}"
+    }
+   ],
+   "teacher_note": "5 phút — đọc to ba bước SGK, nhấn Bước 3 đối chiếu nghiệm với điều kiện của ẩn."
+  },
+  {
+   "kind": "practice1",
+   "number": 3,
+   "title": "Luyện tập 1 — Nhận biết",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "\\textbf{Đích của buổi học:} Bài 24 — bài toán chuyển động hai giai đoạn, phương trình lập được đưa về phương trình bậc hai.[[br]]Bài 1--9 ôn công thức năng suất, chuyển động, làm chung, đổi phút ra giờ, điều kiện xác định, khử mẫu và công thức nghiệm; Bài 10--22 giải trọn bài toán hình chữ nhật, năng suất, chuyển động, làm chung; Bài 23--24 vận dụng."
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — công thức thường dùng, đổi đơn vị"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 1.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB3",
+     "statement": "[NB] Công thức tính thời gian hoàn thành công việc theo khối lượng công việc và năng suất là công thức nào sau đây? [[nguon:tách từ đề minh họa tuyển sinh lớp 10, Sở GD\\&ĐT Hà Nội]]",
+     "solution": "Thời gian hoàn thành công việc bằng khối lượng công việc chia cho năng suất nên công thức đúng là $\\dfrac{\\text{khối lượng công việc}}{\\text{năng suất}}$. Chọn C.",
+     "hints": [],
+     "options": [
+      "$\\text{khối lượng công việc}\\times\\text{năng suất}$",
+      "$\\dfrac{\\text{năng suất}}{\\text{khối lượng công việc}}$",
+      "$\\dfrac{\\text{khối lượng công việc}}{\\text{năng suất}}$",
+      "$\\text{khối lượng công việc}+\\text{năng suất}$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 2.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB4",
+     "statement": "[NB] Có $A$ tấn hàng chia đều cho $k$ xe ($k\\in\\mathbb N^*$). Biểu thức biểu thị số tấn hàng mỗi xe phải chở là [[nguon:tách từ GK2 THCS Ba Đình, 2024--2025]]",
+     "solution": "Chia đều $A$ tấn hàng cho $k$ xe thì mỗi xe chở $\\dfrac{A}{k}$ tấn hàng. Chọn D.",
+     "hints": [],
+     "options": [
+      "$A\\cdot k$",
+      "$\\dfrac{k}{A}$",
+      "$A-k$",
+      "$\\dfrac{A}{k}$"
+     ],
+     "answer": "D"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 3.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB10",
+     "statement": "[NB] Trong chuyển động đều, công thức tính thời gian $t$ theo quãng đường $s$ và vận tốc $v$ là [[nguon:tách từ đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 18, 2025--2026]]",
+     "solution": "Trong chuyển động đều, thời gian bằng quãng đường chia cho vận tốc nên $t=\\dfrac{s}{v}$. Chọn B.",
+     "hints": [],
+     "options": [
+      "$t=s\\cdot v$",
+      "$t=\\dfrac{s}{v}$",
+      "$t=\\dfrac{v}{s}$",
+      "$t=s+v$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 4.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB19",
+     "statement": "[NB] Một ca nô có vận tốc khi nước yên lặng là $x$ (km/h), vận tốc dòng nước là $y$ (km/h) với $x>y>0$. Vận tốc ngược dòng của ca nô (tính theo km/h) là [[nguon:tách từ SGK Toán 9 tập hai, Bài 21, Ví dụ 2]]",
+     "solution": "Khi đi ngược dòng, vận tốc ngược dòng bằng vận tốc khi nước yên lặng trừ vận tốc dòng nước, tức là $x-y$ (km/h). Chọn B.",
+     "hints": [],
+     "options": [
+      "$x+y$",
+      "$x-y$",
+      "$y-x$",
+      "$x\\cdot y$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 5.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB13",
+     "statement": "[NB] Một người làm một mình xong một công việc trong $t$ giờ ($t>0$). Trong $1$ giờ, người đó làm được bao nhiêu phần công việc? [[nguon:tách từ thi thử vào 10 lần 3, Phòng GD\\&ĐT Ứng Hòa, 2024--2025]]",
+     "solution": "Cả công việc hoàn thành trong $t$ giờ nên trong $1$ giờ người đó làm được $\\dfrac{1}{t}$ công việc. Chọn A.",
+     "hints": [],
+     "options": [
+      "$\\dfrac{1}{t}$",
+      "$t$",
+      "$1-t$",
+      "$\\dfrac{t}{2}$"
+     ],
+     "answer": "A"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 6.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB16",
+     "statement": "Đổi các khoảng thời gian sau ra giờ. [[nguon:số liệu tách từ các đề thi trong ngân hàng đề]][[br]]a) [NB] $15$ phút;\\qquad b) [NB] $20$ phút;\\qquad c) [NB] $4$ giờ $6$ phút.",
+     "solution": "a) $15$ phút $=\\dfrac{15}{60}=\\dfrac{1}{4}$ giờ.[[br]]b) $20$ phút $=\\dfrac{20}{60}=\\dfrac{1}{3}$ giờ.[[br]]c) $4$ giờ $6$ phút $=4+\\dfrac{6}{60}=\\dfrac{41}{10}$ giờ.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — phương trình chứa ẩn ở mẫu, công thức nghiệm"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 7.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB8",
+     "statement": "[NB] Với $x>0$, nhân hai vế của phương trình $\\dfrac{240}{x}-\\dfrac{240}{x+10}=2$ với $x(x+10)$, ta được phương trình [[nguon:GK2 THCS Cầu Diễn, 2025--2026]]",
+     "solution": "Mẫu chung là $x(x+10)$. Nhân hai vế với $x(x+10)$, ta được $240(x+10)-240x=2x(x+10)$.[[br]]Chọn A.",
+     "hints": [],
+     "options": [
+      "$240(x+10)-240x=2x(x+10)$",
+      "$240x-240(x+10)=2x(x+10)$",
+      "$240(x+10)-240x=2$",
+      "$240-240=2x(x+10)$"
+     ]
+    },
+    {
+     "type": "problem",
+     "label": "Bài 8.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB7",
+     "statement": "[NB] Xét phương trình $\\dfrac{x+3}{x}=\\dfrac{x+9}{x-3}$. Tìm điều kiện xác định của phương trình. [[nguon:SGK Toán 9 tập một, tr.~29, HĐ5 ý a]]",
+     "solution": "Phương trình xác định khi các mẫu khác $0$, tức là $x\\ne 0$ và $x-3\\ne 0$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định của phương trình là $x\\ne 0$ và $x\\ne 3$.",
+     "hints": [],
+     "answer": "$x\\ne 0$ và $x\\ne 3$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 9.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB9",
+     "statement": "[NB] Sử dụng công thức nghiệm, giải phương trình $3x^2-9x+3=0$. [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}19b]]",
+     "solution": "Ta có $a=3$, $b=-9$, $c=3$, $\\Delta=(-9)^2-4\\cdot 3\\cdot 3=81-36=45>0$, $\\sqrt\\Delta=3\\sqrt5$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm phân biệt $x_1=\\dfrac{9+3\\sqrt5}{6}=\\dfrac{3+\\sqrt5}{2}$, $x_2=\\dfrac{9-3\\sqrt5}{6}=\\dfrac{3-\\sqrt5}{2}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x_1=\\dfrac{3+\\sqrt5}{2}$ và $x_2=\\dfrac{3-\\sqrt5}{2}$.",
+     "hints": [],
+     "answer": "$\\dfrac{3\\pm\\sqrt5}{2}$"
+    }
+   ],
+   "teacher_note": "Khoảng 17 phút — Bài 1--9 là câu nhận biết, hỏi riêng từng kiến thức: HS trả lời miệng hoặc viết nhanh, chữa nhanh. Bài 1--6 ôn các công thức năng suất, chia đều, chuyển động, xuôi ngược dòng, làm chung và đổi phút ra giờ; Bài 7--9 ôn điều kiện xác định, khử mẫu, công thức nghiệm — dùng ở mọi bài Bài 10--24."
+  },
+  {
+   "kind": "practice2",
+   "number": 4,
+   "title": "Luyện tập 2 — Thông hiểu và vận dụng",
+   "blocks": [
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 1.} Một sân bóng đá 7 người có chiều rộng nhỏ hơn chiều dài $30$ m và có diện tích bằng $1\\,800\\ \\text{m}^2$. Tính chiều dài và chiều rộng của sân bóng đó. [[nguon:SGK Toán 9 tập hai, Bài 21, Ví dụ 1]][[br]]{\\sffamily\\bfseries\\color{brand}Phân tích}[[br]]\\hspace*{1.4em}Đề hỏi gì? [[fill:chiều dài và chiều rộng]][[br]]\\hspace*{1.4em}Chọn ẩn: gọi chiều rộng là $x$ (m), chiều dài là $[[fill:x+30]]$ (m)[[br]]\\hspace*{1.4em}Đại lượng nào cho phương trình? [[fill:diện tích]] bằng $1\\,800\\ \\text{m}^2$[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (m) là chiều rộng của sân bóng. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Khi đó, chiều dài của sân bóng là $[[fill:x+30]]$ (m).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $x(x+30)=[[fill:1\\,800]]$.[[br]]\\hspace*{1.4em}Thu gọn: $[[fill:x^2+30x-1\\,800=0]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Ta có $\\Delta=30^2-4\\cdot 1\\cdot (-1\\,800)=900+7\\,200=[[fill:8\\,100]]$, $\\sqrt\\Delta=90$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:30]]$, $x_2=[[fill:-60]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy chiều rộng của sân bóng là [[fill:30]] m, chiều dài là [[fill:60]] m."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 10.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH1",
+     "statement": "[TH] Một mảnh vườn hình chữ nhật có chiều rộng nhỏ hơn chiều dài $6$ m và có diện tích bằng $280\\ \\text{m}^2$. Tính các kích thước của mảnh vườn đó. [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}15]]",
+     "solution": "Gọi chiều rộng của mảnh vườn là $x$ (m). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Khi đó, chiều dài của mảnh vườn là $x+6$ (m) và diện tích của mảnh vườn là $x(x+6)$ ($\\text{m}^2$).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $x(x+6)=280$[[br]]\\hspace*{1.4em}$x^2+6x-280=0$[[br]]\\hspace*{1.4em}$\\Delta=6^2-4\\cdot 1\\cdot (-280)=36+1\\,120=1\\,156$, $\\sqrt\\Delta=34$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=14$, $x_2=-20$.[[br]]\\hspace*{1.4em}Giá trị $x_1=14$ thỏa mãn điều kiện $x>0$, $x_2=-20$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó, chiều dài mảnh vườn là $14+6=20$ (m).[[br]]\\hspace*{1.4em}Vậy chiều rộng mảnh vườn là $14$ m, chiều dài là $20$ m.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 11.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH11",
+     "statement": "[TH] Một mảnh đất hình chữ nhật có chiều rộng ngắn hơn chiều dài $11$ m và diện tích là $180\\ \\text{m}^2$. Tính các kích thước của mảnh đất đó. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 03 (THCS Cát Linh), 2025--2026]]",
+     "solution": "Gọi $x$ (m) là chiều rộng của mảnh đất. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Chiều dài của mảnh đất là $x+11$ (m).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $x(x+11)=180$[[br]]\\hspace*{1.4em}$x^2+11x-180=0$.[[br]]\\hspace*{1.4em}$\\Delta=11^2-4\\cdot 1\\cdot(-180)=121+720=841>0$, $\\sqrt\\Delta=29$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-11+29}{2}=9$, $x_2=\\dfrac{-11-29}{2}=-20$.[[br]]\\hspace*{1.4em}Giá trị $x_1=9$ thỏa mãn điều kiện, $x_2=-20$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó chiều dài của mảnh đất là $9+11=20$ (m).[[br]]\\hspace*{1.4em}Vậy mảnh đất có chiều rộng là $9$ m, chiều dài là $20$ m.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 2.} Một xưởng có kế hoạch in xong $2\\,000$ quyển sách giống nhau trong một thời gian quy định, biết số quyển sách in được trong mỗi ngày là bằng nhau. Để hoàn thành sớm kế hoạch, mỗi ngày xưởng đã in nhiều hơn $100$ quyển sách so với số quyển phải in trong một ngày theo kế hoạch nên xưởng đã in xong $2\\,000$ quyển sách nói trên sớm hơn kế hoạch một ngày. Tính số quyển sách xưởng dự định in trong một ngày theo kế hoạch. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 14 (THCS Thái Thịnh), 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (quyển) là số quyển sách xưởng dự định in trong một ngày theo kế hoạch. Điều kiện: $[[fill:x\\in\\mathbb N^*]]$.[[br]]\\hspace*{1.4em}Số ngày in theo kế hoạch là $[[fill:\\dfrac{2\\,000}{x}]]$ (ngày).[[br]]\\hspace*{1.4em}Thực tế mỗi ngày xưởng in được $x+100$ (quyển) nên số ngày in thực tế là $[[fill:\\dfrac{2\\,000}{x+100}]]$ (ngày).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:\\dfrac{2\\,000}{x}-\\dfrac{2\\,000}{x+100}=1]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $[[fill:2\\,000(x+100)-2\\,000x=x(x+100)]]$[[br]]\\hspace*{1.4em}$x^2+100x-200\\,000=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=100^2-4\\cdot 1\\cdot (-200\\,000)=[[fill:810\\,000]]$, $\\sqrt\\Delta=900$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:400]]$, $x_2=[[fill:-500]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy theo kế hoạch, mỗi ngày xưởng dự định in [[fill:400]] quyển sách."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 12.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH2",
+     "statement": "[TH] Một tổ sản xuất có kế hoạch làm $300$ sản phẩm cùng loại trong một số ngày quy định. Thực tế, mỗi ngày tổ đã làm được nhiều hơn $10$ sản phẩm so với số sản phẩm dự định làm trong một ngày theo kế hoạch. Vì thế tổ đã hoàn thành công việc sớm hơn kế hoạch $1$ ngày. Hỏi theo kế hoạch, mỗi ngày tổ sản xuất phải làm bao nhiêu sản phẩm? (Giả định rằng số sản phẩm mà tổ đó làm được trong mỗi ngày là bằng nhau). [[nguon:đề minh họa tuyển sinh lớp 10 THPT, Sở GD\\&ĐT Hà Nội]]",
+     "solution": "Gọi số sản phẩm tổ phải làm mỗi ngày theo kế hoạch là $x$ (sản phẩm). Điều kiện: $x\\in\\mathbb N^*$.[[br]]\\hspace*{1.4em}Số ngày tổ làm xong $300$ sản phẩm theo kế hoạch là $\\dfrac{300}{x}$ (ngày).[[br]]\\hspace*{1.4em}Thực tế mỗi ngày tổ làm được $x+10$ (sản phẩm) nên số ngày tổ làm xong $300$ sản phẩm trong thực tế là $\\dfrac{300}{x+10}$ (ngày).[[br]]\\hspace*{1.4em}Vì tổ hoàn thành sớm hơn kế hoạch $1$ ngày nên ta có phương trình $\\dfrac{300}{x}-\\dfrac{300}{x+10}=1$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $300(x+10)-300x=x(x+10)$[[br]]\\hspace*{1.4em}$x^2+10x-3\\,000=0$[[br]]\\hspace*{1.4em}$\\Delta=10^2-4\\cdot 1\\cdot (-3\\,000)=100+12\\,000=12\\,100$, $\\sqrt\\Delta=110$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=50$, $x_2=-60$.[[br]]\\hspace*{1.4em}Giá trị $x_1=50$ thỏa mãn điều kiện, $x_2=-60$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy theo kế hoạch, mỗi ngày tổ sản xuất phải làm $50$ sản phẩm.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 13.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH12",
+     "statement": "[TH] Một tổ công nhân dự định làm xong $600$ sản phẩm trong một thời gian nhất định. Nhưng khi thực hiện, nhờ cải tiến kĩ thuật nên mỗi ngày tổ đã làm tăng thêm $30$ sản phẩm so với dự định. Do đó tổ đã hoàn thành công việc sớm hơn dự định $1$ ngày. Hỏi theo kế hoạch, mỗi ngày tổ phải làm được bao nhiêu sản phẩm? [[nguon:GK1 THCS Sơn Đồng, 2024--2025]]",
+     "solution": "Gọi $x$ (sản phẩm) là số sản phẩm tổ phải làm mỗi ngày theo kế hoạch. Điều kiện: $x\\in\\mathbb N^*$.[[br]]\\hspace*{1.4em}Số ngày tổ làm xong $600$ sản phẩm theo kế hoạch là $\\dfrac{600}{x}$ (ngày).[[br]]\\hspace*{1.4em}Thực tế mỗi ngày tổ làm được $x+30$ (sản phẩm) nên số ngày tổ làm xong $600$ sản phẩm trong thực tế là $\\dfrac{600}{x+30}$ (ngày).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{600}{x}-\\dfrac{600}{x+30}=1$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $600(x+30)-600x=x(x+30)$[[br]]\\hspace*{1.4em}$600x+18\\,000-600x=x^2+30x$[[br]]\\hspace*{1.4em}$x^2+30x-18\\,000=0$.[[br]]\\hspace*{1.4em}$\\Delta=30^2-4\\cdot 1\\cdot (-18\\,000)=900+72\\,000=72\\,900>0$, $\\sqrt\\Delta=270$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-30+270}{2}=120$, $x_2=\\dfrac{-30-270}{2}=-150$.[[br]]\\hspace*{1.4em}Giá trị $x_1=120$ thỏa mãn điều kiện, $x_2=-150$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy theo kế hoạch, mỗi ngày tổ phải làm $120$ sản phẩm.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 3.} Một đội xe gồm các xe tải cùng loại, cần phải chở $120$ tấn hàng. Tuy nhiên khi làm việc, có hai xe phải điều chuyển đi nơi khác nên mỗi xe phải chở thêm $3$ tấn hàng. Hỏi đội xe đó có bao nhiêu chiếc xe tải? [[nguon:SGK Toán 9 tập hai, Bài 21, Luyện tập]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (xe) là số xe tải của đội. Điều kiện: $[[fill:x\\in\\mathbb N, x>2]]$.[[br]]\\hspace*{1.4em}Theo dự định, mỗi xe phải chở $[[fill:\\dfrac{120}{x}]]$ (tấn).[[br]]\\hspace*{1.4em}Thực tế còn $x-2$ (xe), mỗi xe phải chở $[[fill:\\dfrac{120}{x-2}]]$ (tấn).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:\\dfrac{120}{x-2}-\\dfrac{120}{x}=3]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $120x-120(x-2)=3x(x-2)$[[br]]\\hspace*{1.4em}$[[fill:x^2-2x-80=0]]$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-2)^2-4\\cdot 1\\cdot (-80)=[[fill:324]]$, $\\sqrt\\Delta=18$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:10]]$, $x_2=[[fill:-8]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy đội xe đó có [[fill:10]] chiếc xe tải."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 14.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH3",
+     "statement": "[TH] Để chở hết $60$ tấn quà tặng đồng bào nghèo ở vùng cao, một đội xe dự định sử dụng một số xe cùng loại. Trước khi khởi hành, có $2$ xe phải điều đi làm việc khác. Vì vậy, mỗi xe còn lại phải chở nhiều hơn so với dự định $1$ tấn hàng mới hết. Hỏi theo kế hoạch đội dự định sử dụng bao nhiêu xe để vận chuyển? [[nguon:GK2 THCS Ba Đình, 2024--2025]]",
+     "solution": "Gọi số xe đội dự định sử dụng là $x$ (xe). Điều kiện: $x\\in\\mathbb N$, $x>2$.[[br]]\\hspace*{1.4em}Số tấn hàng mỗi xe phải chở theo dự định là $\\dfrac{60}{x}$ (tấn).[[br]]\\hspace*{1.4em}Số tấn hàng mỗi xe còn lại phải chở trong thực tế là $\\dfrac{60}{x-2}$ (tấn).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{60}{x-2}-\\dfrac{60}{x}=1$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $60x-60(x-2)=x(x-2)$[[br]]\\hspace*{1.4em}$x^2-2x-120=0$[[br]]\\hspace*{1.4em}$\\Delta=(-2)^2-4\\cdot 1\\cdot (-120)=4+480=484$, $\\sqrt\\Delta=22$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=12$, $x_2=-10$.[[br]]\\hspace*{1.4em}Giá trị $x_1=12$ thỏa mãn điều kiện, $x_2=-10$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy theo kế hoạch đội dự định sử dụng $12$ xe.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 15.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH13",
+     "statement": "[TH] Một tổ công nhân phải làm $144$ dụng cụ. Do $3$ công nhân chuyển đi làm việc khác nên mỗi người còn lại phải làm thêm $4$ dụng cụ. Tính số công nhân lúc đầu của tổ nếu năng suất của mỗi người là như nhau. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 11 (THCS Phương Mai), 2025--2026]]",
+     "solution": "Gọi $x$ (người) là số công nhân lúc đầu của tổ. Điều kiện: $x\\in\\mathbb N$, $x>3$.[[br]]\\hspace*{1.4em}Số dụng cụ mỗi người phải làm theo dự định là $\\dfrac{144}{x}$ (dụng cụ).[[br]]\\hspace*{1.4em}Số công nhân còn lại là $x-3$ (người) nên số dụng cụ mỗi người còn lại phải làm trong thực tế là $\\dfrac{144}{x-3}$ (dụng cụ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{144}{x-3}-\\dfrac{144}{x}=4$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $144x-144(x-3)=4x(x-3)$[[br]]\\hspace*{1.4em}$144x-144x+432=4x^2-12x$[[br]]\\hspace*{1.4em}$4x^2-12x-432=0$[[br]]\\hspace*{1.4em}$x^2-3x-108=0$.[[br]]\\hspace*{1.4em}$\\Delta=(-3)^2-4\\cdot 1\\cdot (-108)=9+432=441>0$, $\\sqrt\\Delta=21$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{3+21}{2}=12$, $x_2=\\dfrac{3-21}{2}=-9$.[[br]]\\hspace*{1.4em}Giá trị $x_1=12$ thỏa mãn điều kiện, $x_2=-9$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy lúc đầu tổ có $12$ công nhân.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 4.} Khoảng cách giữa hai bến sông A và B là $36$ km. Một tàu du lịch đi từ bến A đến bến B, nghỉ $30$ phút ở bến B rồi quay lại bến A. Thời gian kể từ lúc khởi hành đến khi về đến bến A là $5{,}5$ giờ. Hãy tìm vận tốc thực của tàu du lịch (tức là vận tốc của tàu khi nước yên lặng), biết rằng vận tốc của dòng nước là $3$ km/h. [[nguon:SGK Toán 9 tập hai, Bài 21, Ví dụ 2]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (km/h) là vận tốc thực của tàu du lịch. Điều kiện: $[[fill:x>3]]$.[[br]]\\hspace*{1.4em}Vận tốc của tàu khi xuôi dòng là $x+3$ (km/h), thời gian để tàu đi xuôi dòng là $\\dfrac{36}{x+3}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc của tàu khi ngược dòng là $x-3$ (km/h), thời gian để tàu đi ngược dòng là $\\dfrac{36}{x-3}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian tàu nghỉ tại bến B là $30$ phút $= [[fill:\\dfrac{1}{2}]]$ giờ.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{36}{x+3}+\\dfrac{36}{x-3}+\\dfrac{1}{2}=5{,}5$ hay $[[fill:\\dfrac{36}{x+3}+\\dfrac{36}{x-3}=5]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $[[fill:36(x-3)+36(x+3)=5(x^2-9)]]$[[br]]\\hspace*{1.4em}$5x^2-72x-45=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-72)^2-4\\cdot 5\\cdot (-45)=[[fill:6\\,084]]$, $\\sqrt\\Delta=78$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:15]]$, $x_2=[[fill:-\\dfrac{3}{5}]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc thực của tàu du lịch là [[fill:15]] km/h."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 16.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH4",
+     "statement": "[TH] Một ca nô chuyển động xuôi dòng từ bến A đến bến B sau đó chuyển động ngược dòng từ B về A hết tổng thời gian là $4$ giờ. Biết quãng đường sông từ A đến B dài $30$ km và vận tốc dòng nước là $4$ km/h. Tính vận tốc của ca nô khi nước yên lặng. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 18, 2025--2026]]",
+     "solution": "Gọi vận tốc của ca nô khi nước yên lặng là $x$ (km/h). Điều kiện: $x>4$.[[br]]\\hspace*{1.4em}Vận tốc xuôi dòng là $x+4$ (km/h), vận tốc ngược dòng là $x-4$ (km/h).[[br]]\\hspace*{1.4em}Thời gian xuôi dòng là $\\dfrac{30}{x+4}$ (giờ), thời gian ngược dòng là $\\dfrac{30}{x-4}$ (giờ).[[br]]\\hspace*{1.4em}Vì tổng thời gian là $4$ giờ nên ta có phương trình $\\dfrac{30}{x+4}+\\dfrac{30}{x-4}=4$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $30(x-4)+30(x+4)=4(x^2-16)$[[br]]\\hspace*{1.4em}$4x^2-60x-64=0$ nên $x^2-15x-16=0$[[br]]\\hspace*{1.4em}$\\Delta=(-15)^2-4\\cdot 1\\cdot (-16)=225+64=289$, $\\sqrt\\Delta=17$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=16$, $x_2=-1$.[[br]]\\hspace*{1.4em}Giá trị $x_1=16$ thỏa mãn điều kiện $x>4$, $x_2=-1$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của ca nô khi nước yên lặng là $16$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 17.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH5",
+     "statement": "[TH] Một máy bay khởi hành từ Hà Nội vào Thành phố Hồ Chí Minh, sau đó nghỉ $96$ phút và tiếp tục bay về Hà Nội với vận tốc lớn hơn vận tốc lúc đi là $100$ km/h. Tổng thời gian của cả hành trình, kể từ khi xuất phát từ Hà Nội đến khi quay về Hà Nội là $6$ giờ. Tính vận tốc của máy bay lúc đi, biết quãng đường bay Hà Nội -- Thành phố Hồ Chí Minh dài khoảng $1\\,200$ km. [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}31]]",
+     "solution": "Gọi vận tốc của máy bay lúc đi là $x$ (km/h). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Đổi $96$ phút $=\\dfrac{8}{5}$ giờ.[[br]]\\hspace*{1.4em}Thời gian bay lúc đi là $\\dfrac{1\\,200}{x}$ (giờ), thời gian bay lúc về là $\\dfrac{1\\,200}{x+100}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{1\\,200}{x}+\\dfrac{8}{5}+\\dfrac{1\\,200}{x+100}=6$[[br]]\\hspace*{1.4em}$\\dfrac{1\\,200}{x}+\\dfrac{1\\,200}{x+100}=\\dfrac{22}{5}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu chung $5x(x+100)$ rồi khử mẫu, ta được $6\\,000(x+100)+6\\,000x=22x(x+100)$[[br]]\\hspace*{1.4em}$22x^2-9\\,800x-600\\,000=0$ nên $11x^2-4\\,900x-300\\,000=0$[[br]]\\hspace*{1.4em}$\\Delta=(-4\\,900)^2-4\\cdot 11\\cdot (-300\\,000)=24\\,010\\,000+13\\,200\\,000=37\\,210\\,000$, $\\sqrt\\Delta=6\\,100$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=500$, $x_2=-\\dfrac{600}{11}$.[[br]]\\hspace*{1.4em}Giá trị $x_1=500$ thỏa mãn điều kiện, $x_2=-\\dfrac{600}{11}$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của máy bay lúc đi là $500$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 5.} Quãng đường AB dài $108$ km. Hai ô tô cùng khởi hành một lúc để đi từ A đến B. Biết ô tô thứ nhất chạy nhanh hơn ô tô thứ hai là $6$ km/h nên ô tô thứ hai đến muộn hơn ô tô thứ nhất là $12$ phút. Tính vận tốc của mỗi xe. [[nguon:GK1 THCS Nguyễn Bỉnh Khiêm, 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (km/h) là vận tốc của ô tô thứ hai. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Vận tốc của ô tô thứ nhất là $x+6$ (km/h).[[br]]\\hspace*{1.4em}Thời gian ô tô thứ hai đi hết quãng đường AB là $[[fill:\\dfrac{108}{x}]]$ (giờ), thời gian ô tô thứ nhất đi là $[[fill:\\dfrac{108}{x+6}]]$ (giờ).[[br]]\\hspace*{1.4em}Đổi $12$ phút $= [[fill:\\dfrac{1}{5}]]$ giờ.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:\\dfrac{108}{x}-\\dfrac{108}{x+6}=\\dfrac{1}{5}]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $540(x+6)-540x=x(x+6)$[[br]]\\hspace*{1.4em}$x^2+6x-3\\,240=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=6^2-4\\cdot 1\\cdot (-3\\,240)=[[fill:12\\,996]]$, $\\sqrt\\Delta=114$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:54]]$, $x_2=[[fill:-60]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của ô tô thứ hai là [[fill:54]] km/h, vận tốc của ô tô thứ nhất là [[fill:60]] km/h."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 18.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH6",
+     "statement": "[TH] Một ô tô và một xe máy cùng khởi hành để đi từ A đến B. Do vận tốc của ô tô lớn hơn vận tốc xe máy là $20$ km/h nên ô tô đến B sớm hơn xe máy $30$ phút. Tính vận tốc mỗi xe biết quãng đường AB dài $120$ km. [[nguon:GK2 THCS Nguyễn Du, 2024--2025]]",
+     "solution": "Gọi vận tốc của xe máy là $x$ (km/h). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Đổi $30\\ \\text{phút}=\\dfrac{1}{2}\\ \\text{giờ}$.[[br]]\\hspace*{1.4em}Vận tốc của ô tô là $x+20$ (km/h).[[br]]\\hspace*{1.4em}Thời gian xe máy đi hết quãng đường AB là $\\dfrac{120}{x}$ (giờ), thời gian ô tô đi hết quãng đường AB là $\\dfrac{120}{x+20}$ (giờ).[[br]]\\hspace*{1.4em}Vì ô tô đến B sớm hơn xe máy $\\dfrac{1}{2}$ giờ nên ta có phương trình $\\dfrac{120}{x}-\\dfrac{120}{x+20}=\\dfrac{1}{2}$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $240(x+20)-240x=x(x+20)$.[[br]]\\hspace*{1.4em}Khai triển và thu gọn, ta được $x^2+20x-4\\,800=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=20^2-4\\cdot 1\\cdot(-4\\,800)=400+19\\,200=19\\,600$, $\\sqrt{\\Delta}=140$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-20+140}{2}=60$, $x_2=\\dfrac{-20-140}{2}=-80$.[[br]]\\hspace*{1.4em}Giá trị $x_1=60$ thỏa mãn điều kiện, $x_2=-80$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó, vận tốc của ô tô là $60+20=80$ (km/h).[[br]]\\hspace*{1.4em}Vậy vận tốc xe máy là $60$ km/h, vận tốc ô tô là $80$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 19.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH7",
+     "statement": "[TH] Một người dự định đi xe máy từ A đến B với quãng đường dài $100$ km. Do có công việc đột xuất ở B nên người đó đã tăng vận tốc thêm $10$ km/h và đã đến B sớm hơn dự định $30$ phút. Hỏi người đó dự định đi với vận tốc là bao nhiêu km/h? [[nguon:HK2 THCS\\&THPT M.V. Lômônôxốp, 2025--2026]]",
+     "solution": "Gọi vận tốc dự định là $x$ (km/h). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Đổi $30$ phút $=\\dfrac{1}{2}$ giờ.[[br]]\\hspace*{1.4em}Thời gian đi theo dự định là $\\dfrac{100}{x}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian người đó đã đi trong thực tế là $\\dfrac{100}{x+10}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{100}{x}-\\dfrac{100}{x+10}=\\dfrac{1}{2}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $200(x+10)-200x=x(x+10)$[[br]]\\hspace*{1.4em}$x^2+10x-2\\,000=0$[[br]]\\hspace*{1.4em}$\\Delta=10^2-4\\cdot 1\\cdot (-2\\,000)=100+8\\,000=8\\,100$, $\\sqrt\\Delta=90$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=40$, $x_2=-50$.[[br]]\\hspace*{1.4em}Giá trị $x_1=40$ thỏa mãn điều kiện, $x_2=-50$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy người đó dự định đi với vận tốc là $40$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 20.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH14",
+     "statement": "[TH] Một ô tô và một xe máy khởi hành cùng một lúc để đi từ A đến B. Biết quãng đường AB dài $90$ km và vận tốc của ô tô lớn hơn vận tốc xe máy $15$ km/h nên ô tô đến B sớm hơn xe máy $30$ phút (biết vận tốc mỗi xe không đổi trên toàn bộ quãng đường). Tính vận tốc mỗi xe? [[nguon:HK2 THCS Thái Thịnh, 2025--2026]]",
+     "solution": "Đổi $30$ phút $=\\dfrac{1}{2}$ giờ.[[br]]\\hspace*{1.4em}Gọi $x$ (km/h) là vận tốc của xe máy. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Vận tốc của ô tô là $x+15$ (km/h).[[br]]\\hspace*{1.4em}Thời gian xe máy đi hết quãng đường AB là $\\dfrac{90}{x}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian ô tô đi hết quãng đường AB là $\\dfrac{90}{x+15}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{90}{x}-\\dfrac{90}{x+15}=\\dfrac{1}{2}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $180(x+15)-180x=x(x+15)$[[br]]\\hspace*{1.4em}$180x+2\\,700-180x=x^2+15x$[[br]]\\hspace*{1.4em}$x^2+15x-2\\,700=0$.[[br]]\\hspace*{1.4em}$\\Delta=15^2-4\\cdot 1\\cdot (-2\\,700)=225+10\\,800=11\\,025>0$, $\\sqrt\\Delta=105$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-15+105}{2}=45$, $x_2=\\dfrac{-15-105}{2}=-60$.[[br]]\\hspace*{1.4em}Giá trị $x_1=45$ thỏa mãn điều kiện, $x_2=-60$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó vận tốc của ô tô là $45+15=60$ (km/h).[[br]]\\hspace*{1.4em}Vậy vận tốc xe máy là $45$ km/h, vận tốc ô tô là $60$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 21.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH15",
+     "statement": "[TH] Một người đi xe đạp từ A đến B cách nhau $36$ km. Khi đi từ B trở về A, người đó tăng vận tốc thêm $3$ km/h, vì vậy thời gian về ít hơn thời gian đi là $36$ phút. Tính vận tốc của người đi xe đạp khi đi từ A đến B. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 15 (THCS Thái Thịnh), 2025--2026]]",
+     "solution": "Đổi $36$ phút $=\\dfrac{3}{5}$ giờ.[[br]]\\hspace*{1.4em}Gọi $x$ (km/h) là vận tốc của người đi xe đạp khi đi từ A đến B. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Thời gian đi từ A đến B là $\\dfrac{36}{x}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc lúc về là $x+3$ (km/h) nên thời gian về từ B đến A là $\\dfrac{36}{x+3}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{36}{x}-\\dfrac{36}{x+3}=\\dfrac{3}{5}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế (mẫu chung $5x(x+3)$) rồi khử mẫu, ta được $180(x+3)-180x=3x(x+3)$[[br]]\\hspace*{1.4em}$180x+540-180x=3x^2+9x$[[br]]\\hspace*{1.4em}$3x^2+9x-540=0$[[br]]\\hspace*{1.4em}$x^2+3x-180=0$.[[br]]\\hspace*{1.4em}$\\Delta=3^2-4\\cdot 1\\cdot (-180)=9+720=729>0$, $\\sqrt\\Delta=27$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-3+27}{2}=12$, $x_2=\\dfrac{-3-27}{2}=-15$.[[br]]\\hspace*{1.4em}Giá trị $x_1=12$ thỏa mãn điều kiện, $x_2=-15$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của người đi xe đạp khi đi từ A đến B là $12$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 6.} Hai đội công nhân cùng làm một công việc thì làm xong trong $4$ giờ. Nếu mỗi đội làm một mình xong công việc đó thì đội thứ nhất cần ít thời gian hơn đội thứ hai là $6$ giờ. Hỏi mỗi đội làm một mình xong công việc đó trong bao lâu? [[nguon:HK1 THCS Cầu Diễn, 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (giờ) là thời gian đội thứ nhất làm một mình xong công việc. Điều kiện: $[[fill:x>4]]$.[[br]]\\hspace*{1.4em}Thời gian đội thứ hai làm một mình xong công việc là $x+6$ (giờ).[[br]]\\hspace*{1.4em}Trong một giờ, đội thứ nhất làm được $[[fill:\\dfrac{1}{x}]]$ công việc, đội thứ hai làm được $[[fill:\\dfrac{1}{x+6}]]$ công việc, cả hai đội cùng làm được $\\dfrac{1}{4}$ công việc.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:\\dfrac{1}{x}+\\dfrac{1}{x+6}=\\dfrac{1}{4}]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $4(x+6)+4x=x(x+6)$[[br]]\\hspace*{1.4em}$x^2-2x-24=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-2)^2-4\\cdot 1\\cdot (-24)=[[fill:100]]$, $\\sqrt\\Delta=10$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:6]]$, $x_2=[[fill:-4]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy đội thứ nhất làm một mình xong trong [[fill:6]] giờ, đội thứ hai làm một mình xong trong [[fill:12]] giờ."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 22.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH8",
+     "statement": "[TH] Hai người cùng làm chung một công việc thì sau $3$ giờ $36$ phút làm xong. Nếu làm một mình thì người thứ nhất hoàn thành công việc sớm hơn người thứ hai là $3$ giờ. Hỏi nếu mỗi người làm một mình thì bao lâu xong công việc. [[nguon:thi thử vào 10 lần 3, Phòng GD\\&ĐT Ứng Hòa, 2024--2025]]",
+     "solution": "Gọi thời gian người thứ nhất làm một mình xong công việc là $x$ (giờ). Điều kiện: $x>\\dfrac{18}{5}$.[[br]]\\hspace*{1.4em}Thời gian người thứ hai làm một mình xong công việc là $x+3$ (giờ).[[br]]\\hspace*{1.4em}Đổi $3\\ \\text{giờ}\\ 36\\ \\text{phút}=\\dfrac{18}{5}\\ \\text{giờ}$ nên trong $1$ giờ, cả hai người cùng làm được $1:\\dfrac{18}{5}=\\dfrac{5}{18}$ (công việc).[[br]]\\hspace*{1.4em}Trong $1$ giờ, người thứ nhất làm được $\\dfrac{1}{x}$ (công việc), người thứ hai làm được $\\dfrac{1}{x+3}$ (công việc).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{1}{x}+\\dfrac{1}{x+3}=\\dfrac{5}{18}$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu chung $18x(x+3)$ rồi khử mẫu, ta được $18(x+3)+18x=5x(x+3)$.[[br]]\\hspace*{1.4em}Khai triển và thu gọn, ta được $5x^2-21x-54=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-21)^2-4\\cdot 5\\cdot(-54)=441+1\\,080=1\\,521$, $\\sqrt{\\Delta}=39$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{21+39}{10}=6$, $x_2=\\dfrac{21-39}{10}=-\\dfrac{9}{5}$.[[br]]\\hspace*{1.4em}Giá trị $x_1=6$ thỏa mãn điều kiện, $x_2=-\\dfrac{9}{5}$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó, thời gian người thứ hai làm một mình xong công việc là $6+3=9$ (giờ).[[br]]\\hspace*{1.4em}Vậy người thứ nhất làm một mình xong công việc trong $6$ giờ, người thứ hai trong $9$ giờ.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Vận dụng"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 23.",
+     "level": 3,
+     "tier": "onclass",
+     "dang_id": "VD1",
+     "statement": "[VD] Hai vòi nước cùng chảy vào một bể cạn trong $2$ giờ $40$ phút thì đầy bể. Nếu chảy riêng để đầy bể đó thì vòi I chảy đầy bể trước vòi II là $4$ giờ. Hỏi nếu chảy riêng thì mỗi vòi chảy đầy bể trong bao lâu? [[nguon:thi thử vào 10 lần 2, Phòng GD\\&ĐT Quốc Oai, 2024--2025]]",
+     "solution": "Gọi thời gian vòi I chảy riêng đầy bể là $x$ (giờ). Điều kiện: $x>\\dfrac{8}{3}$.[[br]]\\hspace*{1.4em}Đổi $2$ giờ $40$ phút $=\\dfrac{8}{3}$ giờ.[[br]]\\hspace*{1.4em}Thời gian vòi II chảy riêng đầy bể là $x+4$ (giờ).[[br]]\\hspace*{1.4em}Trong một giờ, vòi I chảy được $\\dfrac{1}{x}$ bể, vòi II chảy được $\\dfrac{1}{x+4}$ bể và cả hai vòi chảy được $\\dfrac{3}{8}$ bể.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{1}{x}+\\dfrac{1}{x+4}=\\dfrac{3}{8}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $8(x+4)+8x=3x(x+4)$[[br]]\\hspace*{1.4em}$3x^2-4x-32=0$[[br]]\\hspace*{1.4em}$\\Delta=(-4)^2-4\\cdot 3\\cdot (-32)=16+384=400$, $\\sqrt\\Delta=20$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=4$, $x_2=-\\dfrac{8}{3}$.[[br]]\\hspace*{1.4em}Giá trị $x_1=4$ thỏa mãn điều kiện, $x_2=-\\dfrac{8}{3}$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Thời gian vòi II chảy riêng đầy bể là $4+4=8$ (giờ).[[br]]\\hspace*{1.4em}Vậy nếu chảy riêng thì vòi I chảy đầy bể trong $4$ giờ, vòi II chảy đầy bể trong $8$ giờ.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 7.} Một ô tô dự định đi từ A đến B cách nhau $120$ km trong một thời gian quy định. Sau khi đi được $1$ giờ thì ô tô bị chặn bởi xe cứu hỏa $10$ phút. Do đó để đến B đúng hạn xe phải tăng vận tốc thêm $6$ km/h trên quãng đường còn lại. Tính vận tốc lúc đầu của ô tô. [[nguon:GK2 THCS Lê Ngọc Hân, 2025--2026]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}\\textit{Bước 1.} Gọi $x$ (km/h) là vận tốc lúc đầu của ô tô. Điều kiện: $0<x<120$.[[br]]\\hspace*{1.4em}Thời gian dự định đi hết quãng đường AB là $[[fill:\\dfrac{120}{x}]]$ (giờ).[[br]]\\hspace*{1.4em}Sau $1$ giờ, ô tô đi được $x$ (km) nên quãng đường còn lại là $[[fill:120-x]]$ (km).[[br]]\\hspace*{1.4em}Thời gian ô tô đi quãng đường còn lại với vận tốc $x+6$ (km/h) là $[[fill:\\dfrac{120-x}{x+6}]]$ (giờ).[[br]]\\hspace*{1.4em}Đổi $10$ phút $= [[fill:\\dfrac{1}{6}]]$ giờ.[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $[[fill:1+\\dfrac{1}{6}+\\dfrac{120-x}{x+6}=\\dfrac{120}{x}]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 2.} Quy đồng mẫu hai vế rồi khử mẫu, ta được $6x(x+6)+x(x+6)+6x(120-x)=720(x+6)$[[br]]\\hspace*{1.4em}$x^2+42x-4\\,320=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=42^2-4\\cdot 1\\cdot (-4\\,320)=19\\,044$, $\\sqrt\\Delta=138$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=[[fill:48]]$, $x_2=[[fill:-90]]$.[[br]]\\hspace*{1.4em}\\textit{Bước 3.} Giá trị $x_1$ thỏa mãn điều kiện, $x_2$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc lúc đầu của ô tô là [[fill:48]] km/h."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 24.",
+     "level": 3,
+     "tier": "onclass",
+     "dang_id": "VD2",
+     "statement": "[VD] Hàng ngày, bạn Nam đi học từ nhà đến trường trên quãng đường $12$ km bằng xe máy điện với vận tốc không đổi. Một hôm, vẫn trên đoạn đường đó, $3$ km đầu bạn Nam đi với vận tốc như thường ngày, sau đó vì xe non hơi nên bạn đã dừng lại $3$ phút để bơm. Để đến trường đúng giờ, bạn Nam phải tăng vận tốc lên thêm $6$ km/h. Tính vận tốc xe máy điện của bạn Nam khi tăng tốc. Với vận tốc đó, bạn Nam có vi phạm luật giao thông hay không? Tại sao? Biết rằng đoạn đường bạn Nam đi giới hạn tốc độ tối đa là $40$ km/h. [[nguon:thi thử vào 10, THCS Tự Lập, 2025--2026]]",
+     "solution": "Gọi vận tốc xe máy điện thường ngày của bạn Nam là $x$ (km/h). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Đổi $3$ phút $=\\dfrac{1}{20}$ giờ.[[br]]\\hspace*{1.4em}Thời gian bạn Nam đi hết $12$ km thường ngày là $\\dfrac{12}{x}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian bạn Nam đi $3$ km đầu là $\\dfrac{3}{x}$ (giờ).[[br]]\\hspace*{1.4em}Thời gian bạn Nam đi $9$ km còn lại sau khi tăng tốc là $\\dfrac{9}{x+6}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, vì bạn Nam đến trường đúng giờ nên ta có phương trình $\\dfrac{3}{x}+\\dfrac{1}{20}+\\dfrac{9}{x+6}=\\dfrac{12}{x}$[[br]]\\hspace*{1.4em}$\\dfrac{9}{x}-\\dfrac{9}{x+6}=\\dfrac{1}{20}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu chung $20x(x+6)$ rồi khử mẫu, ta được $180(x+6)-180x=x(x+6)$[[br]]\\hspace*{1.4em}$x^2+6x-1\\,080=0$[[br]]\\hspace*{1.4em}$\\Delta=6^2-4\\cdot 1\\cdot (-1\\,080)=36+4\\,320=4\\,356$, $\\sqrt\\Delta=66$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=30$, $x_2=-36$.[[br]]\\hspace*{1.4em}Giá trị $x_1=30$ thỏa mãn điều kiện $x>0$, $x_2=-36$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vận tốc xe máy điện của bạn Nam khi tăng tốc là $30+6=36$ (km/h).[[br]]\\hspace*{1.4em}Vì $36<40$ nên bạn Nam không vi phạm luật giao thông.[[br]]\\hspace*{1.4em}Vậy vận tốc xe máy điện của bạn Nam khi tăng tốc là $36$ km/h và bạn Nam không vi phạm luật giao thông vì $36<40$.",
+     "hints": []
+    }
+   ],
+   "teacher_note": "Khoảng 100 phút — GV làm ví dụ cùng lớp (HS điền ô), rồi HS TỰ làm các bài ngay sau, không gợi ý: Ví dụ 1 cho Bài 10--11; Ví dụ 2 cho Bài 12--13; Ví dụ 3 cho Bài 14--15; Ví dụ 4 cho Bài 16--17; Ví dụ 5 cho Bài 18--21; Ví dụ 6 cho Bài 22 và Bài 23; Ví dụ 7 cho Bài 24. HS tự chọn ẩn, đặt điều kiện và đối chiếu nghiệm. Bài 24 (đề đích) làm cá nhân rồi gọi lên bảng."
+  },
+  {
+   "kind": "reflection",
+   "number": 5,
+   "title": "Tổng kết",
+   "blocks": [
+    {
+     "type": "mindmap",
+     "caption": "Điền các ô trống để tự tóm tắt buổi học",
+     "root": "Giải bài toán[[br]]bằng cách lập phương trình",
+     "branches": [
+      {
+       "label": "Bước 1. Lập phương trình",
+       "children": [
+        {
+         "label": "Chọn ẩn, đặt [[blank:1.8cm]] cho ẩn"
+        },
+        {
+         "label": "Thời gian $=\\dfrac{\\text{quãng đường}}{[[blank:1.4cm]]}$"
+        }
+       ]
+      },
+      {
+       "label": "Bước 2. Giải phương trình",
+       "children": [
+        {
+         "label": "Nhân hai vế với [[blank:1.6cm]] để khử mẫu"
+        },
+        {
+         "label": "Giải phương trình bậc hai bằng công thức nghiệm"
+        }
+       ]
+      },
+      {
+       "label": "Bước 3. Trả lời",
+       "children": [
+        {
+         "label": "Đối chiếu nghiệm với [[blank:1.8cm]] rồi kết luận"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "para",
+     "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 25.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB18",
+     "statement": "[NB] Công thức tính năng suất theo khối lượng công việc và thời gian hoàn thành là [[nguon:tách từ GK1 THCS Sơn Đồng, 2024--2025]]",
+     "solution": "Năng suất bằng khối lượng công việc chia cho thời gian hoàn thành. Chọn D.",
+     "hints": [],
+     "options": [
+      "$\\text{khối lượng công việc} \\times \\text{thời gian}$",
+      "$\\dfrac{\\text{thời gian}}{\\text{khối lượng công việc}}$",
+      "$\\text{khối lượng công việc} - \\text{thời gian}$",
+      "$\\dfrac{\\text{khối lượng công việc}}{\\text{thời gian}}$"
+     ],
+     "answer": "D"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 26.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB22",
+     "statement": "Đổi các khoảng thời gian sau ra giờ. [[nguon:số liệu tách từ các đề thi trong ngân hàng đề]][[br]]a) [NB] $12$ phút.[[br]]b) [NB] $18$ phút.[[br]]c) [NB] $44$ phút.[[br]]d) [NB] $54$ phút.",
+     "solution": "a) $12$ phút $=\\dfrac{12}{60}=\\dfrac{1}{5}$ (giờ).[[br]]b) $18$ phút $=\\dfrac{18}{60}=\\dfrac{3}{10}$ (giờ).[[br]]c) $44$ phút $=\\dfrac{44}{60}=\\dfrac{11}{15}$ (giờ).[[br]]d) $54$ phút $=\\dfrac{54}{60}=\\dfrac{9}{10}$ (giờ).",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 27.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH9",
+     "statement": "[TH] Độ cao $h$ (mét) so với mặt đất của một vật được phóng thẳng đứng lên trên từ mặt đất với vận tốc ban đầu $v_0=19{,}6$ m/s cho bởi công thức $h=19{,}6t-4{,}9t^2$, ở đó $t$ (giây) là thời gian kể từ khi phóng (theo Vật lí đại cương, NXB Giáo dục Việt Nam, 2016). Hỏi sau bao lâu kể từ khi phóng, vật sẽ rơi trở lại mặt đất? [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}13]]",
+     "solution": "Vật rơi trở lại mặt đất khi $h=0$, ta có phương trình $19{,}6t-4{,}9t^2=0$[[br]]\\hspace*{1.4em}$4{,}9t(4-t)=0$[[br]]\\hspace*{1.4em}$t=0$ hoặc $4-t=0$[[br]]\\hspace*{1.4em}$t=0$ hoặc $t=4$.[[br]]\\hspace*{1.4em}Giá trị $t=0$ là thời điểm bắt đầu phóng (không phải lúc rơi trở lại), giá trị $t=4$ thỏa mãn yêu cầu bài toán.[[br]]\\hspace*{1.4em}Vậy sau $4$ giây kể từ khi phóng, vật sẽ rơi trở lại mặt đất.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 28.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH10",
+     "statement": "[TH] Một mảnh đất hình chữ nhật có diện tích $360\\ \\text{m}^2$. Nếu tăng chiều rộng $3$ m và giảm chiều dài $4$ m thì diện tích mảnh đất không đổi. Tìm các kích thước của mảnh đất đó. [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}28]]",
+     "solution": "Gọi $x$ (m) là chiều rộng của mảnh đất. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Chiều dài của mảnh đất là $\\dfrac{360}{x}$ (m).[[br]]\\hspace*{1.4em}Chiều rộng và chiều dài của mảnh đất sau khi thay đổi lần lượt là $x+3$ (m) và $\\dfrac{360}{x}-4$ (m).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $(x+3)\\left(\\dfrac{360}{x}-4\\right)=360$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $(x+3)(360-4x)=360x$[[br]]\\hspace*{1.4em}$360x-4x^2+1\\,080-12x=360x$[[br]]\\hspace*{1.4em}$-4x^2-12x+1\\,080=0$[[br]]\\hspace*{1.4em}$x^2+3x-270=0$.[[br]]\\hspace*{1.4em}$\\Delta=3^2-4\\cdot 1\\cdot (-270)=9+1\\,080=1\\,089>0$, $\\sqrt\\Delta=33$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-3+33}{2}=15$, $x_2=\\dfrac{-3-33}{2}=-18$.[[br]]\\hspace*{1.4em}Giá trị $x_1=15$ thỏa mãn điều kiện (khi đó chiều dài ban đầu là $\\dfrac{360}{15}=24$ m và chiều dài lúc sau là $24-4=20>0$), $x_2=-18$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy chiều rộng của mảnh đất là $15$ m, chiều dài của mảnh đất là $24$ m.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 29.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH17",
+     "statement": "[TH] Một mảnh đất hình chữ nhật có chiều dài hơn chiều rộng $2$ m và diện tích bằng $24\\ \\text{m}^2$. Tính chiều dài, chiều rộng và chu vi của mảnh đất đó. [[nguon:HK2 Phòng GD\\&ĐT Gia Lâm, 2024--2025]]",
+     "solution": "Gọi chiều rộng của mảnh đất là $x$ (m). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Chiều dài của mảnh đất là $x+2$ (m).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $x(x+2)=24$, hay $x^2+2x-24=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=2^2-4\\cdot 1\\cdot(-24)=100$, $\\sqrt\\Delta=10$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-2+10}{2}=4$, $x_2=\\dfrac{-2-10}{2}=-6$.[[br]]\\hspace*{1.4em}Giá trị $x_1=4$ thỏa mãn điều kiện, $x_2=-6$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó, chiều dài của mảnh đất là $4+2=6$ (m), chu vi của mảnh đất là $2\\cdot(6+4)=20$ (m).[[br]]\\hspace*{1.4em}Vậy mảnh đất có chiều dài $6$ m, chiều rộng $4$ m và chu vi $20$ m.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 30.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH18",
+     "statement": "[TH] Một mảnh đất hình chữ nhật có diện tích là $600\\ \\text{m}^2$. Nếu tăng chiều rộng thêm $4$ m và giảm chiều dài đi $5$ m thì diện tích mảnh đất không đổi. Tính chu vi mảnh đất đó. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 10 (THCS Nguyễn Trường Tộ), 2025--2026]]",
+     "solution": "Gọi chiều rộng của mảnh đất là $x$ (m). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Chiều dài của mảnh đất là $\\dfrac{600}{x}$ (m).[[br]]\\hspace*{1.4em}Sau khi thay đổi, chiều rộng là $x+4$ (m), chiều dài là $\\dfrac{600}{x}-5$ (m).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $(x+4)\\left(\\dfrac{600}{x}-5\\right)=600$.[[br]]\\hspace*{1.4em}Nhân hai vế với $x$, ta được $(x+4)(600-5x)=600x$, hay $-5x^2-20x+2\\,400=0$, tức là $x^2+4x-480=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=4^2-4\\cdot 1\\cdot(-480)=1\\,936$, $\\sqrt\\Delta=44$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-4+44}{2}=20$, $x_2=\\dfrac{-4-44}{2}=-24$.[[br]]\\hspace*{1.4em}Giá trị $x_1=20$ thỏa mãn điều kiện, $x_2=-24$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó, chiều dài của mảnh đất là $\\dfrac{600}{20}=30$ (m), chu vi là $2\\cdot(30+20)=100$ (m).[[br]]\\hspace*{1.4em}Vậy chu vi mảnh đất là $100$ m.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 31.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH19",
+     "statement": "[TH] Một công nhân phải làm $480$ sản phẩm trong một số ngày quy định. Thực tế, mỗi ngày công nhân đó đã làm nhiều hơn $4$ sản phẩm so với số sản phẩm phải làm trong một ngày theo kế hoạch. Vì thế $6$ ngày trước khi hết thời hạn, công nhân đó đã làm xong $480$ sản phẩm. Hỏi theo kế hoạch, mỗi ngày người công nhân phải làm bao nhiêu sản phẩm? (Giả định rằng số sản phẩm mà công nhân đó làm xong trong mỗi ngày là bằng nhau). [[nguon:đề luyện thi vào 10 số 14, Mathtech, 2025--2026]]",
+     "solution": "Gọi số sản phẩm công nhân phải làm mỗi ngày theo kế hoạch là $x$ (sản phẩm). Điều kiện: $x\\in\\mathbb N^*$.[[br]]\\hspace*{1.4em}Số ngày làm xong theo kế hoạch là $\\dfrac{480}{x}$ (ngày).[[br]]\\hspace*{1.4em}Thực tế mỗi ngày công nhân làm được $x+4$ (sản phẩm) nên số ngày làm xong thực tế là $\\dfrac{480}{x+4}$ (ngày).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{480}{x}-\\dfrac{480}{x+4}=6$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $480(x+4)-480x=6x(x+4)$, hay $x^2+4x-320=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=4^2-4\\cdot 1\\cdot(-320)=1\\,296$, $\\sqrt\\Delta=36$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-4+36}{2}=16$, $x_2=\\dfrac{-4-36}{2}=-20$.[[br]]\\hspace*{1.4em}Giá trị $x_1=16$ thỏa mãn điều kiện, $x_2=-20$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy theo kế hoạch, mỗi ngày người công nhân phải làm $16$ sản phẩm.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 32.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH16",
+     "statement": "[TH] Một ô tô và một xe máy cùng khởi hành để đi từ A đến B. Do vận tốc của ô tô lớn hơn vận tốc của xe máy là $25$ km/h nên ô tô đến B sớm hơn xe máy $60$ phút. Tính vận tốc mỗi xe biết quãng đường AB dài $150$ km. [[nguon:GK2 THCS Tây Mỗ 3, 2025--2026]]",
+     "solution": "Đổi $60$ phút $=1$ giờ.[[br]]\\hspace*{1.4em}Gọi $x$ (km/h) là vận tốc của xe máy. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Thời gian xe máy đi hết quãng đường AB là $\\dfrac{150}{x}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc của ô tô là $x+25$ (km/h) nên thời gian ô tô đi hết quãng đường AB là $\\dfrac{150}{x+25}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{150}{x}-\\dfrac{150}{x+25}=1$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $150(x+25)-150x=x(x+25)$[[br]]\\hspace*{1.4em}$150x+3\\,750-150x=x^2+25x$[[br]]\\hspace*{1.4em}$x^2+25x-3\\,750=0$.[[br]]\\hspace*{1.4em}$\\Delta=25^2-4\\cdot 1\\cdot(-3\\,750)=625+15\\,000=15\\,625>0$, $\\sqrt\\Delta=125$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-25+125}{2}=50$, $x_2=\\dfrac{-25-125}{2}=-75$.[[br]]\\hspace*{1.4em}Giá trị $x_1=50$ thỏa mãn điều kiện, $x_2=-75$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Khi đó vận tốc của ô tô là $50+25=75$ (km/h).[[br]]\\hspace*{1.4em}Vậy vận tốc xe máy là $50$ km/h, vận tốc ô tô là $75$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 33.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH20",
+     "statement": "[TH] Để tham dự giải Bóng rổ, bạn Minh đi xe đạp từ nhà đến sân thi đấu trên quãng đường dài $6$ km. Khi từ sân thi đấu trở về nhà, bạn vẫn đi theo con đường cũ nhưng đã tăng vận tốc thêm $3$ km/h. Biết rằng tổng thời gian đạp xe cả khi đi và khi về của bạn là $54$ phút. Tính vận tốc của bạn Minh khi đi từ nhà đến sân thi đấu. [[nguon:đề luyện thi vào 10 số 5, Mathtech, 2025--2026]]",
+     "solution": "Gọi vận tốc của bạn Minh khi đi từ nhà đến sân thi đấu là $x$ (km/h). Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Đổi $54$ phút $=\\dfrac{9}{10}$ giờ.[[br]]\\hspace*{1.4em}Thời gian lúc đi là $\\dfrac{6}{x}$ (giờ), thời gian lúc về là $\\dfrac{6}{x+3}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{6}{x}+\\dfrac{6}{x+3}=\\dfrac{9}{10}$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu chung $10x(x+3)$ rồi khử mẫu, ta được $60(x+3)+60x=9x(x+3)$, hay $3x^2-31x-60=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-31)^2-4\\cdot 3\\cdot(-60)=1\\,681$, $\\sqrt\\Delta=41$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{31+41}{6}=12$, $x_2=\\dfrac{31-41}{6}=-\\dfrac{5}{3}$.[[br]]\\hspace*{1.4em}Giá trị $x_1=12$ thỏa mãn điều kiện, $x_2=-\\dfrac53$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của bạn Minh khi đi từ nhà đến sân thi đấu là $12$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 34.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH21",
+     "statement": "[TH] Bác Tâm đi ca nô xuôi dòng sông từ bến A đến bến B dài $48$ km. Khi đến bến B, ca nô nghỉ $30$ phút sau đó lại ngược dòng từ bến B về bến A. Tổng thời gian kể từ lúc bác Tâm đi ca nô từ bến A đến khi ca nô quay trở về bến A là $4$ giờ $6$ phút. Tìm vận tốc riêng của ca nô, biết vận tốc dòng nước là $3$ km/h. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 08 (THCS Láng Thượng), 2025--2026]]",
+     "solution": "Gọi vận tốc riêng của ca nô là $x$ (km/h). Điều kiện: $x>3$.[[br]]\\hspace*{1.4em}Đổi $30$ phút $=\\dfrac12$ giờ, $4$ giờ $6$ phút $=\\dfrac{41}{10}$ giờ.[[br]]\\hspace*{1.4em}Vận tốc xuôi dòng là $x+3$ (km/h), vận tốc ngược dòng là $x-3$ (km/h).[[br]]\\hspace*{1.4em}Thời gian xuôi dòng là $\\dfrac{48}{x+3}$ (giờ), thời gian ngược dòng là $\\dfrac{48}{x-3}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{48}{x+3}+\\dfrac12+\\dfrac{48}{x-3}=\\dfrac{41}{10}$, hay $\\dfrac{48}{x+3}+\\dfrac{48}{x-3}=\\dfrac{18}{5}$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu chung $5(x+3)(x-3)$ rồi khử mẫu, ta được $240(x-3)+240(x+3)=18(x^2-9)$, hay $3x^2-80x-27=0$.[[br]]\\hspace*{1.4em}Ta có $\\Delta=(-80)^2-4\\cdot 3\\cdot(-27)=6\\,724$, $\\sqrt\\Delta=82$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{80+82}{6}=27$, $x_2=\\dfrac{80-82}{6}=-\\dfrac13$.[[br]]\\hspace*{1.4em}Giá trị $x_1=27$ thỏa mãn điều kiện, $x_2=-\\dfrac13$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc riêng của ca nô là $27$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 35.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH22",
+     "statement": "[TH] Một chiếc ca nô chuyển động xuôi dòng từ A đến B sau đó ngược dòng từ B về A hết tổng cộng $6$ giờ. Biết quãng đường sông từ A đến B dài $144$ km và vận tốc của dòng nước là $7$ km/h. Tính vận tốc của ca nô khi nước yên lặng. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 17 (THCS Tô Vĩnh Diện), 2025--2026]]",
+     "solution": "Gọi vận tốc của ca nô khi nước yên lặng là $x$ (km/h). Điều kiện: $x>7$.[[br]]\\hspace*{1.4em}Thời gian xuôi dòng là $\\dfrac{144}{x+7}$ (giờ), thời gian ngược dòng là $\\dfrac{144}{x-7}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{144}{x+7}+\\dfrac{144}{x-7}=6$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $144(x-7)+144(x+7)=6(x^2-49)$, hay $x^2-48x-49=0$.[[br]]\\hspace*{1.4em}Ta có $a-b+c=1+48-49=0$ nên phương trình có hai nghiệm $x_1=-1$, $x_2=49$.[[br]]\\hspace*{1.4em}Giá trị $x_2=49$ thỏa mãn điều kiện, $x_1=-1$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của ca nô khi nước yên lặng là $49$ km/h.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 36.",
+     "level": 3,
+     "tier": "btvn",
+     "dang_id": "VD3",
+     "statement": "[VD] Một đội công nhân theo kế hoạch làm $480$ sản phẩm trong một thời gian nhất định. Khi làm được $60$ sản phẩm, do yêu cầu đẩy nhanh tiến độ công việc nên mỗi ngày đội đã làm thêm được nhiều hơn dự kiến $5$ sản phẩm, vì vậy đội hoàn thành sớm hơn so với dự kiến $2$ ngày. Hỏi ban đầu đội dự định mỗi ngày làm bao nhiêu sản phẩm? [[nguon:thi thử vào 10 lần 5, THCS Thọ Lộc, 2025--2026]]",
+     "solution": "Gọi $x$ (sản phẩm) là số sản phẩm đội dự định làm mỗi ngày. Điều kiện: $x\\in\\mathbb N^*$.[[br]]\\hspace*{1.4em}Số ngày đội dự định làm xong $480$ sản phẩm là $\\dfrac{480}{x}$ (ngày).[[br]]\\hspace*{1.4em}Số ngày đội làm $60$ sản phẩm đầu tiên là $\\dfrac{60}{x}$ (ngày).[[br]]\\hspace*{1.4em}Số sản phẩm còn lại là $480-60=420$ (sản phẩm) và mỗi ngày làm được $x+5$ (sản phẩm) nên số ngày đội làm số sản phẩm còn lại là $\\dfrac{420}{x+5}$ (ngày).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình $\\dfrac{480}{x}-\\left(\\dfrac{60}{x}+\\dfrac{420}{x+5}\\right)=2$[[br]]\\hspace*{1.4em}$\\dfrac{420}{x}-\\dfrac{420}{x+5}=2$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế rồi khử mẫu, ta được $420(x+5)-420x=2x(x+5)$[[br]]\\hspace*{1.4em}$420x+2\\,100-420x=2x^2+10x$[[br]]\\hspace*{1.4em}$2x^2+10x-2\\,100=0$[[br]]\\hspace*{1.4em}$x^2+5x-1\\,050=0$.[[br]]\\hspace*{1.4em}$\\Delta=5^2-4\\cdot 1\\cdot (-1\\,050)=25+4\\,200=4\\,225>0$, $\\sqrt\\Delta=65$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-5+65}{2}=30$, $x_2=\\dfrac{-5-65}{2}=-35$.[[br]]\\hspace*{1.4em}Giá trị $x_1=30$ thỏa mãn điều kiện, $x_2=-35$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy ban đầu đội dự định mỗi ngày làm $30$ sản phẩm.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 37.",
+     "level": 3,
+     "tier": "btvn",
+     "dang_id": "VD4",
+     "statement": "[VD] Quãng đường AB dài $180$ km. Một xe máy khởi hành từ A đến B với vận tốc không đổi. Sau đó $24$ phút một ô tô cũng khởi hành từ A nhưng đi với vận tốc lớn hơn vận tốc xe máy là $5$ km/h nên đã đến B cùng lúc với xe máy. Tính vận tốc của xe máy. [[nguon:đề minh họa tuyển sinh lớp 10, Phòng GD\\&ĐT Đống Đa, đề 07 (THCS Khương Thượng), 2025--2026]]",
+     "solution": "Đổi $24$ phút $=\\dfrac{2}{5}$ giờ.[[br]]\\hspace*{1.4em}Gọi $x$ (km/h) là vận tốc của xe máy. Điều kiện: $x>0$.[[br]]\\hspace*{1.4em}Thời gian xe máy đi hết quãng đường AB là $\\dfrac{180}{x}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc của ô tô là $x+5$ (km/h) nên thời gian ô tô đi hết quãng đường AB là $\\dfrac{180}{x+5}$ (giờ).[[br]]\\hspace*{1.4em}Vì ô tô khởi hành sau xe máy $24$ phút và đến B cùng lúc với xe máy nên thời gian xe máy đi nhiều hơn thời gian ô tô đi là $\\dfrac{2}{5}$ giờ, ta có phương trình $\\dfrac{180}{x}-\\dfrac{180}{x+5}=\\dfrac{2}{5}$[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế (mẫu chung $5x(x+5)$) rồi khử mẫu, ta được $900(x+5)-900x=2x(x+5)$[[br]]\\hspace*{1.4em}$900x+4\\,500-900x=2x^2+10x$[[br]]\\hspace*{1.4em}$2x^2+10x-4\\,500=0$[[br]]\\hspace*{1.4em}$x^2+5x-2\\,250=0$.[[br]]\\hspace*{1.4em}$\\Delta=5^2-4\\cdot 1\\cdot (-2\\,250)=25+9\\,000=9\\,025>0$, $\\sqrt\\Delta=95$.[[br]]\\hspace*{1.4em}Phương trình có hai nghiệm $x_1=\\dfrac{-5+95}{2}=45$, $x_2=\\dfrac{-5-95}{2}=-50$.[[br]]\\hspace*{1.4em}Giá trị $x_1=45$ thỏa mãn điều kiện, $x_2=-50$ không thỏa mãn điều kiện.[[br]]\\hspace*{1.4em}Vậy vận tốc của xe máy là $45$ km/h.",
+     "hints": []
+    }
+   ],
+   "solution": "Đáp án sơ đồ tư duy: điều kiện · vận tốc · mẫu chung · điều kiện của ẩn.",
+   "teacher_note": "Sơ đồ tư duy 5 phút cuối buổi. Bài tập về nhà Bài 25--37 in thành phiếu riêng. Buổi sau chữa các bài vận dụng trước."
+  }
+ ]
 }
