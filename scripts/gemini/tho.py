@@ -17,7 +17,7 @@ ghi ~/.gemini/antigravity-cli/ và chặn mở cổng localhost (agy cần cả 
 Định dạng một việc (JSON):
   {
     "id": "l6-ck1-2425-banmai",
-    "model": "gemini-3.8-flash-high",
+    "model": "gemini-4-hydrogen-medium",
     "prompt": "...",
     "files": ["inputs/refs/.../de.pdf"],      # chép vào thư mục làm việc riêng
     "schema": "scripts/gemini/schema/....json", # tuỳ chọn, ép JSON đầu ra
@@ -92,7 +92,7 @@ def boc_json(text: str):
 
 def lenh(viec: dict, wd: Path) -> list[str]:
     cmd = [str(AGY), "-p", viec["prompt"],
-           "--model", viec.get("model", "gemini-3.8-flash-high"),
+           "--model", viec.get("model", "gemini-4-hydrogen-medium"),
            "--output-format", "json",
            "--add-dir", str(wd),
            "--print-timeout", viec.get("timeout", "900s"),
@@ -126,6 +126,15 @@ def chay(path: Path, thu: bool, tu_duyet: bool) -> bool:
                             str(wd / (f"{goc}-trang" if so_pdf > 1 else "trang"))], check=True)
             subprocess.run([pdftotext, "-layout", str(wd / Path(f).name), str(wd / f"{goc}.txt")], check=True)
             (wd / Path(f).name).unlink()
+    ds_file = sorted(p.name for p in wd.iterdir())
+    if ds_file:
+        viec["prompt"] = (
+            viec["prompt"].rstrip()
+            + "\n\nDANH SÁCH CHÍNH XÁC CÁC FILE TRONG THƯ MỤC LÀM VIỆC "
+              "(dùng đúng tên file bên dưới với read_file; KHÔNG cần liệt kê thư mục):\n"
+            + "\n".join(f"- {name}" for name in ds_file)
+            + "\n"
+        )
     cmd = lenh(viec, wd)
     if thu:
         print(" ".join(repr(c) if " " in c else c for c in cmd[:2]), "<prompt>", *cmd[3:])

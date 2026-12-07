@@ -1,0 +1,88 @@
+{
+ "type": "object",
+ "required": ["de_so", "bai1", "bai2", "bai3", "bai4", "bai5", "mt", "bay", "ghi_chu"],
+ "properties": {
+  "de_so": {"type": "string"},
+  "bai1": {
+   "type": "object",
+   "required": ["statement", "dap_an", "note"],
+   "properties": {
+    "statement": {"type": "string"},
+    "dap_an": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}},
+    "note": {"type": "string"}
+   }
+  },
+  "bai2": {
+   "type": "object",
+   "required": ["statement", "dap_an", "note"],
+   "properties": {
+    "statement": {"type": "string"},
+    "dap_an": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}},
+    "note": {"type": "string"}
+   }
+  },
+  "bai3": {
+   "type": "object",
+   "required": ["statement", "dap_an", "note", "tikz_de", "caption"],
+   "properties": {
+    "statement": {"type": "string"},
+    "dap_an": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string"}},
+    "note": {"type": "string"},
+    "tikz_de": {"type": "string"},
+    "caption": {"type": "string"}
+   }
+  },
+  "bai4": {
+   "type": "object",
+   "required": ["statement", "dap_an", "note", "tikz_da", "toa_do_check"],
+   "properties": {
+    "statement": {"type": "string"},
+    "dap_an": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "string"}},
+    "note": {"type": "string"},
+    "tikz_da": {"type": "string"},
+    "toa_do_check": {"type": "string"}
+   }
+  },
+  "bai5": {
+   "type": "object",
+   "required": ["statement", "dap_an", "note"],
+   "properties": {
+    "statement": {"type": "string"},
+    "dap_an": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"type": "string"}},
+    "note": {"type": "string"}
+   }
+  },
+  "mt": {
+   "type": "array",
+   "minItems": 11,
+   "maxItems": 11,
+   "items": {
+    "type": "object",
+    "required": ["ma", "nd", "chu_de", "muc", "diem", "phut", "nguon"],
+    "properties": {
+     "ma": {"type": "string"},
+     "nd": {"type": "string"},
+     "chu_de": {"type": "string"},
+     "muc": {"type": "string", "enum": ["NB", "TH", "VD", "VDC"]},
+     "diem": {"type": "number"},
+     "phut": {"type": "number"},
+     "nguon": {"type": "string"}
+    }
+   }
+  },
+  "bay": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["vi_tri", "noi_dung", "loi", "cach"],
+    "properties": {
+     "vi_tri": {"type": "string"},
+     "noi_dung": {"type": "string"},
+     "loi": {"type": "string"},
+     "cach": {"type": "string"}
+    }
+   }
+  },
+  "ghi_chu": {"type": "string"}
+ }
+}

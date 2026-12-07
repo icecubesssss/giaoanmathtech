@@ -1,0 +1,44 @@
+{
+ "type": "object",
+ "required": ["pham_vi", "dat", "tong_quan", "kiem_tra_6950", "loi_chan", "canh_bao"],
+ "properties": {
+  "pham_vi": {"type": "string"},
+  "dat": {"type": "boolean"},
+  "tong_quan": {"type": "string"},
+  "kiem_tra_6950": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["de", "so_cau_ok", "ti_le_muc_ok", "pham_vi_ok", "thoi_luong_ok", "trang_in_ok", "dap_an_ok"],
+    "properties": {
+     "de": {"type": "string"},
+     "so_cau_ok": {"type": "boolean"},
+     "ti_le_muc_ok": {"type": "boolean"},
+     "pham_vi_ok": {"type": "boolean"},
+     "thoi_luong_ok": {"type": "boolean"},
+     "trang_in_ok": {"type": "boolean"},
+     "dap_an_ok": {"type": "boolean"},
+     "ghi_chu": {"type": "string"}
+    }
+   }
+  },
+  "loi_chan": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["de", "vi_tri", "loai", "mo_ta", "cach_sua"],
+    "properties": {
+     "de": {"type": "string"},
+     "vi_tri": {"type": "string"},
+     "loai": {"type": "string"},
+     "mo_ta": {"type": "string"},
+     "cach_sua": {"type": "string"}
+    }
+   }
+  },
+  "canh_bao": {
+   "type": "array",
+   "items": {"type": "string"}
+  }
+ }
+}
