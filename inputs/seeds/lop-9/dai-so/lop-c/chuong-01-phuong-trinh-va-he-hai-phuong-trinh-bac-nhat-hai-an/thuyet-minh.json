@@ -1,932 +1,2510 @@
 {
   "slug": "thuyet-minh-lop-9c-chuong-01-he-pt",
-  "title": "Chương I (SGK KNTT): Phương trình \\& hệ hai phương trình bậc nhất hai ẩn — Kế hoạch 4 buổi (12 tiết)",
+  "title": "Chương I. Phương trình và hệ hai phương trình bậc nhất hai ẩn (Bài 1 – Bài 3 SGK) — bản luật 30/11",
   "grade": "lop-9",
   "subject": "dai-so",
   "tier": "C",
   "tuan": "04-07",
+  "chuong": "chuong-01",
+  "luat_16_11": true,
+  "luat_30_11": true,
+  "thoiluong": [
+    "SGK KNTT chương I: 12 tiết (SGV tr.~29) --- Bài 1 (2 tiết), Bài 2 (4), Luyện tập chung (2), Bài 3 (2), Bài tập cuối chương (2).",
+    "Trung tâm: 4 ca $\\times$ 180 phút. Trên lớp luyện tập 120 phút (phiếu 4: 57 phút vì có kiểm tra chương 90 phút); ví dụ GV làm mẫu không quá 45 phút; BTVN khoảng 90 phút mỗi phiếu.",
+    "Thầy chốt 10/12/2026: số phiếu theo số dạng VD Thầy tick --- 3 dạng VD (đặt ẩn phụ, lập hệ trực tiếp, làm chung -- làm riêng) $\\Rightarrow$ 3 phiếu, cộng phiếu 4 ôn tập $+$ kiểm tra chương.",
+    "Phiếu 1: Bài 1 $+$ Bài 2 --- nhận biết, thế, cộng đại số, hệ quy về bậc nhất; đích VD: hệ đặt ẩn phụ.",
+    "Phiếu 2: Bài 3 --- lập hệ trực tiếp (số, đơn giá, phần trăm, hình học, chuyển động); cuối phiếu có bài mở rộng cân bằng phương trình hoá học, không tính giờ.",
+    "Phiếu 3: Bài 3 (tiếp) --- làm chung, làm riêng (ẩn là thời gian, đặt ẩn phụ $\\frac1x$); TH ôn năng suất, chuyển động.",
+    "Phiếu 4: ôn tập chương $+$ kiểm tra chương 90 phút (đề mới, 100\\% câu ngân hàng, thay đề 45 phút cũ tự soạn).",
+    "Bỏ khỏi 9C (Thầy tick 10/12): tìm tham số bằng hệ (C1-05); hệ chứa $m$, tối ưu, nghiệm nguyên, hệ bậc cao (C1-08).",
+    "\\textbf{Luật soạn (30/11, 01/12/2026):} hết NB rồi hết TH rồi VD; mỗi bài một mức; bài TH, VD chỉ có đề; điền khuyết chỉ ở ví dụ; mỗi đề gốc một lần trong cả chương (máy kiểm).",
+    "\\textbf{Câu NB (05/12/2026):} không lấy SGK KNTT, không tự soạn; nguồn là SGK Cánh Diều, Chân trời sáng tạo (lớp 6--9), tài liệu MathTech, đề thi. Câu ngoài ngân hàng ghi sách, trang, số bài (đã soi ảnh trang).",
+    "\\textbf{Tỉ lệ NB lệch mốc 40 (có chủ đích):} lớp P1 27\\%, P2 24\\%, P3 12\\%. Phần NB của bài lời văn chỉ là công thức (phần trăm, $s=vt$, năng suất, đổi đơn vị); SGK chỉ có từng ấy câu đứng riêng, thêm nữa thì lặp ý hoặc phải tự soạn."
+  ],
+  "kien_thuc_nen": [
+    "Giải phương trình bậc nhất một ẩn, quy tắc chuyển vế (Toán 8).",
+    "Nhân đa thức với đa thức (Toán 7, Toán 8) --- dùng khi phá ngoặc khử $xy$.",
+    "Điều kiện xác định của phân thức (Toán 8) --- dùng khi đặt ẩn phụ ở mẫu.",
+    "Tỉ số phần trăm, giá sau khi giảm $a\\%$, tiền lãi (Toán 6, Toán 7).",
+    "Quãng đường $s=v\\cdot t$; đổi phút ra giờ bằng phân số (Toán 6); xuôi dòng $v+v_n$, ngược dòng $v-v_n$ (Toán 8).",
+    "Năng suất: làm xong trong $x$ giờ thì mỗi giờ làm được $\\frac1x$ công việc; cộng phân số (Toán 6, Toán 8)."
+  ],
   "lythuyet": [
-    "\\textbf{Cấu tạo chương I — 12 tiết (SGV tr.29).} Bài 1. Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn (2 tiết) · Bài 2. Giải hệ hai phương trình bậc nhất hai ẩn (4 tiết) · Luyện tập chung (2 tiết) · Bài 3. Giải bài toán bằng cách lập hệ phương trình (2 tiết) · Bài tập cuối chương I (2 tiết). Kế hoạch 4 buổi $\\times$ 3 tiết dưới đây bám đúng trục này.",
-    "\\textbf{Chuẩn đầu ra Buổi 1–2 — Bài 1 và Bài 2 (SGV tr.31, tr.35).} HS \\emph{nhận biết} được phương trình bậc nhất hai ẩn $ax+by=c$ (điều kiện $a \\neq 0$ \\emph{hoặc} $b \\neq 0$) và hệ hai phương trình bậc nhất hai ẩn; \\emph{nhận biết} nghiệm của hệ là một \\emph{cặp số} $(x_0; y_0)$ nghiệm đúng \\emph{đồng thời cả hai} phương trình (viết $x$ trước, $y$ sau). HS \\textbf{giải thành thạo} hệ bằng \\textbf{phương pháp thế} và \\textbf{phương pháp cộng đại số}, kể cả khi hệ chưa ở dạng chuẩn (có ngoặc, có mẫu, phải đặt ẩn phụ).",
-    "\\textbf{Chuẩn đầu ra Buổi 3–4 — Bài 3 (SGV tr.41).} HS \\textbf{giải được bài toán thực tế bằng cách lập hệ} hai phương trình bậc nhất hai ẩn theo ba bước: chọn ẩn kèm điều kiện $\\rightarrow$ lập hệ $\\rightarrow$ giải, đối chiếu điều kiện và trả lời. Đây là \\emph{năng lực mô hình hoá toán học} — trọng tâm năng lực của cả chương.",
-    "\\textbf{Trọng tâm chương (SGV tr.30).} Phần trọng tâm dành cho \\emph{cách giải hệ} và \\emph{giải bài toán bằng cách lập hệ phương trình}. Toàn bộ quỹ thời gian tầng C dồn vào hai khối này — cũng đúng là hai dạng đề hỏi nhiều nhất: lập hệ thực tế ($10/10$ đề GK1, $\\approx$1,85đ/đề; Câu III.2 đề vào 10, $1{,}0$đ) và giải hệ ($9/10$ đề, $\\approx$0,86đ/đề).",
-    "\\textbf{Chuẩn trình bày bắt buộc (SGV tr.30).} \\emph{Không dùng kí hiệu} $\\Leftrightarrow$ khi trình bày lời giải hệ: nội dung \\emph{hệ phương trình tương đương} và phép biến đổi tương đương \\textbf{không có trong Chương trình 2018}. Lời giải viết bằng lời, dài dòng hơn SGK cũ nhưng đúng chuẩn. Tương tự, đường thẳng $ax+by=c$ và nghiệm tổng quát chỉ nêu \\emph{qua ví dụ cụ thể}, không dạy lí thuyết tổng quát.",
-    "\\textbf{Ranh giới tầng C — thu hẹp có chủ đích, không phải bỏ sót.} Bốn nội dung sau \\emph{có} trong SGK/SGV nhưng \\textbf{không dựng thành dạng luyện} ở tầng C, vì $0/21$ đề GK1–CK1 Hà Nội hỏi tới và HS tầng C không tải nổi: (a) hệ chứa \\emph{tham số} $m$ và tìm $a, b$ khi biết nghiệm (SGK BT 1.14); (b) \\emph{biện luận} số nghiệm theo tham số; (c) xử lí hệ \\emph{vô nghiệm / vô số nghiệm} (SGV tr.40 xếp là yêu cầu cần đạt của Luyện tập chung) — chỉ giảng thoáng qua khi gặp trong ví dụ; (d) \\emph{giải hệ bằng MTCT} (SGV dành Tiết 3 của Bài 2). Riêng (d): đề GK1–CK1 Hà Nội \\textbf{100\\% tự luận, chấm theo từng bước} — $84\\%$ số câu có barem gốc được chấm nhiều bước, \\emph{bước đáp số chỉ chiếm $\\approx$41\\% điểm của câu} — nên bấm máy ra đáp số vẫn mất phần lớn điểm; MTCT chỉ nên dùng để HS \\emph{tự kiểm tra} đáp số, không luyện thành dạng.",
-    "\\textbf{Cách dạy tầng C — theo đúng gợi ý SGV tr.30.} Với lớp có trình độ chung chưa tốt, GV \\emph{chữa mẫu và phân tích kĩ cách giải theo lược đồ 4 bước của Polya}, sau đó HS làm bài tương tự ở phần Luyện tập — Vận dụng, GV quan sát và trợ giúp; hạn chế làm thay HS. Mỗi buổi: GV giảng $\\approx$45$'$ + luyện tại lớp 120$'$ + BTVN $\\approx$90$'$."
+    "\\textbf{Phương trình bậc nhất hai ẩn} $ax+by=c$ với $a\\ne0$ hoặc $b\\ne0$; nghiệm là cặp số $(x_0;y_0)$; phương trình có vô số nghiệm (SGK Bài 1).",
+    "\\textbf{Hệ hai phương trình bậc nhất hai ẩn}; nghiệm của hệ là nghiệm chung của hai phương trình; kiểm tra bằng cách thay vào \\emph{cả hai} phương trình.",
+    "\\textbf{Phương pháp thế, phương pháp cộng đại số} (SGK Bài 2); dùng MTCT để thử lại nghiệm.",
+    "\\textbf{Hệ quy về bậc nhất:} phá ngoặc rồi thu gọn (khử hạng tử $xy$ ở hai vế), bỏ mẫu là hằng số.",
+    "\\textbf{Hệ đặt ẩn phụ:} nêu điều kiện xác định $\\rightarrow$ đặt $u$, $v$ $\\rightarrow$ giải hệ theo $u$, $v$ $\\rightarrow$ thay ngược tìm $x$, $y$ $\\rightarrow$ đối chiếu điều kiện. SGK KNTT Bài 3 Ví dụ 2 cũng đặt $u=\\frac1x$, $v=\\frac1y$ cho bài làm chung -- làm riêng.",
+    "\\textbf{Giải bài toán bằng cách lập hệ} (SGK Bài 3): chọn hai ẩn kèm điều kiện $\\rightarrow$ biểu diễn đại lượng, lập hai phương trình $\\rightarrow$ giải hệ, đối chiếu điều kiện, trả lời.",
+    "Không dùng kí hiệu $\\Leftrightarrow$ trong lời giải hệ (SGV tr.~30): hệ tương đương không có trong chương trình 2018."
   ],
   "vidu": [
-    "\\textbf{Buổi 1 — bám SGK Bài 2.} Ví dụ 1 (thế, hệ số một ẩn bằng $1$) $\\rightarrow$ Ví dụ 4 (cộng đại số, hệ số \\emph{đối nhau} $\\rightarrow$ cộng vế) $\\rightarrow$ Ví dụ 5 (hệ số \\emph{bằng nhau} $\\rightarrow$ trừ vế). GV chữa mẫu theo 4 bước Polya, viết lời giải \\emph{bằng lời}, không dùng $\\Leftrightarrow$.",
-    "\\textbf{Buổi 2 — hệ chưa chuẩn.} Ví dụ mẫu: phá ngoặc / quy đồng mẫu là hằng số để đưa về dạng $ax+by=c$, rồi mới giải. Tiếp: hệ chứa ẩn ở mẫu — nêu ĐKXĐ $\\rightarrow$ đặt ẩn phụ $u, v$ $\\rightarrow$ giải hệ trung gian $\\rightarrow$ thay ngược $\\rightarrow$ \\emph{đối chiếu ĐKXĐ}.",
-    "\\textbf{Buổi 3 — bám SGK Bài 3.} Ví dụ mẫu bài toán mua bán (hai đối tượng, đơn giá): GV lập \\emph{bảng đại lượng} trên bảng, chỉ rõ bước chọn ẩn kèm điều kiện và bước bắt cặp \\emph{mỗi giả thiết} $\\rightarrow$ \\emph{một} phương trình. Đây là khuôn của Câu III.2 đề vào 10 (1,0đ).",
-    "\\textbf{Buổi 4 — ôn tập.} Ví dụ chuyển động (xuôi/ngược dòng) và năng suất làm chung – làm riêng, chia nhỏ từng bước lập bảng. Nhắc lại 2 lỗi chết người: quên điều kiện của ẩn và đổi sai đơn vị thời gian."
+    "Phiếu 1: phương pháp thế, phương pháp cộng (tài liệu chủ đề 1, Dạng 4, Dạng 5); phá ngoặc khử $xy$ (Bài 7a); đặt ẩn phụ $u=\\frac1x$, $v=\\frac1y$ (Dạng 6, Ví dụ 6a) --- ví dụ cho dạng VD.",
+    "Phiếu 2: bài số lượng (CTST Bài 3 Ví dụ 5); lãi suất hai khoản đầu tư (tài liệu chủ đề 1, Dạng 7); giảm giá hai mặt hàng (CD §3 Bài 6) --- ví dụ cho dạng VD.",
+    "Phiếu 3: ca nô xuôi dòng, ngược dòng (CD §3 Bài 4); hai đội làm chung 8 giờ (tài liệu lập hệ) --- ví dụ cho dạng VD.",
+    "Mọi ví dụ là bài giải mẫu trình bày như đi thi, có ô điền khuyết; bài tập không có ô điền."
   ],
   "dang_vd": [
-    "\\textbf{Lập hệ từ bài toán thực tế} — dạng \\emph{đắt nhất} của chương: $10/10$ đề GK1 Hà Nội ($\\approx$1,85đ/đề) và Câu III.2 đề vào 10 ($1{,}0$đ). Ba nhóm quen thuộc: mua bán/đơn giá, chuyển động (kể cả xuôi–ngược dòng), năng suất làm chung – làm riêng. Tầng C được chia nhỏ bước theo bảng đại lượng.",
-    "\\textbf{Giải hệ chưa ở dạng chuẩn} — $9/10$ đề GK1 ($\\approx$0,86đ/đề): hệ có dấu ngoặc phải phá, hệ có mẫu là hằng số phải quy đồng, hệ cần nhân vế để cân bằng hệ số trước khi cộng đại số."
+    "\\textbf{Lập hệ trực tiếp (C1-06)} --- có mặt trong 97\\% đề GK1, 95\\% đề CK1, khoảng 82\\% đề thi thử vào 10 và cả 3 đề Sở Hà Nội; kỹ thuật hay gặp nhất là phần trăm (giảm giá, lãi suất, vượt mức), rồi đơn giá.",
+    "\\textbf{Đặt ẩn phụ (C1-04)} --- tính cả bài làm chung (ẩn phụ $\\frac1x$): 33\\% đề GK1, 17\\% đề thi thử, 10\\% đề CK1.",
+    "\\textbf{Làm chung -- làm riêng (C1-07)} --- 14\\% đề GK1, 10\\% đề CK1.",
+    "Số liệu: tab ``Dạng Ch.I lớp 9C'' (mẫu số là số đề đã mở: GK1 77, CK1 48, GK2 35, CK2 32, vào 10 48; bộ nhiều đề tách riêng, mã đề song song gộp)."
   ],
   "loisai": [
-    "Nhầm nghiệm của \\emph{phương trình} bậc nhất hai ẩn (có \\emph{vô số} nghiệm) \\textbf{với} nghiệm của \\emph{hệ} (thường là một cặp số duy nhất).",
-    "\\textbf{SGV tr.32 cảnh báo riêng:} HS lúng túng khi nhận biết phương trình bậc nhất hai ẩn lúc \\emph{một trong hai hệ số bằng} $0$ — tưởng $0x+y=-1$ không phải phương trình bậc nhất hai ẩn.",
-    "Sai dấu khi thế ẩn hoặc khi cộng/trừ vế theo vế — lỗi phổ biến nhất khi giải hệ; nhắc HS thử lại cặp nghiệm vào cả hai phương trình (hoặc kiểm tra bằng MTCT).",
-    "Viết nghiệm của hệ sai thứ tự: nghiệm là cặp số $(x_0; y_0)$, \\emph{giá trị của $x$ luôn đứng trước} giá trị của $y$ (SGV tr.32).",
-    "Lập hệ từ bài toán thực tế mà quên đặt điều kiện cho ẩn (số nguyên dương; vận tốc riêng lớn hơn vận tốc dòng nước), hoặc giải xong quên đối chiếu điều kiện.",
-    "Đổi sai đơn vị thời gian trong bài toán chuyển động: $15$ phút $= \\dfrac{1}{4}$ giờ, \\emph{không phải} $0{,}15$ giờ."
+    "Nhầm nghiệm của \\emph{phương trình} bậc nhất hai ẩn (vô số nghiệm) với nghiệm của \\emph{hệ}.",
+    "Tưởng $0x+y=-1$ không phải phương trình bậc nhất hai ẩn (SGV tr.~32).",
+    "Sai dấu khi thế hoặc khi cộng, trừ từng vế; nhắc thử lại nghiệm vào cả hai phương trình hoặc bằng MTCT.",
+    "Viết nghiệm sai thứ tự: giá trị của $x$ đứng trước.",
+    "Phá ngoặc sai dấu, quên khử $xy$ ở hai vế.",
+    "Hệ đặt ẩn phụ: quên điều kiện xác định, quên thay ngược tìm $x$, $y$.",
+    "Lập hệ: quên điều kiện của ẩn, quên đối chiếu; đổi sai thời gian (15 phút $=\\frac14$ giờ, không phải $0{,}15$ giờ).",
+    "Làm chung: lấy thời gian cộng thời gian thay vì cộng năng suất $\\frac1x+\\frac1y$."
   ],
   "kienthuc_nb": [
-    "\\textbf{Nhận dạng (Bài 1).} $ax+by=c$ là phương trình bậc nhất hai ẩn khi $a \\neq 0$ hoặc $b \\neq 0$; do đó $0x+0y=3$ \\emph{không phải} (cả hai hệ số bằng $0$), còn $0x+y=-1$ \\emph{vẫn là} phương trình bậc nhất hai ẩn. Hệ là hệ bậc nhất hai ẩn khi \\emph{cả hai} phương trình của nó đều là phương trình bậc nhất hai ẩn (SGK Ví dụ 1, Ví dụ 4, BT 1.1, BT 1.4a).",
-    "\\textbf{Kiểm tra nghiệm (Bài 1).} Muốn biết $(x_0; y_0)$ có là nghiệm của hệ hay không: thay vào \\emph{từng} phương trình; là nghiệm của hệ khi và chỉ khi nghiệm đúng \\emph{cả hai} (SGK Ví dụ 5, BT 1.4b, BT 1.5b).",
-    "\\textbf{Quy trình giải hệ (Bài 2).} Phương pháp thế: rút một ẩn theo ẩn kia $\\rightarrow$ thế vào phương trình còn lại $\\rightarrow$ giải phương trình một ẩn $\\rightarrow$ suy ngược ẩn còn lại. Phương pháp cộng đại số: nhân vế để hệ số của một ẩn \\emph{bằng nhau hoặc đối nhau} $\\rightarrow$ trừ hoặc cộng vế theo vế $\\rightarrow$ giải phương trình một ẩn.",
-    "\\textbf{Quy trình lập hệ (Bài 3).} Ba bước: chọn hai ẩn \\emph{kèm điều kiện} $\\rightarrow$ biểu diễn các đại lượng còn lại và lập hai phương trình $\\rightarrow$ giải hệ rồi \\emph{đối chiếu điều kiện} và trả lời đúng câu hỏi của bài toán."
+    "Nhận dạng phương trình, hệ bậc nhất hai ẩn; hệ số $a$, $b$, $c$; kiểm tra cặp số là nghiệm.",
+    "Nhân hai vế một phương trình để cộng đại số; MTCT tìm nghiệm của hệ.",
+    "Điều kiện xác định của phân thức; nhân đa thức với đa thức.",
+    "Phần trăm, lãi suất, nồng độ; $s=vt$; đổi phút ra giờ; chu vi hình chữ nhật; đơn giá.",
+    "Năng suất $\\frac1x$; cộng phân số; vận tốc xuôi dòng, ngược dòng."
   ],
   "phieu": [
     {
-      "code": "A",
-      "title": "Buổi 1 (Tuần 4): Khái niệm hệ \\& Giải hệ phương trình cơ bản (Bài 1 \\& 2)",
+      "code": "1",
+      "title": "Phiếu 1 — Giải hệ phương trình: khái niệm, thế, cộng đại số, quy về bậc nhất, đặt ẩn phụ (Bài 1, Bài 2)",
+      "so_ca": 1,
       "rows": [
         {
-          "dang": "Quy tắc chuyển vế và giải phương trình bậc nhất một ẩn cơ bản $ax + b = 0$ (Toán 8)",
+          "dang": "\\textbf{Bài 1.} trắc nghiệm: hệ thức nào không là PT bậc nhất hai ẩn. Đề: Trong các hệ thức sau, hệ thức nào không phải là phương trình bậc nhất hai ẩn? A. x − 2y = 3 B. 0x − 0y = 5 C. 0x + 3y = 1 D. −3x + 0y = 3 \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 1)}",
           "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-khpt-c02-tr3"
-          ],
+          "loai": "NB lẻ LT",
           "decompose": "none",
-          "loai": "NB kiến thức cũ"
-        },
-        {
-          "dang": "Nhận biết phương trình bậc nhất hai ẩn (chú ý trường hợp hệ số bằng $0$)",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-khpt-c01-tr3"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Kiểm tra một cặp số $(x_0; y_0)$ có là nghiệm của hệ phương trình hay không",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-khpt-c10-tr3"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Biểu diễn hình học tập nghiệm phương trình khuyết hệ số $0x + by = c$ hoặc $ax + 0y = c$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-khpt-c12-tr4"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết các hệ số $a, b, c$ và $a', b', c'$ của hệ hai phương trình bậc nhất hai ẩn",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-khpt-c09-tr3"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Lựa chọn phương pháp giải (thế hay cộng đại số) thích hợp cho hệ phương trình",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-khpt-c16-tr4"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Xác định nghiệm của hệ phương trình bằng máy tính cầm tay để tự kiểm tra",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "sgk-1.8"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Kiểm tra cặp số thỏa mãn phương trình bậc nhất hai ẩn có chứa hệ số âm",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
+          "vidu": 0,
+          "onclass": 1,
           "btvn": 0,
-          "source_refs": [
-            "tl-khpt-c07-tr3"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Rút một ẩn theo ẩn còn lại từ phương trình bậc nhất hai ẩn",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-giang-vo-2024-b1"
-          ],
-          "decompose": "th2nb",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Thực hiện phép thế và điền khuyết bước giải hệ phương trình",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-nguyen-cong-tru-2024-b1"
-          ],
-          "decompose": "th2nb",
-          "gian_giao": "dien-khuyet",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Cộng hoặc trừ đại số vế theo vế để khử một ẩn",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-ngo-gia-tu-2024-b1"
-          ],
-          "decompose": "th2nb",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Giải hệ phương trình bằng phương pháp thế khi hệ số một ẩn bằng $1$ hoặc $-1$",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-giang-vo-2024-b1",
-            "tl-ght-d1-b1.01-tr4"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải hệ phương trình bằng phương pháp thế khi các hệ số là số nguyên bất kỳ",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-nguyen-cong-tru-2024-b1",
-            "tl-ght-d1-b1.08-tr4"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải hệ phương trình bằng phương pháp cộng đại số",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-ngo-gia-tu-2024-b1",
-            "tl-ght-d1-b2.01-tr4"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Kiểm tra và tìm các nghiệm cụ thể của phương trình bậc nhất hai ẩn qua bảng giá trị",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-khpt-b02-tr6",
-            "sgk-1.2"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Lập và giải hệ phương trình cơ bản tìm hai số khi biết tổng và hiệu hoặc bài toán thực tế đơn giản",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-khpt-b05-tr6"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        },
-        {
-          "dang": "Thiết lập hệ phương trình định mức nguyên vật liệu sản xuất hoặc may mặc thực tế",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "gk1-ngo-sy-lien-2024-may-mac"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        }
-      ]
-    },
-    {
-      "code": "B",
-      "title": "Buổi 2 (Tuần 5): Biến đổi hệ phức tạp \\& Giải hệ chứa ẩn ở mẫu (Đặt ẩn phụ) (Bài 2)",
-      "rows": [
-        {
-          "dang": "Điều kiện xác định của phân thức đại số $\\frac{A}{B}$ và quy tắc nhân chia đa thức (Toán 8)",
-          "band": "NB",
           "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
           "source_refs": [
-            "tl-ght-p2-nb01"
+            "tl-pthpt2-6-tr3"
           ],
-          "decompose": "none",
-          "loai": "NB kiến thức cũ"
+          "gian_giao": "",
+          "stt": 1
         },
         {
-          "dang": "Tìm điều kiện xác định (ĐKXĐ) của hệ phương trình chứa ẩn ở mẫu hoặc dưới dấu căn",
+          "dang": "\\textbf{Bài 2.} xác định hệ số $a$, $b$, $c$ (4 ý, có hệ số 0, $\\sqrt3$). Đề: Xác định các hệ số a, b, c của mỗi phương trình bậc nhất hai ẩn sau: a) x + 5y = –4; b) $\\surd$3x + y = 0; c) 0x – (3/2)y = 6; d) 2x + 0y = –1,5. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 2. Phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn, Th)}",
           "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-p2-nb02"
-          ],
+          "loai": "NB lẻ LT",
           "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Lựa chọn ẩn phụ $u, v$ thích hợp cho hệ phương trình chứa phân thức hoặc căn thức",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-p2-nb05"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Khẳng định Đúng/Sai về các bẫy ĐKXĐ và điều kiện có nghĩa của hệ phương trình",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-p2-nb13"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết bước quy đồng khử mẫu số học hoặc thu gọn hệ phương trình",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-p2-nb10"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết điều kiện của ẩn phụ dạng bình phương hoặc chứa căn bậc hai",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-p2-nb06"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Tính giá trị ẩn ban đầu $x, y$ từ nghiệm của ẩn phụ $u, v$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-p2-nb11"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết hệ phương trình sau khi biến đổi đưa về dạng chính tắc $ax + by = c$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 0,
-          "source_refs": [
-            "tl-ght-p2-nb09"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Phá ngoặc và thu gọn hệ phương trình về dạng tiêu chuẩn $ax + by = c$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-ngoc-lam-2024-b1"
-          ],
-          "decompose": "th2nb",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Nhân hai vế với số thích hợp để cân bằng hệ số trước khi cộng đại số",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-ngo-sy-lien-2024-b2"
-          ],
-          "decompose": "th2nb",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Thay ngược giá trị $u, v$ tìm được để tìm $x, y$ và đối chiếu ĐKXĐ",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-ai-mo-2025-b2"
-          ],
-          "decompose": "th2nb",
-          "gian_giao": "dien-khuyet",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Giải hệ phương trình biến đổi đưa về dạng tiêu chuẩn (phá ngoặc hoặc quy đồng mẫu số)",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-d2-b1.05-tr5",
-            "gk1-ngoc-lam-2024-b1"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải hệ bằng cộng đại số có bước nhân cân bằng hệ số",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-d1-b2.07-tr4",
-            "gk1-ngo-sy-lien-2024-b2"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải hệ phương trình chứa ẩn ở mẫu dạng đơn giản $\\frac{a}{x} + \\frac{b}{y} = c$",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-d3-vd4-tr6",
-            "gk1-ai-mo-2025-b2"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải hệ phương trình chứa ẩn ở mẫu dạng nhị thức $\\frac{a}{x-x_0} + \\frac{b}{y-y_0} = c$",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ght-d3-b1.05-tr7",
-            "v10-ha-noi-2021-c1"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải hệ phương trình quy về bậc nhất kết hợp (chứa căn thức hoặc ẩn phụ nâng cao)",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "v10-ha-noi-2020-c1"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        },
-        {
-          "dang": "Giải hệ phương trình đặt ẩn phụ kết hợp phân thức và giá trị tuyệt đối",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "v10-ha-noi-2023-c1"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        }
-      ]
-    },
-    {
-      "code": "C",
-      "title": "Buổi 3 (Tuần 6): Giải bài toán bằng cách lập hệ phương trình (Bài 3)",
-      "rows": [
-        {
-          "dang": "Công thức chuyển động đều $S = v \\cdot t$ và công thức năng suất $A = N \\cdot t$ (Toán 7, Toán 8)",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pc-nb04"
-          ],
-          "decompose": "none",
-          "loai": "NB kiến thức cũ"
-        },
-        {
-          "dang": "Chọn ẩn và đặt điều kiện thích hợp cho ẩn trong bài toán cấu tạo số và đời sống",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pc-nb01"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Biểu diễn vận tốc ca nô khi xuôi dòng và ngược dòng qua hai ẩn",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pc-nb02"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết công thức tính nồng độ phần trăm dung dịch $C\\% = \\frac{m_{ct}}{m_{dd}} \\cdot 100\\%$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pc-nb07"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Đối chiếu điều kiện và nhận biết tính hợp lý của nghiệm bài toán thực tế",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pc-nb08"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Thiết lập phương trình biểu diễn tổng số tiền mua hàng hoặc doanh thu",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pc-nb05"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết công thức chu vi và diện tích hình chữ nhật qua hai kích thước",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pc-nb06"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Biểu thị diện tích hình chữ nhật sau khi thay đổi kích thước chiều dài, chiều rộng",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 0,
-          "source_refs": [
-            "tl-gbt-pc-nb12"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Lập phương trình thứ nhất biểu thị tổng số lượng hoặc mối quan hệ giữa hai đồ vật",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "tl-gbt-d1-vd1-tr2"
-          ],
-          "decompose": "th2nb",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Điền khuyết bước lập bảng tóm tắt số liệu các đại lượng năng suất chung riêng",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-giang-vo-2024-tt"
-          ],
-          "decompose": "th2nb",
-          "gian_giao": "dien-khuyet",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Thiết lập phương trình hiệu giữa số mới và số cũ khi đảo vị trí hai chữ số",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "tl-gbt-d2-b02-tr7"
-          ],
-          "decompose": "th2nb",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Giải bài toán thực tế dạng tìm hai số, mua bán đơn giá hàng hóa liên hoan",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-d1-vd1-tr2",
-            "tl-gbt-d1-b01-tr3"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải bài toán thực tế năng suất làm chung làm riêng hai đội công nhân",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-giang-vo-2024-tt",
-            "tl-gbt-d5-vd1-tr16"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải bài toán thực tế dạng tìm số tự nhiên có hai chữ số",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-d2-b02-tr7",
-            "tl-gbt-d2-vd3-tr6"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải bài toán thực tế chuyển động ô tô và xe máy trên quãng đường",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-d4-vd1-tr9",
-            "gk1-luong-the-vinh-2024-tt"
-          ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải bài toán thực tế chuyển động có sự thay đổi vận tốc dự định hai phía",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-gbt-d4-b3.1-tr11"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        },
-        {
-          "dang": "Giải bài toán thực tế sắp xếp chỗ ngồi trong hội trường",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-gbt-d1-b08-tr4"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        }
-      ]
-    },
-    {
-      "code": "D",
-      "title": "Buổi 4 (Tuần 7): Ôn tập \\& Luyện tập chung Chương I",
-      "rows": [
-        {
-          "dang": "Nhắc lại các phương pháp giải hệ phương trình và các bẫy sai lầm thường gặp (Toán 9)",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pd-nb01"
-          ],
-          "decompose": "none",
-          "loai": "NB kiến thức cũ"
-        },
-        {
-          "dang": "Nhận biết hệ phương trình bậc nhất hai ẩn có nghiệm duy nhất, vô nghiệm, vô số nghiệm",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pd-nb02"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết cách đặt ẩn phụ đưa hệ phức tạp về hệ phương trình cơ bản",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pd-nb03"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Xác định nhanh phép toán cộng hoặc trừ vế theo vế khi khử một ẩn",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pd-nb04"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Khẳng định Đúng/Sai về điều kiện xác định và nghiệm của hệ phương trình ôn tập",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-gbt-pd-nb08"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Kiểm tra nghiệm của hệ phương trình ôn tập cuối chương I",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 1,
-          "source_refs": [
-            "sgk-1.17"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Rút gọn và chuyển vế hệ phương trình chứa dấu ngoặc hoặc số thập phân",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "sgk-1.15"
-          ],
-          "decompose": "th2nb",
-          "gian_giao": "dien-khuyet",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Tìm ĐKXĐ và đặt ẩn phụ cho hệ phương trình phân thức căn thức",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
+          "vidu": 0,
           "onclass": 4,
-          "btvn": 4,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "v10-tho-loc-l3-2026-pd1"
+            "ctst-2-th1"
           ],
-          "decompose": "th2nb",
-          "loai": "NB tách TH"
+          "gian_giao": "",
+          "stt": 2
         },
         {
-          "dang": "Giải hệ phương trình quy về bậc nhất bằng phương pháp biến đổi đại số tổng hợp",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 3,
-          "source_refs": [
-            "sgk-1.15",
-            "sgk-1.18"
-          ],
+          "dang": "\\textbf{Bài 3.} cặp số nào là nghiệm của $2x-3y=5$. Đề: Trong các cặp số sau, cặp số nào là nghiệm của phương trình: 2x − 3y = 5? a) (1 ; − 1). b) (0 ; 5). c) (− 2 ; − 3). \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Ví dụ 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
           "decompose": "none",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải hệ phương trình đặt ẩn phụ chứa mẫu số và căn thức ở mức độ thông hiểu",
-          "band": "TH",
+          "vidu": 0,
+          "onclass": 3,
+          "btvn": 0,
           "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 3,
           "source_refs": [
-            "v10-tho-loc-l3-2026-pd1",
-            "v10-ha-noi-2022-pd1"
+            "cd-b2-vd2"
           ],
-          "decompose": "none",
-          "loai": "TH ghép bài"
+          "gian_giao": "",
+          "stt": 3
         },
         {
-          "dang": "Giải bài toán thực tế bằng cách lập hệ phương trình tổng hợp",
-          "band": "TH",
+          "dang": "\\textbf{Bài 4.} tìm $y_0$ để cặp số là nghiệm. Đề: Giá trị nào của yo để cặp số (0,5; yo) là nghiệm của phương trình −2x + 2y = 3? A. yo = −1 B. yo = −2 C. yo = 2 D. yo = 3 \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 14)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
           "lythuyet": 0,
-          "vidu": 1,
+          "source_refs": [
+            "tl-pthpt2-19-tr4"
+          ],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} tập nghiệm của $5x+0y=2$ biểu diễn bởi đường nào. Đề: Tập nghiệm của phương trình 5x + 0y = 2 được biểu diễn bởi A. đường thẳng y = 5x + 2 B. đường thẳng y = 2/5 C. đường thẳng x = 2/5 D. đường thẳng y = 2 − 5x \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 12)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-17-tr4"
+          ],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} hệ nào là hệ hai PT bậc nhất hai ẩn. Đề: Trong các hệ phương trình sau, hệ phương trình nào là hệ hai phương trình bậc nhất hai ẩn? a) \\{x + 3y = 0; 4x – 3y = –4; b) \\{$\\surd$3x + 0y = –5; 0x + (4/5)y = 3; c) \\{7x + 2y = –5; 0x + 0y = 9. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 2. Phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn, Th)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 3,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "ctst-2-th3"
+          ],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7.} kiểm tra cặp số là nghiệm của hệ. Đề: Cho hệ phương trình: \\{2x − 5y = − 2 ; x + y = 6\\}. Kiểm tra xem cặp số nào sau đây là nghiệm của hệ phương trình đã cho: a) (3 ; 3); b) (4 ; 2). \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Luyện tập 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
           "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-lt4"
+          ],
+          "gian_giao": "",
+          "stt": 7
+        },
+        {
+          "dang": "\\textbf{Bài 8.} cặp số là nghiệm của hệ nào (chiều ngược). Đề: Cặp số (–2; –3) là nghiệm của hệ phương trình nào sau đây? A. \\{x – 2y = 3; 2x + y = 4. B. \\{2x – y = –1; x – 3y = 8. C. \\{2x – y = –1; x – 3y = 7. D. \\{4x – 2y = 0; x – 3y = 5. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 1, Câu hỏi trắc nghiệm 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-cc-tn6"
+          ],
+          "gian_giao": "",
+          "stt": 8
+        },
+        {
+          "dang": "\\textbf{Bài 9.} nhân hai vế một PT để cộng đại số. Đề: Cho hệ phương trình \\{2x − y = 3 (1); 3x + 4y = −1 (2)\\}. Khi nhân hai vế của phương trình (1) với 4 ta nhận được hệ phương trình: A. \\{8x − 4y = 3; 3x + 4y = −1\\}; B. \\{8x − 4y = 12; 3x + 4y = −1\\}; C. \\{8x − 4y = −12; 3x + 4y = −1\\}; D. \\{8x + 4y = 12; 3x + 4y = −1\\}. \\textit{(Đề giữa kì I THCS và THPT M.V. Lômônôxốp 2024-2025 (Đề 2), Phần I Câu 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-lomonoxop-2024-C2"
+          ],
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10.} Thực hiện phép nhân $(4x-3)(x+2)$ — ôn nhân đa thức cho bài phá ngoặc \\textit{(nguyên văn SGK CTST 7 tập 2 tr.40 Bài 1a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11.} dùng MTCT tìm nghiệm của hệ (để thử lại). Đề: Tìm nghiệm của hệ phương trình sau bằng máy tính cầm tay \\{2x + 5y = –4; –3x + y = –11. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 3. Giải hệ hai phương trình bậc nhất hai ẩn, Ví dụ 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-3-vd4"
+          ],
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12.} Viết điều kiện xác định của phân thức $\\frac{y}{3y+3}$; $\\frac{x+y}{x-y}$ — cho bài ẩn phụ ở mẫu \\textit{(nguyên văn SGK CD 8 tập 1 tr.37 Bài 1a, 1c)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13.} \\textit{(có ví dụ mẫu: }Dạng 4 tài liệu chủ đề 1: phương pháp thế \\textit{(Tài liệu ôn theo chủ đề, Chủ đề 1, Dạng 4 Ví dụ 4))}; Dạng 5 tài liệu chủ đề 1: phương pháp cộng \\textit{(Tài liệu ôn theo chủ đề, Chủ đề 1, Dạng 5 Ví dụ 5))}\\textit{)} thế: hệ đã rút sẵn $x=2y-1$. Đề: Giải hệ phương trình: \\{ x = 2y − 1 ; y = 6 − 5x \\} \\textit{(cuối kì I THCS Ngô Gia Tự (Hà Nội) 2025-2026, mã đề 01, Câu I.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 2,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "tl-cd1-1-tr5",
+            "tl-cd1-2-tr5",
+            "ck1-ngo-gia-tu-2025-I1"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14.} thế. Đề: Giải hệ phương trình: \\{ −2x + 3y = 1 ; x + 5y = 32 \\} \\textit{(Đề giữa kì I THCS Ngô Gia Tự 2025-2026, Bài 1.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngo-gia-tu-2025-1.2"
+          ],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15.} cộng: hệ số $y$ đối nhau. Đề: Giải hệ phương trình: \\{ x + 5y = 11 ; 2x − 5y = −8 \\} \\textit{(Đề giữa kì I Trường Thực nghiệm KHGD 2026-2027, Đề số 2, Bài I.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-thuc-nghiem-khgd-2026-I1"
+          ],
+          "gian_giao": "",
+          "stt": 15
+        },
+        {
+          "dang": "\\textbf{Bài 16.} cộng. Đề: Giải hệ phương trình sau: \\{ 7x + 4y = 18 ; 3x − 4y = 2 \\} \\textit{(Đề giữa kì I THCS Ngọc Lâm 2025-2026, mã đề T902, Bài 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngoc-lam-2025-T902-2"
+          ],
+          "gian_giao": "",
+          "stt": 16
+        },
+        {
+          "dang": "\\textbf{Bài 17.} cộng: phải nhân một PT. Đề: Giải hệ phương trình: \\{ 3x − y = 5 ; 5x + 2y = 23 \\} \\textit{(Đề giữa kì I THCS Hoàng Hoa Thám 2025-2026, Bài I.4)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-hoang-hoa-tham-2025-I4"
+          ],
+          "gian_giao": "",
+          "stt": 17
+        },
+        {
+          "dang": "\\textbf{Bài 18.} \\textit{(có ví dụ mẫu: }tài liệu Bài 7a: phá ngoặc, khử $xy$ \\textit{(Tài liệu ôn theo chủ đề, Chủ đề 1, Bài 7)}\\textit{)} phá ngoặc khử $xy$. Đề: Giải các hệ phương trình và bất phương trình sau: 1. \\{ (3x + 2)(2y − 3) = 6xy ; (4x + 5)(y − 5) = 4xy \\} \\textit{(cuối kỳ HK1 THCS Ái Mộ 2025-2026 (mã đề 902), Bài II.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd1-15-tr10",
+            "ck1-ai-mo-2025-II1"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 18
+        },
+        {
+          "dang": "\\textbf{Bài 19.} phá ngoặc khử $xy$ (ý c). Đề: Giải các phương trình, hệ phương trình: c) \\{(x + 2)(y − 5) = xy − 50; (x + 4)(y + 4) = xy + 216\\} \\textit{(Đề giữa kì I THCS Phan Đình Giót 2024-2025, Bài 1c)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-phan-dinh-giot-2024-1c"
+          ],
+          "gian_giao": "",
+          "stt": 19
+        },
+        {
+          "dang": "\\textbf{Bài 20.} phá ngoặc, thu gọn. Đề: Giải hệ phương trình sau: \\{ 4(x − 1) + 3(y + 1) = 9 ; 3(x + 2) − (y − 4) = 24 \\} \\textit{(Đề minh họa giữa kì I THCS Nghĩa Tân 2026-2027, Đề số 01, Bài I.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-nghia-tan-2026-d1-I2"
+          ],
+          "gian_giao": "",
+          "stt": 20
+        },
+        {
+          "dang": "\\textbf{Bài 21.} phá ngoặc (thay Nguyễn Trường Tộ 1.1b nghiệm 13/18; 17/18, 10/12). Đề: Giải các hệ phương trình sau: a) \\{x + y = 2; x + 3y = 6\\} b) \\{5(x + 2y) − 3(x − y) = 99; x − 3y = 7x − 4y − 17\\} \\textit{(Đề giữa kì I THCS Ái Mộ 2025-2026 (Đề số 3), Bài II)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ai-mo-2025-d3-II"
+          ],
+          "gian_giao": "",
+          "stt": 21
+        },
+        {
+          "dang": "\\textbf{Bài 22.} bỏ mẫu hằng. Đề: 2) Giải hệ phương trình: \\{ 3x − y/2 = −1 ; x/4 − y/3 = −2/3 \\} \\textit{(cuối HK1 THCS Hoàng Liệt 2025-2026, Bài 1.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-hoang-liet-2025-1-2"
+          ],
+          "gian_giao": "",
+          "stt": 22
+        },
+        {
+          "dang": "\\textbf{Bài 23.} \\textit{(có ví dụ mẫu: }Dạng 6 tài liệu chủ đề 1: đặt ẩn phụ $u=\\frac1x$, $v=\\frac1y$ (ví dụ cho dạng VD) \\textit{(Tài liệu ôn theo chủ đề, Chủ đề 1, Dạng 6 Ví dụ 6)}\\textit{)} ẩn phụ ở mẫu $\\frac1{x-1}$, $\\frac1{y+2}$; HS tự đặt ĐKXĐ. Đề: Giải hệ phương trình: \\{3/(x − 1) + 1/(y + 2) = 4; 2/(x − 1) − 1/(y + 2) = 1\\}. \\textit{(Đề giữa kì I Ban Mai School 2024-2025 (Mã đề 001), Phần riêng 2.2 (hệ T) Bài 6)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd1-3-tr6",
+            "gk1-ban-mai-2024-6T"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 23
+        },
+        {
+          "dang": "\\textbf{Bài 24.} ẩn phụ ở mẫu. Đề: Giải hệ phương trình: \\{ 1/(x − 1) − 3/(y − 4) = −2 ; 2/(x − 1) + 1/(y − 4) = 3 \\} \\textit{(Đề giữa kì I THCS Nguyễn Trường Tộ 2024-2025, Bài I.5)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-nguyen-truong-to-2024-I5"
+          ],
+          "gian_giao": "",
+          "stt": 24
+        },
+        {
+          "dang": "\\textbf{Bài 25 (BTVN).} hệ số của $-2x=13$. Đề: Hệ số a, b và c tương ứng của phương trình bậc nhất hai ẩn −2x = 13 là: A. a = −2; b = 0 và c = 13 B. a = −2; b = 13 và c = 0 C. a = 0; b = −2 và c = 13 D. a = 13; b = 0 và c = −2 \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-7-tr3"
+          ],
+          "gian_giao": "",
+          "stt": 25
+        },
+        {
+          "dang": "\\textbf{Bài 26 (BTVN).} hệ số của $-y-1=0$. Đề: Hệ số a, b và c tương ứng của phương trình bậc nhất hai ẩn −y − 1 = 0 là: A. a = −1; b = 0 và c = 1 B. a = 0; b = −1 và c = 1 C. a = 1; b = −1 và c = 1 D. a = −1; b = −1 và c = 0 \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-8-tr3"
+          ],
+          "gian_giao": "",
+          "stt": 26
+        },
+        {
+          "dang": "\\textbf{Bài 27 (BTVN).} hệ số của $x-y+5=0$. Đề: Hệ số a, b và c tương ứng của phương trình bậc nhất hai ẩn x − y + 5 = 0 là: A. a = 1; b = 1 và c = 0 B. a = 1; b = 1 và c = −5 C. a = 1; b = −1 và c = −5 D. a = 1; b = −1 và c = 5 \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-9-tr3"
+          ],
+          "gian_giao": "",
+          "stt": 27
+        },
+        {
+          "dang": "\\textbf{Bài 28 (BTVN).} cặp số là nghiệm của PT nào. Đề: Cặp số (−2; 3) là nghiệm của phương trình nào dưới đây: A. x − y = 1 B. 2x − y = −7 C. 2x + y = 2 D. x − 3y = −10 \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-10-tr3"
+          ],
+          "gian_giao": "",
+          "stt": 28
+        },
+        {
+          "dang": "\\textbf{Bài 29 (BTVN).} cặp số không là nghiệm. Đề: Cặp số nào không là nghiệm của phương trình x + 2y = −3? A. (1; −2) B. (−2; −0,5) C. (3; 3) D. (−5; 1) \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-11-tr3"
+          ],
+          "gian_giao": "",
+          "stt": 29
+        },
+        {
+          "dang": "\\textbf{Bài 30 (BTVN).} cặp số là nghiệm. Đề: Cặp số nào là nghiệm của phương trình 3x − 2y + 1 = 0? A. (0; 1) B. (−1; 1) C. (−1; −1) D. (5; 3) \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 7)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-12-tr3"
+          ],
+          "gian_giao": "",
+          "stt": 30
+        },
+        {
+          "dang": "\\textbf{Bài 31 (BTVN).} tìm $x_0$. Đề: Giá trị nào của xo để cặp số (xo; −1) là nghiệm của phương trình 3x + y = 2? A. xo = −1 B. xo = 1 C. xo = 2 D. xo = 3 \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 15)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-20-tr4"
+          ],
+          "gian_giao": "",
+          "stt": 31
+        },
+        {
+          "dang": "\\textbf{Bài 32 (BTVN).} cặp số nào là nghiệm của mỗi PT. Đề: Trong các cặp số (1; 1), (–2; 5), (0; 2), cặp số nào là nghiệm của mỗi phương trình sau? a) 4x + 3y = 7; b) 3x – 4y = –1. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 2. Phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn, Bà)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
           "btvn": 2,
+          "lythuyet": 0,
           "source_refs": [
-            "v10-quoc-oai-l1-2025-tt",
-            "v10-chuong-my-l5-2026-tt"
+            "ctst-2-bt2"
           ],
+          "gian_giao": "",
+          "stt": 32
+        },
+        {
+          "dang": "\\textbf{Bài 33 (BTVN).} chỉ ra hệ hai PT bậc nhất hai ẩn. Đề: Trong những trường hợp sau, hãy chỉ ra các hệ hai phương trình bậc nhất hai ẩn: a) \\{2x − 3y = 5 ; x + 3y = − 11\\} b) \\{2x − 3y = 5 ; 3x = − 6\\} c) \\{9y = − 27 ; x + 3y = − 11\\} d) \\{x$^2$ + y$^2$ = 121 ; x + 3y = − 11\\} \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Ví dụ 7)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
           "decompose": "none",
-          "loai": "TH ghép bài"
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 4,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-vd7"
+          ],
+          "gian_giao": "",
+          "stt": 33
         },
         {
-          "dang": "Lập hệ phương trình tính vận tốc và quãng đường đường sắt tàu hỏa trong đề thi vào 10",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
+          "dang": "\\textbf{Bài 34 (BTVN).} cặp số là nghiệm của hệ. Đề: Cho hệ phương trình \\{4x – y = 2; x + 3y = 7. Cặp số nào dưới đây là nghiệm của hệ phương trình đã cho? a) (2; 2); b) (1; 2); c) (–1; –2). \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 2. Phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn, Bà)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
           "btvn": 1,
+          "lythuyet": 0,
           "source_refs": [
-            "v10-ha-noi-2021-tt"
+            "ctst-2-bt4"
           ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
+          "gian_giao": "",
+          "stt": 34
         },
         {
-          "dang": "Giải hệ phương trình đặt ẩn phụ nâng cao trong đề thi thử vào 10",
-          "band": "VD",
+          "dang": "\\textbf{Bài 35 (BTVN).} cặp số là nghiệm của hệ (trắc nghiệm). Đề: Cho hệ phương trình \\{x + 3y = 6; −x − y = 0\\}, cặp số nào sau đây là nghiệm của hệ phương trình? A. (2; 1) B. (3; 2) C. (6; 0) D. (−3; 3) \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 10)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
           "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-15-tr3"
+          ],
+          "gian_giao": "",
+          "stt": 35
+        },
+        {
+          "dang": "\\textbf{Bài 36 (BTVN).} hệ số $a,b,c,a',b',c'$ của hệ. Đề: Cho hệ phương trình \\{x + 3y = 6; −2x − y = −5\\}, hệ số a, b, c và a', b', c' của hệ phương trình? A. a = 3; b = 1; c = 6 và a' = −2; b' = −1; c = −5 B. a = 1; b = 3; c = 6 và a' = −2, b' = −1, c = −5 C. a = 1; b = 3; c = 6 và a' = −2, b' = −1, c = 5 D. a = 1; b = 3; c = 6 và a' = −1, b' = −2, c = 5 \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 9)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-14-tr3"
+          ],
+          "gian_giao": "",
+          "stt": 36
+        },
+        {
+          "dang": "\\textbf{Bài 37 (BTVN).} nhân hai vế một PT (đổi số so với lớp). Đề: Cho hệ phương trình: \\{3x − y = 5 (1); x + 2y = 4 (2)\\}. Khi nhân hai vế của phương trình (2) với 3 ta được hệ phương trình nào sau đây? A. \\{3x − y = 5; 3x + 2y = 12\\} B. \\{3x − y = 5; 3x + 6y = 4\\} C. \\{3x − y = 5; 3x + 6y = 12\\} D. \\{3x − y = 5; 3x + 2y = 4\\} \\textit{(Đề giữa kì I THCS và THPT M.V. Lô-mô-nô-xốp 2026-2027 (Đề số 03), Phần I Câu 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-lomonoxop-2026-C1"
+          ],
+          "gian_giao": "",
+          "stt": 37
+        },
+        {
+          "dang": "\\textbf{Bài 38 (BTVN).} kiểm tra nghiệm của hệ. Đề: Cho hệ phương trình: \\{x + 2y = 1 ; 3x − 2y = 3\\}. Trong các cặp số sau, cặp số nào là nghiệm của hệ phương trình đã cho? a) (3 ; − 1). b) (1 ; 0). \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Bài tập 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-bt2"
+          ],
+          "gian_giao": "",
+          "stt": 38
+        },
+        {
+          "dang": "\\textbf{Bài 39 (BTVN).} trắc nghiệm nhận biết PT bậc nhất hai ẩn. Đề: Phương trình nào sau đây là phương trình bậc nhất hai ẩn? A. 3x$^2$ + 1 = 0. B. 2y − 1 = 5(y − 3). C. 3x + y/2 − 5 = 0. D. 5$\\surd$x − y$^2$ = 0. \\textit{(Tài liệu ôn theo chủ đề, Chủ đề 1, Câu 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd1-5-tr8"
+          ],
+          "gian_giao": "",
+          "stt": 39
+        },
+        {
+          "dang": "\\textbf{Bài 40 (BTVN).} trắc nghiệm nghiệm của PT. Đề: Trong các cặp số sau đây, cặp số nào là một nghiệm của phương trình 3x + 2y = −1? A. (−1; 2). B. (0; −1). C. (−1; 1). D. (1; −1). \\textit{(Tài liệu ôn theo chủ đề, Chủ đề 1, Câu 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd1-6-tr8"
+          ],
+          "gian_giao": "",
+          "stt": 40
+        },
+        {
+          "dang": "\\textbf{Bài 41 (BTVN).} Viết điều kiện xác định của $\\frac{4x-1}{2x-6}$; $\\frac{x-10}{x+3y}$ \\textit{(nguyên văn SGK CTST 8 tập 1 tr.30 Bài 2a, 2b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 41
+        },
+        {
+          "dang": "\\textbf{Bài 42 (BTVN).} cộng. Đề: Giải hệ phương trình: \\{ 3x + 2y = 1 ; x + 2y = −1 \\} \\textit{(Đề giữa kì I THCS Vạn Phúc 2024-2025, Câu 1a)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-van-phuc-2024-1a"
+          ],
+          "gian_giao": "",
+          "stt": 42
+        },
+        {
+          "dang": "\\textbf{Bài 43 (BTVN).} cộng. Đề: Giải hệ phương trình \\{ 3x − y = 8 ; x + y = 4 \\} \\textit{(chất lượng học kỳ I Phòng GD\\&ĐT Hai Bà Trưng (Hà Nội) 2024-2025, Bài I.1b)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-hai-ba-trung-2024-I1b"
+          ],
+          "gian_giao": "",
+          "stt": 43
+        },
+        {
+          "dang": "\\textbf{Bài 44 (BTVN).} cộng. Đề: Giải hệ phương trình sau: \\{ 2x + y = 6 ; x − y = 12 \\} \\textit{(Đề giữa kì I THCS Ngọc Lâm 2025-2026, mã đề T901, Bài 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngoc-lam-2025-T901-2"
+          ],
+          "gian_giao": "",
+          "stt": 44
+        },
+        {
+          "dang": "\\textbf{Bài 45 (BTVN).} phá ngoặc khử $xy$. Đề: Giải các phương trình, hệ phương trình sau: c) \\{ (x + 2)(y − 3) = xy ; (x − 1)(y − 2) = xy \\} \\textit{(Đề cuối HK1 Phòng GDĐT Hoài Đức 2024-2025, Bài 1c)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-hoai-duc-2024-1c"
+          ],
+          "gian_giao": "",
+          "stt": 45
+        },
+        {
+          "dang": "\\textbf{Bài 46 (BTVN).} phá ngoặc (ý b; ý a giải hệ cơ bản bỏ). Đề: Giải các hệ phương trình sau; a) \\{x + 3y = 5; 4x − 3y = 10\\} b) \\{5(x − 2) + 3y = 9; 3x − 4(4 − y) = 2\\} \\textit{(Đề giữa kì I THCS Đền Lừ 2025-2026, Bài II)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-den-lu-2025-II"
+          ],
+          "gian_giao": "",
+          "stt": 46
+        },
+        {
+          "dang": "\\textbf{Bài 47 (BTVN).} bỏ mẫu (ý b). Đề: Giải các hệ phương trình sau: a) \\{2x = 3y + 5; x − 2y = 1\\} b) \\{(x − y)/4 = (x + y)/2; x/3 = y/5 + 1\\} \\textit{(Đề giữa kì I THCS Ngô Sỹ Liên 2024-2025 (đề 9A1,2,3,4), Bài I.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngo-sy-lien-2024-I2"
+          ],
+          "gian_giao": "",
+          "stt": 47
+        },
+        {
+          "dang": "\\textbf{Bài 48 (BTVN).} phá ngoặc theo $x+y$, $x-y$. Đề: Giải phương trình, bất phương trình, hệ phương trình sau. 2) \\{ x + y + 2(x − y) = 0 ; 2(x + y) + 3(x − y) = 2 \\} \\textit{(Đề cuối HK1 THCS Đống Đa 2025-2026, Bài I.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-dong-da-2025-I2"
+          ],
+          "gian_giao": "",
+          "stt": 48
+        },
+        {
+          "dang": "\\textbf{Bài 49 (BTVN).} ẩn phụ ở mẫu (ý d). Đề: Giải phương trình và hệ phương trình sau: d) \\{2/(x − 1) + 2/(y + 1) = 1; 1/(x − 1) − 1/(y + 1) = 0\\} \\textit{(Đề giữa kì I THCS Lý Nam Đế 2024-2025, Bài I.d)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ly-nam-de-2024-Id"
+          ],
+          "gian_giao": "",
+          "stt": 49
+        },
+        {
+          "dang": "\\textbf{Bài 50 (BTVN).} ẩn phụ ở mẫu (ý b). Đề: Giải các hệ phương trình sau: a) \\{3x + 2y = 5; 4x − y = 3\\} b) \\{3/(x + 1) + 2/(y − 1) = 5; 2/(x + 1) − 1/(y − 1) = 1\\} \\textit{(Đề giữa kì I TH, THCS \\& THPT Đa Trí Tuệ 2025-2026 (Đề 02), Bài 2)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-da-tri-tue-2025-2"
+          ],
+          "gian_giao": "",
+          "stt": 50
+        }
+      ]
+    },
+    {
+      "code": "2",
+      "title": "Phiếu 2 — Giải bài toán bằng cách lập hệ phương trình: quan hệ bậc nhất trực tiếp (Bài 3)",
+      "so_ca": 1,
+      "rows": [
+        {
+          "dang": "\\textbf{Bài 1.} MTCT tìm nghiệm của hệ (để giải nhanh hệ vừa lập). Đề: Sử dụng máy tính cầm tay để tìm nghiệm của hệ phương trình: \\{x − 3y = 2 ; − 2x + 5y = 1\\}. \\textit{(SGK Cánh Diều 9 tập 1, §3. Giải hệ hai phương trình bậc nhất hai ẩn, Ví dụ 8)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "cd-b3-vd8"
+          ],
+          "gian_giao": "",
+          "stt": 1
+        },
+        {
+          "dang": "\\textbf{Bài 2.} MTCT. Đề: Sử dụng máy tính cầm tay để tìm nghiệm của hệ phương trình: \\{3x − 2y = 1 ; − 6x + y = 3\\}. \\textit{(SGK Cánh Diều 9 tập 1, §3. Giải hệ hai phương trình bậc nhất hai ẩn, Luyện tập 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b3-lt6"
+          ],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} MTCT (2 ý). Đề: Tìm nghiệm của các hệ phương trình sau bằng máy tính cầm tay: a) \\{2x – y = 4; 3x + 5y = –19; b) \\{–3x + 5y = 12; 2x + y = 5. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 3. Giải hệ hai phương trình bậc nhất hai ẩn, Thực hành 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-3-th3"
+          ],
+          "gian_giao": "",
+          "stt": 3
+        },
+        {
+          "dang": "\\textbf{Bài 4.} 12\\% của $x$ là 500; giá tivi sau khi giảm 15\\%; giá gốc điện thoại biết giá sau giảm 25\\% \\textit{(nguyên văn SGK CTST 6 tập 2 tr.46 Thực hành 2, Vận dụng 2a, 2b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 3,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} lương cơ bản $x$ triệu, phụ cấp 3,5 triệu: lương mỗi tháng (bỏ ý b tháng Tết — nhiều bước, Thầy 10/12) \\textit{(nguyên văn SGK CTST 8 tập 2 tr.37 Thực hành 1a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} gửi 10 000 000 đồng kì hạn 12 tháng lãi 6\\%: cả vốn lẫn lãi \\textit{(nguyên văn SGK CTST 6 tập 2 tr.47 Vận dụng 3a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7.} biểu diễn 1983; 2756; 2053 theo hàng (cấu tạo số, cho bài tìm số) \\textit{(nguyên văn SGK CTST 6 tập 1 tr.12 Bài 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 7
+        },
+        {
+          "dang": "\\textbf{Bài 8.} biểu thức nào biểu thị chu vi hình chữ nhật dài 5 cm, rộng 6 cm \\textit{(nguyên văn SGK CD 7 tập 2 tr.45 Bài 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 8
+        },
+        {
+          "dang": "\\textbf{Bài 9.} ô tô chạy 8 phút với 40 km/h: độ dài đoạn đường (bỏ câu vận tốc 5 phút — phụ thuộc câu đầu, Thầy 10/12) \\textit{(nguyên văn SGK CTST 6 tập 2 tr.20 Bài 2 (câu hỏi thứ nhất))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10.} 15 phút, 20 phút chiếm bao nhiêu phần của một giờ \\textit{(nguyên văn SGK CTST 6 tập 2 tr.12 Bài 4a, 4b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11.} biểu thức tiền mua $x$ kg, $y$ kg, $z$ kg nho theo đơn giá \\textit{(nguyên văn SGK CD 7 tập 2 tr.45 Bài 4a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12.} tỉ số phần trăm muối trong nước Biển Chết (175 g trong 500 g) \\textit{(nguyên văn SGK CTST 6 tập 2 tr.47 Vận dụng 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13.} trắc nghiệm: giá trị $25\\%$ của $80$ (tính phần trăm của một số) \\textit{(nguyên văn SGK CTST 6 tập 2 tr.50 Bài tập cuối chương 6, Câu hỏi trắc nghiệm 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14.} mục tiêu 150 tỉ, đạt 159 tỉ: hoàn thành vượt mức bao nhiêu phần trăm (cho bài vượt mức $15\\%$) \\textit{(nguyên văn SGK CTST 6 tập 2 tr.50 Bài tập cuối chương 6, Bài tập tự luận 6b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15.} \\textit{(có ví dụ mẫu: }CTST: chọn ẩn, lập hệ, đối chiếu điều kiện (bài số lượng) \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 3. Giải hệ hai phương trình bậc nhất hai ẩn, Ví dụ 5)}\\textit{)} số có hai chữ số. Đề: Tìm số tự nhiên có hai chữ số biết rằng tổng các chữ số của nó bằng 10. Nếu viết 2 chữ số của số đó theo thứ tự ngược lại thì được số mới lớn hơn số ban đầu 54 đơn vị. \\textit{(Đề giữa kì I THCS Thành Công (Ba Đình) 2024-2025, Câu II.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "v10-luong-the-vinh-l1-2025-pd1"
+            "ctst-3-vd5",
+            "gk1-thanh-cong-2024-II1"
           ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
+          "gian_giao": "dien-khuyet",
+          "stt": 15
+        },
+        {
+          "dang": "\\textbf{Bài 16.} đơn giá bút chì, bút bi. Đề: Bạn An và bạn Tâm đến một cửa hàng văn phòng phẩm mua bút chì và bút bi. Bạn An mua 3 bút chì và 2 bút bi phải trả tổng số tiền 13 500 đồng; bạn Tâm mua 2 bút chì và 4 bút bi phải trả tổng số tiền 17 000 đồng. Hỏi giá mỗi chiếc bút chì và giá mỗi chiếc bút bi là bao nhiêu? \\textit{(Đề giữa kì I THCS Láng Thượng 2024-2025 (Đề I), Câu III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-lang-thuong-2024-III"
+          ],
+          "gian_giao": "",
+          "stt": 16
+        },
+        {
+          "dang": "\\textbf{Bài 17.} đề vào 10 Hà Nội 2026: hoa hồng, hoa cúc. Đề: Một người mua 25 bông hoa gồm hoa hồng và hoa cúc hết tổng số tiền là 180 nghìn đồng. Biết giá tiền mỗi bông hoa hồng là 8 nghìn đồng, giá tiền mỗi bông hoa cúc là 6 nghìn đồng. Hỏi người đó đã mua bao nhiêu bông hoa mỗi loại? \\textit{(Đề chính thức tuyển sinh vào lớp 10 THPT môn Toán, Sở GD\\&ĐT Hà Nội, năm học 2026-2027 (thi 31/5/2026), Câu III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "v10-so-hn-2026-III2"
+          ],
+          "gian_giao": "",
+          "stt": 17
+        },
+        {
+          "dang": "\\textbf{Bài 18.} thuê xe theo số chỗ. Đề: Để tổ chức tham quan cho 540 người gồm học sinh khối lớp 9 và giáo viên phụ trách, nhà trường đã thuê 15 chiếc xe gồm hai loại: loại 45 chỗ và loại 30 chỗ. Biết rằng các xe đều vừa đủ chỗ (mỗi chỗ có 1 người ngồi và không còn chỗ trống). Hỏi nhà trường đã thuê bao nhiêu xe mỗi loại? \\textit{(Đề giữa kì II THCS Kiều Kỵ 2025-2026, Đề số 1, Bài III.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk2-kieu-ky-2025-III2"
+          ],
+          "gian_giao": "",
+          "stt": 18
+        },
+        {
+          "dang": "\\textbf{Bài 19.} calo bơi, chạy bộ (liên môn). Đề: Bạn An tiêu thụ 10,5 calo cho mỗi phút bơi và 16,5 calo cho mỗi phút chạy bộ. Mỗi ngày bạn An dành 60 phút cho hai hoạt động trên để tiêu thụ 840 calo. Hỏi bạn An đã dành bao nhiêu phút cho mỗi hoạt động? \\textit{(Đề giữa kì II THCS Nghĩa Tân 2025-2026, Bài III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk2-nghia-tan-2025-III"
+          ],
+          "gian_giao": "",
+          "stt": 19
+        },
+        {
+          "dang": "\\textbf{Bài 20.} \\textit{(có ví dụ mẫu: }Dạng 7 tài liệu chủ đề 1: lãi suất hai khoản đầu tư \\textit{(Tài liệu ôn theo chủ đề, Chủ đề 1, Dạng 7 Ví dụ 7)}\\textit{)} đề minh hoạ Sở: lãi hai khoản đầu tư. Đề: Bác Tiến chia số tiền 400 triệu đồng của mình cho hai khoản đầu tư. Sau một năm, tổng số tiền lãi thu được là 27 triệu đồng. Lãi suất cho khoản đầu tư thứ nhất là 6\\% / năm và khoản đầu tư thứ hai là 8\\% / năm. Tính số tiền bác Tiến đầu tư cho mỗi khoản. \\textit{(Đề minh họa tuyển sinh vào lớp 10 THPT Hà Nội năm học 2025-2026 (chương trình GDPT 2018), Bài III.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd1-4-tr7",
+            "v10-so-hn-minh-hoa-III1"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 20
+        },
+        {
+          "dang": "\\textbf{Bài 21.} vượt mức: hai tổ may khẩu trang vượt $12\\%$, $8\\%$ (thay câu Chu Văn An đáp số 300/500 trùng Ví dụ 2 và bài vốn + lãi, Thầy 10/12). Đề: Theo kế hoạch hai tổ sản xuất phải may được 2500 chiếc khẩu trang trong một ngày. Do tổ I làm vượt mức kế hoạch 12\\%, tổ II làm vượt mức kế hoạch 8\\% nên cả hai tổ đã may được 2756 chiếc khẩu trang. Hỏi theo kế hoạch, mỗi tổ phải may được bao nhiêu khẩu trang trong một ngày. \\textit{(Bộ đề minh họa tuyển sinh lớp 10 năm học 2025-2026 Phòng GD\\&ĐT Đống Đa (CLB Mathplus), Đề 13 THCS Tam Khương,)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "de-thi-thu-ha-noi-dong-da-tam-khuong-2025-III1"
+          ],
+          "gian_giao": "",
+          "stt": 21
+        },
+        {
+          "dang": "\\textbf{Bài 22.} chuyển động ngược chiều gặp nhau (trắc nghiệm). Đề: Hai xe khởi hành cùng một lúc từ hai địa điểm A, B cách nhau 180 km và gặp nhau sau 1,5 giờ. Biết xe đi từ B có vận tốc nhanh hơn xe đi từ A là 10 km/h. Gọi vận tốc của hai xe A và B lần lượt là x và y (km/h) thì hệ phương trình đúng để tìm được vận tốc của hai xe là: A. \\{1,5x + 1,5y = 180 ; y − x = 10\\}. B. \\{1,5x + 1,5y = 180 ; … \\textit{(Tài liệu ôn theo chủ đề, Chủ đề 1, Câu 9)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd1-10-tr8"
+          ],
+          "gian_giao": "",
+          "stt": 22
+        },
+        {
+          "dang": "\\textbf{Bài 23.} hình chữ nhật, chu vi. Đề: (2,0 điểm). Giải toán bằng cách lập phương trình hoặc hệ phương trình Một khu đất có dạng hình chữ nhật có chu vi bằng 300m. Biết 4 lần chiều dài hơn 3 lần chiều rộng là 110m. Tính chiều dài và chiều rộng của khu đất trên. \\textit{(Đề giữa kì I THCS và THPT M.V. Lô-mô-nô-xốp 2026-2027 (Đề số 03), Phần II Bài IV.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-lomonoxop-2026-IV1"
+          ],
+          "gian_giao": "",
+          "stt": 23
+        },
+        {
+          "dang": "\\textbf{Bài 24.} \\textit{(có ví dụ mẫu: }CD: giảm giá hai mặt hàng (ví dụ cho bài giảm giá một lần — TH, Thầy 10/12) \\textit{(SGK Cánh Diều 9 tập 1, §3. Giải hệ hai phương trình bậc nhất hai ẩn, Bài tập 6)}\\textit{)} đề vào 10 Hà Nội 2025: giảm giá ba lô, máy tính (giảm giá một lần = TH, Thầy 10/12). Đề: Để chuẩn bị cho năm học mới, bạn Quốc đến cửa hàng mua một chiếc ba lô và một chiếc máy tính cầm tay với tổng giá tiền niêm yết là 885 nghìn đồng. Hiện tại, cửa hàng đó đang triển khai chương trình giảm giá cho học sinh, sinh viên nên giá tiền của một chiếc ba lô giảm 20\\% và giá tiền của một chiếc máy tính cầm tay giảm 25\\% so … \\textit{(Đề chính thức tuyển sinh vào lớp 10 THPT Hà Nội 2025-2026 (ngày thi 08/6/2025), Câu III.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b3-bt6",
+            "v10-so-hn-2025-III2"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 24
+        },
+        {
+          "dang": "\\textbf{Bài 25.} vốn và lãi hai khoản đầu tư. Đề: Bác Minh chia số tiền 800 triệu đồng của mình cho hai khoản đầu tư. Sau một năm, tổng số tiền vốn và tiền lãi thu được là 845 triệu đồng. Lãi suất cho khoản đầu tư thứ nhất là 5\\%/năm và khoản đầu tư thứ hai là 6\\%/năm. Tính số tiền bác Minh đầu tư cho mỗi khoản. \\textit{(Đề cuối HK1 THCS Đống Đa 2025-2026, Bài III)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-dong-da-2025-III"
+          ],
+          "gian_giao": "",
+          "stt": 25
+        },
+        {
+          "dang": "\\textbf{Bài 26.} đơn giá: vé biểu diễn gây quỹ. Đề: Tại một buổi biểu diễn âm nhạc nhằm gây quỹ từ thiện để ủng hộ người dân ở vùng bị ảnh hưởng bão lũ, ban tổ chức đã bán được 575 vé. Trong đó có hai loại vé: vé loại I giá 100.000 đồng; vé loại II giá 70.000 đồng. Tổng số tiền thu được từ bán vé là 47.750.000 đồng. Hỏi ban tổ chức đã bán được mỗi loại bao nhiêu vé? \\textit{(CKI Phường Hà Đông 2025-2026, Bài 3)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ha-dong-2025-3"
+          ],
+          "gian_giao": "",
+          "stt": 26
+        },
+        {
+          "dang": "\\textbf{Mở rộng (không tính giờ, GV thích thì dạy).} Ví dụ: cân bằng $P+O_2\\to P_2O_5$ bằng lập hệ — GV thích thì dạy. Đề: Cân bằng phương trình hoá học sau bằng phương pháp đại số. P + O$_2$ $\\to$ P$_2$O$_5$ \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 3. Giải hệ hai phương trình bậc nhất hai ẩn, Ví dụ 6)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-3-vd6"
+          ],
+          "gian_giao": "",
+          "stt": 27
+        },
+        {
+          "dang": "\\textbf{Mở rộng (không tính giờ, GV thích thì dạy).} cân bằng $NO+O_2\\to NO_2$. Đề: Cân bằng phương trình hoá học sau bằng phương pháp đại số. NO + O$_2$ $\\to$ NO$_2$ \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 3. Giải hệ hai phương trình bậc nhất hai ẩn, Thực hành 5)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-3-th5"
+          ],
+          "gian_giao": "",
+          "stt": 28
+        },
+        {
+          "dang": "\\textbf{Mở rộng (không tính giờ, GV thích thì dạy).} tìm $x$, $y$ cân bằng hai phản ứng của sắt. Đề: Tìm các hệ số x, y để cân bằng mỗi phương trình phản ứng hoá học sau: a) 2Fe + yCl$_2$ $\\to$ xFeCl$_3$; b) xFeCl$_3$ + Fe $\\to$ yFeCl$_2$. \\textit{(SGK Cánh Diều 9 tập 1, §3. Giải hệ hai phương trình bậc nhất hai ẩn, Bài tập 7)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b3-bt7"
+          ],
+          "gian_giao": "",
+          "stt": 29
+        },
+        {
+          "dang": "\\textbf{Bài 27 (BTVN).} 40\\% của $\\frac{20}{9}$; tìm một số biết 30\\% của nó bằng 90 \\textit{(nguyên văn SGK CD 6 tập 2 tr.69 Bài 1d, 2d)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 30
+        },
+        {
+          "dang": "\\textbf{Bài 28 (BTVN).} biểu thức quãng đường ô tô đi trong $x$ giờ với 60 km/h (bỏ ý tổng diện tích — nhiều bước, lạc chương, Thầy 10/12) \\textit{(nguyên văn SGK CD 7 tập 2 tr.47 HĐ2a (ý thứ nhất))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 31
+        },
+        {
+          "dang": "\\textbf{Bài 29 (BTVN).} giảm giá $30\\%$, giá niêm yết $x$ đồng: biểu thức số tiền mua 1 bộ quần áo (cho bài giảm giá) \\textit{(nguyên văn SGK CD 7 tập 2 tr.70 Bài 10a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 32
+        },
+        {
+          "dang": "\\textbf{Bài 30 (BTVN).} 20 kg, 55 kg viết theo tạ, theo tấn \\textit{(nguyên văn SGK CTST 6 tập 2 tr.12 Bài 5a, 5b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 33
+        },
+        {
+          "dang": "\\textbf{Bài 31 (BTVN).} số tiền sau 12 tháng gửi $a$ đồng lãi suất $x\\%$/năm \\textit{(nguyên văn SGK CD 8 tập 1 tr.27 Bài 5a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 34
+        },
+        {
+          "dang": "\\textbf{Bài 32 (BTVN).} tiền lãi $y$ theo lãi suất $r\\%$/năm khi gửi 10 triệu; tính khi $r=5,6$ \\textit{(nguyên văn SGK CD 8 tập 1 tr.59 Bài 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 35
+        },
+        {
+          "dang": "\\textbf{Bài 33 (BTVN).} số có hai chữ số. Đề: Tìm một số tự nhiên có hai chữ số biết rằng tổng của hai chữ số bằng 12. Nếu viết số đó theo thứ tự ngược lại thì được một số mới lớn hơn số ban đầu là 54 đơn vị. \\textit{(đánh giá cuối học kỳ I THCS Tân Triều (Hà Nội) 2025-2026, Câu 3.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-tan-trieu-2025-3.1"
+          ],
+          "gian_giao": "",
+          "stt": 36
+        },
+        {
+          "dang": "\\textbf{Bài 34 (BTVN).} kế hoạch nhỏ: hai lớp thu gom giấy. Đề: Hai lớp 9A và 9B có tổng số 93 học sinh. Hưởng ứng phong trào \"Kế hoạch nhỏ\", mỗi học sinh lớp 9A thu gom được trung bình 3 kg giấy vụn, mỗi học sinh lớp 9B thu gom được trung bình 2 kg giấy vụn. Kết thúc đợt, cả hai lớp đã thu gom được tổng cộng 231 kg giấy vụn. Hỏi mỗi lớp có bao nhiêu học sinh? \\textit{(Đề giữa kì I THCS Giảng Võ 2025-2026, Bài II.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-giang-vo-2025-II1"
+          ],
+          "gian_giao": "",
+          "stt": 37
+        },
+        {
+          "dang": "\\textbf{Bài 35 (BTVN).} đơn giá xoài, cam. Đề: Để chuẩn bị cho bữa tiệc sinh nhật, cô Lan mua hai loại trái cây là xoài và cam. Giá xoài là 40 nghìn đồng/kg, giá cam là 60 nghìn đồng/kg. Cô Lan đã mua 6 kg trái cây (gồm xoài và cam) hết 280 nghìn đồng. Hỏi cô Lan đã mua bao nhiêu kilôgam xoài và bao nhiêu kilôgam cam? \\textit{(Đề giữa kì I THCS Ngọc Lâm 2025-2026, mã đề T902, Bài 3.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngoc-lam-2025-T902-3.2"
+          ],
+          "gian_giao": "",
+          "stt": 38
+        },
+        {
+          "dang": "\\textbf{Bài 36 (BTVN).} vé xiếc người lớn, trẻ em. Đề: Rạp xiếc bán vé người lớn và vé cho trẻ em giá tiền khác nhau.Một gia đình có 3 người lớn và 2 trẻ em mua vé hết tổng 590 nghìn. Một gia đình khác có hai người lớn và 1 trẻ em cũng đi xem xiếc và mua vé hết tổng 370 nghìn. Hỏi giá vé trẻ em là bao nhiêu tiền? \\textit{(Bộ đề minh họa tuyển sinh lớp 10 năm học 2025-2026 Phòng GD\\&ĐT Đống Đa (CLB Mathplus), Đề 02 THCS Bế Văn Đàn,)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "de-thi-thu-ha-noi-dong-da-be-van-dan-2025-de02-III1"
+          ],
+          "gian_giao": "",
+          "stt": 39
+        },
+        {
+          "dang": "\\textbf{Bài 37 (BTVN).} lãi hai khoản đầu tư. Đề: Bác Hải chia số tiền 500 triệu đồng của mình cho hai khoản đầu tư. Sau một năm, tổng số tiền lãi thu được là 28 triệu đồng. Lãi suất cho khoản đầu tư thứ nhất là 5\\%năm và khoản đầu tư thứ hai là 6\\%năm. Tính số tiền bác Hải đầu tư cho mỗi khoản? \\textit{(Đề giữa kì II THCS Kiều Kỵ 2025-2026, Đề số 1, Bài III.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk2-kieu-ky-2025-III1"
+          ],
+          "gian_giao": "",
+          "stt": 40
+        },
+        {
+          "dang": "\\textbf{Bài 38 (BTVN).} giảm giá mua online. Đề: Một người vào một trang thương mại điện tử để mua một chiếc ấm siêu tốc và một chiếc áo len. Tổng giá của hai mặt hàng đó khi chưa có thuế VAT là 1,2 triệu đồng. Khi thanh toán, chiếc ấm siêu tốc phải trả thuế giá trị gia tăng VAT 10\\% và chiếc áo len phải trả thuế giá trị gia tăng VAT 8\\%, vì vậy người đó phải trả số tiền 1,31 … \\textit{(Đề giữa kì I THCS Nghĩa Tân 2025-2026, Bài II.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-nghia-tan-2025-II2"
+          ],
+          "gian_giao": "",
+          "stt": 41
+        },
+        {
+          "dang": "\\textbf{Bài 39 (BTVN).} năng suất hai tổ sản xuất. Đề: Trong một nhà máy, hai tổ sản xuất A và B cùng sản xuất một loại sản phẩm. Nếu tổ A sản xuất trong 4 ngày, tổ B sản xuất trong 3 ngày thì hoàn thành 1450 sản phẩm. Biết rằng mỗi ngày tổ A sản xuất được nhiều hơn tổ B 100 sản phẩm. Hỏi trong một ngày mỗi tổ sản xuất được bao nhiêu sản phẩm? (Năng suất sản xuất của mỗi tổ trong … \\textit{(Đề giữa kì II THCS Ngọc Lâm 2024-2025, Mã đề T901, Bài III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk2-ngoc-lam-2024-T901-III"
+          ],
+          "gian_giao": "",
+          "stt": 42
+        },
+        {
+          "dang": "\\textbf{Bài 40 (BTVN).} luyện thép chứa niken (trắc nghiệm). Đề: Có hai loại thép vụn A và B, loại A chứa 10\\% niken và loại B chứa 35\\% niken. Để luyện được 140 tấn thép chứa 30\\% niken từ hai loại thép vụn trên thì khối lượng thép vụn loại A và B cần lấy lần lượt là: A. 28 tấn và 112 tấn. B. 112 tấn và 28 tấn. C. 132 tấn và 8 tấn. D. 8 tấn và 132 tấn. \\textit{(Tài liệu ôn theo chủ đề, Chủ đề 1, Câu 12)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd1-13-tr9"
+          ],
+          "gian_giao": "",
+          "stt": 43
+        },
+        {
+          "dang": "\\textbf{Bài 41 (BTVN).} hai xe ngược chiều gặp nhau (ngân hàng gắn VD; thay tl-gbtlhpt-43 đáp số 140/3, 10/12). Đề: Trên quãng đường AB dài 200 km có hai xe đi ngược chiều nhau, xe khách khởi hành từ A đến B, xe tải khởi hành từ B về A. Hai xe khởi hành cùng một lúc và gặp nhau sau 2 giờ, biết vận tốc xe khách lớn hơn vận tốc xe tải là 10 km/h. Tính quãng đường mỗi xe đi được từ khi xuất phát đến khi hai xe gặp nhau? \\textit{(cuối HK1 Phòng GD\\&ĐT Chương Mỹ 2024-2025, Bài 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-chuong-my-2024-2"
+          ],
+          "gian_giao": "",
+          "stt": 44
+        },
+        {
+          "dang": "\\textbf{Bài 42 (BTVN).} năng suất lúa giống mới, cũ. Đề: Trên một cánh đồng, người ta cấy 60 ha lúa giống mới và 40 ha lúa giống cũ, thu hoạch được tất cả 660 tấn thóc. Hỏi năng suất lúa giống mới trên 1 ha bằng bao nhiêu? Biết rằng 3 ha trồng lúa giống mới thu hoạch được ít hơn 4 ha trồng lúa giống cũ là 3 tấn. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 3. Giải hệ hai phương trình bậc nhất hai ẩn, Bài tập 6)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-3-bt6"
+          ],
+          "gian_giao": "",
+          "stt": 45
+        },
+        {
+          "dang": "\\textbf{Bài 43 (BTVN).} siêu thị điện máy giảm giá (giảm giá một lần = TH, Thầy 10/12). Đề: Giá niêm yết một ti vi và một điều hòa có tổng số tiền là 30 triệu đồng, nhưng trong đợt này giá một ti vi giảm 30\\% giá bán và giá một điều hòa giảm 15\\% giá bán nên nhà Chi đã mua một ti vi và một điều hòa trên với tổng số tiền là 21,84 triệu đồng. Hỏi giá mỗi món đồ trên khi chưa giảm giá là bao nhiêu tiền? \\textit{(Đề giữa kì I THCS Ái Mộ 2025-2026 (Đề số 2), Bài III.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ai-mo-2025-d2-III2"
+          ],
+          "gian_giao": "",
+          "stt": 46
+        },
+        {
+          "dang": "\\textbf{Bài 44 (BTVN).} hình chữ nhật đổi kích thước, diện tích tăng (thêm cho đủ quỹ BTVN, khác khuôn, Thầy 10/12). Đề: Nếu tăng chiều dài thêm 2 mét, tăng chiều rộng thêm 3 mét thì diện tích tăng 100 m$^2$. Tìm chiều dài và chiều rộng ban đầu của hình chữ nhật. \\textit{(học kỳ I THCS Ngọc Lâm (Hà Nội) 2025-2026, mã đề 902, Bài III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ngoc-lam-2025-902-III"
+          ],
+          "gian_giao": "",
+          "stt": 47
+        },
+        {
+          "dang": "\\textbf{Bài 45 (BTVN).} thuê xe chở đại biểu. Đề: Trong dịp kỷ niệm 80 năm ngày Quốc khánh mùng 2 tháng 9 để chở 465 đại biểu về dự lễ diễu binh, diễu hành tại thủ đô Hà Nội, ban tổ chức đã huy động 12 xe gồm hai loại: xe cỡ lớn có 45 chỗ ngồi và xe cỡ nhỏ có 30 chỗ ngồi. Biết rằng mỗi đại biểu chỉ ngồi một chỗ trên xe, hãy tính số xe mỗi loại đã được huy động. \\textit{(cuối kì I THCS Giang Biên (Hà Nội) 2025-2026, Đề 02, Bài 3a)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-giang-bien-2025-de02-3a"
+          ],
+          "gian_giao": "",
+          "stt": 48
+        }
+      ]
+    },
+    {
+      "code": "3",
+      "title": "Phiếu 3 — Giải bài toán bằng cách lập hệ phương trình: làm chung, làm riêng (Bài 3)",
+      "so_ca": 1,
+      "rows": [
+        {
+          "dang": "\\textbf{Bài 1.} vòi I mỗi giờ chảy $\\frac17$ bể, vòi II $\\frac15$ bể: cả hai vòi mỗi giờ được mấy phần bể \\textit{(nguyên văn SGK CTST 6 tập 2 tr.18 Bài 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 1
+        },
+        {
+          "dang": "\\textbf{Bài 2.} máy bơm I bơm đầy bể trong 3 giờ, máy bơm II hút hết nước trong 5 giờ: phân số biểu thị lượng nước mỗi máy bơm được sau 1 giờ \\textit{(nguyên văn SGK CTST 6 tập 2 tr.9 Bài 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} 45 phút, 50 phút chiếm bao nhiêu phần của một giờ \\textit{(nguyên văn SGK CTST 6 tập 2 tr.12 Bài 4c, 4d)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 3
+        },
+        {
+          "dang": "\\textbf{Bài 4.} chạy $x$ phút với 150 m/phút: quãng đường; chạy 1 800 m trong $x$ phút: tốc độ \\textit{(nguyên văn SGK CD 8 tập 2 tr.45 Luyện tập 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} $t=\\frac{20}{v}$ (quãng đường 20 km): tính $t$ khi $v$ bằng 10; 20; 40; 80 \\textit{(nguyên văn SGK CTST 8 tập 2 tr.9 Bài 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} ca nô xuôi 20 km, dòng nước 3 km/h: thời gian xuôi dòng, ngược dòng theo $x$ \\textit{(nguyên văn SGK CD 8 tập 1 tr.47 Ví dụ 6a, 6b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7.} \\textit{(có ví dụ mẫu: }CD: ca nô xuôi dòng, ngược dòng (ngân hàng gắn VD; làm ví dụ mở nhóm TH chuyển động) \\textit{(SGK Cánh Diều 9 tập 1, §3. Giải hệ hai phương trình bậc nhất hai ẩn, Bài tập 4)}\\textit{)} ca nô xuôi, ngược khúc sông AB (thay tl-gbtlhpt-47 số liệu mâu thuẫn, 10/12). Đề: Một ca nô đi xuôi 1 khúc sông AB với vận tốc 30 km/h sau đó đi ngược lại khúc sông đó. Tính chiều dài khúc sông AB biết thời gian đi xuôi ít hơn thời gian đi ngược là 30 phút; vận tốc của dòng nước là 3 km/h và vận tốc riêng của ca nô không đổi. \\textit{(học kỳ I THCS Đức Giang (Hà Nội) 2025-2026, Bài III.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b3-bt4",
+            "ck1-duc-giang-2025-III2"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 7
+        },
+        {
+          "dang": "\\textbf{Bài 8.} ô tô đi hai đoạn đường (thay tl-gbtlhpt-50 nghiệm lẻ, 10/12). Đề: Một ô tô đi quãng đường AB với vận tốc 50 km/h, rồi đi tiếp quãng đường BC với vận tốc 45 km/h. Biết tổng quãng đường dài 165 km và thời gian ô tô đi trên quãng đường AB ít hơn thời gian đi trên quãng đường BC là 30 phút. Tính thời gian ô tô đi trên mỗi quãng đường. \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 4.3, Bài tập rèn luyện, Bài 10)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-44-tr13"
+          ],
+          "gian_giao": "",
+          "stt": 8
+        },
+        {
+          "dang": "\\textbf{Bài 9.} hai ô tô gặp nhau, một xe đi sớm. Đề: Hai ô tô cùng khởi hành từ hai bến cách nhau 175km để gặp nhau. Xe thứ nhất đi sớm hơn xe thứ hai là 1 giờ 30 phút với vận tốc 30kn/h. Vận tốc của xe thứ hai là 35km/h. Hỏi sau mấy giờ hai xe gặp nhau? \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 4.2, Bài tập rèn luyện, Bài 1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-31-tr11"
+          ],
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10.} xe tải và xe du lịch, xuất phát lệch giờ. Đề: Lúc 6 giờ sáng một xe tải khởi hành từ A với vận tốc 40 km/giờ đi về B. Sau 1 giờ 30 phút một xe du lịch cũng khởi hành từ A với vận tốc 60 km/giờ và đuổi theo xe tải. Hỏi lúc mấy giờ thì hai xe gặp nhau và chỗ gặp nhau cách A bao nhiêu ki-lô-mét? Biết rằng quãng đường AB dài 200km. \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 4.1, Bài tập rèn luyện, Bài 1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-27-tr10"
+          ],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11.} xe khách và ô tô con đuổi kịp. Đề: Lúc 5 giờ sáng một xe khách xuất phát từ bến A để đến bến B với vận tốc 40km/giờ. Lúc 7 giờ kém 15 phút, 1 ô tô con cũng xuất phát từ A đến B với vận tốc 55km/h. Hỏi ô tô con đuổi kịp ô tô khách vào thời điểm nào? \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 4.1, Bài tập rèn luyện, Bài 3)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-29-tr10"
+          ],
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12.} năng suất hai tổ may áo (bậc nhất trực tiếp). Đề: Hai tổ sản xuất cùng may một loại áo khoác xuất khẩu. Nếu tổ thứ nhất may trong 7 ngày và tổ thứ hai may trong 5 ngày thì cả hai tổ may được 1 540 chiếc áo. Biết rằng mỗi ngày tổ thứ hai may được nhiều hơn tổ thứ nhất 20 chiếc áo. Hỏi trong một ngày mỗi tổ may được bao nhiêu chiếc áo? (Năng suất may áo của mỗi tổ trong các ngày … \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 3. Giải hệ hai phương trình bậc nhất hai ẩn, Bài tập 5)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-3-bt5"
+          ],
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13.} năng suất hai tổ lắp ráp. Đề: Trong một xí nghiệp, hai tổ công nhân A và B lắp ráp cùng một loại bộ linh kiện điện tử. Nếu tổ A lắp ráp trong 5 ngày, tổ B lắp ráp trong 4 ngày thì xong 1900 bộ linh kiện. Biết rằng mỗi ngày tổ A lắp ráp được nhiều hơn tổ B 20 bộ linh kiện. Hỏi trong một ngày mỗi tổ ráp được bao nhiêu bộ linh kiện điện tử? (Năng suất lắp ráp … \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 1, Bài tập tự luận 14)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-cc-tl14"
+          ],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14.} kế hoạch 600 sản phẩm, vượt mức. Đề: Giải toán bằng cách lập phương trình hoặc hệ phương trình: Theo kế hoạch hai tổ sản xuất được giao làm 600 sản phẩm. Nhờ tăng năng suất lao động tổ 1 làm vượt mức 10\\% và tổ hai làm vượt mức 20\\% so với kế hoạch của mỗi tổ, nên cả hai tổ làm được 685 sản phẩm. Tính số sản phẩm mỗi tổ làm theo kế hoạch. \\textit{(thử vào lớp 10 lần 1 năm học 2025-2026 THCS Cầu Giấy, Bài III.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "de-thi-thu-ha-noi-cau-giay-2025-III2"
+          ],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15.} kế hoạch 350 dụng cụ, vượt mức. Đề: Hai xí nghiệp theo kế hoạch phải làm tổng cộng 350 dụng cụ. Nhờ sắp xếp hợp lí dây chuyền sản xuất nên xí nghiệp I đã vượt mức 20\\% kế hoạch, xí nghiệp II đã vượt mức 10\\% kế hoạch, do đó cả hai xí nghiệp đã làm thêm được 50 dụng cụ. Tìm số dụng cụ mỗi xí nghiệp phải làm theo kế hoạch. \\textit{(cuối kì I THCS Ngô Gia Tự (Hà Nội) 2025-2026, mã đề 01, Câu III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ngo-gia-tu-2025-III"
+          ],
+          "gian_giao": "",
+          "stt": 15
+        },
+        {
+          "dang": "\\textbf{Bài 16.} \\textit{(có ví dụ mẫu: }tài liệu: hai đội làm chung 8 giờ (ví dụ cho dạng VD) \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 6, Bài tập rèn luyện, Bài 6)}\\textit{)} vòi nước, đặt ẩn phụ (Thầy 10/12: TH đổi thành VD, làm ngay sau ví dụ 2). Đề: Hai vòi nước cùng chảy vào một bể không có nước thì sau 3 giờ đầy bể. Nếu mở vòi 1 chảy một mình trong 20 phút rồi khóa lại, mở tiếp vòi 2 chảy trong 30 phút thì cả hai vòi chảy được 1/8 bể. Tính thời gian mỗi vòi chảy một mình đầy bể. \\textit{(Đề giữa kì I THCS Hoàng Hoa Thám 2025-2026, Bài II.2)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-60-tr17",
+            "gk1-hoang-hoa-tham-2025-II2"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 16
+        },
+        {
+          "dang": "\\textbf{Bài 17.} hai đội xe chở cát. Đề: Hai đội xe chở cát để san lấp một khu đất. Nếu hai đội cùng làm thì trong 18 ngày là xong. Nếu đội I làm trong 6 ngày, đội II làm trong 8 ngày thì xong được 40\\% công việc. Hỏi nếu mỗi đội làm một mình thì sau bao lâu xong công việc đó. \\textit{(học kỳ I THCS Đức Giang (Hà Nội) 2025-2026, Bài III.1)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-duc-giang-2025-III1"
+          ],
+          "gian_giao": "",
+          "stt": 17
+        },
+        {
+          "dang": "\\textbf{Bài 18.} hai vòi nước, 4 giờ 48 phút. Đề: Nếu mở vòi thứ I chảy một mình trong 9 giờ sau đó mở thêm vòi thứ II thì hai vòi chảy trong 6/5 giờ nữa thì đầy bể. Hỏi nếu mỗi vòi chảy một mình trong bao nhiêu lâu thì đầy bể. \\textit{(Đề giữa kì I TH, THCS \\& THPT Đa Trí Tuệ 2025-2026 (Đề 02), Bài 3)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-da-tri-tue-2025-3"
+          ],
+          "gian_giao": "",
+          "stt": 18
+        },
+        {
+          "dang": "\\textbf{Bài 19.} làm chung 6 ngày, người thứ nhất làm trước. Đề: Hai công nhân cùng làm chung một công việc thì hoàn thành trong 6 ngày. Nếu người thứ nhất làm công việc đó một mình trong 10 ngày, sau đó người thứ hai đến và hai người cùng làm tiếp trong 2 ngày nữa thì hoàn thành công việc. Hỏi nếu tự làm một mình thì mỗi công nhân hoàn thành công việc trên trong mấy ngày? \\textit{(Đề giữa kì I THCS Trưng Vương 2026-2027, Bài II.1)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-trung-vuong-2026-II1"
+          ],
+          "gian_giao": "",
+          "stt": 19
+        },
+        {
+          "dang": "\\textbf{Bài 20 (BTVN).} 2 giờ 15 phút, 10 giờ 20 phút viết dưới dạng hỗn số với đơn vị là giờ \\textit{(nguyên văn SGK CD 6 tập 2 tr.33 Bài 4a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 20
+        },
+        {
+          "dang": "\\textbf{Bài 21 (BTVN).} quãng đường AB dài $x$ km, đi 40 km/h, về 50 km/h: thời gian đi; tổng thời gian đi và về \\textit{(nguyên văn SGK CTST 8 tập 2 tr.37 Ví dụ 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 21
+        },
+        {
+          "dang": "\\textbf{Bài 22 (BTVN).} tàu lửa đi 200 km với vận tốc $v$ trong thời gian $t$: chứng tỏ $v$, $t$ tỉ lệ nghịch, tính $t$ theo $v$ \\textit{(nguyên văn SGK CTST 7 tập 2 tr.20 Bài 9)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 22
+        },
+        {
+          "dang": "\\textbf{Bài 23 (BTVN).} xe con và xe tải đi ngược chiều. Đề: Lúc 7 giờ sáng một chiếc xe con đi từ tỉnh A vào tỉnh B, quãng đường dài 200 km. Cùng lúc đó một chiếc xe tải đi từ tỉnh B ra tỉnh A và hai xe gặp nhau khi đã đi được 2 giờ. Tính vận tốc mỗi xe biết vận tốc xe con lớn hơn vận tốc xe tải là 20 km/h. \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 4.2, Bài tập rèn luyện, Bài 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-32-tr11"
+          ],
+          "gian_giao": "",
+          "stt": 23
+        },
+        {
+          "dang": "\\textbf{Bài 24 (BTVN).} đường sông và đường bộ. Đề: Đường sông từ A đến B ngắn hơn đường bộ là 10km, Ca nô đi từ A đến B mất 2 giờ 20 phút,ô tô đi hết 2 giờ. Vận tốc ca nô nhỏ hơn vận tốc ô tô là 17km/h. Tính vận tốc của ca nô và ô tô? \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 4.3, Bài tập rèn luyện, Bài 8)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-42-tr12"
+          ],
+          "gian_giao": "",
+          "stt": 24
+        },
+        {
+          "dang": "\\textbf{Bài 25 (BTVN).} vận tốc dự định, đến sớm, đến muộn (thay tl-gbtlhpt-41 AB = 2560/19, 10/12). Đề: Một ô tô đi từ A và dự định đến B lúc 9 giờ sáng. Nếu xe chạy với vận tốc là 30(km/h) thì đến B chậm 1 giờ. Nếu chạy với vận tốc 60 km/h thì tới B sớm 1 giờ. Tính độ dài quãng đường AB, thời điểm mà ô tô xuất phát. \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 4, Ví dụ 1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-26-tr9"
+          ],
+          "gian_giao": "",
+          "stt": 25
+        },
+        {
+          "dang": "\\textbf{Bài 26 (BTVN).} luyện thép chứa carbon. Đề: Nhà máy luyện thép hiện có sẵn loại thép chứa 10\\% carbon và loại thép chứa 20\\% carbon. Giả sử trong quá trình luyện thép các nguyên liệu không bị hao hụt. Tính khối lượng thép mỗi loại cần dùng để luyện được 1 000 tấn thép chứa 16\\% carbon từ hai loại thép trên. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 1, Bài tập tự luận 16)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-cc-tl16"
+          ],
+          "gian_giao": "",
+          "stt": 26
+        },
+        {
+          "dang": "\\textbf{Bài 27 (BTVN).} mua máy hút ẩm và quạt (giảm giá). Đề: Bác Hùng đến siêu thị mua một máy hút ẩm và một cái quạt cây với tổng số tiền theo niêm yết giá 9 triệu đồng. Tuy nhiên do siêu thị khuyến mại để tri ân khách hàng nên giá của máy hút ẩm và quạt cây đã lần lượt được giảm 20\\% và 10\\% so với giá niêm yết. Do đó bác Xuân chỉ phải thanh toán 7,4 triệu đồng khi mua hai sản phẩm trên. … \\textit{(Đề giữa kì II THCS Ngọc Lâm 2025-2026, Mã đề T901, Bài III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk2-ngoc-lam-2025-T901-III"
+          ],
+          "gian_giao": "",
+          "stt": 27
+        },
+        {
+          "dang": "\\textbf{Bài 28 (BTVN).} ô tô đuổi theo xe máy. Đề: Một xe máy đi từ A lúc 8 giờ 37 phút với vận tốc 36 km/h. Đến 11 giờ 7 phút một ô tô cũng đi từ A đuổi theo xe máy với vận tốc 54 km/h. Hỏi ô tô đuổi kịp xe máy lúc mấy giờ? \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 4.1, Bài tập rèn luyện, Bài 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-28-tr10"
+          ],
+          "gian_giao": "",
+          "stt": 28
+        },
+        {
+          "dang": "\\textbf{Bài 29 (BTVN).} ô tô đến chậm so với dự kiến. Đề: Một ô tô đi từ Hà Nội lúc 8 giờ sáng và dự kiến đến Hải Phòng lúc 10 giờ 30 phút. Nhưng mỗi giờ ô tô đi chậm hơn so với dự kiến là 10 km nên đến 11 giờ 20 phút xe mới tới Hải Phòng. Tính quãng đường Hà Nội đến Hải Phòng. \\textit{(Tài liệu MathTech – Giải bài toán bằng cách lập hệ phương trình, Dạng 4.3, Bài tập rèn luyện, Bài 6)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-gbtlhpt-40-tr12"
+          ],
+          "gian_giao": "",
+          "stt": 29
+        },
+        {
+          "dang": "\\textbf{Bài 30 (BTVN).} hai đội làm đường 24 ngày. Đề: Hai đội công nhân cùng làm một đoạn đường trong 24 ngày thì xong. Nếu đội I làm trong 10 ngày và đội II làm trong 15 ngày thì hai đội làm được 50\\% đoạn đường. Hỏi nếu làm một mình thì mỗi đội làm xong đoạn đường đó trong bao lâu? (Giả sử năng suất của mỗi đội là không đổi). \\textit{(cuối HK1 Liên cấp THCS, TH tư thục Ngôi Sao Hà Nội 2024-2025 (mã đề 01), Bài 3)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ngoi-sao-2024-3"
+          ],
+          "gian_giao": "",
+          "stt": 30
+        },
+        {
+          "dang": "\\textbf{Bài 31 (BTVN).} hai công nhân làm chung 4 ngày. Đề: Hai công nhân cùng làm chung một công việc trong 4 ngày thì xong. Nếu người thứ nhất làm một mình trong 9 ngày và người thứ hai đến cùng làm tiếp trong 1 ngày nữa thì xong công việc. Tính thời gian mỗi công nhân khi làm một mình thì bao lâu xong công việc. \\textit{(Đề giữa kì I THCS Giảng Võ 2024-2025, Bài II.1)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-giang-vo-2024-II1"
+          ],
+          "gian_giao": "",
+          "stt": 31
+        },
+        {
+          "dang": "\\textbf{Bài 32 (BTVN).} hai người thợ quét sơn. Đề: Hai người thợ quét sơn một ngôi nhà. Nếu họ cùng làm thì trong 6 ngày xong việc. Nếu người thợ thứ nhất làm một mình trong 5 ngày rồi nghỉ, người thứ hai làm tiếp 4 ngày thì cả hai làm được 7/9 công việc. Hỏi nếu làm riêng thì mỗi người thợ phải làm trong bao nhiêu ngày để xong việc. \\textit{(cuối kỳ HK1 THCS Ái Mộ 2025-2026 (mã đề 902), Bài III.1)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ai-mo-2025-III1"
+          ],
+          "gian_giao": "",
+          "stt": 32
+        },
+        {
+          "dang": "\\textbf{Bài 33 (BTVN).} hai người thợ làm chung 12 giờ (thay Mỹ Đình 2 trùng số liệu Bài 17, 10/12). Đề: Hai người thợ cùng làm một công việc trong 12 giờ thì xong. Nếu người thứ nhất làm trong 5 giờ và người thứ hai làm trong 2 giờ thì chỉ hoàn thành được 25\\% công việc. Hỏi nếu làm riêng thì mỗi người hoàn thành công việc trong bao lâu? \\textit{(học kỳ I THCS Ngô Sĩ Liên (Hoàn Kiếm, Hà Nội) 2024-2025, Bài 6a)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ngo-si-lien-2024-6a"
+          ],
+          "gian_giao": "",
+          "stt": 33
+        }
+      ]
+    },
+    {
+      "code": "4",
+      "title": "Phiếu 4 — Ôn tập chương I \\& kiểm tra chương (90 phút)",
+      "so_ca": 1,
+      "rows": [
+        {
+          "dang": "\\textbf{Bài 1.} hệ nào không phải hệ bậc nhất hai ẩn. Đề: Trong các hệ phương trình sau, hệ nào không phải là hệ phương trình bậc nhất hai ẩn? A. \\{3x − y = 5; x + 2y = −1\\} B. \\{−3y = 6; 3x + 5y = 15\\} C. \\{x$^2$ − 4y$^2$ = 0; 2x + 5y = 7\\} D. \\{2x − 3y = −3; 3x − 15 = 0\\} \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', B.1 Trắc nghiệm, Câu 8)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-13-tr3"
+          ],
+          "gian_giao": "",
+          "stt": 1
+        },
+        {
+          "dang": "\\textbf{Bài 2.} PT nào không phải bậc nhất hai ẩn. Đề: Phương trình nào sau đây không phải là phương trình bậc nhất hai ẩn? A. 5x – y = 3. B. $\\surd$5x + 0y = 0. C. 0x – 4y = $\\surd$6. D. 0x + 0y = 12. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 1, Câu hỏi trắc nghiệm 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-cc-tn4"
+          ],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} nghiệm của PT; tìm $y_0$ (ý a, b). Đề: Cho phương trình 3x + 2y = 4. (1) a) Trong hai cặp số (1; 2) và (2; –1), cặp số nào là nghiệm của phương trình (1)? b) Tìm y$_0$ để cặp số (4; y$_0$) là nghiệm của phương trình (1). c) Tìm thêm hai nghiệm của phương trình (1). d) Hãy biểu diễn tất cả các nghiệm của phương trình (1) trên mặt phẳng toạ độ Oxy. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 2. Phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn, Th)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-2-th2"
+          ],
+          "gian_giao": "",
+          "stt": 3
+        },
+        {
+          "dang": "\\textbf{Bài 4.} cặp số nào là nghiệm của mỗi PT. Đề: Trong các cặp số (8 ; 1), (− 3 ; 6), (4 ; − 1), (0 ; 2), cho biết cặp số nào là nghiệm của mỗi phương trình sau: a) x − 2y = 6; b) x + y = 3. \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Bài tập 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-bt1"
+          ],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} chỉ ra hệ hai PT bậc nhất hai ẩn. Đề: Chỉ ra các hệ hai phương trình bậc nhất hai ẩn trong các hệ phương trình sau: \\{y + 2x$^2$ = 1; y$^2$ + 2x = 1\\} \\{3x − 4y = −5; 4x + 3y = 15\\} \\{1/y − 7x = −1; x + y = 2\\} \\{y = 9; x = 0\\} \\{y$^3$ − x = 0; x − y = 0\\} \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', A.II.1 Ví dụ)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-3-tr1"
+          ],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} kiểm tra cặp số là nghiệm của PT (1), của hệ. Đề: Cho hệ phương trình sau: \\{ x + 3y = −2 (1) ; 5x + 8y = 11 (2) \\} a) Kiểm tra xem cặp số (1; −1) có là nghiệm của phương trình (1) không? b) Kiểm tra xem cặp số (0; −2/3) có là nghiệm của hệ phương trình trên không? \\textit{(Đề giữa kì I THCS Thạch Bàn 2024-2025, mã đề 901, Bài I)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-thach-ban-2024-I"
+          ],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7.} cặp số nào là nghiệm của hệ. Đề: Cho hệ phương trình: \\{2x − 3y = 5 ; x + 3y = − 11\\}. Trong các cặp số sau, cặp số nào là nghiệm của hệ phương trình đã cho? a) (− 2 ; − 3). b) (1 ; − 1). \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Ví dụ 8)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-vd8"
+          ],
+          "gian_giao": "",
+          "stt": 7
+        },
+        {
+          "dang": "\\textbf{Bài 8.} Viết điều kiện xác định của $\\frac{4x}{x^2+16}$ \\textit{(nguyên văn SGK CD 8 tập 1 tr.37 Bài 1b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 8
+        },
+        {
+          "dang": "\\textbf{Bài 9.} giải hệ (ý c). Đề: Giải các phương trình, hệ phương trình sau: c) \\{2x + 3y = 5; 5x − 4y = 1\\} \\textit{(Đề giữa kì I THCS Nguyễn Công Trứ 2024-2025, Bài 1c)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-nguyen-cong-tru-2024-1c"
+          ],
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10.} phá ngoặc (ý b). Đề: Gải các hệ phương trình sau: a) \\{5x + y = 4; 3x − 2y = 5\\} b) \\{2(x + 3y) − (x − 3y) = 2; 3(x − 2y) + 4x = y − 1\\} \\textit{(Đề giữa kì I THCS Tùng Thiện 2026-2027 (Đề số 02), Bài 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-tung-thien-2026-2"
+          ],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11.} lập hệ: hai lớp trồng cây. Đề: Hai lớp 9A và 9B có tổng số 82 học sinh. Trong dịp tết trồng cây, mỗi học sinh lớp 9A trồng 2 cây, mỗi học sinh lớp 9B trồng 3 cây, nên cả hai lớp trồng được 206 cây. Tính số học sinh của mỗi lớp? \\textit{(Đề giữa kì I THCS Xuân Phương 2024-2025, Bài 3)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-xuan-phuong-2024-3"
+          ],
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12.} lập hệ: trái phiếu và tiết kiệm. Đề: Bác Lan có 400 triệu đồng để đầu tư vào hai khoản: trái phiếu và gửi tiết kiệm ngân hàng với kì hạn 12 tháng. Lãi suất của trái phiếu và gửi tiết kiệm ngân hàng lần lượt là 7\\%/năm và 6\\%/năm. Tính số tiền mà bác Lan đầu tư vào mỗi khoản để mỗi năm nhận được tiền lãi là 25 triệu đồng từ hai khoản đầu tư đó. \\textit{(Đề giữa kì II THCS Nam Từ Liêm 2025-2026, Bài III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk2-nam-tu-liem-2025-III"
+          ],
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13.} làm chung: hai vòi nước 12 giờ. Đề: Hai vòi nước cùng chảy vào một bể không có nước thì sau 12 giờ đầy bể. Nếu hai vòi cùng chảy vào bể trong 3 giờ rồi khóa vòi 2 lại, vòi 1 chảy tiếp trong 15 giờ nữa sẽ đầy bể. Hỏi nếu chảy một mình thì mỗi vòi chảy trong bao lâu sẽ đầy bể? \\textit{(Đề giữa kì I THCS Thành Công (Giảng Võ) 2025-2026, Bài III.1)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-thanh-cong-2025-III1"
+          ],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14 (BTVN).} PT nào bậc nhất hai ẩn, hệ số. Đề: Trong các phương trình sau, phương trình nào là phương trình bậc nhất hai ẩn? Xác định các hệ số a, b, c của mỗi phương trình bậc nhất hai ẩn đó. a) 2x + 5y = –7; b) 0x – 0y = 5; c) 0x – (5/4)y = 3; d) 0,2x + 0y = –1,5. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 2. Phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn, Bà)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 4,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-2-bt1"
+          ],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15 (BTVN).} chứng tỏ cặp số là nghiệm của $x+0y=2$. Đề: Cho phương trình x + 0y = 2. a) Chứng tỏ rằng các cặp số (2 ; 1), (2 ; 2), (2 ; 3) là nghiệm của phương trình trên. b) Trong mặt phẳng toạ độ Oxy, hãy biểu diễn các nghiệm (2 ; 1), (2 ; 2), (2 ; 3) của phương trình trên. \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Ví dụ 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-vd4"
+          ],
+          "gian_giao": "",
+          "stt": 15
+        },
+        {
+          "dang": "\\textbf{Bài 16 (BTVN).} chứng tỏ cặp số là nghiệm của $0x+2y=4$. Đề: Cho phương trình 0x + 2y = 4. a) Chứng tỏ rằng các cặp số (− 1 ; 2), (1 ; 2), (2 ; 2) là nghiệm của phương trình trên. b) Trong mặt phẳng toạ độ Oxy, hãy biểu diễn các nghiệm (− 1 ; 2), (1 ; 2), (2 ; 2) của phương trình trên. \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Ví dụ 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-vd5"
+          ],
+          "gian_giao": "",
+          "stt": 16
+        },
+        {
+          "dang": "\\textbf{Bài 17 (BTVN).} chứng tỏ cặp số là nghiệm của $2x+y=4$. Đề: Cho phương trình 2x + y = 4. a) Chứng tỏ rằng các cặp số (2 ; 0), (0 ; 4) là nghiệm của phương trình trên. b) Trong mặt phẳng toạ độ Oxy, hãy biểu diễn các nghiệm (2 ; 0), (0 ; 4) của phương trình trên. \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Ví dụ 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-vd6"
+          ],
+          "gian_giao": "",
+          "stt": 17
+        },
+        {
+          "dang": "\\textbf{Bài 18 (BTVN).} cặp số nào là nghiệm. Đề: Cho phương trình 3x – y = 1. Trong hai cặp số (1; 2) và (1; –2), cặp số nào là nghiệm của phương trình đã cho? \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 2. Phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn, Ví)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-2-vd2"
+          ],
+          "gian_giao": "",
+          "stt": 18
+        },
+        {
+          "dang": "\\textbf{Bài 19 (BTVN).} hệ nào là hệ bậc nhất hai ẩn. Đề: Trong các hệ phương trình sau, hệ phương trình nào là hệ hai phương trình bậc nhất hai ẩn? a) \\{x + 3y = 3; 2x + y = –4; b) \\{0x + 0y = –5; 2x + 7y = 3; c) \\{2x + 0y = 0; 0x – 3y = 1. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 2. Phương trình bậc nhất hai ẩn và hệ hai phương trình bậc nhất hai ẩn, Ví)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 3,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst-2-vd4"
+          ],
+          "gian_giao": "",
+          "stt": 19
+        },
+        {
+          "dang": "\\textbf{Bài 20 (BTVN).} chỉ ra PT bậc nhất hai ẩn. Đề: Chỉ ra các phương trình bậc nhất hai ẩn x và y trong các trường hợp sau: y − 2x$^2$ = 1; 3x − 4y = 5; 1/x − y = 7; 0x + y = 9; y$^3$ − x = 0. \\textit{(Tài liệu MathTech 'Phương trình và hệ phương trình bậc nhất hai ẩn', A.I.1 Ví dụ)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pthpt2-1-tr1"
+          ],
+          "gian_giao": "",
+          "stt": 20
+        },
+        {
+          "dang": "\\textbf{Bài 21 (BTVN).} nêu hai nghiệm của PT. Đề: Nêu hai nghiệm của phương trình: 6x − 5y = 11. \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Luyện tập 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-lt2"
+          ],
+          "gian_giao": "",
+          "stt": 21
+        },
+        {
+          "dang": "\\textbf{Bài 22 (BTVN).} cho ví dụ về hệ hai PT bậc nhất hai ẩn. Đề: Cho ví dụ về hệ hai phương trình bậc nhất hai ẩn. \\textit{(SGK Cánh Diều 9 tập 1, §2. Phương trình bậc nhất hai ẩn. Hệ hai phương trình bậc nhất hai ẩn, Luyện tập 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd-b2-lt3"
+          ],
+          "gian_giao": "",
+          "stt": 22
+        },
+        {
+          "dang": "\\textbf{Bài 23 (BTVN).} phá ngoặc (ý b). Đề: Giải các hệ phương trình sau: a) \\{ 3x + 2y = 10 ; 3x − y = 4 \\} b) \\{ 3(x + y) − 2(y + 2) = −4 ; 2(x − y) + y = 5 \\} \\textit{(Đề giữa kì I THCS Lê Quý Đôn (Dương Nội) 2026-2027, Bài II)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-le-quy-don-duong-noi-2026-II"
+          ],
+          "gian_giao": "",
+          "stt": 23
+        },
+        {
+          "dang": "\\textbf{Bài 24 (BTVN).} phá ngoặc (ý 2). Đề: Giải các hệ phương trình sau: 1) \\{5x + 2y = 3; 3x + y = 2\\} 2) \\{2(x − 1) + 2(y + 3) = 8; 5(x − 2) + 3(y − 1) = −3\\} \\textit{(Đề giữa kì I THCS Ngọc Thụy 2025-2026 (Đề 01), Bài II)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngoc-thuy-2025-II"
+          ],
+          "gian_giao": "",
+          "stt": 24
+        },
+        {
+          "dang": "\\textbf{Bài 25 (BTVN).} lập hệ: ủng hộ miền Trung. Đề: Tổ chức đó thuê hai loại phương tiện: xe tải lớn có thể chở được tối đa 7 tấn và xe bán tải có thể chở được tối đa 3 tấn mỗi xe. Biết rằng các xe đều chở tối đa khối lượng hàng cho phép và sau một chuyến vận chuyển, số hàng cứu trợ được chở đi là 112 tấn. Hỏi tổ chức đã thuê bao nhiêu chiếc xe mỗi loại ? \\textit{(học kì I phường Giảng Võ (Hà Nội) 2025-2026, Bài III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-giang-vo-2025-III"
+          ],
+          "gian_giao": "",
+          "stt": 25
+        },
+        {
+          "dang": "\\textbf{Bài 26 (BTVN).} lập hệ: vé bóng đá. Đề: Một nhóm cổ động viên bóng đá dự định mua vé xem đội tuyển Việt Nam thi đấu. Ban tổ chức phát hành hai loại vé với mệnh giá khác nhau. Nếu mua 3 vé loại I và 5 vé loại II thì hết tổng số tiền 1900 nghìn đồng. Nếu mua 4 vé loại I và 4 vé loại II thì hết tổng số tiền là 2000 nghìn đồng. Tính giá tiền của một vé loại I và một vé … \\textit{(chất lượng học kỳ I Phòng GD\\&ĐT Hai Bà Trưng (Hà Nội) 2024-2025, Bài I.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-hai-ba-trung-2024-I2"
+          ],
+          "gian_giao": "",
+          "stt": 26
+        },
+        {
+          "dang": "\\textbf{Bài 27 (BTVN).} lập hệ: sách giảm giá. Đề: Bạn An muốn mua hai quyển sách tham khảo Toán và Ngữ văn tại nhà sách. Tổng giá bìa (giá gốc) của hai quyển sách tham khảo này là 450 000 đồng. Nhân dịp đầu năm học mới, nhà sách giảm giá 20\\% cho quyển sách tham khảo Toán và 10\\% cho quyển sách tham khảo Ngữ văn. Do đó, bạn An chỉ phải trả tổng cộng 380 000 đồng. Hỏi giá bìa … \\textit{(Đề giữa kì I THCS Dịch Vọng Hậu 2025-2026 (Đề 2), Câu II.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-dich-vong-hau-2025-II1"
+          ],
+          "gian_giao": "",
+          "stt": 27
+        },
+        {
+          "dang": "\\textbf{Bài 28 (BTVN).} lập hệ: phần thưởng chi đội. Đề: Cô giáo đã mua 45 cốc trà sữa gồm trà sữa trân châu và trà sữa phô mai. Giá mỗi cốc trà sữa trân châu, trà sữa phô mai lần lượt là 33 000 đồng và 28 000 đồng. Tổng số tiền cô giáo thanh toán cho cửa hàng là 1 360 000 đồng. Hỏi cô giáo đã mua bao nhiêu cốc trà sữa mỗi loại? \\textit{(Đề giữa kì I THCS Ba Đình 2026-2027, Bài III)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ba-dinh-2026-III"
+          ],
+          "gian_giao": "",
+          "stt": 28
+        },
+        {
+          "dang": "\\textbf{Bài 29 (BTVN).} lập hệ: tỉ lệ đỗ tuyển sinh. Đề: Trong kì thi tuyển sinh vào lớp 10 THPT năm học 2024 – 2025, hai trường THCS A và B có tất cả 750 học sinh dự thi. Trong số học sinh của trường A dự thi có 80\\% số học sinh trúng tuyển, còn trong số học sinh trường B dự thi có 70\\% số học sinh trúng tuyển. Biết tổng số học sinh trúng tuyển của hai trường là 560 học sinh. Tính số … \\textit{(Đề giữa kì I THCS Lê Quý Đôn (Hà Đông) 2024-2025 (Đề số 02), Bài III.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-le-quy-don-2024-III1"
+          ],
+          "gian_giao": "",
+          "stt": 29
+        },
+        {
+          "dang": "\\textbf{Bài 30 (BTVN).} lập hệ: giảm giá quạt trần, tivi. Đề: Bác Bình mua một chiếc quạt trần và một chiếc tivi với tổng giá niêm yết là 7,7 triệu đồng. Nhân dịp ngày lễ 30 tháng 4, cửa hàng giảm giá bán của quạt trần giảm 10\\%, giảm giá bán của tivi là 15\\%. Do đó bác Bình được giảm 980 nghìn đồng với cả hai mặt hàng so với giá niêm yết. Hỏi giá niêm yết của mỗi mặt hàng trên là bao nhiêu? \\textit{(cuối kỳ II Phòng GD\\&ĐT quận Hà Đông 2024-2025, Câu III.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck2-pgd-ha-dong-2024-III1"
+          ],
+          "gian_giao": "",
+          "stt": 30
+        },
+        {
+          "dang": "\\textbf{Bài 31 (BTVN).} lập hệ: vượt mức $15\\%$. Đề: Năm ngoái, hai công ty kinh doanh bán được 7200 sản phẩm. Năm nay, công ty thứ nhất bán được số sản phẩm vượt mức 15\\%, công ty thứ hai bán được số sản phẩm vượt mức 12\\% so với năm ngoái. Do đó năm nay, cả hai công ty bán được 8190 sản phẩm. Hỏi năm ngoái, mỗi công ty đã bán được bao nhiêu sản phẩm? \\textit{(Đề giữa kì II THCS Nhật Tân 2025-2026, Bài III.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk2-nhat-tan-2025-III1"
+          ],
+          "gian_giao": "",
+          "stt": 31
+        },
+        {
+          "dang": "\\textbf{Bài 32 (BTVN).} ẩn phụ $\\frac1x$, $\\frac1y$ (ý b). Đề: Giải hệ phương trình a) \\{ x + 2y = 4 ; 2x + 9y = 18 \\} b) \\{ 1/x − 2/y = 2 ; 3/x + 1/y = 1 \\} \\textit{(Đề giữa kì I THCS \\& THPT Lê Quý Đôn (Sở GD\\&ĐT Hà Nội) 2025-2026, Bài 1)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-le-quy-don-2025-1"
+          ],
+          "gian_giao": "",
+          "stt": 32
+        },
+        {
+          "dang": "\\textbf{Bài 33 (BTVN).} làm chung: hai đội kỹ thuật 6 giờ. Đề: Ban tổ chức Chương trình nghệ thuật quốc gia “80 năm hành trình Độc lập – Tự do – Hạnh phúc” thuê hai đội kỹ thuật (Đội I và Đội II) cùng lắp đặt hệ thống âm thanh và ánh sáng. Nếu cả hai đội cùng làm việc thì sau 6 giờ sẽ hoàn thành công việc. Thực tế, đội I làm trong 4 giờ rồi nghỉ thì đội II phải làm trong 12 giờ để hoàn … \\textit{(Đề giữa kì I THCS Tam Hiệp 2025-2026, Bài 3.2)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-tam-hiep-2025-3.2"
+          ],
+          "gian_giao": "",
+          "stt": 33
         }
       ],
-      "kiem_tra_phut": 45
+      "kiem_tra_phut": 90
     }
-  ],
-  "kien_thuc_nen": [
-    "Quy đồng mẫu thức và điều kiện xác định của phân thức đại số (Toán 8)",
-    "Phân tích đa thức thành nhân tử và hằng đẳng thức đáng nhớ (Toán 8)",
-    "Giải phương trình bậc nhất một ẩn và quy tắc chuyển vế, nhân chia hai vế (Toán 8)",
-    "Công thức chuyển động đều $S = v \\cdot t$ và năng suất $A = N \\cdot t$ (Toán 6, Toán 7, Toán 8)"
-  ],
-  "thoiluong": [
-    "Buổi 1: 90 phút (Bài 1 và 2: 1 ca, SGK 3 tiết)",
-    "Buổi 2: 90 phút (Bài 2 tiếp và Luyện tập: 1 ca, SGK 3 tiết)",
-    "Buổi 3: 90 phút (Bài 3 Giải bài toán bằng cách lập HPT: 1 ca, SGK 3 tiết)",
-    "Buổi 4: 90 phút (Luyện tập chung và Kiểm tra cuối chương I: 45 phút luyện tập $+$ 45 phút kiểm tra chương, 1 ca, SGK 3 tiết)",
-    "\\textbf{Tổng 4 ca = 360 phút $\\approx$ 8 tiết} (SGK chương I: 12 tiết)"
   ]
 }

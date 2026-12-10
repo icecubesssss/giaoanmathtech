@@ -1,0 +1,92 @@
+{
+ "type": "object",
+ "required": [
+  "opener_title",
+  "opener_text",
+  "note_text",
+  "theory",
+  "tip_text",
+  "mindmap",
+  "ghi_chu"
+ ],
+ "properties": {
+  "opener_title": {
+   "type": "string"
+  },
+  "opener_text": {
+   "type": "string"
+  },
+  "note_text": {
+   "type": "string"
+  },
+  "theory": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "text"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "tip_text": {
+   "type": "string"
+  },
+  "mindmap": {
+   "type": "object",
+   "required": [
+    "caption",
+    "root",
+    "branches"
+   ],
+   "properties": {
+    "caption": {
+     "type": "string"
+    },
+    "root": {
+     "type": "string"
+    },
+    "branches": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "children"
+      ],
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "children": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "label"
+         ],
+         "properties": {
+          "label": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

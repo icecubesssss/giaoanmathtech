@@ -53,7 +53,7 @@ _MUON = re.compile(
     r"|tiếp tục với Hình"
     r"|(?:trình bày|làm|giải)\s+lại\s+(?:Bài|Ví dụ)\s*\d+"
     r"|hình (?:của|ở) (?:Bài|Ví dụ)\s*\d+"
-    r"|\blàm tiếp\b|\bý\s*[a-e]\s*(?:của|ở)\s*(?:Bài|Ví dụ)\s*\d+",   # đề cụt — phải ghi lại ĐỦ đề (Thầy 04/11)
+    r"|\blàm tiếp\s+(?:(?:các\s+)?(?:Bài|Ví dụ|ý|câu|phần)\b|bài (?:trên|này)|hình)|\bý\s*[a-e]\s*(?:của|ở)\s*(?:Bài|Ví dụ)\s*\d+",   # đề cụt — phải ghi lại ĐỦ đề (Thầy 04/11)
     re.IGNORECASE)
 _TIEU_DE = ("heading", "part")
 _KG = re.compile(r"hoàn thành (?:bài|lời) giải")

@@ -1,0 +1,850 @@
+{
+ "slug": "phieu-1-giai-he-phuong-trinh-the-cong-dat-an-phu",
+ "title": "Bài 1, Bài 2. Giải hệ phương trình: thế, cộng đại số, quy về bậc nhất, đặt ẩn phụ",
+ "eyebrow": "ĐẠI SỐ — CHƯƠNG I · PHIẾU 1",
+ "grade_label": "Lớp 9 • Ôn vào 10",
+ "class_tier": "C",
+ "chuong": "chuong-01-phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an",
+ "btvn_phieu_rieng": true,
+ "luat_16_11": true,
+ "luat_30_11": true,
+ "don_trang": true,
+ "stages": [
+  {
+   "kind": "review",
+   "number": 1,
+   "title": "Khám phá",
+   "teacher_note": "Khoảng 5 phút. GV giới thiệu bài toán cổ ở phần mở màn, yêu cầu HS tự viết hai đẳng thức biểu diễn số quả và số miếng mà chưa giải. Sau đó, GV nhắc nhanh 4 kiến thức cũ ở lớp 7–8 để chuẩn bị cho bài mới.",
+   "blocks": [
+    {
+     "type": "opener",
+     "title": "MỞ MÀN THỰC TẾ (3--5 phút)",
+     "text": "\\textit{Quýt, cam mười bảy quả tươi}[[br]]\\textit{Đem chia cho một trăm người cùng vui.}[[br]]\\textit{Chia ba mỗi quả quýt rồi,}[[br]]\\textit{Còn cam, mỗi quả chia mười vừa xinh.}[[br]]\\textit{Trăm người, trăm miếng ngọt lành.}[[br]]\\textit{Quýt, cam mỗi loại tính rành là bao?}[[br]]Nếu gọi số cam là $x$, số quýt là $y$ thì câu thơ thứ nhất cho ta đẳng thức nào, và các câu thơ thứ ba, tư, năm cho ta đẳng thức nào?[[br]]Có tìm được cặp số $(x;y)$ thoả mãn cả hai đẳng thức đó không?"
+    },
+    {
+     "type": "para",
+     "text": "\\textbf{Nhắc lại kiến thức đã học.}"
+    },
+    {
+     "type": "noted",
+     "variant": "note",
+     "text": "$\\bullet$\\; Quy tắc chuyển vế và giải phương trình bậc nhất một ẩn $ax+b=0$ ($a\\ne 0$) có nghiệm $x=-\\dfrac{b}{a}$ (Toán 7, Toán 8).[[br]]$\\bullet$\\; Nhân đa thức với đa thức, ví dụ $(x+1)(y-1)=xy-x+y-1$ (Toán 8).[[br]]$\\bullet$\\; Điều kiện xác định của phân thức $\\dfrac{A}{B}$ là $B\\ne 0$ (Toán 8).[[br]]$\\bullet$\\; Quy đồng, bỏ mẫu là số bằng cách nhân hai vế với mẫu chung (Toán 8)."
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "number": 2,
+   "title": "Kiến thức cần nhớ",
+   "teacher_note": "Khoảng 15 phút. GV phân biệt thẻ 1–2 là khái niệm, còn thẻ Dạng 1–4 là quy trình giải từng dạng bài. GV nhấn mạnh kiểm tra nghiệm phải thay vào cả hai phương trình, không dùng dấu tương đương và luôn viết nghiệm $(x;y)$ với $x$ trước.",
+   "blocks": [
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "1. Phương trình bậc nhất hai ẩn",
+     "text": "$\\bullet$\\; Dạng $ax+by=c$ ($a$, $b$, $c$ là các số đã biết, $a\\ne 0$ hoặc $b\\ne 0$).[[br]]$\\bullet$\\; Cặp số $(x_0;y_0)$ là nghiệm khi $ax_0+by_0=c$ là khẳng định đúng.[[br]]$\\bullet$\\; Mỗi phương trình bậc nhất hai ẩn có vô số nghiệm.[[br]]$\\bullet$\\; Tập nghiệm biểu diễn bởi đường thẳng $ax+by=c$.[[br]]$\\bullet$\\; Ví dụ: $0x+y=-2$ là đường thẳng $y=-2$; $x+0y=3$ là đường thẳng $x=3$."
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "2. Hệ hai phương trình bậc nhất hai ẩn",
+     "text": "$\\bullet$\\; Dạng $\\begin{cases}ax+by=c\\\\a'x+b'y=c'\\end{cases}$ (gồm hai phương trình bậc nhất hai ẩn).[[br]]$\\bullet$\\; Nghiệm của hệ là nghiệm chung của hai phương trình trong hệ.[[br]]$\\bullet$\\; Kiểm tra cặp số có là nghiệm của hệ không: thay vào cả hai phương trình."
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "DẠNG 1. Giải hệ bằng phương pháp thế",
+     "text": "\\nhanly{Phương pháp giải.}[[br]]$\\bullet$\\; Rút một ẩn từ một phương trình (chọn ẩn có hệ số $1$ hoặc $-1$).[[br]]$\\bullet$\\; Thế vào phương trình còn lại để được phương trình một ẩn.[[br]]$\\bullet$\\; Giải phương trình một ẩn đó rồi thay ngược tìm ẩn kia.[[br]]$\\bullet$\\; Kết luận nghiệm của hệ theo dạng $(x;y)$."
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "DẠNG 2. Giải hệ bằng phương pháp cộng đại số",
+     "text": "\\nhanly{Phương pháp giải.}[[br]]$\\bullet$\\; Nhân hai vế mỗi phương trình với số thích hợp (nếu cần) để hệ số một ẩn bằng nhau hoặc đối nhau.[[br]]$\\bullet$\\; Trừ (hoặc cộng) từng vế hai phương trình để được phương trình một ẩn.[[br]]$\\bullet$\\; Giải phương trình một ẩn rồi thay ngược vào một phương trình tìm ẩn kia.[[br]]$\\bullet$\\; Kết luận nghiệm $(x;y)$ và dùng máy tính cầm tay thử lại."
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "DẠNG 3. Hệ quy về hệ bậc nhất hai ẩn",
+     "text": "\\nhanly{Phương pháp giải.}[[br]]$\\bullet$\\; Phá ngoặc, chuyển vế, rút gọn (hạng tử $xy$ ở hai vế triệt tiêu).[[br]]$\\bullet$\\; Nếu hệ có mẫu là số: nhân hai vế mỗi phương trình với mẫu chung.[[br]]$\\bullet$\\; Đưa về hệ $\\begin{cases}ax+by=c\\\\a'x+b'y=c'\\end{cases}$ rồi giải bằng phương pháp thế hoặc cộng."
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "DẠNG 4. Hệ đặt ẩn phụ",
+     "text": "\\nhanly{Phương pháp giải.}[[br]]$\\bullet$\\; Bước 1: Tìm điều kiện xác định của hệ phương trình.[[br]]$\\bullet$\\; Bước 2: Đặt ẩn phụ (ví dụ $u=\\dfrac{1}{x-1}$, $v=\\dfrac{1}{y+2}$) đưa về hệ bậc nhất theo $u$, $v$.[[br]]$\\bullet$\\; Bước 3: Giải hệ bậc nhất tìm $u$, $v$.[[br]]$\\bullet$\\; Bước 4: Thay ngược tìm $x$, $y$, đối chiếu điều kiện rồi kết luận."
+    }
+   ]
+  },
+  {
+   "kind": "practice1",
+   "number": 3,
+   "title": "Luyện tập 1 — Nhận biết",
+   "teacher_note": "Khoảng 32 phút. Bài 1–12 thuộc mức nhận biết, GV cho HS trả lời miệng hoặc viết nhanh ra nháp rồi chữa gọn. Riêng Bài 11 và Bài 12 dùng để ôn lại kĩ năng phá ngoặc và tìm điều kiện xác định cho phần ẩn phụ.",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "\\textbf{Đích của buổi học:} Bài 24 — giải hệ phương trình đặt ẩn phụ (ẩn ở mẫu), dạng bài hay gặp trong đề giữa kì I."
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — phương trình bậc nhất hai ẩn"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 1.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB1",
+     "statement": "[NB] Trong các hệ thức sau, hệ thức nào không phải là phương trình bậc nhất hai ẩn? [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 1]]",
+     "solution": "Phương trình bậc nhất hai ẩn có dạng $ax+by=c$ với $a\\ne 0$ hoặc $b\\ne 0$.[[br]]\\hspace*{1.4em}Hệ thức $0x-0y=5$ có $a=0$ và $b=0$ nên không phải là phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$x-2y=3$",
+      "$0x-0y=5$",
+      "$0x+3y=1$",
+      "$-3x+0y=3$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 2.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB4",
+     "statement": "[NB] Giá trị nào của $y_0$ để cặp số $(0{,}5;y_0)$ là nghiệm của phương trình $-2x+2y=3$? [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 14]]",
+     "solution": "Thay $x=0{,}5$ và $y=y_0$ vào phương trình $-2x+2y=3$, ta được $-2\\cdot 0{,}5+2y_0=3$ nên $-1+2y_0=3$, $2y_0=4$, $y_0=2$.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$y_0=-1$",
+      "$y_0=-2$",
+      "$y_0=2$",
+      "$y_0=3$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 3.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB5",
+     "statement": "[NB] Tập nghiệm của phương trình $5x+0y=2$ được biểu diễn bởi [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 12]]",
+     "solution": "Phương trình $5x+0y=2$ viết gọn là $x=\\dfrac{2}{5}$, có nghiệm $\\left(\\dfrac{2}{5};y\\right)$ với $y$ tuỳ ý.[[br]]\\hspace*{1.4em}Tập nghiệm của phương trình được biểu diễn bởi đường thẳng $x=\\dfrac{2}{5}$.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "đường thẳng $y=5x+2$",
+      "đường thẳng $y=\\dfrac{2}{5}$",
+      "đường thẳng $x=\\dfrac{2}{5}$",
+      "đường thẳng $y=2-5x$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 4.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB2",
+     "statement": "Xác định các hệ số $a$, $b$, $c$ của mỗi phương trình bậc nhất hai ẩn sau:[[br]]a) [NB] $x+5y=-4$;[[br]]b) [NB] $\\sqrt{3}x+y=0$;[[br]]c) [NB] $0x-\\dfrac{3}{2}y=6$;[[br]]d) [NB] $2x+0y=-1{,}5$. [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 2, Thực hành 1]]",
+     "solution": "a) Phương trình $x+5y=-4$ có các hệ số là $a=1$, $b=5$, $c=-4$.[[br]]\\hspace*{1.4em}b) Phương trình $\\sqrt{3}x+y=0$ có các hệ số là $a=\\sqrt{3}$, $b=1$, $c=0$.[[br]]\\hspace*{1.4em}c) Phương trình $0x-\\dfrac{3}{2}y=6$ có các hệ số là $a=0$, $b=-\\dfrac{3}{2}$, $c=6$.[[br]]\\hspace*{1.4em}d) Phương trình $2x+0y=-1{,}5$ có các hệ số là $a=2$, $b=0$, $c=-1{,}5$.",
+     "hints": [],
+     "answer": "a) $a=1$, $b=5$, $c=-4$ · b) $a=\\sqrt3$, $b=1$, $c=0$ · c) $a=0$, $b=-\\dfrac32$, $c=6$ · d) $a=2$, $b=0$, $c=-1{,}5$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 5.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB3",
+     "statement": "Trong các cặp số sau, cặp số nào là nghiệm của phương trình $2x-3y=5$?[[br]]a) [NB] $(1;-1)$;[[br]]b) [NB] $(0;5)$;[[br]]c) [NB] $(-2;-3)$. [[nguon:SGK Toán 9 Cánh Diều tập một, §2, Ví dụ 2]]",
+     "solution": "a) Thay $x=1$ và $y=-1$ vào vế trái của phương trình, ta được $2\\cdot 1-3\\cdot (-1)=2+3=5$ bằng vế phải.[[br]]\\hspace*{1.4em}Vậy cặp số $(1;-1)$ là nghiệm của phương trình.[[br]]\\hspace*{1.4em}b) Thay $x=0$ và $y=5$ vào vế trái của phương trình, ta được $2\\cdot 0-3\\cdot 5=-15\\ne 5$.[[br]]\\hspace*{1.4em}Vậy cặp số $(0;5)$ không phải là nghiệm của phương trình.[[br]]\\hspace*{1.4em}c) Thay $x=-2$ và $y=-3$ vào vế trái của phương trình, ta được $2\\cdot (-2)-3\\cdot (-3)=-4+9=5$ bằng vế phải.[[br]]\\hspace*{1.4em}Vậy cặp số $(-2;-3)$ là nghiệm của phương trình.",
+     "hints": [],
+     "answer": "a) là nghiệm ($2+3=5$) · b) không ($0-15=-15\\ne5$) · c) là nghiệm ($-4+9=5$)"
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — hệ hai phương trình bậc nhất hai ẩn"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 6.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB8",
+     "statement": "[NB] Cặp số $(-2;-3)$ là nghiệm của hệ phương trình nào sau đây? [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài tập cuối chương 1, Câu hỏi trắc nghiệm 6]]",
+     "solution": "Thay $x=-2$ và $y=-3$ vào hai phương trình của đáp án C, ta được $2\\cdot (-2)-(-3)=-1$ và $-2-3\\cdot (-3)=7$ (đều đúng).[[br]]\\hspace*{1.4em}Các đáp án A, B, D đều không thoả mãn ít nhất một phương trình (A có $-2-2\\cdot (-3)=4\\ne 3$, B có $-2-3\\cdot (-3)=7\\ne 8$, D có $4\\cdot (-2)-2\\cdot (-3)=-2\\ne 0$).[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$\\begin{cases}x-2y=3\\\\2x+y=4\\end{cases}$",
+      "$\\begin{cases}2x-y=-1\\\\x-3y=8\\end{cases}$",
+      "$\\begin{cases}2x-y=-1\\\\x-3y=7\\end{cases}$",
+      "$\\begin{cases}4x-2y=0\\\\x-3y=5\\end{cases}$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 7.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB9",
+     "statement": "[NB] Cho hệ phương trình $\\begin{cases}2x-y=3 & (1)\\\\3x+4y=-1 & (2)\\end{cases}$. Khi nhân hai vế của phương trình (1) với $4$ ta nhận được hệ phương trình: [[nguon:GK1 THCS và THPT M.V. Lômônôxốp 2024--2025, Đề 2, Phần I Câu 2]]",
+     "solution": "Nhân hai vế của phương trình (1) với $4$, ta được $4(2x-y)=4\\cdot 3$, tức là $8x-4y=12$.[[br]]\\hspace*{1.4em}Giữ nguyên phương trình (2), ta nhận được hệ $\\begin{cases}8x-4y=12\\\\3x+4y=-1\\end{cases}$.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$\\begin{cases}8x-4y=3\\\\3x+4y=-1\\end{cases}$",
+      "$\\begin{cases}8x-4y=12\\\\3x+4y=-1\\end{cases}$",
+      "$\\begin{cases}8x-4y=-12\\\\3x+4y=-1\\end{cases}$",
+      "$\\begin{cases}8x+4y=12\\\\3x+4y=-1\\end{cases}$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 8.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB6",
+     "statement": "Trong các hệ phương trình sau, hệ phương trình nào là hệ hai phương trình bậc nhất hai ẩn?[[br]]a) [NB] $\\begin{cases}x+3y=0\\\\4x-3y=-4\\end{cases}$;\\qquad b) [NB] $\\begin{cases}\\sqrt{3}x+0y=-5\\\\0x+\\dfrac{4}{5}y=3\\end{cases}$;\\qquad c) [NB] $\\begin{cases}7x+2y=-5\\\\0x+0y=9\\end{cases}$. [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 2, Thực hành 3]]",
+     "solution": "a) Cả hai phương trình $x+3y=0$ và $4x-3y=-4$ đều là phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}Vậy hệ phương trình ở ý a) là hệ hai phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}b) Cả hai phương trình $\\sqrt{3}x+0y=-5$ (có $a=\\sqrt{3}\\ne 0$) và $0x+\\dfrac{4}{5}y=3$ (có $b=\\dfrac{4}{5}\\ne 0$) đều là phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}Vậy hệ phương trình ở ý b) là hệ hai phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}c) Phương trình $0x+0y=9$ có $a=0$ và $b=0$ nên không phải là phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}Vậy hệ phương trình ở ý c) không phải là hệ hai phương trình bậc nhất hai ẩn.",
+     "hints": [],
+     "answer": "a), b) là hệ hai phương trình bậc nhất hai ẩn; c) không phải ($0x+0y=9$ có $a=b=0$)"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 9.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB7",
+     "statement": "Cho hệ phương trình $\\begin{cases}2x-5y=-2\\\\x+y=6\\end{cases}$. Kiểm tra xem cặp số nào sau đây là nghiệm của hệ phương trình đã cho:[[br]]a) [NB] $(3;3)$;\\qquad b) [NB] $(4;2)$. [[nguon:SGK Toán 9 Cánh Diều tập một, §2, Luyện tập 4]]",
+     "solution": "a) Thay $x=3$ và $y=3$ vào hai phương trình của hệ, ta được $2\\cdot 3-5\\cdot 3=-9\\ne -2$ và $3+3=6$.[[br]]\\hspace*{1.4em}Vì cặp số $(3;3)$ không thoả mãn phương trình thứ nhất nên $(3;3)$ không phải là nghiệm của hệ phương trình đã cho.[[br]]\\hspace*{1.4em}b) Thay $x=4$ và $y=2$ vào hai phương trình của hệ, ta được $2\\cdot 4-5\\cdot 2=-2$ và $4+2=6$ (đều đúng).[[br]]\\hspace*{1.4em}Vậy cặp số $(4;2)$ là nghiệm của hệ phương trình đã cho.",
+     "hints": [],
+     "answer": "a) không ($6-15=-9\\ne-2$) · b) là nghiệm ($8-10=-2$ và $4+2=6$)"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 10.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB11",
+     "statement": "[NB] Tìm nghiệm của hệ phương trình sau bằng máy tính cầm tay[[br]]$\\begin{cases}2x+5y=-4\\\\-3x+y=-11\\end{cases}$. [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 3, Ví dụ 4]]",
+     "solution": "Chọn chương trình giải hệ hai phương trình bậc nhất hai ẩn trên máy tính cầm tay.[[br]]\\hspace*{1.4em}Nhập lần lượt các hệ số $a_1=2$, $b_1=5$, $c_1=-4$, $a_2=-3$, $b_2=1$, $c_2=-11$, máy hiển thị kết quả $x=3$, $y=-2$.[[br]]\\hspace*{1.4em}Thử lại vào hai phương trình của hệ, ta có $2\\cdot 3+5\\cdot (-2)=6-10=-4$ và $-3\\cdot 3+(-2)=-9-2=-11$ (đều đúng).[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(3;-2)$.",
+     "hints": [],
+     "answer": "$(x;y)=(3;-2)$"
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — kiến thức cũ dùng trong bài"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 11.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB10",
+     "statement": "[NB] Thực hiện phép nhân $(4x-3)(x+2)$. [[nguon:SGK Toán 7 Chân trời sáng tạo tập hai, tr.40, Bài tập 1a]]",
+     "solution": "Ta có $(4x-3)(x+2)=4x\\cdot x+4x\\cdot 2-3\\cdot x-3\\cdot 2$[[br]]\\hspace*{1.4em}$=4x^2+8x-3x-6$[[br]]\\hspace*{1.4em}$=4x^2+5x-6$.[[br]]\\hspace*{1.4em}Vậy $(4x-3)(x+2)=4x^2+5x-6$.",
+     "hints": [],
+     "answer": "$4x^2+5x-6$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 12.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB12",
+     "statement": "Viết điều kiện xác định của mỗi phân thức sau:[[br]]a) [NB] $\\dfrac{y}{3y+3}$;\\qquad b) [NB] $\\dfrac{x+y}{x-y}$. [[nguon:SGK Toán 8 Cánh Diều tập một, tr.37, Bài tập 1a, 1c]]",
+     "solution": "a) Phân thức $\\dfrac{y}{3y+3}$ xác định khi $3y+3\\ne 0$, tức là $3y\\ne -3$, $y\\ne -1$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định là $y\\ne -1$.[[br]]\\hspace*{1.4em}b) Phân thức $\\dfrac{x+y}{x-y}$ xác định khi $x-y\\ne 0$, tức là $x\\ne y$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định là $x\\ne y$.",
+     "hints": [],
+     "answer": "a) $y\\ne-1$ · b) $x\\ne y$"
+    }
+   ]
+  },
+  {
+   "kind": "practice2",
+   "number": 4,
+   "title": "Luyện tập 2 — Thông hiểu, vận dụng",
+   "teacher_note": "Khoảng 84 phút. GV hướng dẫn làm ví dụ mẫu cùng lớp (HS điền vào ô trống), sau đó HS tự làm bài tập tương ứng mà không gợi ý: Ví dụ 1 cho Bài 13–14, Ví dụ 2 cho Bài 15–17, Ví dụ 3 cho Bài 18–22, Ví dụ 4 cho Bài 23–24. Lưu ý Bài 21 có nghiệm là phân số; Bài 24 cho HS làm cá nhân rồi gọi lên bảng trình bày.",
+   "blocks": [
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu — phương pháp thế"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 1.} Giải các hệ phương trình sau bằng phương pháp thế:[[br]]a) $\\begin{cases}x-y=7\\\\3x+2y=1\\end{cases}$;\\qquad b) $\\begin{cases}2x-5y=2\\\\3x-y=3\\end{cases}$. [[nguon:Tài liệu ôn theo chủ đề, Chủ đề 1, Dạng 4, Ví dụ 4]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Từ phương trình thứ nhất ta có $x=[[fill:y+7]]$.[[br]]\\hspace*{1.4em}Thay vào phương trình thứ hai, ta được $3([[fill:y+7]])+2y=1$.[[br]]\\hspace*{1.4em}Ta có $[[fill:5y]]+21=1$[[br]]\\hspace*{1.4em}$5y=[[fill:-20]]$[[br]]\\hspace*{1.4em}$y=[[fill:-4]]$.[[br]]\\hspace*{1.4em}Thay $y=[[fill:-4]]$ vào $x=y+7$, ta được $x=[[fill:3]]$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=([[fill:3]];[[fill:-4]])$.[[br]]\\hspace*{1.4em}b) Từ phương trình thứ hai ta có $y=[[fill:3x-3]]$.[[br]]\\hspace*{1.4em}Thay vào phương trình thứ nhất, ta được $2x-5([[fill:3x-3]])=2$.[[br]]\\hspace*{1.4em}Ta có $[[fill:-13x]]+15=2$[[br]]\\hspace*{1.4em}$-13x=[[fill:-13]]$[[br]]\\hspace*{1.4em}$x=[[fill:1]]$.[[br]]\\hspace*{1.4em}Thay $x=[[fill:1]]$ vào $y=3x-3$, ta được $y=[[fill:0]]$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=([[fill:1]];[[fill:0]])$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 13.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH1",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}x=2y-1\\\\y=6-5x\\end{cases}$. [[nguon:CK1 THCS Ngô Gia Tự (Hà Nội) 2025--2026, mã đề 01, Câu I.1]]",
+     "solution": "Thay $x=2y-1$ từ phương trình thứ nhất vào phương trình thứ hai, ta được:[[br]]\\hspace*{1.4em}$y=6-5(2y-1)$[[br]]\\hspace*{1.4em}$y=6-10y+5$[[br]]\\hspace*{1.4em}$y+10y=11$[[br]]\\hspace*{1.4em}$11y=11$[[br]]\\hspace*{1.4em}$y=1$.[[br]]\\hspace*{1.4em}Thay $y=1$ vào phương trình $x=2y-1$, ta được $x=2\\cdot 1-1=1$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(1;1)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 14.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH2",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}-2x+3y=1\\\\x+5y=32\\end{cases}$. [[nguon:GK1 THCS Ngô Gia Tự 2025--2026, Bài 1.2]]",
+     "solution": "Từ phương trình thứ hai ta có $x=32-5y$.[[br]]\\hspace*{1.4em}Thay $x=32-5y$ vào phương trình thứ nhất, ta được:[[br]]\\hspace*{1.4em}$-2(32-5y)+3y=1$[[br]]\\hspace*{1.4em}$-64+10y+3y=1$[[br]]\\hspace*{1.4em}$13y=65$[[br]]\\hspace*{1.4em}$y=5$.[[br]]\\hspace*{1.4em}Thay $y=5$ vào phương trình $x=32-5y$, ta được $x=32-5\\cdot 5=7$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(7;5)$.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu — phương pháp cộng đại số"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 2.} Giải các hệ phương trình sau bằng phương pháp cộng:[[br]]a) $\\begin{cases}4x+2y=8\\\\x+2y=5\\end{cases}$;\\qquad b) $\\begin{cases}2x-3y=6\\\\x+4y=3\\end{cases}$. [[nguon:Tài liệu ôn theo chủ đề, Chủ đề 1, Dạng 5, Ví dụ 5]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Trừ từng vế hai phương trình, ta được $[[fill:3x]]=3$, nên $x=[[fill:1]]$.[[br]]\\hspace*{1.4em}Thay $x=[[fill:1]]$ vào phương trình thứ hai, ta được $1+2y=5$.[[br]]\\hspace*{1.4em}Ta có $2y=[[fill:4]]$, nên $y=[[fill:2]]$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=([[fill:1]];[[fill:2]])$.[[br]]\\hspace*{1.4em}b) Nhân hai vế phương trình thứ hai với $[[fill:2]]$, ta được hệ $\\begin{cases}2x-3y=6\\\\2x+[[fill:8y]]=6\\end{cases}$.[[br]]\\hspace*{1.4em}Trừ từng vế hai phương trình, ta được $[[fill:-11y]]=0$, nên $y=[[fill:0]]$.[[br]]\\hspace*{1.4em}Thay $y=[[fill:0]]$ vào phương trình thứ hai của hệ ban đầu, ta được $x=[[fill:3]]$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=([[fill:3]];[[fill:0]])$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 15.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH3",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}x+5y=11\\\\2x-5y=-8\\end{cases}$. [[nguon:GK1 Trường Thực nghiệm KHGD 2026--2027, Đề số 2, Bài I.1]]",
+     "solution": "Cộng từng vế hai phương trình của hệ, ta được:[[br]]\\hspace*{1.4em}$(x+5y)+(2x-5y)=11+(-8)$[[br]]\\hspace*{1.4em}$3x=3$[[br]]\\hspace*{1.4em}$x=1$.[[br]]\\hspace*{1.4em}Thay $x=1$ vào phương trình thứ nhất, ta được $1+5y=11$[[br]]\\hspace*{1.4em}$5y=10$[[br]]\\hspace*{1.4em}$y=2$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(1;2)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 16.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH4",
+     "statement": "[TH] Giải hệ phương trình sau: $\\begin{cases}7x+4y=18\\\\3x-4y=2\\end{cases}$. [[nguon:GK1 THCS Ngọc Lâm 2025--2026, mã đề T902, Bài 2]]",
+     "solution": "Cộng từng vế hai phương trình của hệ, ta được:[[br]]\\hspace*{1.4em}$(7x+4y)+(3x-4y)=18+2$[[br]]\\hspace*{1.4em}$10x=20$[[br]]\\hspace*{1.4em}$x=2$.[[br]]\\hspace*{1.4em}Thay $x=2$ vào phương trình thứ nhất, ta được $7\\cdot 2+4y=18$[[br]]\\hspace*{1.4em}$14+4y=18$[[br]]\\hspace*{1.4em}$4y=4$[[br]]\\hspace*{1.4em}$y=1$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(2;1)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 17.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH5",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}3x-y=5\\\\5x+2y=23\\end{cases}$. [[nguon:GK1 THCS Hoàng Hoa Thám 2025--2026, Bài I.4]]",
+     "solution": "Nhân hai vế của phương trình thứ nhất với $2$, ta được hệ phương trình $\\begin{cases}6x-2y=10\\\\5x+2y=23\\end{cases}$.[[br]]\\hspace*{1.4em}Cộng từng vế hai phương trình của hệ mới, ta được:[[br]]\\hspace*{1.4em}$(6x-2y)+(5x+2y)=10+23$[[br]]\\hspace*{1.4em}$11x=33$[[br]]\\hspace*{1.4em}$x=3$.[[br]]\\hspace*{1.4em}Thay $x=3$ vào phương trình $3x-y=5$, ta được $3\\cdot 3-y=5$[[br]]\\hspace*{1.4em}$9-y=5$[[br]]\\hspace*{1.4em}$y=4$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(3;4)$.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu — hệ quy về hệ bậc nhất hai ẩn"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 3.} Giải hệ phương trình $\\begin{cases}(x+1)(y-1)=xy-1\\\\(x-3)(y-3)=xy-3\\end{cases}$. [[nguon:Tài liệu ôn theo chủ đề, Chủ đề 1, Bài 7a]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Phá ngoặc phương trình thứ nhất, ta được $xy-[[fill:x]]+[[fill:y]]-1=xy-1$.[[br]]\\hspace*{1.4em}Rút gọn $xy$ ở hai vế, ta được $[[fill:-x+y]]=0$.[[br]]\\hspace*{1.4em}Phá ngoặc phương trình thứ hai, ta được $xy-[[fill:3x]]-[[fill:3y]]+9=xy-3$.[[br]]\\hspace*{1.4em}Rút gọn $xy$ ở hai vế và chia cho $-3$, ta được $[[fill:x+y]]=[[fill:4]]$.[[br]]\\hspace*{1.4em}Hệ trở thành $\\begin{cases}-x+y=[[fill:0]]\\\\x+y=[[fill:4]]\\end{cases}$.[[br]]\\hspace*{1.4em}Cộng từng vế hai phương trình, ta được $[[fill:2y]]=[[fill:4]]$, nên $y=[[fill:2]]$.[[br]]\\hspace*{1.4em}Thay $y=[[fill:2]]$ vào phương trình $-x+y=[[fill:0]]$, ta được $x=[[fill:2]]$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=([[fill:2]];[[fill:2]])$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 18.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH6",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}(3x+2)(2y-3)=6xy\\\\(4x+5)(y-5)=4xy\\end{cases}$. [[nguon:CK1 THCS Ái Mộ 2025--2026, mã đề 902, Bài II.1]]",
+     "solution": "Phá ngoặc hai phương trình của hệ, ta được $\\begin{cases}6xy-9x+4y-6=6xy\\\\4xy-20x+5y-25=4xy\\end{cases}$.[[br]]\\hspace*{1.4em}Rút gọn hạng tử $xy$ ở hai vế mỗi phương trình và chuyển vế, ta được hệ $\\begin{cases}-9x+4y=6\\\\-20x+5y=25\\end{cases}$.[[br]]\\hspace*{1.4em}Chia hai vế phương trình thứ hai cho $5$, ta được hệ $\\begin{cases}-9x+4y=6\\\\-4x+y=5\\end{cases}$.[[br]]\\hspace*{1.4em}Từ phương trình thứ hai ta có $y=4x+5$.[[br]]\\hspace*{1.4em}Thay $y=4x+5$ vào phương trình thứ nhất, ta được:[[br]]\\hspace*{1.4em}$-9x+4(4x+5)=6$[[br]]\\hspace*{1.4em}$-9x+16x+20=6$[[br]]\\hspace*{1.4em}$7x=-14$[[br]]\\hspace*{1.4em}$x=-2$.[[br]]\\hspace*{1.4em}Thay $x=-2$ vào $y=4x+5$, ta được $y=4\\cdot (-2)+5=-3$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(-2;-3)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 19.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH7",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}(x+2)(y-5)=xy-50\\\\(x+4)(y+4)=xy+216\\end{cases}$. [[nguon:GK1 THCS Phan Đình Giót 2024--2025, Bài 1c]]",
+     "solution": "Phá ngoặc hai phương trình của hệ, ta được $\\begin{cases}xy-5x+2y-10=xy-50\\\\xy+4x+4y+16=xy+216\\end{cases}$.[[br]]\\hspace*{1.4em}Rút gọn hạng tử $xy$ ở hai vế mỗi phương trình và chuyển vế, ta được hệ $\\begin{cases}-5x+2y=-40\\\\4x+4y=200\\end{cases}$.[[br]]\\hspace*{1.4em}Chia hai vế phương trình thứ hai cho $4$, ta được hệ $\\begin{cases}-5x+2y=-40\\\\x+y=50\\end{cases}$.[[br]]\\hspace*{1.4em}Từ phương trình thứ hai ta có $y=50-x$.[[br]]\\hspace*{1.4em}Thay $y=50-x$ vào phương trình thứ nhất, ta được:[[br]]\\hspace*{1.4em}$-5x+2(50-x)=-40$[[br]]\\hspace*{1.4em}$-5x+100-2x=-40$[[br]]\\hspace*{1.4em}$-7x=-140$[[br]]\\hspace*{1.4em}$x=20$.[[br]]\\hspace*{1.4em}Thay $x=20$ vào $y=50-x$, ta được $y=50-20=30$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(20;30)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 20.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH8",
+     "statement": "[TH] Giải hệ phương trình sau: $\\begin{cases}4(x-1)+3(y+1)=9\\\\3(x+2)-(y-4)=24\\end{cases}$. [[nguon:Đề minh hoạ GK1 THCS Nghĩa Tân 2026--2027, Đề số 01, Bài I.2]]",
+     "solution": "Phá ngoặc hai phương trình của hệ, ta được $\\begin{cases}4x-4+3y+3=9\\\\3x+6-y+4=24\\end{cases}$.[[br]]\\hspace*{1.4em}Thu gọn và chuyển vế, ta được hệ $\\begin{cases}4x+3y=10\\\\3x-y=14\\end{cases}$.[[br]]\\hspace*{1.4em}Nhân hai vế phương trình thứ hai với $3$, ta được hệ $\\begin{cases}4x+3y=10\\\\9x-3y=42\\end{cases}$.[[br]]\\hspace*{1.4em}Cộng từng vế hai phương trình của hệ mới, ta được:[[br]]\\hspace*{1.4em}$(4x+3y)+(9x-3y)=10+42$[[br]]\\hspace*{1.4em}$13x=52$[[br]]\\hspace*{1.4em}$x=4$.[[br]]\\hspace*{1.4em}Thay $x=4$ vào phương trình $3x-y=14$, ta được $3\\cdot 4-y=14$[[br]]\\hspace*{1.4em}$12-y=14$[[br]]\\hspace*{1.4em}$y=-2$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(4;-2)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 21.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH9",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}5(x+2y)-3(x-y)=99\\\\x-3y=7x-4y-17\\end{cases}$. [[nguon:GK1 THCS Ái Mộ 2025--2026, Đề số 3, Bài IIb]]",
+     "solution": "Biến đổi phương trình thứ nhất: $5(x+2y)-3(x-y)=99$[[br]]\\hspace*{1.4em}$5x+10y-3x+3y=99$[[br]]\\hspace*{1.4em}$2x+13y=99$ (1)[[br]]\\hspace*{1.4em}Biến đổi phương trình thứ hai: $x-3y=7x-4y-17$[[br]]\\hspace*{1.4em}$x-7x-3y+4y=-17$[[br]]\\hspace*{1.4em}$-6x+y=-17$ (2)[[br]]\\hspace*{1.4em}Ta có hệ phương trình $\\begin{cases}2x+13y=99\\\\-6x+y=-17\\end{cases}$[[br]]\\hspace*{1.4em}Giải hệ bằng phương pháp thế, từ (2) ta có $y=6x-17$.[[br]]\\hspace*{1.4em}Thay $y=6x-17$ vào (1), ta được:[[br]]\\hspace*{1.4em}$2x+13(6x-17)=99$[[br]]\\hspace*{1.4em}$2x+78x-221=99$[[br]]\\hspace*{1.4em}$80x=320$[[br]]\\hspace*{1.4em}$x=4$[[br]]\\hspace*{1.4em}Thay $x=4$ vào $y=6x-17$, ta được $y=6\\cdot 4-17=7$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(4;7)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 22.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH10",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}3x-\\dfrac{y}{2}=-1\\\\\\dfrac{x}{4}-\\dfrac{y}{3}=-\\dfrac{2}{3}\\end{cases}$. [[nguon:CK1 THCS Hoàng Liệt 2025--2026, Bài 1.2]]",
+     "solution": "Nhân hai vế của phương trình thứ nhất với $2$ và nhân hai vế của phương trình thứ hai với $12$, ta được hệ $\\begin{cases}6x-y=-2\\\\3x-4y=-8\\end{cases}$.[[br]]\\hspace*{1.4em}Nhân hai vế phương trình thứ nhất với $4$, ta được hệ $\\begin{cases}24x-4y=-8\\\\3x-4y=-8\\end{cases}$.[[br]]\\hspace*{1.4em}Trừ từng vế phương trình thứ nhất cho phương trình thứ hai của hệ mới, ta được:[[br]]\\hspace*{1.4em}$(24x-4y)-(3x-4y)=-8-(-8)$[[br]]\\hspace*{1.4em}$21x=0$[[br]]\\hspace*{1.4em}$x=0$.[[br]]\\hspace*{1.4em}Thay $x=0$ vào phương trình $6x-y=-2$, ta được $6\\cdot 0-y=-2$[[br]]\\hspace*{1.4em}$y=2$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(0;2)$.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Vận dụng — hệ đặt ẩn phụ"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 4.} Giải hệ phương trình sau bằng phương pháp đặt ẩn phụ: $\\begin{cases}\\dfrac{1}{x}+\\dfrac{1}{y}=\\dfrac{1}{6}\\\\\\dfrac{3}{x}+\\dfrac{4}{y}=\\dfrac{3}{5}\\end{cases}$. [[nguon:Tài liệu ôn theo chủ đề, Chủ đề 1, Dạng 6, Ví dụ 6a]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Điều kiện xác định: $x\\ne [[fill:0]]$, $y\\ne [[fill:0]]$.[[br]]\\hspace*{1.4em}Đặt $u=\\dfrac{1}{x}$, $v=\\dfrac{1}{y}$, hệ trở thành $\\begin{cases}u+v=[[fill:\\dfrac{1}{6}]]\\\\3u+4v=[[fill:\\dfrac{3}{5}]]\\end{cases}$.[[br]]\\hspace*{1.4em}Nhân hai vế phương trình thứ nhất với $[[fill:3]]$, ta được hệ $\\begin{cases}3u+3v=[[fill:\\dfrac{1}{2}]]\\\\3u+4v=\\dfrac{3}{5}\\end{cases}$.[[br]]\\hspace*{1.4em}Trừ từng vế phương trình thứ hai cho phương trình thứ nhất, ta được $v=[[fill:\\dfrac{1}{10}]]$.[[br]]\\hspace*{1.4em}Thay $v=[[fill:\\dfrac{1}{10}]]$ vào $u+v=\\dfrac{1}{6}$, ta được $u=[[fill:\\dfrac{1}{15}]]$.[[br]]\\hspace*{1.4em}Với $u=[[fill:\\dfrac{1}{15}]]$ ta có $\\dfrac{1}{x}=[[fill:\\dfrac{1}{15}]]$ nên $x=[[fill:15]]$ ([[fill:thoả mãn]] điều kiện).[[br]]\\hspace*{1.4em}Với $v=[[fill:\\dfrac{1}{10}]]$ ta có $\\dfrac{1}{y}=[[fill:\\dfrac{1}{10}]]$ nên $y=[[fill:10]]$ ([[fill:thoả mãn]] điều kiện).[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=([[fill:15]];[[fill:10]])$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 23.",
+     "level": 3,
+     "tier": "onclass",
+     "dang_id": "VD1",
+     "statement": "[VD] Giải hệ phương trình $\\begin{cases}\\dfrac{3}{x-1}+\\dfrac{1}{y+2}=4\\\\\\dfrac{2}{x-1}-\\dfrac{1}{y+2}=1\\end{cases}$. [[nguon:GK1 Ban Mai School 2024--2025, Mã đề 001, Phần riêng 2.2 Bài 6]]",
+     "solution": "Điều kiện xác định: $x\\ne 1$, $y\\ne -2$.[[br]]\\hspace*{1.4em}Đặt $u=\\dfrac{1}{x-1}$, $v=\\dfrac{1}{y+2}$, hệ trở thành $\\begin{cases}3u+v=4\\\\2u-v=1\\end{cases}$.[[br]]\\hspace*{1.4em}Cộng từng vế hai phương trình của hệ mới, ta được:[[br]]\\hspace*{1.4em}$(3u+v)+(2u-v)=4+1$[[br]]\\hspace*{1.4em}$5u=5$[[br]]\\hspace*{1.4em}$u=1$.[[br]]\\hspace*{1.4em}Thay $u=1$ vào phương trình $3u+v=4$, ta được $3\\cdot 1+v=4$[[br]]\\hspace*{1.4em}$v=1$.[[br]]\\hspace*{1.4em}Với $u=1$, ta có $\\dfrac{1}{x-1}=1$ nên $x-1=1$, $x=2$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Với $v=1$, ta có $\\dfrac{1}{y+2}=1$ nên $y+2=1$, $y=-1$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(2;-1)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 24.",
+     "level": 3,
+     "tier": "onclass",
+     "dang_id": "VD2",
+     "statement": "[VD] Giải hệ phương trình $\\begin{cases}\\dfrac{1}{x-1}-\\dfrac{3}{y-4}=-2\\\\\\dfrac{2}{x-1}+\\dfrac{1}{y-4}=3\\end{cases}$. [[nguon:GK1 THCS Nguyễn Trường Tộ 2024--2025, Bài I.5]]",
+     "solution": "Điều kiện xác định: $x\\ne 1$, $y\\ne 4$.[[br]]\\hspace*{1.4em}Đặt $u=\\dfrac{1}{x-1}$, $v=\\dfrac{1}{y-4}$, hệ trở thành $\\begin{cases}u-3v=-2\\\\2u+v=3\\end{cases}$.[[br]]\\hspace*{1.4em}Nhân hai vế phương trình thứ hai với $3$, ta được hệ $\\begin{cases}u-3v=-2\\\\6u+3v=9\\end{cases}$.[[br]]\\hspace*{1.4em}Cộng từng vế hai phương trình của hệ mới, ta được:[[br]]\\hspace*{1.4em}$(u-3v)+(6u+3v)=-2+9$[[br]]\\hspace*{1.4em}$7u=7$[[br]]\\hspace*{1.4em}$u=1$.[[br]]\\hspace*{1.4em}Thay $u=1$ vào phương trình $2u+v=3$, ta được $2\\cdot 1+v=3$[[br]]\\hspace*{1.4em}$v=1$.[[br]]\\hspace*{1.4em}Với $u=1$, ta có $\\dfrac{1}{x-1}=1$ nên $x-1=1$, $x=2$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Với $v=1$, ta có $\\dfrac{1}{y-4}=1$ nên $y-4=1$, $y=5$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(2;5)$.",
+     "hints": []
+    }
+   ]
+  },
+  {
+   "kind": "reflection",
+   "number": 5,
+   "title": "Tổng kết",
+   "teacher_note": "Khoảng 3 phút cuối buổi cho HS hoàn thành sơ đồ tư duy tổng kết. BTVN gồm Bài 25–50 được in phiếu riêng (khoảng 87 phút làm ở nhà). Đầu buổi học sau, GV chữa trước các Bài 45, 47 và 50.",
+   "solution": "Đáp án sơ đồ tư duy: một phương trình · còn lại · bằng hoặc đối nhau · từng vế hai phương trình · xy ở hai vế · mẫu chung · điều kiện xác định · thay ngược tìm x, y.",
+   "blocks": [
+    {
+     "type": "mindmap",
+     "caption": "Điền các ô trống để tự tóm tắt buổi học",
+     "root": "Giải hệ hai phương trình bậc nhất hai ẩn",
+     "branches": [
+      {
+       "label": "Phương pháp thế",
+       "children": [
+        {
+         "label": "Rút một ẩn từ [[blank:2.4cm]]"
+        },
+        {
+         "label": "Thế vào phương trình [[blank:2.4cm]]"
+        }
+       ]
+      },
+      {
+       "label": "Phương pháp cộng đại số",
+       "children": [
+        {
+         "label": "Nhân để hệ số một ẩn [[blank:2.4cm]]"
+        },
+        {
+         "label": "Cộng hoặc trừ [[blank:2.4cm]]"
+        }
+       ]
+      },
+      {
+       "label": "Hệ quy về bậc nhất",
+       "children": [
+        {
+         "label": "Phá ngoặc, khử hạng tử [[blank:2.4cm]]"
+        },
+        {
+         "label": "Có mẫu số: nhân với [[blank:2.4cm]]"
+        }
+       ]
+      },
+      {
+       "label": "Đặt ẩn phụ",
+       "children": [
+        {
+         "label": "Trước khi đặt: tìm [[blank:2.4cm]]"
+        },
+        {
+         "label": "Tìm được $u$, $v$ rồi [[blank:2.4cm]]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "para",
+     "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 25.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB13",
+     "statement": "[NB] Hệ số $a$, $b$ và $c$ tương ứng của phương trình bậc nhất hai ẩn $-2x=13$ là: [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 2]]",
+     "solution": "Phương trình $-2x=13$ viết dưới dạng $-2x+0y=13$.[[br]]\\hspace*{1.4em}Ta có $a=-2$, $b=0$, $c=13$.[[br]]\\hspace*{1.4em}Vậy chọn A.",
+     "hints": [],
+     "options": [
+      "$a=-2$; $b=0$ và $c=13$",
+      "$a=-2$; $b=13$ và $c=0$",
+      "$a=0$; $b=-2$ và $c=13$",
+      "$a=13$; $b=0$ và $c=-2$"
+     ],
+     "answer": "A"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 26.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB14",
+     "statement": "[NB] Hệ số $a$, $b$ và $c$ tương ứng của phương trình bậc nhất hai ẩn $-y-1=0$ là: [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 3]]",
+     "solution": "Phương trình $-y-1=0$ viết dưới dạng $0x-y=1$.[[br]]\\hspace*{1.4em}Ta có $a=0$, $b=-1$, $c=1$.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$a=-1$; $b=0$ và $c=1$",
+      "$a=0$; $b=-1$ và $c=1$",
+      "$a=1$; $b=-1$ và $c=1$",
+      "$a=-1$; $b=-1$ và $c=0$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 27.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB15",
+     "statement": "[NB] Hệ số $a$, $b$ và $c$ tương ứng của phương trình bậc nhất hai ẩn $x-y+5=0$ là: [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 4]]",
+     "solution": "Phương trình $x-y+5=0$ viết dưới dạng $x-y=-5$.[[br]]\\hspace*{1.4em}Ta có $a=1$, $b=-1$, $c=-5$.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$a=1$; $b=1$ và $c=0$",
+      "$a=1$; $b=1$ và $c=-5$",
+      "$a=1$; $b=-1$ và $c=-5$",
+      "$a=1$; $b=-1$ và $c=5$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 28.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB16",
+     "statement": "[NB] Cặp số $(-2;3)$ là nghiệm của phương trình nào dưới đây? [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 5]]",
+     "solution": "Thay $x=-2$, $y=3$ vào vế trái của phương trình $2x-y=-7$, ta được $2\\cdot(-2)-3=-4-3=-7$ (bằng vế phải).[[br]]\\hspace*{1.4em}Cặp số $(-2;3)$ không thỏa mãn các phương trình ở A, C, D.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$x-y=1$",
+      "$2x-y=-7$",
+      "$2x+y=2$",
+      "$x-3y=-10$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 29.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB17",
+     "statement": "[NB] Cặp số nào không là nghiệm của phương trình $x+2y=-3$? [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 6]]",
+     "solution": "Thay $x=3$, $y=3$ vào vế trái của phương trình $x+2y=-3$, ta được $3+2\\cdot 3=9\\ne -3$.[[br]]\\hspace*{1.4em}Cặp số $(3;3)$ không là nghiệm của phương trình đã cho.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$(1;-2)$",
+      "$(-2;-0{,}5)$",
+      "$(3;3)$",
+      "$(-5;1)$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 30.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB18",
+     "statement": "[NB] Cặp số nào là nghiệm của phương trình $3x-2y+1=0$? [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 7]]",
+     "solution": "Thay $x=-1$, $y=-1$ vào vế trái của phương trình $3x-2y+1=0$, ta được $3\\cdot(-1)-2\\cdot(-1)+1=-3+2+1=0$.[[br]]\\hspace*{1.4em}Cặp số $(-1;-1)$ là nghiệm của phương trình đã cho.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$(0;1)$",
+      "$(-1;1)$",
+      "$(-1;-1)$",
+      "$(5;3)$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 31.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB19",
+     "statement": "[NB] Giá trị nào của $x_0$ để cặp số $(x_0;-1)$ là nghiệm của phương trình $3x+y=2$? [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 15]]",
+     "solution": "Thay $x=x_0$, $y=-1$ vào phương trình $3x+y=2$, ta được $3x_0+(-1)=2$.[[br]]\\hspace*{1.4em}$3x_0=3$ nên $x_0=1$.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$x_0=-1$",
+      "$x_0=1$",
+      "$x_0=2$",
+      "$x_0=3$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 32.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB23",
+     "statement": "[NB] Cho hệ phương trình $\\begin{cases}x+3y=6\\\\-x-y=0\\end{cases}$, cặp số nào sau đây là nghiệm của hệ phương trình? [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 10]]",
+     "solution": "Thay $x=-3$, $y=3$ vào từng phương trình của hệ, ta có $-3+3\\cdot 3=6$ và $-(-3)-3=0$.[[br]]\\hspace*{1.4em}Cặp số $(-3;3)$ là nghiệm của hệ phương trình đã cho.[[br]]\\hspace*{1.4em}Vậy chọn D.",
+     "hints": [],
+     "options": [
+      "$(2;1)$",
+      "$(3;2)$",
+      "$(6;0)$",
+      "$(-3;3)$"
+     ],
+     "answer": "D"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 33.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB24",
+     "statement": "[NB] Cho hệ phương trình $\\begin{cases}x+3y=6\\\\-2x-y=-5\\end{cases}$, hệ số $a$, $b$, $c$ và $a'$, $b'$, $c'$ của hệ phương trình là: [[nguon:Tài liệu MathTech `Phương trình và hệ phương trình bậc nhất hai ẩn', Trắc nghiệm, Câu 9]]",
+     "solution": "Hệ phương trình bậc nhất hai ẩn có dạng $\\begin{cases}ax+by=c\\\\a'x+b'y=c'\\end{cases}$.[[br]]\\hspace*{1.4em}Đối chiếu với hệ đã cho, ta có $a=1$, $b=3$, $c=6$ và $a'=-2$, $b'=-1$, $c'=-5$.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$a=3$; $b=1$; $c=6$ và $a'=-2$; $b'=-1$; $c'=-5$",
+      "$a=1$; $b=3$; $c=6$ và $a'=-2$; $b'=-1$; $c'=-5$",
+      "$a=1$; $b=3$; $c=6$ và $a'=-2$; $b'=-1$; $c'=5$",
+      "$a=1$; $b=3$; $c=6$ và $a'=-1$; $b'=-2$; $c'=5$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 34.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB25",
+     "statement": "[NB] Cho hệ phương trình $\\begin{cases}3x-y=5 & (1)\\\\x+2y=4 & (2)\\end{cases}$. Khi nhân hai vế của phương trình (2) với $3$ ta được hệ phương trình nào sau đây? [[nguon:GK1 THCS và THPT M.V. Lô-mô-nô-xốp 2026--2027, Đề số 03, Phần I Câu 1]]",
+     "solution": "Nhân hai vế của phương trình (2) với $3$, ta được $3x+6y=12$.[[br]]\\hspace*{1.4em}Ta được hệ phương trình $\\begin{cases}3x-y=5\\\\3x+6y=12\\end{cases}$.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$\\begin{cases}3x-y=5\\\\3x+2y=12\\end{cases}$",
+      "$\\begin{cases}3x-y=5\\\\3x+6y=4\\end{cases}$",
+      "$\\begin{cases}3x-y=5\\\\3x+6y=12\\end{cases}$",
+      "$\\begin{cases}3x-y=5\\\\3x+2y=4\\end{cases}$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 35.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB27",
+     "statement": "[NB] Phương trình nào sau đây là phương trình bậc nhất hai ẩn? [[nguon:Tài liệu ôn theo chủ đề, Chủ đề 1, Trắc nghiệm, Câu 4]]",
+     "solution": "Phương trình $3x+\\dfrac{y}{2}-5=0$ có dạng $ax+by=c$ với $a=3$, $b=\\dfrac{1}{2}$, $c=5$ nên là phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}Phương trình ở B chỉ có một ẩn $y$, các phương trình ở A và D chứa $x^2$, $\\sqrt{x}$, $y^2$ nên không phải phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$3x^2+1=0$",
+      "$2y-1=5(y-3)$",
+      "$3x+\\dfrac{y}{2}-5=0$",
+      "$5\\sqrt{x}-y^2=0$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 36.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB28",
+     "statement": "[NB] Trong các cặp số sau đây, cặp số nào là một nghiệm của phương trình $3x+2y=-1$? [[nguon:Tài liệu ôn theo chủ đề, Chủ đề 1, Trắc nghiệm, Câu 5]]",
+     "solution": "Thay $x=-1$, $y=1$ vào vế trái của phương trình $3x+2y=-1$, ta được $3\\cdot(-1)+2\\cdot 1=-3+2=-1$.[[br]]\\hspace*{1.4em}Cặp số $(-1;1)$ là nghiệm của phương trình đã cho.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$(-1;2)$",
+      "$(0;-1)$",
+      "$(-1;1)$",
+      "$(1;-1)$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 37.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB20",
+     "statement": "Trong các cặp số $(1;1)$, $(-2;5)$, $(0;2)$, cặp số nào là nghiệm của mỗi phương trình sau?[[br]]a) [NB] $4x+3y=7$;\\qquad b) [NB] $3x-4y=-1$. [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 2, Bài tập 2]]",
+     "solution": "a) Thay từng cặp số vào vế trái của phương trình $4x+3y=7$:[[br]]\\hspace*{1.4em}Với $(1;1)$ có $4\\cdot 1+3\\cdot 1=7$.[[br]]\\hspace*{1.4em}Với $(-2;5)$ có $4\\cdot(-2)+3\\cdot 5=7$.[[br]]\\hspace*{1.4em}Với $(0;2)$ có $4\\cdot 0+3\\cdot 2=6\\ne 7$.[[br]]\\hspace*{1.4em}Vậy cặp số $(1;1)$ và $(-2;5)$ là nghiệm của phương trình $4x+3y=7$.[[br]]\\hspace*{1.4em}b) Thay từng cặp số vào vế trái của phương trình $3x-4y=-1$:[[br]]\\hspace*{1.4em}Với $(1;1)$ có $3\\cdot 1-4\\cdot 1=-1$.[[br]]\\hspace*{1.4em}Với $(-2;5)$ có $3\\cdot(-2)-4\\cdot 5=-26\\ne -1$.[[br]]\\hspace*{1.4em}Với $(0;2)$ có $3\\cdot 0-4\\cdot 2=-8\\ne -1$.[[br]]\\hspace*{1.4em}Vậy cặp số $(1;1)$ là nghiệm của phương trình $3x-4y=-1$.",
+     "hints": [],
+     "answer": "a) $(1;1)$ và $(-2;5)$ · b) $(1;1)$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 38.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB21",
+     "statement": "Trong những trường hợp sau, hãy chỉ ra các hệ hai phương trình bậc nhất hai ẩn:[[br]]a) [NB] $\\begin{cases}2x-3y=5\\\\x+3y=-11\\end{cases}$;\\qquad b) [NB] $\\begin{cases}2x-3y=5\\\\3x=-6\\end{cases}$;[[br]]c) [NB] $\\begin{cases}9y=-27\\\\x+3y=-11\\end{cases}$;\\qquad d) [NB] $\\begin{cases}x^2+y^2=121\\\\x+3y=-11\\end{cases}$. [[nguon:SGK Toán 9 Cánh Diều tập một, §2, Ví dụ 7]]",
+     "solution": "a) Cả hai phương trình $2x-3y=5$ và $x+3y=-11$ đều có dạng $ax+by=c$ nên đây là hệ hai phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}b) Phương trình $3x=-6$ viết được dưới dạng $3x+0y=-6$ nên đây là hệ hai phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}c) Phương trình $9y=-27$ viết được dưới dạng $0x+9y=-27$ nên đây là hệ hai phương trình bậc nhất hai ẩn.[[br]]\\hspace*{1.4em}d) Phương trình $x^2+y^2=121$ chứa bậc hai của $x$ và $y$, không phải phương trình bậc nhất hai ẩn nên hệ đã cho không phải hệ hai phương trình bậc nhất hai ẩn.",
+     "hints": [],
+     "answer": "a), b), c) là hệ hai phương trình bậc nhất hai ẩn; d) không phải ($x^2+y^2=121$ không là phương trình bậc nhất hai ẩn)"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 39.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB22",
+     "statement": "[NB] Cho hệ phương trình $\\begin{cases}4x-y=2\\\\x+3y=7\\end{cases}$. Cặp số nào dưới đây là nghiệm của hệ phương trình đã cho?[[br]]\\textbf{a)} $(2;2)$;\\qquad \\textbf{b)} $(1;2)$;\\qquad \\textbf{c)} $(-1;-2)$. [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 2, Bài tập 4]]",
+     "solution": "a) Thay $x=2$, $y=2$ vào phương trình thứ nhất, ta được $4\\cdot 2-2=6\\ne 2$.[[br]]\\hspace*{1.4em}Vậy $(2;2)$ không là nghiệm của hệ phương trình.[[br]]\\hspace*{1.4em}b) Thay $x=1$, $y=2$ vào cả hai phương trình của hệ, ta được $4\\cdot 1-2=2$ và $1+3\\cdot 2=7$.[[br]]\\hspace*{1.4em}Vậy $(1;2)$ là nghiệm của hệ phương trình đã cho.[[br]]\\hspace*{1.4em}c) Thay $x=-1$, $y=-2$ vào phương trình thứ nhất, ta được $4\\cdot(-1)-(-2)=-2\\ne 2$.[[br]]\\hspace*{1.4em}Vậy $(-1;-2)$ không là nghiệm của hệ phương trình.",
+     "hints": [],
+     "answer": "b) $(1;2)$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 40.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB26",
+     "statement": "Cho hệ phương trình $\\begin{cases}x+2y=1\\\\3x-2y=3\\end{cases}$. Trong các cặp số sau, cặp số nào là nghiệm của hệ phương trình đã cho?[[br]]a) [NB] $(3;-1)$;\\qquad b) [NB] $(1;0)$. [[nguon:SGK Toán 9 Cánh Diều tập một, §2, Bài tập 2]]",
+     "solution": "a) Thay $x=3$, $y=-1$ vào hai phương trình của hệ, ta được $3+2\\cdot(-1)=1$ nhưng $3\\cdot 3-2\\cdot(-1)=9+2=11\\ne 3$.[[br]]\\hspace*{1.4em}Vậy $(3;-1)$ không là nghiệm của hệ phương trình đã cho.[[br]]\\hspace*{1.4em}b) Thay $x=1$, $y=0$ vào hai phương trình của hệ, ta được $1+2\\cdot 0=1$ và $3\\cdot 1-2\\cdot 0=3$.[[br]]\\hspace*{1.4em}Vậy $(1;0)$ là nghiệm của hệ phương trình đã cho.",
+     "hints": [],
+     "answer": "a) không ($9+2=11\\ne3$) · b) là nghiệm"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 41.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB29",
+     "statement": "Viết điều kiện xác định của các phân thức sau:[[br]]a) [NB] $\\dfrac{4x-1}{2x-6}$;\\qquad b) [NB] $\\dfrac{x-10}{x+3y}$. [[nguon:SGK Toán 8 Chân trời sáng tạo tập một, tr.30, Bài tập 2a, 2b]]",
+     "solution": "a) Phân thức $\\dfrac{4x-1}{2x-6}$ xác định khi $2x-6\\ne 0$.[[br]]\\hspace*{1.4em}$2x\\ne 6$ nên $x\\ne 3$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định là $x\\ne 3$.[[br]]\\hspace*{1.4em}b) Phân thức $\\dfrac{x-10}{x+3y}$ xác định khi $x+3y\\ne 0$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định là $x+3y\\ne 0$.",
+     "hints": [],
+     "answer": "a) $x\\ne3$ · b) $x+3y\\ne0$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 42.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH11",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}3x+2y=1\\\\x+2y=-1\\end{cases}$. [[nguon:GK1 THCS Vạn Phúc 2024--2025, Câu 1a]]",
+     "solution": "Trừ từng vế hai phương trình của hệ, ta được $2x=2$.[[br]]\\hspace*{1.4em}Tìm được $x=1$.[[br]]\\hspace*{1.4em}Thay $x=1$ vào phương trình $x+2y=-1$, ta được $1+2y=-1$.[[br]]\\hspace*{1.4em}$2y=-2$ nên $y=-1$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(1;-1)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 43.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH12",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}3x-y=8\\\\x+y=4\\end{cases}$. [[nguon:CK1 Phòng GD\\&ĐT Hai Bà Trưng 2024--2025, Bài I.1b]]",
+     "solution": "Cộng từng vế hai phương trình của hệ, ta được $4x=12$.[[br]]\\hspace*{1.4em}Tìm được $x=3$.[[br]]\\hspace*{1.4em}Thay $x=3$ vào phương trình $x+y=4$, ta được $3+y=4$.[[br]]\\hspace*{1.4em}Tìm được $y=1$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(3;1)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 44.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH13",
+     "statement": "[TH] Giải hệ phương trình sau: $\\begin{cases}2x+y=6\\\\x-y=12\\end{cases}$. [[nguon:GK1 THCS Ngọc Lâm 2025--2026, mã đề T901, Bài 2]]",
+     "solution": "Cộng từng vế hai phương trình của hệ, ta được $3x=18$.[[br]]\\hspace*{1.4em}Tìm được $x=6$.[[br]]\\hspace*{1.4em}Thay $x=6$ vào phương trình $2x+y=6$, ta được $2\\cdot 6+y=6$.[[br]]\\hspace*{1.4em}$12+y=6$ nên $y=-6$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(6;-6)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 45.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH14",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}(x+2)(y-3)=xy\\\\(x-1)(y-2)=xy\\end{cases}$. [[nguon:CK1 Phòng GDĐT Hoài Đức 2024--2025, Bài 1c]]",
+     "solution": "Phá ngoặc từng phương trình, ta được $\\begin{cases}xy-3x+2y-6=xy\\\\xy-2x-y+2=xy\\end{cases}$.[[br]]\\hspace*{1.4em}Rút gọn hạng tử $xy$ ở hai vế, hệ trở thành $\\begin{cases}-3x+2y=6\\\\2x+y=2\\end{cases}$.[[br]]\\hspace*{1.4em}Nhân hai vế phương trình thứ hai với $2$, ta được $\\begin{cases}-3x+2y=6\\\\4x+2y=4\\end{cases}$.[[br]]\\hspace*{1.4em}Trừ từng vế phương trình thứ nhất cho phương trình thứ hai, ta được $-7x=2$.[[br]]\\hspace*{1.4em}Tìm được $x=-\\dfrac{2}{7}$.[[br]]\\hspace*{1.4em}Thay $x=-\\dfrac{2}{7}$ vào phương trình $2x+y=2$, ta được $2\\cdot\\left(-\\dfrac{2}{7}\\right)+y=2$.[[br]]\\hspace*{1.4em}$-\\dfrac{4}{7}+y=2$ nên $y=\\dfrac{18}{7}$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=\\left(-\\dfrac{2}{7};\\dfrac{18}{7}\\right)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 46.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH15",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}5(x-2)+3y=9\\\\3x-4(4-y)=2\\end{cases}$. [[nguon:GK1 THCS Đền Lừ 2025--2026, Bài IIb]]",
+     "solution": "Phá ngoặc từng phương trình, ta được $\\begin{cases}5x-10+3y=9\\\\3x-16+4y=2\\end{cases}$.[[br]]\\hspace*{1.4em}Thu gọn, hệ trở thành $\\begin{cases}5x+3y=19\\\\3x+4y=18\\end{cases}$.[[br]]\\hspace*{1.4em}Nhân hai vế phương trình thứ nhất với $4$ và phương trình thứ hai với $3$, ta được $\\begin{cases}20x+12y=76\\\\9x+12y=54\\end{cases}$.[[br]]\\hspace*{1.4em}Trừ từng vế hai phương trình, ta được $11x=22$.[[br]]\\hspace*{1.4em}Tìm được $x=2$.[[br]]\\hspace*{1.4em}Thay $x=2$ vào phương trình $5x+3y=19$, ta được $5\\cdot 2+3y=19$.[[br]]\\hspace*{1.4em}$3y=9$ nên $y=3$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(2;3)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 47.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH16",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}\\dfrac{x-y}{4}=\\dfrac{x+y}{2}\\\\\\dfrac{x}{3}=\\dfrac{y}{5}+1\\end{cases}$. [[nguon:GK1 THCS Ngô Sỹ Liên 2024--2025, Bài I.2b]]",
+     "solution": "Nhân hai vế phương trình thứ nhất với $4$ và phương trình thứ hai với $15$, ta được $\\begin{cases}x-y=2(x+y)\\\\5x=3y+15\\end{cases}$.[[br]]\\hspace*{1.4em}Phá ngoặc và thu gọn, hệ trở thành $\\begin{cases}x+3y=0\\\\5x-3y=15\\end{cases}$.[[br]]\\hspace*{1.4em}Cộng từng vế hai phương trình của hệ, ta được $6x=15$.[[br]]\\hspace*{1.4em}Tìm được $x=\\dfrac{5}{2}$.[[br]]\\hspace*{1.4em}Thay $x=\\dfrac{5}{2}$ vào phương trình $x+3y=0$, ta được $\\dfrac{5}{2}+3y=0$.[[br]]\\hspace*{1.4em}$3y=-\\dfrac{5}{2}$ nên $y=-\\dfrac{5}{6}$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=\\left(\\dfrac{5}{2};-\\dfrac{5}{6}\\right)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 48.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH17",
+     "statement": "[TH] Giải hệ phương trình $\\begin{cases}x+y+2(x-y)=0\\\\2(x+y)+3(x-y)=2\\end{cases}$. [[nguon:CK1 THCS Đống Đa 2025--2026, Bài I.2]]",
+     "solution": "Phá ngoặc từng phương trình, ta được $\\begin{cases}x+y+2x-2y=0\\\\2x+2y+3x-3y=2\\end{cases}$.[[br]]\\hspace*{1.4em}Thu gọn, hệ trở thành $\\begin{cases}3x-y=0\\\\5x-y=2\\end{cases}$.[[br]]\\hspace*{1.4em}Trừ từng vế phương trình thứ hai cho phương trình thứ nhất, ta được $2x=2$.[[br]]\\hspace*{1.4em}Tìm được $x=1$.[[br]]\\hspace*{1.4em}Thay $x=1$ vào phương trình $3x-y=0$, ta được $3\\cdot 1-y=0$.[[br]]\\hspace*{1.4em}Tìm được $y=3$.[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(1;3)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 49.",
+     "level": 3,
+     "tier": "btvn",
+     "dang_id": "VD3",
+     "statement": "[VD] Giải hệ phương trình $\\begin{cases}\\dfrac{2}{x-1}+\\dfrac{2}{y+1}=1\\\\\\dfrac{1}{x-1}-\\dfrac{1}{y+1}=0\\end{cases}$. [[nguon:GK1 THCS Lý Nam Đế 2024--2025, Bài I.d]]",
+     "solution": "Điều kiện xác định: $x\\ne 1$, $y\\ne -1$.[[br]]\\hspace*{1.4em}Đặt $u=\\dfrac{1}{x-1}$, $v=\\dfrac{1}{y+1}$, hệ trở thành $\\begin{cases}2u+2v=1\\\\u-v=0\\end{cases}$.[[br]]\\hspace*{1.4em}Nhân hai vế phương trình thứ hai với $2$, ta được $\\begin{cases}2u+2v=1\\\\2u-2v=0\\end{cases}$.[[br]]\\hspace*{1.4em}Cộng từng vế hai phương trình, ta được $4u=1$ nên $u=\\dfrac{1}{4}$.[[br]]\\hspace*{1.4em}Thay $u=\\dfrac{1}{4}$ vào phương trình $u-v=0$, ta được $\\dfrac{1}{4}-v=0$ nên $v=\\dfrac{1}{4}$.[[br]]\\hspace*{1.4em}Với $u=\\dfrac{1}{4}$, ta có $\\dfrac{1}{x-1}=\\dfrac{1}{4}$ nên $x-1=4$, $x=5$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Với $v=\\dfrac{1}{4}$, ta có $\\dfrac{1}{y+1}=\\dfrac{1}{4}$ nên $y+1=4$, $y=3$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(5;3)$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 50.",
+     "level": 3,
+     "tier": "btvn",
+     "dang_id": "VD4",
+     "statement": "[VD] Giải hệ phương trình $\\begin{cases}\\dfrac{3}{x+1}+\\dfrac{2}{y-1}=5\\\\\\dfrac{2}{x+1}-\\dfrac{1}{y-1}=1\\end{cases}$. [[nguon:GK1 TH, THCS \\& THPT Đa Trí Tuệ 2025--2026, Đề 02, Bài 2b]]",
+     "solution": "Điều kiện xác định: $x\\ne -1$, $y\\ne 1$.[[br]]\\hspace*{1.4em}Đặt $u=\\dfrac{1}{x+1}$, $v=\\dfrac{1}{y-1}$, hệ trở thành $\\begin{cases}3u+2v=5\\\\2u-v=1\\end{cases}$.[[br]]\\hspace*{1.4em}Nhân hai vế phương trình thứ hai với $2$, ta được $\\begin{cases}3u+2v=5\\\\4u-2v=2\\end{cases}$.[[br]]\\hspace*{1.4em}Cộng từng vế hai phương trình, ta được $7u=7$ nên $u=1$.[[br]]\\hspace*{1.4em}Thay $u=1$ vào phương trình $2u-v=1$, ta được $2\\cdot 1-v=1$ nên $v=1$.[[br]]\\hspace*{1.4em}Với $u=1$, ta có $\\dfrac{1}{x+1}=1$ nên $x+1=1$, $x=0$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Với $v=1$, ta có $\\dfrac{1}{y-1}=1$ nên $y-1=1$, $y=2$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Vậy hệ phương trình có nghiệm $(x;y)=(0;2)$.",
+     "hints": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "type": "object",
+ "required": ["loi_giai", "ghi_chu"],
+ "properties": {
+  "loi_giai": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["label", "solution"],
+    "properties": {"label": {"type": "string"}, "solution": {"type": "string"}}
+   }
+  },
+  "opener_text": {"type": "string"},
+  "concept_blocks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": ["title", "text"],
+    "properties": {"title": {"type": "string"}, "text": {"type": "string"}}
+   }
+  },
+  "mindmap": {"type": "object"},
+  "ghi_chu": {"type": "string"}
+ }
+}
