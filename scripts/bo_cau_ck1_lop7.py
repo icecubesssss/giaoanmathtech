@@ -1,5 +1,17 @@
 #!/usr/bin/env python3
-"""BỐC CÂU bộ đề CUỐI HỌC KÌ I TOÁN 7 (KNTT, Hà Nội) — BẢN 2 (12/11/2026, Thầy giao lại):
+"""BỐC CÂU bộ đề CUỐI HỌC KÌ I TOÁN 7 (KNTT, Hà Nội) — BẢN 3 (08/12/2026).
+
+BẢN 3 — sửa sau phản hồi 08/12 ("Tỉ lệ thức đầu kì 2 mới học mà trong đề lại có"): SGK KNTT 7
+tập 1 = Ch.I–V; tỉ lệ thức (Ch.VI) học HK2 ⇒ BỎ HẲN D22 khỏi phạm vi. Thầy chốt: lấy MỘT đề CK1 thật
+đúng tiến độ làm ĐỀ CHUẨN rồi mới bốc ⇒ đề chuẩn = THCS Đỗ Ngọc Du 2025-2026 (Ch.I–V, có HDC, đủ 5
+chương, 0 câu ngoài phạm vi). Đề chuẩn KHÔNG bốc câu (chỉ làm khuôn).
+KHUNG ĐỀ CHÍNH THỨC (= đề chuẩn, 10đ, 90′): TN 8 × 0,25 (D07 · D08 · D09 · D08 · D15 · D13/D12 · D14 · D15/D17)
+  · B1 tính 3 ý 2,0 (D02 1,0 · D04 0,5 · D04 0,5) · B2 tìm x 3 ý 1,5 (D05 · D09 · D06/D05)
+  · B3 biểu đồ 1,0 (D19–D21) · B4 hình tam giác bằng nhau 3,0 (vẽ hình + D16, D17) · B5 thực tế 0,5 (D10).
+KHUNG ĐỀ ÔN (giữ "phủ đủ dạng" D01–D21, xếp theo khuôn đề chuẩn): TN 12 × 0,25 · B1 tính 1,0 · B2 tìm x 1,5
+  · B3 biểu đồ 1,0 · B4 song song 1,0 · B5 tam giác bằng nhau 2,0 · B6 thực tế 0,5. Bản 2 lưu ở l7-ck1-ban2.*.
+
+BẢN 2 (12/11/2026, Thầy giao lại):
 
   - 3 ĐỀ ÔN TẬP: mỗi đề PHỦ ĐỦ mọi dạng có thể ra (D01–D22 trong phạm vi), riêng VDC chỉ ôn
     1–2 dạng tỉ lệ ra cao nhất (D27 63% đề, D26 20% đề; D25 6% bỏ).
@@ -39,16 +51,20 @@ for f in CHEP.glob("chep-l7-ck1-*.json"):
     for c in (json.loads(f.read_text()).get("ket_qua") or {}).get("cau", []):
         DA_CHEP.add(f"{f.stem[5:]}#{c['cau']}")
 
-PHAM_VI = [f"D{i:02d}" for i in range(1, 23)]          # dạng phải phủ ở đề ôn
+PHAM_VI = [f"D{i:02d}" for i in range(1, 22)]          # bản 3: bỏ D22 (tỉ lệ thức, HK2)
+DE_CHUAN = "l7-ck1-2526-dongocdu"          # dạng phải phủ ở đề ôn
 # câu sai/khó dùng phát hiện khi soát bản 1 — không bốc lại
 CAM = {"l7-ck1-2526-lyson#II.1.1", "l7-ck1-2526-hatmon#I.5",
-       "l7-ck1-2526-donganh#5a", "l7-ck1-2526-donganh#5b"}   # Đông Anh 25-26 Bài 5 chép nguyên Phan Đình Giót 24-25
+       "l7-ck1-2526-donganh#5a", "l7-ck1-2526-donganh#5b",
+       "l7-ck1-2425-ngoclam#II.2b"}   # (x−2)/9 = 4/(x−2): giải bằng tính chất tỉ lệ thức (HK2) dù gắn D06
+TI_LE = re.compile(r"tỉ lệ (thức|với|thuận|nghịch)|dãy tỉ số", re.I)   # Đông Anh 25-26 Bài 5 chép nguyên Phan Đình Giót 24-25
 
 # ---------------------------------------------------------------- khung
 # TN: mỗi slot = danh sách dạng theo thứ tự ưu tiên
-TN_ON = [["D01"], ["D03"], ["D07"], ["D08"], ["D11"], ["D12"], ["D14"], ["D15"], ["D18", "D09", "D22"],
-         ["D19"], ["D20"], ["D21"]]
-TN_CT = [["D08"], ["D08", "D01"], ["D07"], ["D09"], ["D11"], ["D12"], ["D22"], ["D15", "D14"]]
+TN_ON = [["D01"], ["D03"], ["D07"], ["D08"], ["D11"], ["D12"], ["D14"], ["D15"], ["D18", "D09"],
+         ["D19"], ["D20", "D21"], ["D10", "D14"]]   # bản 3: kho chỉ 3 TN quạt + 2 TN đoạn thẳng ⇒ TN giữ 1 loại, Bài 3 lo loại kia
+# theo thứ tự câu của đề chuẩn Đỗ Ngọc Du
+TN_CT = [["D07"], ["D08"], ["D09"], ["D08"], ["D15", "D17", "D18"], ["D13", "D12"], ["D14"], ["D15", "D17", "D18"]]
 
 
 def key(de, q):
@@ -56,7 +72,7 @@ def key(de, q):
 
 
 def ok(q, de):
-    return (not q.get("ngoai_pham_vi") and "chọn 1 trong 2" not in str(q.get("can_soat", ""))
+    return (de != DE_CHUAN and q["dang"] != "D22" and not TI_LE.search(q.get("nd", "")) and not q.get("ngoai_pham_vi") and "chọn 1 trong 2" not in str(q.get("can_soat", ""))
             and key(de, q) not in CAM)
 
 
@@ -168,52 +184,45 @@ def bai(k, ten, loai, tong, items):
 
 
 # ---------------------------------------------------------------- dựng
-def de_on(so, vdc):
+def de_on(so):
     # bài tam giác bốc TRƯỚC: ưu tiên bài có cả D17 lẫn D18; dạng nào bài không có thì slot TN 9 bù
-    b6 = chon_bai({"D14", "D15", "D16", "D17", "D18", "D13"}, 1.5, 3.5, can_co=("D16",), uu_tien=("D18", "D17"))
-    ds6 = {y["dang"] for y in b6["y"]} if b6 else set()
-    bu = [x for x in ("D18", "D17") if x not in ds6]
-    tn = [chon_y((bu + ["D09", "D22"]) if s == ["D18", "D09", "D22"] else s, {"TN"}) for s in TN_ON]
+    b5 = chon_bai({"D14", "D15", "D16", "D17", "D18", "D13"}, 1.5, 3.5, can_co=("D16", "D17"), uu_tien=("D18",), muc_tieu=2.0)
+    ds5 = {y["dang"] for y in b5["y"]} if b5 else set()
+    bu = [x for x in ("D18",) if x not in ds5]
+    tn = [chon_y((bu + ["D09"]) if s == ["D18", "D09"] else s, {"TN"}) for s in TN_ON]
     co = {c["dang"] for c in tn if c}
-    b3 = None
-    hut = [x for x in ("D20", "D21") if x not in co]
-    if hut:  # hết câu TN biểu đồ ⇒ B3 là bài biểu đồ (gộp cả bài lớn nếu thiếu cả hai), TN slot trống lấy D10
-        b3 = chon_bai({"D19", "D20", "D21"}, 0.5, 3.0, can_co=tuple(hut), muc_tieu=1.0, cap1=len(hut) > 1)
-        for x, thay in zip(hut, (["D10", "D14"], ["D08", "D14"])):
-            i = next(i for i, s in enumerate(TN_ON) if s == [x])
-            tn[i] = chon_y(thay, {"TN"})
-    if b3 is None:
-        b3 = chon_bai({"D10"}, 0.5, 1.5, muc_tieu=1.0)
+    # Bài 3 lo loại biểu đồ TN chưa có (quạt D20 / đoạn thẳng D21); ô TN trống (hết câu) lấy dạng khác
+    hut = [x for x in ("D20", "D21", "D19") if x not in co]
+    b3 = chon_bai({"D19", "D20", "D21"}, 0.75, 2.0, can_co=tuple(hut[:1]), uu_tien=tuple(hut[1:]), muc_tieu=1.0)
+    for i, c in enumerate(tn):
+        if c is None:
+            tn[i] = chon_y(["D01", "D14", "D08"], {"TN"})
     b1 = [chon_y([x], {"TL"}, loc=la_tinh) for x in ("D02", "D04")]
     b2 = [chon_y([x], {"TL"}, loc=la_tim_x) for x in ("D05", "D06", "D09")]
-    b4 = chon_bai({"D22"}, 1.0, 2.25, muc_tieu=1.5)
-    b5 = chon_bai({"D11", "D12", "D13"}, 1.0, 3.0, can_co=("D13",), uu_tien=("D12",))
-    b7 = chon_vdc(vdc)
+    b4 = chon_bai({"D11", "D12", "D13"}, 1.0, 3.0, can_co=("D13",), uu_tien=("D12",))
+    b6 = chon_bai({"D10"}, 0.25, 1.5, muc_tieu=0.5)
     return {"ten": f"Đề ôn tập {so}", "loai": "on", "so": so, "TN": tn, "bai": [
         bai("tinh", "Thực hiện phép tính", "le", 1.0, b1),
         bai("timx", "Tìm x", "le", 1.5, b2),
-        bai("thucte", "Bài toán thực tế" if b3 and b3["y"][0]["dang"] == "D10" else "Biểu đồ", "nguyen", 0.75, b3),
-        bai("tile", "Bài toán chia theo tỉ lệ", "nguyen", 1.0, b4),
-        bai("songsong", "Hai đường thẳng song song", "nguyen", 1.0, b5),
-        bai("tamgiac", "Tam giác bằng nhau", "nguyen", 1.25, b6),
-        bai("vdc", "Vận dụng cao", "nguyen", 0.5, b7)]}
+        bai("thongke", "Biểu đồ", "nguyen", 1.0, b3),
+        bai("songsong", "Hai đường thẳng song song", "nguyen", 1.0, b4),
+        bai("tamgiac", "Tam giác bằng nhau", "nguyen", 2.0, b5),
+        bai("thucte", "Bài toán thực tế", "nguyen", 0.5, b6)]}
 
 
-def de_ct(so, vdc):
+def de_ct(so):
     tn = [chon_y(s, {"TN"}) for s in TN_CT]
     b1 = [chon_y(s, {"TL"}, loc=la_tinh) for s in (["D02"], ["D04"], ["D04", "D02"])]
-    b2 = [chon_y(s, {"TL"}, loc=la_tim_x) for s in (["D05"], ["D09"], ["D05", "D09"])]
-    b3 = chon_bai({"D22"}, 1.0, 2.25, muc_tieu=1.5)
-    b4 = chon_bai({"D11", "D12", "D13"}, 1.5, 3.0, can_co=("D13",))
-    b5 = chon_bai({"D14", "D15", "D16", "D17", "D18", "D13"}, 1.5, 3.5, can_co=("D16", "D17"))
-    b6 = chon_vdc(vdc)
+    b2 = [chon_y(s, {"TL"}, loc=la_tim_x) for s in (["D05"], ["D09"], ["D06", "D05"])]
+    b3 = chon_bai({"D19", "D20", "D21"}, 0.75, 2.0, muc_tieu=1.0)
+    b4 = chon_bai({"D14", "D15", "D16", "D17", "D18", "D13"}, 2.0, 3.5, can_co=("D16", "D17"), muc_tieu=3.0)
+    b5 = chon_bai({"D10"}, 0.25, 1.5, muc_tieu=0.5)
     return {"ten": f"Đề chính thức {so}", "loai": "ct", "so": so, "TN": tn, "bai": [
-        bai("tinh", "Thực hiện phép tính", "le", 1.5, b1),
+        dict(bai("tinh", "Thực hiện phép tính", "le", 2.0, b1), diem_y=[1.0, 0.5, 0.5]),   # như đề chuẩn
         bai("timx", "Tìm x", "le", 1.5, b2),
-        bai("tile", "Bài toán chia theo tỉ lệ", "nguyen", 1.5, b3),
-        bai("songsong", "Hai đường thẳng song song", "nguyen", 1.5, b4),
-        bai("tamgiac", "Tam giác bằng nhau", "nguyen", 1.5, b5),
-        bai("vdc", "Vận dụng cao", "nguyen", 0.5, b6)]}
+        bai("thongke", "Biểu đồ", "nguyen", 1.0, b3),
+        bai("tamgiac", "Tam giác bằng nhau", "nguyen", 3.0, b4),
+        bai("thucte", "Bài toán thực tế", "nguyen", 0.5, b5)]}
 
 
 def refs(D):
@@ -233,10 +242,9 @@ def refs(D):
 def main():
     RA.mkdir(parents=True, exist_ok=True)
     # đề ôn bốc TRƯỚC (cần câu dạng hiếm + bài tam giác có D18), rồi đề chính thức
-    bo = [de_on(1, ["D27"]), de_on(2, ["D26", "D27"]), de_on(3, ["D27"]),
-          de_ct(1, ["D27"]), de_ct(2, ["D26", "D27"]), de_ct(3, ["D27"])]
+    bo = [de_on(1), de_on(2), de_on(3), de_ct(1), de_ct(2), de_ct(3)]
     (RA / "l7-ck1.json").write_text(json.dumps(bo, ensure_ascii=False, indent=1))
-    md = ["# Bốc câu CK1 Toán 7 — bản 2 (ôn phủ đủ dạng · chính thức top dạng)", ""]
+    md = ["# Bốc câu CK1 Toán 7 — bản 3 (đề chuẩn Đỗ Ngọc Du 25-26, Ch.I–V, bỏ tỉ lệ thức)", ""]
     thieu = 0
     for D in bo:
         md += [f"## {D['ten']}", ""]
@@ -259,7 +267,7 @@ def main():
         if D["loai"] == "on":
             co = {c["dang"] for c in refs(D)}
             hut = [x for x in PHAM_VI if x not in co]
-            md.append(f"- **Phủ dạng:** {len(set(PHAM_VI) & co)}/22" + (f" — THIẾU {hut}" if hut else " ✓"))
+            md.append(f"- **Phủ dạng:** {len(set(PHAM_VI) & co)}/{len(PHAM_VI)}" + (f" — THIẾU {hut}" if hut else " ✓"))
             thieu += len(hut)
         md.append("")
     tat = [c for D in bo for c in refs(D)]

@@ -27,8 +27,14 @@ TEN_CD[0] = "Toán tư duy"
 
 
 def cau(ref):
+    # "de#cau@cd/bai": chỉ lấy một ý của câu gốc thuộc chủ đề/bài khác câu gốc ⇒ ghi đè cd, bai.
+    ref, _, ve = ref.partition("@")
     de, c = ref.split("#")
-    return next(x for x in BANK[de]["cau"] if x["cau"] == c)
+    x = next(x for x in BANK[de]["cau"] if x["cau"] == c)
+    if ve:
+        cd, bai = map(int, ve.split("/"))
+        x = {**x, "cd": cd, "bai": bai}
+    return x
 
 
 NGUON = {
@@ -434,7 +440,7 @@ DE["on3"] = ("Đề ôn số 3", [
       + y("b", "Phép tính nào sau đây có kết quả bé nhất?") + ops(["$4 \\times 3$", "$45 : 5$", "$7 \\times 2$", "$48 : 8$"]),
       "a) Năm trăm linh chín – b) D", "a) Năm trăm linh chín ($0{,}5$đ). b) Chọn \\textbf{D}: các kết quả là $12$; $9$; $14$; $6$ ($0{,}5$đ).",
       "a) " + ng("ck2-2425-huuthanhb#1", "ý viết cách đọc số 509") + "; b) " + ng("ck1-2425-nguyenbinhkhiem#2"),
-      ("Đọc số; so sánh kết quả bảng nhân, chia", ["ck2-2425-huuthanhb#1", "ck1-2425-nguyenbinhkhiem#2"], 1, 3)),
+      ("Đọc số; so sánh kết quả bảng nhân, chia", ["ck2-2425-huuthanhb#1@1/1", "ck1-2425-nguyenbinhkhiem#2"], 1, 3)),
     Q("Câu 2", 2, "1", fig(y("a", "Một phần hai số ngôi sao là:") + ops(["$5$ ngôi sao", "$4$ ngôi sao", "$6$ ngôi sao", "$3$ ngôi sao"], 2), F_SAO, 0.58)
       + y("b", "Viết số thích hợp vào ô trống:") + "\\par\\centering " + SODO + "\\par\\raggedright",
       "a) B – b) 375; 372; 62", "a) Chọn \\textbf{B}: có tất cả $8$ ngôi sao, $\\frac{1}{2}$ số ngôi sao là $8 : 2 = 4$ (ngôi sao) ($0{,}5$đ). b) $125 \\times 3 = 375$; $375 - 3 = 372$; $372 : 6 = 62$ (đủ ba ô: $0{,}5$đ).",

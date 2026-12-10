@@ -1,0 +1,230 @@
+{
+ "type": "object",
+ "required": [
+  "cau",
+  "ghi_chu"
+ ],
+ "properties": {
+  "cau": {
+   "type": "array",
+   "description": "Các câu/bài theo ĐÚNG thứ tự in trong đề gốc.",
+   "items": {
+    "type": "object",
+    "required": [
+     "phan",
+     "nhan",
+     "diem",
+     "diem_in_de",
+     "kieu",
+     "de_bai",
+     "y",
+     "phuong_an",
+     "noi",
+     "dap_an",
+     "loi_giai",
+     "tikz",
+     "hinh_vi_tri",
+     "so_dong",
+     "bai_giai",
+     "muc",
+     "dang",
+     "sua_so_voi_goc",
+     "nghi_ngo"
+    ],
+    "properties": {
+     "phan": {
+      "type": "string",
+      "enum": [
+       "I",
+       "II"
+      ]
+     },
+     "nhan": {
+      "type": "string",
+      "description": "Nhãn như đề gốc, vd \"Câu 3\", \"Bài 2\" (không dấu chấm cuối)."
+     },
+     "diem": {
+      "type": "number",
+      "description": "Điểm của câu. Đề có in điểm: chép đúng điểm in. Đề không in điểm: điểm ĐỀ XUẤT cho ma trận."
+     },
+     "diem_in_de": {
+      "type": "boolean",
+      "description": "true nếu đề gốc in điểm câu này."
+     },
+     "kieu": {
+      "type": "string",
+      "enum": [
+       "TN",
+       "Điền",
+       "Đ-S",
+       "Nối",
+       "TL",
+       "Đặt tính",
+       "Vẽ"
+      ]
+     },
+     "de_bai": {
+      "type": "string",
+      "description": "Lời dẫn NGUYÊN VĂN (không gồm nhãn câu, không gồm điểm, không gồm phương án/ý con)."
+     },
+     "y": {
+      "type": "array",
+      "description": "Ý con a), b), c)… (Đ-S, Điền nhiều chỗ, Đặt tính, TN có 3a/3b, TL nhiều ý). Không có thì [].",
+      "items": {
+       "type": "object",
+       "required": [
+        "nhan",
+        "de",
+        "phuong_an",
+        "dap_an",
+        "diem"
+       ],
+       "properties": {
+        "nhan": {
+         "type": "string",
+         "description": "a, b, c, d (không ngoặc). Ý không nhãn: \"\" (in gạch đầu dòng \"– \") hoặc \"_\" (in như dòng thường, không gạch)."
+        },
+        "de": {
+         "type": "string",
+         "description": "Nội dung ý NGUYÊN VĂN; với Đặt tính chỉ là phép tính."
+        },
+        "phuong_an": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "Chỉ khi ý là trắc nghiệm A–D (vd Câu 3a/3b); không có chữ A./B."
+        },
+        "dap_an": {
+         "type": "string",
+         "description": "Đáp án của ý: Đ hoặc S; số điền; chữ cái A–D; kết quả phép tính."
+        },
+        "diem": {
+         "type": "number",
+         "description": "Điểm của ý (0 nếu không chia)."
+        }
+       }
+      }
+     },
+     "phuong_an": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Câu TN một lựa chọn: 4 phương án theo thứ tự A–D, KHÔNG ghi \"A.\". Không phải TN thì []."
+     },
+     "noi": {
+      "type": "object",
+      "description": "Chỉ dùng cho kiểu Nối; kiểu khác để trai=[], phai=[], cap=[].",
+      "required": [
+       "trai",
+       "phai",
+       "cap"
+      ],
+      "properties": {
+       "trai": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Các ô cột trái, theo thứ tự từ trên xuống như đề gốc."
+       },
+       "phai": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Các ô cột phải, theo thứ tự từ trên xuống như đề gốc."
+       },
+       "cap": {
+        "type": "array",
+        "description": "Cặp nối đúng, chỉ số tính từ 1.",
+        "items": {
+         "type": "object",
+         "required": [
+          "trai",
+          "phai"
+         ],
+         "properties": {
+          "trai": {
+           "type": "integer"
+          },
+          "phai": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "dap_an": {
+      "type": "string",
+      "description": "Đáp án gọn một dòng."
+     },
+     "loi_giai": {
+      "type": "string",
+      "description": "Lời giải từng bước, nối bằng \" [[br]] \"; Phần II có điểm thành phần \\hfill \\textit{(0,25đ)}."
+     },
+     "tikz": {
+      "type": "string",
+      "description": "Một tikzpicture hoàn chỉnh vẽ lại hình của đề; không có hình thì \"\"."
+     },
+     "hinh_vi_tri": {
+      "type": "string",
+      "enum": [
+       "khong",
+       "phai",
+       "trai",
+       "duoi"
+      ],
+      "description": "Hình đặt bên phải/trái chữ hay dưới chữ; không có hình thì \"khong\"."
+     },
+     "so_dong": {
+      "type": "integer",
+      "description": "Số dòng chấm của đề gốc (tham khảo). Bản in dùng ô ly: số dòng tính theo lời giải + sàn (xem oly); với Đặt tính là mức thấp nhất, chiều cao bảng theo phép cần nhiều dòng nhất."
+     },
+     "oly": {
+      "type": "integer",
+      "description": "Tuỳ chọn: ghi đè số dòng ô ly (1 dòng = 1cm) chỗ HS viết. Bỏ trống thì builder tự tính = số dòng lời giải + 2, không dưới sàn (điền nhiều ý 3; biểu thức/thuận tiện/đố vui 5; lời văn 1–2 bước 8, 3 bước hoặc có ý a, b 10, 4+ bước hoặc a, b + 3 bước 12). 0 = không in ô ly."
+     },
+     "bai_giai": {
+      "type": "boolean",
+      "description": "true nếu đề gốc in chữ \"Bài giải\" trên các dòng chấm."
+     },
+     "muc": {
+      "type": "string",
+      "enum": [
+       "M1",
+       "M2",
+       "M3"
+      ]
+     },
+     "dang": {
+      "type": "string",
+      "description": "Mã dạng trong khung (D01…D25, D90, D99)."
+     },
+     "sua_so_voi_goc": {
+      "type": "string",
+      "description": "Chỗ đã sửa so với đề gốc và lí do; không sửa thì \"\"."
+     },
+     "nghi_ngo": {
+      "type": "string",
+      "description": "Chỗ đọc ảnh không chắc / đề gốc có vấn đề; không có thì \"\"."
+     },
+     "nguon_cu": {
+      "type": "string",
+      "description": "(Chỉ Đề 6) mã câu cũ \"<đề>#<ô>\" trong ck1_lop5_de.json, vd \"ct1#C3\"; đề 1–5 bỏ trống. Câu ghép nhiều nguồn: builder nhận cả danh sách (sửa tay trong file dữ liệu)."
+     },
+     "tikz_dap_an": {
+      "type": "string",
+      "description": "Tuỳ chọn, bài Vẽ: một tikzpicture hoàn chỉnh vẽ HÌNH ĐÁP ÁN (in ở lời giải GV, chỗ dấu [[hinh_dap_an]] trong loi_giai, không có dấu thì cuối lời giải). KHÔNG nhét tikz vào loi_giai. Không dùng \\boldmath."
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string",
+   "description": "Tổng điểm Phần I/II, các phép tự kiểm tra đáp số, nghi ngờ chung."
+  }
+ }
+}

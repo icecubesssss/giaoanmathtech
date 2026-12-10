@@ -339,6 +339,10 @@ def main():
         phut = sum(float(r["phut"]) for r in D["mt"])
         print(f"✓ {k}: 11 ý, {int(round(phut))}′ → {de['slug']}.json")
 
+    # Vá bố cục cho hết khoảng trắng giữa trang (Thầy 08/12/2026)
+    import ck1_lop9_6950_lay_trang
+    ck1_lop9_6950_lay_trang.main()
+
 
 if __name__ == "__main__":
     main()

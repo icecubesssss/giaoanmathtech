@@ -6,14 +6,13 @@ Nguồn (11/11/2026):
   - chữ LaTeX + lời giải + hình: storage/gemini/xong/chep-l7-ck1-*.json (Gemini chép từ ảnh trang,
     việc sinh bằng scripts/gemini/viec_chep_cau.py), Claude soát ⇒ mọi chỗ sửa ghi trong SUA bên dưới.
   - bản ghi phân dạng: inputs/refs/ngan-hang-sheet/lop-7/ck1/ban-ghi/
-Phạm vi: Ch.I–V + Ch.VI bài 20–21 (tiến độ B/C của Thầy, trường pham_vi_ck1 trong
-config/khung-phan-dang/lop-7-ck1-kntt.json).
+Phạm vi (bản 3, 08/12/2026): Ch.I–V SGK KNTT 7 tập 1 — ĐÚNG SÁCH. Tỉ lệ thức (Ch.VI) học HK2 ⇒ không ra
+(bản 1–2 từng đưa Ch.VI bài 20–21 theo tiến độ B/C trung tâm ⇒ GV phản hồi 08/12, Thầy cho bỏ).
 
-KHUNG (bản 2, 12/11/2026 — chi tiết ở scripts/bo_cau_ck1_lop7.py):
-  đề ôn  : TN 12 · B1 tính 1,0 · B2 tìm x 1,5 · B3 thực tế/biểu đồ 0,75 · B4 chia tỉ lệ 1,0 · B5 song song 1,0
-           · B6 tam giác 1,25 · B7 VDC 0,5 (phủ đủ 22 dạng)
-  đề CT  : TN 8 · B1 tính 1,5 · B2 tìm x 1,5 · B3 chia tỉ lệ 1,5 · B4 song song 1,5 · B5 tam giác 1,5 · B6 VDC 0,5
-           (mỗi câu chỉ top 1–3 dạng).
+KHUNG (bản 3 — chi tiết ở scripts/bo_cau_ck1_lop7.py), theo ĐỀ CHUẨN THCS Đỗ Ngọc Du 2025-2026:
+  đề CT  : TN 8 · B1 tính 2,0 · B2 tìm x 1,5 · B3 biểu đồ 1,0 · B4 tam giác bằng nhau 3,0 · B5 thực tế 0,5
+  đề ôn  : TN 12 · B1 tính 1,0 · B2 tìm x 1,5 · B3 biểu đồ 1,0 · B4 song song 1,0 · B5 tam giác 2,0
+           · B6 thực tế 0,5 (phủ đủ 21 dạng D01–D21).
 
     python3 scripts/de_ck1_lop7.py   → inputs/seeds/lop-7/de-cuoi-ki-1/*.json
 """
@@ -150,6 +149,38 @@ SUA: dict[str, dict] = {
         "phuong_an": ["Chiều cao của các bạn học sinh khối 7.", "Nơi sinh của các học sinh trong một trường.",
                       "Số học sinh đạt loại giỏi môn Toán.", "Cân nặng của trẻ sơ sinh."], "dap_an": "B",
         "loi_giai": [{"buoc": "Nơi sinh là dữ liệu không phải số (chữ); chiều cao, số học sinh, cân nặng đều là số liệu."}]},
+    # ---- bản 3 (08/12): lỗi in của đề gốc, Gemini ghi ở can_soat, Claude soát
+    "l7-ck1-2425-phandinhgiot#4a": {"_thay": [("Cho tam giác $\\Delta ABC$", "Cho tam giác $ABC$")]},
+    "l7-ck1-2425-phucdien#II.3": {"_thay": [("nghìn đồng. tính tổng số tiền lớp 7A1 phải trả cho cửa hàng",
+                                            "nghìn đồng. Tính tổng số tiền lớp 7A1 phải trả cho cửa hàng.")]},
+    "l7-ck1-2425-phucdong#II.6a": {"_thay": [("$100\\,000\\,000$ với lãi suất", "$100\\,000\\,000$ đồng với lãi suất")]},
+    "l7-ck1-2526-nguyenbinhkhiem#II.5.1": {"_thay": [("của cửa hàng Hỏi", "của cửa hàng. Hỏi")]},
+    "l7-ck1-2526-donganh#3a": {"_thay": [("$1)$ Cho biểu đồ sau", "Cho biểu đồ sau")]},
+    # soi PDF 08/12: nhãn "Kết nối bạn bè" đè "Phục vụ học tập" ⇒ vẽ lại: trong quạt chỉ ghi %, tên ở chú giải
+    # (góc: 30% = 108°, 45% = 162°, 25% = 90°, như đề gốc)
+    "l7-ck1-2425-nguyentruongto#III.3a": {"tikz": r"""\begin{tikzpicture}[font=\small]
+\fill[blue!25] (0,0) -- (90:1.8) arc (90:-18:1.8) -- cycle;
+\fill[orange!45] (0,0) -- (-18:1.8) arc (-18:-180:1.8) -- cycle;
+\fill[green!40] (0,0) -- (180:1.8) arc (180:90:1.8) -- cycle;
+\foreach \a in {90,-18,180} \draw[white,thick] (0,0) -- (\a:1.8);
+\draw (0,0) circle (1.8);
+\node at (36:1.1) {$30\%$}; \node at (-99:1.1) {$45\%$}; \node at (135:1.1) {$25\%$};
+\node[font=\scriptsize\bfseries,align=center] at (0.9,2.35) {THỰC TRẠNG VÀO MẠNG INTERNET\\CỦA HỌC SINH THCS};
+\fill[blue!25] (2.2,0.7) rectangle (2.5,0.95); \node[right,font=\scriptsize] at (2.55,0.825) {Phục vụ học tập};
+\fill[orange!45] (2.2,0.15) rectangle (2.5,0.4); \node[right,font=\scriptsize] at (2.55,0.275) {Giải trí};
+\fill[green!40] (2.2,-0.4) rectangle (2.5,-0.15); \node[right,font=\scriptsize] at (2.55,-0.275) {Kết nối bạn bè};
+\end{tikzpicture}"""},
+    # soi PDF 08/12: ô chú giải "Kết nối bạn bè" để trắng, quạt 40% lại chấm bi ⇒ chấm bi cả ô chú giải (như đề gốc)
+    "l7-ck1-2526-thanhcong#4.1a": {"_tikz_thay": [(r"\draw[thick] (3.2, 0.0) rectangle (3.5, 0.3);",
+                                                  r"\draw[thick] (3.2, 0.0) rectangle (3.5, 0.3); \foreach \x in {3.27,3.35,3.43} \foreach \y in {0.07,0.15,0.23} \fill (\x,\y) circle (0.6pt);")]},
+    # cổng dan_dat bắt lời xưng hô ("Hôm nay", "Em hãy", "em") ⇒ đổi chữ, giữ nghĩa
+    "l7-ck1-2526-thanhcong#3b": {"_thay": [("Hôm nay, nhà trường", "Một hôm, nhà trường")]},
+    # bài "vẽ biểu đồ": hình là ĐÁP ÁN ⇒ không in trong đề (chỉ ở lời giải)
+    "l7-ck1-2526-thanhcong#4.2": {"_thay": [("Em hãy vẽ biểu đồ", "Hãy vẽ biểu đồ")], "hinh_de": False},
+    "l7-ck1-2526-tantrieu#II.3a": {"_thay": [("ngành du lịch GDP", "ngành du lịch vào GDP")], "hinh_de": False},
+    "l7-ck1-2526-tantrieu#II.3b": {"hinh_de": False},
+    "l7-ck1-2526-thanhcong#4.1b": {"_thay": [("là $720$ em thì có bao nhiêu em lựa chọn", "là $720$ học sinh thì có bao nhiêu học sinh lựa chọn"),
+                                             ("\\text{ (em)}", "\\text{ (học sinh)}")]},
 }
 # câu bốc thay sau khi soát (cũ → mới)
 THAY = {
@@ -176,7 +207,16 @@ def chep(ref):
     g = json.loads(json.dumps(CH.get(m, {}).get(c) or {}))
     s = dict(SUA.get(ref, {}))
     thay = s.pop("_thay", [])
+    tikz_thay = s.pop("_tikz_thay", [])
     g.update(s)
+    for a, b in tikz_thay:  # sửa nhỏ trong hình Gemini (không vẽ lại cả hình)
+        h = g.get("hinh") or {}
+        if g.get("tikz"):
+            assert a in g["tikz"], f"{ref}: không thấy {a!r} trong tikz"
+            g["tikz"] = g["tikz"].replace(a, b)
+        else:
+            assert a in h.get("tikz", ""), f"{ref}: không thấy {a!r} trong tikz"
+            g["hinh"] = dict(h, tikz=h["tikz"].replace(a, b))
     if not g.get("de_bai"):
         raise SystemExit(f"✗ chưa có bản chép {ref}")
     for a, b in thay:
@@ -214,8 +254,11 @@ def sach(s: str) -> str:
     s = re.sub(r"^\s*(Câu\s*\d+[.:]?|[a-d]\)|\d+\)|Bài\s*[IVX\d.]+[.:)]?)\s*", "", s)
     s = s.replace("Điều kiện xác định", "Điều kiện").replace("điều kiện xác định", "điều kiện")  # thuật ngữ lớp 8
     s = XUONG_DONG.sub("\n", s)  # Gemini hay viết "\\n" (2 kí tự) thay cho xuống dòng
+    s = re.sub(r"(?<!\\)%", r"\\%", s)  # % trơ = chú thích LaTeX ⇒ nuốt hết phần sau (soi PDF 08/12: bài Bác Hùng cụt)
     s = re.sub(r"\$\$(.+?)\$\$", lambda m: "\\[" + m.group(1) + "\\]", s, flags=re.S)
     s = bao_aligned(s)
+    # bảng (tabular, có/không center): xuống dòng bên trong KHÔNG được thành [[br]] (soi PDF 08/12: bảng vỡ)
+    s = re.sub(r"\\begin\{(center|tabular)\}.*?\\end\{\1\}", lambda m: re.sub(r"\s*\n\s*", " ", m.group(0)), s, flags=re.S)
     s = re.sub(r"\\\[(.*?)\\\]", lambda m: "\n$\\displaystyle " + m.group(1).strip() + "$\n", s, flags=re.S)
     parts = re.split(r"(\\\[.*?\\\]|\$[^$]*\$)", s, flags=re.S)
     out = []
@@ -227,7 +270,7 @@ def sach(s: str) -> str:
     s = "".join(out).strip()
     s = re.sub(r"(\s*\[\[br\]\]\s*){2,}", BR, s)
     s = re.sub(r"^(\s*\[\[br\]\]\s*)+|(\s*\[\[br\]\]\s*)+$", "", s)
-    if "\\" in s and "$" not in s and "\\[" not in s and "[[br]]" not in s and "\\begin" not in s \
+    if re.search(r"[\\^_]", s) and "$" not in s and "\\[" not in s and "[[br]]" not in s and "\\begin" not in s \
             and not re.search(r"[À-ỹ]|\b[a-z]{3,}\b(?<!frac)(?<!left)", re.sub(r"\\[a-zA-Z]+", "", s)):
         s = f"${s}$"  # biểu thức trơ Gemini quên bọc $ (chỉ một dòng, không có chữ)
     return dep(s)
@@ -360,8 +403,8 @@ def chuong(ma):
 
 def bai_le(b, so):  # Bài tính / tìm x: ý từ nhiều đề
     ys, out = b["items"], []
-    dy = b["tong"] / len(ys)
-    for nh, x in zip("abc", map(doi, ys)):
+    dys = b.get("diem_y") or [b["tong"] / len(ys)] * len(ys)
+    for nh, x, dy in zip("abc", map(doi, ys), dys):
         g = chep(x["ref"])
         out.append(dict(nhan=nh, diem=dy, de=sach(g["de_bai"]), ref=x["ref"], muc=x["muc"], dang=x["dang"],
                         steps=chia_diem(steps_cua(g), dy)))
@@ -381,14 +424,14 @@ def bai_nguyen(b, so):  # nguyên bài một đề
         if sum(q) >= n:
             break
         q[i] += 1
-    g0 = chep(ys[0]["ref"])
-    mo = sach(g0.get("loi_dan", ""))
+    # lời dẫn chung: ý ĐẦU TIÊN có loi_dan (ý "vẽ hình" đứng đầu thường để trống — soi PDF 08/12: mất đề bài hình)
+    mo = next((sach(chep(y["ref"])["loi_dan"]) for y in ys if chep(y["ref"]).get("loi_dan")), "")
     hinh, hinh_de = "", False
     out = []
     for y, k in zip(ys, q):
         g = chep(y["ref"])
         hinh = hinh or tikz(g)
-        hinh_de = hinh_de or g.get("hinh_de", key == "songsong")
+        hinh_de = hinh_de or g.get("hinh_de", key in ("songsong", "thongke"))
         nhan = "" if len(ys) == 1 else (y["ref"].split("#")[1][-1] if y["ref"][-1] in "abcd" else "hinh")
         de = sach(g["de_bai"])
         if len(ys) == 1 and not mo:
@@ -492,7 +535,8 @@ def de_bai(b):
 
 def loi_giai_bai(b):
     parts = []
-    if b["hinh"] and b["key"] in BAI_HINH:  # cổng loi_giai_thi_gate: bài hình phải có hình đầu lời giải
+    # cổng loi_giai_thi_gate: bài hình phải có hình đầu lời giải; bài "vẽ biểu đồ" (đề không in hình) ⇒ hình là đáp án
+    if b["hinh"] and (b["key"] in BAI_HINH or not b["hinh_de"]):
         parts.append("\\begin{center}\\adjustbox{max width=0.5\\linewidth,max totalheight=5cm}{" + b["hinh"] + "}\\end{center}")
     for yy in b["ys"]:
         ten = "Vẽ hình, GT -- KL" if yy["nhan"] == "hinh" else yy["nhan"] + ")"
@@ -511,8 +555,8 @@ def de_json(D):
     B, n = D["bai"], len(D["tn"])
     st = [dict(kind="review", number=1, title="", blocks=[dict(type="para", text=tn_dau(n))] + [khoi_tn(i, c) for i, c in enumerate(D["tn"], 1)]),
           dict(kind="concept", number=2, title="", blocks=[dict(type="para", text=tl_dau(n)), khoi_bai(B[0]), khoi_bai(B[1])]),
-          dict(kind="practice1", number=3, title="", blocks=[khoi_bai(b) for b in B[2:4]]),
-          dict(kind="practice2", number=4, title="", blocks=[khoi_bai(b) for b in B[4:-1]]),
+          dict(kind="practice1", number=3, title="", blocks=[khoi_bai(b) for b in B[2:-2]]),
+          dict(kind="practice2", number=4, title="", blocks=[khoi_bai(b) for b in B[-2:-1]]),
           dict(kind="reflection", number=5, title="", blocks=[khoi_bai(B[-1], het=True)])]
     if D["loai"] == "on":
         tit, eb = f"Đề ôn tập cuối học kì I — Số {D['so']} (90 phút)", f"LỚP 7 • ĐỀ ÔN TẬP SỐ {D['so']}"
@@ -560,23 +604,22 @@ def bang_tong(rows):
     return s
 
 
-PHAM_VI_TXT = ("\\textbf{Phạm vi:} Chương I--V và Chương VI bài 20--21 (tỉ lệ thức, dãy tỉ số bằng nhau) SGK Toán 7 KNTT, theo tiến độ trung tâm. "
-               "KHÔNG ra đại lượng tỉ lệ thuận, tỉ lệ nghịch (học giữa kì II) và hình hộp, lăng trụ (học cuối kì II), dù nhiều trường Hà Nội có ra.")
+PHAM_VI_TXT = ("\\textbf{Phạm vi:} Chương I--V SGK Toán 7 Kết nối tri thức (tập một): số hữu tỉ, số thực, góc và đường thẳng "
+               "song song, tam giác bằng nhau, thu thập và biểu diễn dữ liệu. KHÔNG ra tỉ lệ thức, dãy tỉ số bằng nhau, đại lượng tỉ lệ "
+               "(Chương VI, học kì II) và hình hộp, lăng trụ (Chương X), dù một số trường Hà Nội có ra.")
 NGUON_TXT = "30 đề cuối kì I Toán 7 của các trường, phòng GD Hà Nội năm học 2024--2025 và 2025--2026"
-KHUNG_ON = ("\\textbf{Khung đề ôn} (phủ ĐỦ 22 dạng có thể ra trong " + NGUON_TXT + "): Phần I trắc nghiệm 12 câu (3,0đ), mỗi câu "
-            "một dạng nhận biết/thông hiểu: số hữu tỉ, luỹ thừa, làm tròn -- số thập phân, căn bậc hai -- số vô tỉ, góc, song song, "
-            "tổng ba góc, nhận biết tam giác bằng nhau, tam giác cân -- trung trực, dữ liệu, biểu đồ quạt, biểu đồ đoạn thẳng · "
-            "Bài 1 phép tính (1,0đ) · Bài 2 tìm $x$ gồm chuyển vế, luỹ thừa, giá trị tuyệt đối (1,5đ) · Bài 3 bài toán thực tế "
-            "hoặc biểu đồ (0,75đ) · Bài 4 chia theo tỉ lệ (1,0đ) · Bài 5 song song (1,0đ) · Bài 6 tam giác bằng nhau (1,25đ) · "
-            "Bài 7 vận dụng cao (0,5đ) -- CHỈ 2 dạng ra nhiều nhất: tỉ lệ thức nâng cao, đẳng thức, bài suy luận (63\\% đề) và "
-            "giá trị lớn nhất, nhỏ nhất có $|x|$, luỹ thừa chẵn (20\\% đề).")
-KHUNG_CT = ("\\textbf{Khung đề chính thức} (chốt từ " + NGUON_TXT + "; mỗi câu chỉ lấy 1--3 dạng hay ra nhất ở đúng vị trí đó): "
-            "Phần I trắc nghiệm 8 câu (2,0đ): căn bậc hai -- số vô tỉ (2 câu; 83\\% đề), làm tròn -- số thập phân (56\\%), "
-            "giá trị tuyệt đối (90\\%), góc kề bù -- đối đỉnh (63\\%), song song (66\\%), tỉ lệ thức (66\\%), tam giác bằng nhau · "
-            "Bài 1 phép tính: cộng trừ nhân chia, thứ tự phép tính (1,5đ; 96\\% và 90\\% đề) · Bài 2 tìm $x$: chuyển vế, giá trị "
-            "tuyệt đối (1,5đ; 93\\% và 90\\%) · Bài 3 chia theo tỉ lệ (1,5đ; 66\\%) · Bài 4 chứng minh song song, tính góc "
-            "(1,5đ; 80\\%) · Bài 5 tam giác bằng nhau (1,5đ) · Bài 6 vận dụng cao (0,5đ): tỉ lệ thức nâng cao/bài suy luận (63\\%) "
-            "hoặc giá trị lớn nhất, nhỏ nhất (20\\%).")
+DE_CHUAN_TXT = "đề cuối kì I Toán 7 năm học 2025--2026 của THCS Đỗ Ngọc Du (Hà Nội) -- đề đúng phạm vi tập một, đủ năm chương"
+KHUNG_ON = ("\\textbf{Khung đề ôn} (xếp theo khuôn " + DE_CHUAN_TXT + "; phủ ĐỦ 21 dạng có thể ra trong " + NGUON_TXT + "): "
+            "Phần I trắc nghiệm 12 câu (3,0đ), mỗi câu một dạng nhận biết/thông hiểu: số hữu tỉ, luỹ thừa, làm tròn -- số thập phân, "
+            "căn bậc hai -- số vô tỉ, góc, song song, tổng ba góc, nhận biết tam giác bằng nhau, tam giác cân -- trung trực hoặc giá trị "
+            "tuyệt đối, dữ liệu, biểu đồ, làm tròn trong thực tế · Bài 1 phép tính (1,0đ) · Bài 2 tìm $x$ gồm chuyển vế, luỹ thừa, giá trị "
+            "tuyệt đối (1,5đ) · Bài 3 biểu đồ (1,0đ; loại biểu đồ Phần I chưa có) · Bài 4 song song (1,0đ) · Bài 5 tam giác bằng nhau (2,0đ) "
+            "· Bài 6 bài toán thực tế (0,5đ).")
+KHUNG_CT = ("\\textbf{Khung đề chính thức} (đúng khuôn " + DE_CHUAN_TXT + "; câu lấy từ " + NGUON_TXT + "): "
+            "Phần I trắc nghiệm 8 câu (2,0đ) theo thứ tự đề chuẩn: số thập phân -- làm tròn, số thực, giá trị tuyệt đối, căn bậc hai, "
+            "tam giác bằng nhau, định lí về song song, tổng ba góc, tam giác bằng nhau · Bài 1 phép tính 3 ý (2,0đ) · Bài 2 tìm $x$ "
+            "3 ý (1,5đ) · Bài 3 biểu đồ (1,0đ) · Bài 4 hình: vẽ hình, chứng minh tam giác bằng nhau và hệ quả (3,0đ) · Bài 5 bài toán "
+            "thực tế (0,5đ).")
 
 
 def mt_json(D):

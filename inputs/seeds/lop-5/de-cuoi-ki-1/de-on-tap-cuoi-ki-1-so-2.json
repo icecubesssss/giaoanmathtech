@@ -14,98 +14,122 @@
    "blocks": [
     {
      "type": "para",
-     "text": "\\begin{tabular}{|p{3.5cm}|p{12.2cm}|}\n\\hline\n\\centering\\textbf{Điểm} & \\centering\\textbf{Lời nhận xét của thầy cô} \\tabularnewline\n\\rule{0pt}{1.4cm} &  \\tabularnewline\n\\hline\n\\end{tabular}\n\\par\\vspace{4pt}"
+     "text": "\\newcounter{ckgv}{\\renewcommand{\\fillans}[1]{\\setcounter{ckgv}{1}}\\renewcommand{\\fillblank}[1]{}[[fill:1|1pt]]}\\newlength{\\ckr}\\newlength{\\ckt}\\newcounter{ckn}"
     },
     {
      "type": "para",
-     "text": "\\textbf{PHẦN I. TRẮC NGHIỆM KHÁCH QUAN (4,0 điểm)}\\par\\vspace{-4pt}"
+     "text": "\\begin{tabular}{|p{3.5cm}|p{12.2cm}|}\n\\hline\n\\centering\\textbf{Điểm} & \\centering\\textbf{Lời nhận xét của thầy cô} \\tabularnewline\n\\rule{0pt}{2.4cm} &  \\tabularnewline\n\\hline\n\\end{tabular}\n\\par\\vspace{4pt}"
     },
     {
      "type": "para",
-     "text": "\\par\\noindent{\\setlength{\\fboxsep}{2.5pt}\\colorbox{brand!10}{\\parbox{\\dimexpr\\linewidth-2\\fboxsep}{\\textcolor{brand}{\\textbf{1. Trắc nghiệm nhiều lựa chọn (2,5 điểm).}} \\textit{Khoanh vào chữ cái đặt trước câu trả lời đúng.}}}}\\par\\vspace{1.5pt}"
+     "text": "\\noindent\\textbf{I. PHẦN TRẮC NGHIỆM (5 điểm)}\\par\\nopagebreak\\vspace{1pt}\\noindent\\textbf{\\textit{Khoanh tròn vào chữ cái đặt trước đáp án đúng hoặc làm theo yêu cầu}}\\par\\nopagebreak"
+    },
+    {
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\par\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{4.8cm}\\fi"
     },
     {
      "type": "problem",
      "label": "Câu 1.",
      "level": 1,
-     "statement": "\\textbf{(0,5 điểm)} Chữ số $6$ trong số thập phân $789{,}056$ có giá trị là:\\par\\noindent{\\setlength{\\tabcolsep}{3pt}\\begin{tabular}{@{}p{3.9cm}p{3.9cm}p{3.9cm}p{3.9cm}@{}}{\\raggedright \\textbf{A.} $\\dfrac{6}{10}$} & {\\raggedright \\textbf{B.} $\\dfrac{6}{100}$} & {\\raggedright \\textbf{C.} $\\dfrac{6}{1000}$} & {\\raggedright \\textbf{D.} $\\dfrac{6}{10\\,000}$}\\end{tabular}}",
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(0,5 điểm)} Số thập phân nào dưới đây được phân tích thành $40 + 3 + \\dfrac{7}{10} + \\dfrac{9}{1000}$~?\\par\\nopagebreak\\vspace{1pt}\\noindent{\\setlength{\\tabcolsep}{2pt}\\begin{tabular}{@{}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}@{}}{\\raggedright \\textbf{A.} $43{,}79$} & {\\raggedright \\textbf{B.} $43{,}079$} & {\\raggedright \\textbf{C.} $43{,}709$} & {\\raggedright \\textbf{D.} $4{,}379$}\\end{tabular}}",
      "answer": "C",
-     "solution": "Trong số thập phân $789{,}056$, chữ số $6$ đứng ở hàng phần nghìn nên có giá trị là $\\dfrac{6}{1000}$. [[br]] Chọn đáp án C. [[br]] \\textit{(Nguồn: Đề CK1 TH Tân Hòa 2024-2025, câu 2.)}",
+     "solution": "Ta có: $40 + 3 + \\dfrac{7}{10} + \\dfrac{9}{1000} = 43 + 0{,}7 + 0{,}009 = 43{,}709$. [[br]] Chọn C. [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Câu 1.)}",
      "tier": "onclass"
+    },
+    {
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{7.5cm}\\fi"
     },
     {
      "type": "problem",
      "label": "Câu 2.",
      "level": 1,
-     "statement": "\\textbf{(0,5 điểm)} Sắp xếp các số thập phân $1{,}25$; $0{,}98$; $2{,}06$; $2{,}014$ theo thứ tự từ bé đến lớn:\\par\\noindent{\\setlength{\\tabcolsep}{3pt}\\begin{tabular}{@{}p{7.9cm}p{7.9cm}@{}}{\\raggedright \\textbf{A.} $1{,}25$; $2{,}06$; $0{,}98$; $2{,}014$} & {\\raggedright \\textbf{B.} $2{,}06$; $2{,}014$; $1{,}25$; $0{,}98$} \\tabularnewline[2pt] {\\raggedright \\textbf{C.} $0{,}98$; $1{,}25$; $2{,}014$; $2{,}06$} & {\\raggedright \\textbf{D.} $0{,}98$; $2{,}06$; $1{,}25$; $2{,}014$}\\end{tabular}}",
-     "answer": "C",
-     "solution": "So sánh các số thập phân đã cho, ta có: $0{,}98 < 1{,}25 < 2{,}014 < 2{,}06$. [[br]] Vậy các số sắp xếp theo thứ tự từ bé đến lớn là: $0{,}98$; $1{,}25$; $2{,}014$; $2{,}06$. [[br]] Chọn đáp án C. [[br]] \\textit{(Nguồn: Đề CK1 TH Đồng Hòa 2025-2026, câu 2b.)}",
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(0,5 điểm)} \\par\\nopagebreak\\noindent\\begin{minipage}[c]{0.61\\linewidth}\\raggedright Một chiếc cân điện tử hiển thị khối lượng của một thùng hàng như hình bên. Chữ số $8$ trên bảng cân có giá trị là bao nhiêu?\\end{minipage}\\hfill\\begin{minipage}[c]{0.36\\linewidth}\\centering \\begin{tikzpicture}\\draw[rounded corners=4pt, fill=gray!30, draw=black, thick] (0,0) rectangle (3.2,1.1);\\draw[fill=white, draw=black] (0.25,0.2) rectangle (2.95,0.9);\\node at (1.6,0.55) {\\bfseries 15,284 kg};\\end{tikzpicture}\\end{minipage}\\par\\nopagebreak\\vspace{1pt}\\noindent{\\setlength{\\tabcolsep}{2pt}\\begin{tabular}{@{}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}@{}}{\\raggedright \\textbf{A.} $\\dfrac{8}{10}$} & {\\raggedright \\textbf{B.} $\\dfrac{8}{100}$} & {\\raggedright \\textbf{C.} $\\dfrac{8}{1000}$} & {\\raggedright \\textbf{D.} $8$}\\end{tabular}}",
+     "answer": "B",
+     "solution": "Trong số $15{,}284$, chữ số $8$ ở hàng phần trăm nên có giá trị là $\\dfrac{8}{100}$. [[br]] Chọn B. [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Câu 2.)}",
      "tier": "onclass"
+    },
+    {
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{5.2cm}\\fi"
     },
     {
      "type": "problem",
      "label": "Câu 3.",
      "level": 1,
-     "statement": "\\textbf{(0,5 điểm)} Số thích hợp điền vào chỗ chấm: $15{,}25 \\times 10 =$ \\makebox[2.6cm]{\\dotfill}\\par\\noindent{\\setlength{\\tabcolsep}{3pt}\\begin{tabular}{@{}p{3.9cm}p{3.9cm}p{3.9cm}p{3.9cm}@{}}{\\raggedright \\textbf{A.} $15{,}25$} & {\\raggedright \\textbf{B.} $15{,}025$} & {\\raggedright \\textbf{C.} $152{,}5$} & {\\raggedright \\textbf{D.} $1525$}\\end{tabular}}",
-     "answer": "C",
-     "solution": "Khi nhân một số thập phân với $10$, ta chuyển dấu phẩy của số đó sang bên phải một chữ số: $15{,}25 \\times 10 = 152{,}5$. [[br]] Chọn đáp án C. [[br]] \\textit{(Nguồn: Đề CK1 TH Vĩnh Bảo 2025-2026, câu 2.)}",
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(0,5 điểm)} Trong cuộc thi nhảy xa, bạn Nam đạt thành tích $3{,}975$ m. Làm tròn số đo này đến hàng phần trăm, ta được:\\par\\nopagebreak\\vspace{1pt}\\noindent{\\setlength{\\tabcolsep}{2pt}\\begin{tabular}{@{}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}@{}}{\\raggedright \\textbf{A.} $3{,}97$ m} & {\\raggedright \\textbf{B.} $3{,}9$ m} & {\\raggedright \\textbf{C.} $4{,}00$ m} & {\\raggedright \\textbf{D.} $3{,}98$ m}\\end{tabular}}",
+     "answer": "D",
+     "solution": "Số $3{,}975$ có chữ số hàng phần nghìn là $5$ ($5 \\ge 5$), nên khi làm tròn đến hàng phần trăm ta làm tròn lên được $3{,}98$ m. [[br]] Chọn D. [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Câu 3.)}",
      "tier": "onclass"
+    },
+    {
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{8.9cm}\\fi"
     },
     {
      "type": "problem",
      "label": "Câu 4.",
-     "level": 1,
-     "statement": "\\textbf{(0,5 điểm)} Hỗn số $2\\dfrac{4}{5}$ đổi thành phân số được:\\par\\noindent{\\setlength{\\tabcolsep}{3pt}\\begin{tabular}{@{}p{3.9cm}p{3.9cm}p{3.9cm}p{3.9cm}@{}}{\\raggedright \\textbf{A.} $\\dfrac{14}{5}$} & {\\raggedright \\textbf{B.} $\\dfrac{10}{5}$} & {\\raggedright \\textbf{C.} $\\dfrac{11}{5}$} & {\\raggedright \\textbf{D.} $\\dfrac{13}{5}$}\\end{tabular}}",
-     "answer": "A",
-     "solution": "Ta có: $2\\dfrac{4}{5} = \\dfrac{2 \\times 5 + 4}{5} = \\dfrac{14}{5}$. [[br]] Chọn đáp án A. [[br]] \\textit{(Nguồn: Đề GK1 TH Chu Văn An 2025-2026, câu 3.)}",
+     "level": 2,
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(0,5 điểm)} Bốn bạn tham gia cuộc thi chạy $60$ m và đạt kết quả như sau:\\par\\nopagebreak\\vspace{2pt}\\noindent{\\renewcommand{\\arraystretch}{1.15}\\begin{tabular}{|l|c|c|c|c|}\\hline \\textbf{Tên} & \\textbf{An} & \\textbf{Bình} & \\textbf{Chi} & \\textbf{Dũng} \\\\ \\hline Thời gian (giây) & $11{,}25$ & $11{,}205$ & $11{,}52$ & $11{,}025$ \\\\ \\hline\\end{tabular}}\\par\\nopagebreak\\vspace{2pt}\\noindent Thứ tự các bạn về đích từ đầu tiên đến cuối cùng là:\\par\\nopagebreak\\vspace{1pt}\\noindent{\\setlength{\\tabcolsep}{2pt}\\begin{tabular}{@{}p{0.48\\linewidth}p{0.48\\linewidth}@{}}{\\raggedright \\textbf{A.} An, Bình, Dũng, Chi} & {\\raggedright \\textbf{B.} Dũng, Bình, An, Chi} \\tabularnewline[2pt] {\\raggedright \\textbf{C.} Chi, An, Bình, Dũng} & {\\raggedright \\textbf{D.} Dũng, An, Bình, Chi}\\end{tabular}}",
+     "answer": "B",
+     "solution": "Bạn nào chạy hết ít thời gian hơn thì về đích trước. [[br]] Ta có: $11{,}025 < 11{,}205 < 11{,}25 < 11{,}52$. [[br]] Vậy thứ tự các bạn về đích từ đầu tiên đến cuối cùng là: Dũng, Bình, An, Chi. [[br]] Chọn B. [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Câu 4.)}",
      "tier": "onclass"
+    },
+    {
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{4.5cm}\\fi"
     },
     {
      "type": "problem",
      "label": "Câu 5.",
-     "level": 2,
-     "statement": "\\textbf{(0,5 điểm)} Hình tròn có bán kính $r = 4{,}4$ dm. Vậy chu vi hình tròn là:\\par\\noindent{\\setlength{\\tabcolsep}{3pt}\\begin{tabular}{@{}p{3.9cm}p{3.9cm}p{3.9cm}p{3.9cm}@{}}{\\raggedright \\textbf{A.} $27\\,632$ dm} & {\\raggedright \\textbf{B.} $273{,}62$ dm} & {\\raggedright \\textbf{C.} $27{,}632$ dm} & {\\raggedright \\textbf{D.} $27{,}0632$ dm}\\end{tabular}}",
-     "answer": "C",
-     "solution": "Chu vi hình tròn là: $4{,}4 \\times 2 \\times 3{,}14 = 27{,}632$ (dm). [[br]] Chọn đáp án C. [[br]] \\textit{(Nguồn: Đề CK1 TH Liên Hiệp 2024-2025, câu I.4.)}",
+     "level": 1,
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(0,5 điểm)} Một công viên có diện tích $48\\,500$ m$^2$. Diện tích công viên đó tính theo héc-ta là:\\par\\nopagebreak\\vspace{1pt}\\noindent{\\setlength{\\tabcolsep}{2pt}\\begin{tabular}{@{}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}@{}}{\\raggedright \\textbf{A.} $48{,}5$ ha} & {\\raggedright \\textbf{B.} $0{,}485$ ha} & {\\raggedright \\textbf{C.} $485$ ha} & {\\raggedright \\textbf{D.} $4{,}85$ ha}\\end{tabular}}",
+     "answer": "D",
+     "solution": "Vì $1$ ha $= 10\\,000$ m$^2$ nên $48\\,500$ m$^2 = 48\\,500 : 10\\,000 = 4{,}85$ ha. [[br]] Chọn D. [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Câu 5.)}",
      "tier": "onclass"
     },
     {
      "type": "para",
-     "text": "\\newpage\n\\noindent{\\setlength{\\fboxsep}{2.5pt}\\colorbox{brand!10}{\\parbox{\\dimexpr\\linewidth-2\\fboxsep}{\\textcolor{brand}{\\textbf{2. Điền khuyết (1,0 điểm).}} \\textit{Viết số hoặc đáp án thích hợp vào chỗ chấm.}}}}\\par\\vspace{1.5pt}"
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{6.0cm}\\fi"
     },
     {
      "type": "problem",
      "label": "Câu 6.",
-     "level": 1,
-     "statement": "\\textbf{(0,5 điểm)} Số $798{,}2539$ làm tròn đến hàng phần mười được \\makebox[2.6cm]{\\dotfill}.",
-     "answer": "$798{,}3$",
-     "solution": "Số $798{,}2539$ có chữ số hàng phần mười là $2$, chữ số hàng phần trăm là $5$ (bằng $5$) nên ta làm tròn lên thành $798{,}3$. [[br]] \\textit{(Nguồn: Đề CK1 TH Vĩnh Bảo 2025-2026, câu 4a.)}",
-     "tier": "onclass"
-    },
-    {
-     "type": "problem",
-     "label": "Câu 7.",
-     "level": 1,
-     "statement": "\\textbf{(0,5 điểm)} Số?\\par\\noindent\\begin{tabular}{@{}p{7.9cm}p{7.9cm}@{}}\\textbf{a)} $36$ km$^2$ $7$ ha $=$ \\makebox[2.2cm]{\\dotfill} km$^2$ & \\textbf{b)} $14$ tạ $=$ \\makebox[2.4cm]{\\dotfill} tấn\\end{tabular}",
-     "answer": "a) $36{,}07$ – b) $1{,}4$",
-     "solution": "a) Vì $1$ km$^2 = 100$ ha nên $7$ ha $= \\dfrac{7}{100}$ km$^2 = 0{,}07$ km$^2$. Vậy $36$ km$^2$ $7$ ha $= 36{,}07$ km$^2$. [[br]] b) Vì $1$ tấn $= 10$ tạ nên $14$ tạ $= \\dfrac{14}{10}$ tấn $= 1{,}4$ tấn. [[br]] \\textit{(Nguồn: Đề GK1 TH Minh Khai 2024-2025, câu 5b; Đề CK1 TH xã Mỹ An Hưng, Đồng Tháp 2025-2026, câu 7a (chuyển sang điền khuyết).)}",
+     "level": 2,
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(0,5 điểm)} Để làm một mẻ bánh, mẹ cần $1\\dfrac{3}{4}$ kg bột mì. Trong bếp hiện có $0{,}85$ kg bột mì. Mẹ cần mua thêm bao nhiêu ki-lô-gam bột mì?\\par\\nopagebreak\\vspace{1pt}\\noindent{\\setlength{\\tabcolsep}{2pt}\\begin{tabular}{@{}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}p{0.235\\linewidth}@{}}{\\raggedright \\textbf{A.} $0{,}9$ kg} & {\\raggedright \\textbf{B.} $0{,}85$ kg} & {\\raggedright \\textbf{C.} $1{,}1$ kg} & {\\raggedright \\textbf{D.} $2{,}6$ kg}\\end{tabular}}",
+     "answer": "A",
+     "solution": "Đổi $1\\dfrac{3}{4}$ kg $= 1{,}75$ kg. [[br]] Mẹ cần mua thêm số ki-lô-gam bột mì là: $1{,}75 - 0{,}85 = 0{,}9$ (kg). [[br]] Chọn A. [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Câu 6.)}",
      "tier": "onclass"
     },
     {
      "type": "para",
-     "text": "\\noindent{\\setlength{\\fboxsep}{2.5pt}\\colorbox{brand!10}{\\parbox{\\dimexpr\\linewidth-2\\fboxsep}{\\textcolor{brand}{\\textbf{3. Trắc nghiệm Đúng – Sai (0,5 điểm).}} \\textit{Đúng ghi Đ, sai ghi S vào ô trống.}}}}\\par\\vspace{1.5pt}"
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{4.5cm}\\fi"
+    },
+    {
+     "type": "problem",
+     "label": "Câu 7.",
+     "level": 2,
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\raggedright \\textbf{(1 điểm)} Một tấm bìa hình tam giác có đáy là $13$ cm; chiều cao $2$ dm. Diện tích tấm bìa đó là \\makebox[4.5cm]{\\dotfill}",
+     "answer": "$130$ cm$^2$",
+     "solution": "Đổi $2$ dm $= 20$ cm. [[br]] Diện tích tấm bìa hình tam giác đó là: $13 \\times 20 : 2 = 130$ (cm$^2$). [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Câu 7.)}",
+     "tier": "onclass"
+    },
+    {
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{4.0cm}\\fi"
     },
     {
      "type": "problem",
      "label": "Câu 8.",
      "level": 2,
-     "statement": "\\textbf{(0,5 điểm)} \\par\\vspace{-4pt}\\noindent\\begin{minipage}[c]{0.62\\linewidth}\\raggedright Quan sát hình vẽ bên:\\end{minipage}\\hfill\\begin{minipage}[c]{0.35\\linewidth}\\centering \\begin{tikzpicture}[scale=0.31]\n  \\draw[step=1, gray!40, very thin] (0,0) grid (13,7);\n  \\coordinate (B) at (1,1);\n  \\coordinate (H) at (8,1);\n  \\coordinate (C) at (11.5,1);\n  \\coordinate (A) at (8,6);\n  \\draw[thick] (B) -- (C) -- (A) -- cycle;\n  \\draw[thick] (A) -- (H);\n  \\draw (H) rectangle +(0.5,0.5);\n  \\node[above] at (A) {$A$};\n  \\node[below left] at (B) {$B$};\n  \\node[below] at (H) {$H$};\n  \\node[below right] at (C) {$C$};\n  \\node[below] at (4.5,0.05) {\\footnotesize $7\\text{ dm}$};\n  \\node[below] at (10.0,0.05) {\\footnotesize $3{,}5\\text{ dm}$};\n  \\node[left=1pt] at (8,3.1) {\\footnotesize $5\\text{ dm}$};\n\\end{tikzpicture}\\end{minipage}\\par\\vspace{-2pt}\\noindent a) Hình tam giác $AHB$ có diện tích là $35$ dm$^2$. \\hfill $\\square$\\par\\noindent b) Hình tam giác $ABC$ có diện tích bằng tổng diện tích của hình tam giác $AHB$ và $AHC$. \\hfill $\\square$",
-     "answer": "a) S – b) Đ",
-     "solution": "a) S. Vì $AH$ vuông góc với $BC$ tại $H$ nên $AH$ là chiều cao của hình tam giác $AHB$ ứng với đáy $BH$. Diện tích hình tam giác $AHB$ là: $7 \\times 5 : 2 = 17{,}5$ (dm$^2$) $\\ne 35$ dm$^2$. [[br]] b) Đ. Vì $H$ nằm trên cạnh $BC$ nên hình tam giác $ABC$ được ghép bởi hai hình tam giác $AHB$ và $AHC$, do đó diện tích hình tam giác $ABC$ bằng tổng diện tích của hình tam giác $AHB$ và $AHC$. [[br]] \\textit{(Nguồn: Đề CK1 TH xã Mỹ An Hưng, Đồng Tháp 2025-2026, câu 4a, 4b.)}",
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\raggedright \\textbf{(1 điểm)} Miệng một cái hố có bán kính là $25$ cm; người ta muốn làm một cái nắp bằng tôn để đậy vừa khít miệng hố đó. Diện tích tôn để làm cái nắp đậy là \\makebox[4.5cm]{\\dotfill}",
+     "answer": "$1962{,}5$ cm$^2$",
+     "solution": "Diện tích tôn để làm cái nắp đậy hình tròn là: $25 \\times 25 \\times 3{,}14 = 1962{,}5$ (cm$^2$). [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Câu 8.)}",
      "tier": "onclass"
     }
    ],
-   "teacher_note": "Trang 1–2: khung Điểm, Phần I (Câu 1–5 TN, Câu 6–7 Điền khuyết, Câu 8 Đúng–Sai)."
+   "teacher_note": "Phần I: 8 câu, 5 điểm."
   },
   {
    "kind": "concept",
@@ -114,32 +138,36 @@
    "blocks": [
     {
      "type": "para",
-     "text": "\\par\\vspace{-2pt}\\noindent\\textbf{PHẦN II. TỰ LUẬN (6,0 điểm)}\\par\\vspace{-4pt}"
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{7.7cm}\\fi"
+    },
+    {
+     "type": "para",
+     "text": "\\par\\vspace{4pt}\\noindent\\textbf{II. PHẦN TỰ LUẬN (5 điểm)}\\par\\nopagebreak"
     },
     {
      "type": "problem",
      "label": "Bài 1.",
-     "level": 1,
-     "statement": "\\textbf{(2 điểm)} Đặt tính rồi tính:\\par\\noindent\\begin{tabular}{@{}p{3.9cm}p{3.9cm}p{3.9cm}p{3.9cm}@{}}\\textbf{a)} $32{,}7 + 9{,}05$ & \\textbf{b)} $93{,}8 - 27{,}45$ & \\textbf{c)} $53{,}6 \\times 4{,}7$ & \\textbf{d)} $5{,}58 : 3{,}1$\\end{tabular}",
-     "answer": "a) $41{,}75$; b) $66{,}35$; c) $251{,}92$; d) $1{,}8$",
-     "solution": "a) Đặt tính thẳng cột dấu phẩy, cộng từ phải sang trái: [[br]] $32{,}7 + 9{,}05 = 41{,}75$. \\hfill \\textit{(0,5đ)} [[br]] b) Coi $93{,}8 = 93{,}80$, đặt tính thẳng cột: [[br]] $93{,}8 - 27{,}45 = 66{,}35$. \\hfill \\textit{(0,5đ)} [[br]] c) Nhân $536 \\times 47 = 25\\,192$, tách $2$ chữ số thập phân: [[br]] $53{,}6 \\times 4{,}7 = 251{,}92$. \\hfill \\textit{(0,5đ)} [[br]] d) Dịch dấu phẩy sang phải $1$ chữ số thành $55{,}8 : 31$: [[br]] $5{,}58 : 3{,}1 = 1{,}8$. \\hfill \\textit{(0,5đ)} [[br]] \\textit{(Nguồn: Đề CK1 TH Khánh Thủy 2024-2025, câu 5a, 5b, 5c; Đề CK1 TH Tân Hòa 2024-2025, câu 8b.)}",
+     "level": 2,
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(1 điểm)} Điền số thích hợp vào chỗ chấm:\\par\\nopagebreak\\noindent\\begin{tabular}{@{}p{0.48\\linewidth}p{0.48\\linewidth}@{}}\\textbf{a)} $0{,}86$ km$^2$ $=$ \\makebox[3.2cm]{\\dotfill} ha & \\textbf{b)} $4$ ha $350$ m$^2$ $=$ \\makebox[3.2cm]{\\dotfill} ha \\tabularnewline[6pt] \\textbf{c)} $162$ m $=$ \\makebox[3.2cm]{\\dotfill} km & \\textbf{d)} $25{,}5$ kg $=$ \\makebox[3.2cm]{\\dotfill} tạ\\end{tabular}",
+     "answer": "a) $86$; b) $4{,}035$; c) $0{,}162$; d) $0{,}255$",
+     "solution": "a) $0{,}86$ km$^2 = 86$ ha \\hfill \\textit{(0,25đ)} [[br]] b) $4$ ha $350$ m$^2 = 4{,}035$ ha \\hfill \\textit{(0,25đ)} [[br]] c) $162$ m $= 0{,}162$ km \\hfill \\textit{(0,25đ)} [[br]] d) $25{,}5$ kg $= 0{,}255$ tạ \\hfill \\textit{(0,25đ)} [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Bài 1; đã sửa so với gốc: Gốc chỉ in nhãn a), b) ở dòng đầu; thêm nhãn c), d) cho hai ý dòng sau để dễ chấm.)}",
      "tier": "onclass"
     },
     {
-     "type": "writelines",
-     "variant": "oly",
-     "count": 7
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{4.7cm}\\fi"
     },
     {
-     "type": "para",
-     "text": "\\centerline{\\textit{\\footnotesize (Học sinh đặt tính thẳng cột và làm bài vào khung ô ly trên)}}"
-    },
-    {
-     "type": "para",
-     "text": "\\stageneedspace{11cm}"
+     "type": "problem",
+     "label": "Bài 2.",
+     "level": 1,
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(2 điểm)} Đặt tính rồi tính:\\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\ \\textbf{a)} $68{,}475 + 29{,}86$; \\quad \\textbf{b)} $120{,}5 - 47{,}685$; \\quad \\textbf{c)} $8{,}24 \\times 3{,}5$; \\quad \\textbf{d)} $45{,}36 : 1{,}8$\\else \\par\\nopagebreak\\vspace{2pt}\\noindent{\\setlength{\\tabcolsep}{4pt}\\begin{tabular}{|p{0.230\\linewidth}|p{0.230\\linewidth}|p{0.230\\linewidth}|p{0.230\\linewidth}|}\\hline \\centering $68{,}475 + 29{,}86$ & \\centering $120{,}5 - 47{,}685$ & \\centering $8{,}24 \\times 3{,}5$ & \\centering $45{,}36 : 1{,}8$ \\tabularnewline\\hline \\vspace{2pt}\\noindent\\tikz{\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,5);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,5);} & \\vspace{2pt}\\noindent\\tikz{\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,5);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,5);} & \\vspace{2pt}\\noindent\\tikz{\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,5);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,5);} & \\vspace{2pt}\\noindent\\tikz{\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,5);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,5);} \\tabularnewline[2pt] \\hline\\end{tabular}}\\fi ",
+     "answer": "a) $98{,}335$; b) $72{,}815$; c) $28{,}84$; d) $25{,}2$",
+     "solution": "a) $68{,}475 + 29{,}86 = 98{,}335$ \\hfill \\textit{(0,5đ)} [[br]] b) $120{,}5 - 47{,}685 = 72{,}815$ \\hfill \\textit{(0,5đ)} [[br]] c) $8{,}24 \\times 3{,}5 = 28{,}84$ \\hfill \\textit{(0,5đ)} [[br]] d) $45{,}36 : 1{,}8 = 25{,}2$ \\hfill \\textit{(0,5đ)} [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Bài 2.)}",
+     "tier": "onclass"
     }
    ],
-   "teacher_note": "Trang 2: Phần II, Bài 1 đặt tính (ô ly)."
+   "teacher_note": "Phần II: 4 bài, 5 điểm."
   },
   {
    "kind": "practice1",
@@ -147,35 +175,24 @@
    "title": "",
    "blocks": [
     {
-     "type": "problem",
-     "label": "Bài 2.",
-     "level": 2,
-     "statement": "\\textbf{(1 điểm)} Tính:\\par\\noindent\\begin{tabular}{@{}p{15.8cm}@{}}\\textbf{a)} Tính giá trị của biểu thức: $(8{,}76 + 0{,}45) : 5 - 1{,}37$ \\\\[6pt] \\textbf{b)} Tính bằng cách thuận tiện: $\\dfrac{4}{7} \\times 3\\dfrac{2}{5} + \\dfrac{4}{7} \\times \\dfrac{9}{10} - \\dfrac{4}{7} \\times \\dfrac{7}{2}$\\end{tabular}",
-     "answer": "a) $0{,}472$; b) $\\dfrac{16}{35}$",
-     "solution": "a) $(8{,}76 + 0{,}45) : 5 - 1{,}37$ [[br]] $= 9{,}21 : 5 - 1{,}37$ \\hfill \\textit{(0,25đ)} [[br]] $= 1{,}842 - 1{,}37 = 0{,}472$ \\hfill \\textit{(0,25đ)} [[br]] b) $\\dfrac{4}{7} \\times 3\\dfrac{2}{5} + \\dfrac{4}{7} \\times \\dfrac{9}{10} - \\dfrac{4}{7} \\times \\dfrac{7}{2} = \\dfrac{4}{7} \\times \\left(\\dfrac{17}{5} + \\dfrac{9}{10} - \\dfrac{7}{2}\\right)$ \\hfill \\textit{(0,25đ)} [[br]] $= \\dfrac{4}{7} \\times \\left(\\dfrac{34}{10} + \\dfrac{9}{10} - \\dfrac{35}{10}\\right) = \\dfrac{4}{7} \\times \\dfrac{4}{5} = \\dfrac{16}{35}$ \\hfill \\textit{(0,25đ)} [[br]] \\textit{(Nguồn: Đề CK1 TH Nguyễn Văn Trỗi 2025-2026, câu 7a; Bộ đề tham khảo CK1 Toán 5 KNTT MathTech, Đề 5, bài 2a.)}",
-     "tier": "onclass"
-    },
-    {
-     "type": "writelines",
-     "variant": "oly",
-     "count": 7
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{4.3cm}\\fi"
     },
     {
      "type": "problem",
      "label": "Bài 3.",
      "level": 2,
-     "statement": "\\textbf{(2 điểm)} Một mảnh vườn dạng hình thang có độ dài hai đáy là $24$ m và $18$ m, chiều cao là $12$ m. Biết rằng $\\dfrac{2}{5}$ diện tích vườn để trồng hoa cúc, phần còn lại để trồng hoa hồng.\\par\\noindent\\begin{tabular}{@{}p{15.8cm}@{}}\\textbf{a)} Tính diện tích mảnh vườn đó. \\\\[6pt] \\textbf{b)} Tính diện tích trồng hoa hồng.\\end{tabular}",
-     "answer": "a) $252$ m$^2$; b) $151{,}2$ m$^2$",
-     "solution": "a) Diện tích mảnh vườn hình thang là: \\hfill \\textit{(0,25đ)} [[br]] $(24 + 18) \\times 12 : 2 = 252$ (m$^2$) \\hfill \\textit{(0,75đ)} [[br]] b) Diện tích trồng hoa cúc là: \\hfill \\textit{(0,25đ)} [[br]] $252 \\times \\dfrac{2}{5} = 100{,}8$ (m$^2$) \\hfill \\textit{(0,25đ)} [[br]] Diện tích trồng hoa hồng là: \\hfill \\textit{(0,25đ)} [[br]] $252 - 100{,}8 = 151{,}2$ (m$^2$) [[br]] Đáp số: a) $252$ m$^2$ [[br]] b) $151{,}2$ m$^2$. \\hfill \\textit{(0,25đ)} [[br]] \\textit{(Nguồn: Đề CK1 TH xã Mỹ An Hưng, Đồng Tháp 2025-2026, câu 8 (tách ý).)}",
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(0,5 điểm)} Tính giá trị biểu thức:\\par\\nopagebreak\\vspace{2pt}\\noindent $(18{,}75 + 6{,}45) : 2{,}4 - 3{,}6$",
+     "answer": "$6{,}9$",
+     "solution": "$(18{,}75 + 6{,}45) : 2{,}4 - 3{,}6$ [[br]] $= 25{,}2 : 2{,}4 - 3{,}6$ \\hfill \\textit{(0,25đ)} [[br]] $= 10{,}5 - 3{,}6 = 6{,}9$ \\hfill \\textit{(0,25đ)} [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Bài 3.)}",
      "tier": "onclass"
     },
     {
-     "type": "writelines",
-     "variant": "oly",
-     "count": 7
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\ifnum\\value{ckgv}=0 \\par\\nopagebreak{\\parskip=0pt\\relax\\par\\nointerlineskip\\vspace{3pt}\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\nopagebreak\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\nopagebreak\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\nopagebreak\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\nopagebreak\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\vspace{2pt}}\\fi\\fi"
     }
    ],
-   "teacher_note": "Trang 3: Bài 2 tính/biểu thức, Bài 3 bài toán thực tế (ô ly)."
+   "teacher_note": ""
   },
   {
    "kind": "practice2",
@@ -184,24 +201,23 @@
    "blocks": [
     {
      "type": "para",
-     "text": "\\stageneedspace{9cm}"
+     "text": "\\ifdefined\\fillline\\par\\vskip -5pt\\penalty0\\vskip 0pt plus 6pt\\relax\\setlength{\\ckt}{\\pagetotal}\\fi \\ifnum\\ifdefined\\fillline\\value{ckgv}\\else0\\fi=1 \\par\\penalty0\\stageneedspace{6.9cm}\\fi"
     },
     {
      "type": "problem",
      "label": "Bài 4.",
      "level": 3,
-     "statement": "\\textbf{(1 điểm)} Tính nhanh: $0{,}1 + 0{,}2 + 0{,}3 + 0{,}4 + \\ldots + 9{,}6 + 9{,}7 + 9{,}8 + 9{,}9 + 10$",
-     "answer": "$505$",
-     "solution": "Nhận xét: Dãy số trên là dãy số cách đều nhau $0{,}1$ đơn vị. [[br]] Số các số hạng của tổng là: [[br]] $(10 - 0{,}1) : 0{,}1 + 1 = 100$ (số hạng) \\hfill \\textit{(0,5đ)} [[br]] Tổng của dãy số là: [[br]] $(0{,}1 + 10) \\times 100 : 2 = 505$ [[br]] Đáp số: $505$. \\hfill \\textit{(0,5đ)} [[br]] \\textit{(Nguồn: Đề CK1 TH Liên Hiệp 2024-2025, câu II.6.)}",
+     "statement": "\\interlinepenalty=10000\\emergencystretch=3cm\\relax \\textbf{(1,5 điểm)} Một thửa ruộng hình thang có độ dài hai đáy là $45$ m và $35$ m; chiều cao bằng trung bình cộng hai đáy.\\par\\nopagebreak\\vspace{3pt}\\noindent \\textbf{a)} Tính diện tích thửa ruộng.\\par\\nopagebreak\\vspace{3pt}\\noindent \\textbf{b)} Biết cứ $100$ m$^2$ thu được $72$ kg thóc. Hỏi trên cả thửa ruộng thu hoạch được bao nhiêu tấn thóc?",
+     "answer": "a) $1600$ m$^2$; b) $1{,}152$ tấn thóc",
+     "solution": "Chiều cao thửa ruộng hình thang là: $(45 + 35) : 2 = 40$ (m) \\hfill \\textit{(0,25đ)} [[br]] a) Diện tích thửa ruộng hình thang là: $(45 + 35) \\times 40 : 2 = 1600$ (m$^2$) \\hfill \\textit{(0,5đ)} [[br]] b) Số ki-lô-gam thóc thu hoạch được trên cả thửa ruộng là: $1600 : 100 \\times 72 = 1152$ (kg) \\hfill \\textit{(0,5đ)} [[br]] Đổi $1152$ kg $= 1{,}152$ tấn \\hfill \\textit{(0,25đ)} [[br]] Đáp số: a) $1600$ m$^2$; b) $1{,}152$ tấn thóc. [[br]] \\textit{(Nguồn: Bộ đề ôn tập CK1 Toán 5 theo thông tư mới (tài liệu Thầy cung cấp), Đề 5, Bài 4.)}",
      "tier": "onclass"
     },
     {
-     "type": "writelines",
-     "variant": "oly",
-     "count": 7
+     "type": "para",
+     "text": "\\ifdefined\\fillline\\ifnum\\value{ckgv}=0 \\par\\nopagebreak\\centerline{\\textbf{Bài giải}}\\nopagebreak{\\parskip=0pt\\relax\\par\\nointerlineskip\\vspace{3pt}\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\nopagebreak\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\penalty0\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\penalty0\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\penalty0\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\penalty0\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\penalty0\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\penalty0\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\penalty0\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\nopagebreak\\nointerlineskip\\noindent\\tikz{\\useasboundingbox (0,0) rectangle (\\linewidth,1);\\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\\linewidth,1);\\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\\linewidth,1);}\\par\\nopagebreak\\vspace{6pt}\\nopagebreak\\centerline{\\textbf{--- HẾT ---}}}\\fi\\fi"
     }
    ],
-   "teacher_note": "Trang 4: Bài 4 bài toán tư duy, phiếu tự kiểm tra."
+   "teacher_note": ""
   },
   {
    "kind": "reflection",
@@ -210,14 +226,10 @@
    "blocks": [
     {
      "type": "para",
-     "text": "\\par\\vspace{6pt}\n\\noindent\\begin{tcolorbox}[enhanced, colback=neutral!25, colframe=brand!60, boxrule=0.6pt, arc=3pt, left=8pt, right=8pt, top=5pt, bottom=5pt]\n\\textbf{PHIẾU TỰ KIỂM TRA BÀI LÀM TRƯỚC KHI NỘP} \\textit{(Đánh dấu $\\checkmark$ vào ô vuông sau khi hoàn thành):} \\par\\vspace{3pt}\n\\begin{tabular}{@{}p{7.7cm}p{7.7cm}@{}}\n$\\square$ Đã ghi đủ Họ tên, Lớp ở Trang 1 & $\\square$ Đã làm đủ 8 câu Phần I \\\\\n$\\square$ Bài 1, 2 đặt tính/tính cẩn thận từng bước & $\\square$ Bài 3 đủ lời giải, đơn vị, đáp số; kiểm tra Bài 4\n\\end{tabular}\n\\end{tcolorbox}"
-    },
-    {
-     "type": "para",
-     "text": "\\par\\vspace{6pt}\n\\nopagebreak\\centerline{\\textbf{--- HẾT ---}}"
+     "text": "\\ifdefined\\fillline\\ifnum\\value{ckgv}=0 \\else \\par\\nopagebreak\\vspace{6pt}\\nopagebreak\\centerline{\\textbf{--- HẾT ---}}\\fi\\else \\par\\nopagebreak\\vspace{6pt}\\nopagebreak\\centerline{\\textbf{--- HẾT ---}}\\fi \\par\\vskip 0pt plus 1fill\\relax"
     }
    ],
-   "teacher_note": "Trang 4: phiếu tự kiểm tra bài làm và lời chúc kết bài."
+   "teacher_note": ""
   }
  ]
 }
