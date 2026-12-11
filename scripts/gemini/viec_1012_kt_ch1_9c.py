@@ -8,6 +8,10 @@ lời giải từng bước có điểm. Tờ đề + ma trận do dung_kt_ch1_9
     python3 scripts/gemini/tho.py --mot kt-9c-ch1-dap-an
     .venv/bin/python scripts/gemini/viec_1012_kt_ch1_9c.py --cau9   # Câu 9 mới (Thầy duyệt thay câu 10/12)
     python3 scripts/gemini/tho.py --mot kt-9c-ch1-cau9
+    .venv/bin/python scripts/gemini/viec_1012_kt_ch1_9c.py --sua4   # lượt 4: thay Câu 1, 3, 5, 6a
+    python3 scripts/gemini/tho.py --mot kt-9c-ch1-sua4
+    .venv/bin/python scripts/gemini/viec_1012_kt_ch1_9c.py --sua5   # lượt 5: Câu 3 trả lời ngắn ĐKXĐ
+    python3 scripts/gemini/tho.py --mot kt-9c-ch1-sua5
     .venv/bin/python scripts/dung_kt_ch1_9c.py --dap-an
 """
 import json
@@ -16,7 +20,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "scripts"))
-from dung_kt_ch1_9c import TL, TN  # noqa: E402
+from dung_kt_ch1_9c import TL, TLN, TN  # noqa: E402
 
 VID = "kt-9c-ch1-dap-an"
 MAU = REPO / "inputs/seeds/lop-9/dai-so/lop-c/chuong-06-ham-so-va-pt-bac-hai/kiem-tra-chuong/ma-tran-va-dap-an-kiem-tra-chuong-vi.json"
@@ -107,7 +111,85 @@ def main_cau9():
     print("Đã ghi", out.relative_to(REPO), f"({len(viec['prompt']) // 1000}k ký tự)")
 
 
+PROMPT_S4 = r'''Bạn là thợ soạn ĐÁP ÁN – HƯỚNG DẪN CHẤM đề kiểm tra Toán 9 (chương I "Hệ hai phương trình bậc nhất hai ẩn"), học sinh lớp 9 tầng C. KHÔNG chạy lệnh, KHÔNG mở file. Đề đã chốt — KHÔNG đổi đề, KHÔNG đổi số.
+
+## ĐỀ (LaTeX) — phần cần viết đáp án
+PHẦN I. TRẮC NGHIỆM (mỗi câu 0,5 điểm):
+''' + "\n".join(f"- {c}. {st} Phương án A–D: " + " ; ".join(op) + f". ĐÚNG: {da}." for c, (_m, st, op, da) in TN.items()) + r'''
+PHẦN II:
+- Câu 5. ''' + TL["Câu 5"][2] + r'''
+- Câu 6. ''' + TL["Câu 6"][2] + " b) " + TL["Câu 6b"][2] + r'''
+
+## Đáp số ĐÚNG (giáo viên đã giải bằng máy)
+- Câu 1: C. Thay toạ độ vào $4x-3y$: $A$: $4\cdot 1-3\cdot 2=-2$; $B$: $4\cdot 5-3\cdot 6=2$; $C$: $4\cdot 2-3\cdot 3=-1$ (đúng); $D$: $4\cdot(-1)-3\cdot(-1)=-1$ (đúng). Đường thẳng đi qua $C$ và $D$.
+- Câu 2: D ($0x-4y=3$ tức $y=-\dfrac{3}{4}$).
+- Câu 3: B. Nhân hai vế phương trình thứ nhất với $\dfrac{10}{3}$ được $2x+y=6$; hệ gồm $2x+y=6$ và $2x+y=-6$, trừ từng vế được $0x+0y=12$ vô lí, nên hệ vô nghiệm.
+- Câu 4: A (cộng hai phương trình: $2x=8$, $x=4$, $y=5$).
+- Câu 5: a) $3x^2-1=0$ không là phương trình bậc nhất hai ẩn $x$, $y$ (có $x^2$). b) $y-1=6(z-2)$ không là (ẩn $y$, $z$, không phải $x$, $y$). c) $5x+\dfrac{y}{3}=1$ là, $a=5$, $b=\dfrac{1}{3}$, $c=1$. d) $3(x-1)+y=0$ biến đổi thành $3x+y=3$ nên là, $a=3$, $b=1$, $c=3$. e) $x+0y=5$ là, $a=1$, $b=0$, $c=5$. f) $7x+0y=-1$ là, $a=7$, $b=0$, $c=-1$.
+- Câu 6a: $(3;-1)$: $3+2\cdot(-1)=1$ đúng nhưng $3\cdot 3-2\cdot(-1)=11\ne 3$ nên không là nghiệm. $(1;0)$: $1+2\cdot 0=1$ đúng và $3\cdot 1-2\cdot 0=3$ đúng nên là nghiệm. Vậy cặp số $(1;0)$.
+- Câu 6b: trừ từng vế phương trình thứ hai cho phương trình thứ nhất: $2y=4$, $y=2$; thay vào $x+y=2$: $x=0$. Nghiệm $(x;y)=(0;2)$.
+
+## Chia điểm
+- Câu 5 (1,0): a) và b) (không là, kèm lí do) $0{,}25$ · c) $0{,}25$ · d) (biến đổi $3x+y=3$) $0{,}25$ · e) và f) $0{,}25$. Ý nào là phương trình bậc nhất hai ẩn thì ghi luôn hệ số $a$, $b$, $c$.
+- Câu 6a (0,5): thử $(3;-1)$ $0{,}25$ · thử $(1;0)$ + Vậy $0{,}25$. Câu 6b (0,5): tìm $y=2$ $0{,}25$ · tìm $x=0$ + Vậy $0{,}25$.
+''' + PROMPT.split("## Luật trình bày")[1].split("## Việc của bạn")[0].join(["## Luật trình bày", ""]) + r'''
+## Việc của bạn — JSON đúng schema
+- "phan_1": "\\textbf{PHẦN I (2,0 điểm).} Mỗi câu đúng $0{,}5$ điểm.[[br]]\\textbf{1 – C} (lí do ngắn bằng phép tính)[[br]]\\textbf{2 – D} (…)[[br]]\\textbf{3 – B} (…)[[br]]\\textbf{4 – A} (…)" — đúng dạng "\\textbf{1 – C}" (gạch ngang dài –).
+- "cau5": bắt đầu "\\textbf{Câu 5 (1,0 điểm).}[[br]]", rồi các dòng "a) … b) …" (dòng có điểm kết thúc " \\hfill \\textit{(0,25đ)}"), đủ 6 ý a)–f), tổng đúng 1,0.
+- "cau6": bắt đầu "\\textbf{Câu 6 (1,0 điểm).}[[br]]a) …", ý b) bắt đầu bằng "[[br]]b) ", mỗi ý tổng $0{,}5$.
+- "ghi_chu": chỗ nghi ngờ hoặc chuỗi rỗng.
+
+## Mẫu khuôn chữ (đáp án bản trước của cùng đề, số liệu khác — CHỈ xem cách trình bày)
+'''
+
+
+def main_sua4():
+    xong = json.loads((REPO / "storage/gemini/xong/kt-9c-ch1-dap-an.json").read_text())
+    kq = xong.get("ket_qua") or xong
+    mau = kq["phan_1"] + "\n\n" + "\n\n".join(c["text"] for c in kq["cau"] if c["ma"] in ("Câu 5", "Câu 6"))
+    vid = "kt-9c-ch1-sua4"
+    viec = {"id": vid, "model": "gemini-4-hydrogen-medium", "prompt": PROMPT_S4 + mau, "files": [],
+            "schema": "scripts/gemini/schema/dap-an-kt-ch1-9c-sua4.json", "timeout": "900s",
+            "meta": {"loai": "de-kiem-tra", "seed_dich": "chuong-01 9C kiem-tra-chuong/ Phần I, Câu 5, Câu 6"}}
+    out = REPO / "storage/gemini/hang-doi" / f"{vid}.json"
+    out.write_text(json.dumps(viec, ensure_ascii=False, indent=1))
+    print("Đã ghi", out.relative_to(REPO), f"({len(viec['prompt']) // 1000}k ký tự)")
+
+
+def main_sua5():
+    xong = json.loads((REPO / "storage/gemini/xong/kt-9c-ch1-sua4.json").read_text())
+    mau = (xong.get("ket_qua") or xong)["phan_1"]
+    de = "\n".join(f"- {c}. {st} Phương án A–D: " + " ; ".join(op) + f". ĐÚNG: {da}." for c, (_m, st, op, da) in TN.items())
+    prompt = (r'''Bạn là thợ soạn ĐÁP ÁN – HƯỚNG DẪN CHẤM Phần I đề kiểm tra Toán 9 chương I, học sinh lớp 9 tầng C. KHÔNG chạy lệnh, KHÔNG mở file. Đề đã chốt — KHÔNG đổi đề, KHÔNG đổi số.
+
+## ĐỀ PHẦN I (2,0 điểm, mỗi câu 0,5 điểm)
+''' + de + "\n- Câu 3 (trả lời ngắn). " + TLN["Câu 3"][1] + r'''
+
+## Đáp số ĐÚNG
+- Câu 1: C (thay toạ độ vào $4x-3y$: $A$ cho $-2$, $B$ cho $2$, $C$ cho $-1$, $D$ cho $-1$). Câu 2: D ($y=-\dfrac{3}{4}$). Câu 4: A ($x=4$, $y=5$).
+- Câu 3: a) phân thức xác định khi $2a+4\ne 0$ hay $a\ne -2$. b) phân thức xác định khi $x-2y\ne 0$ hay $x\ne 2y$. Mỗi ý $0{,}25$ điểm.
+
+## Việc của bạn — JSON đúng schema
+- "phan_1": "\\textbf{PHẦN I (2,0 điểm).} Mỗi câu đúng $0{,}5$ điểm.[[br]]\\textbf{1 – C} (lí do ngắn)[[br]]\\textbf{2 – D} (…)[[br]]\\textbf{4 – A} (…)[[br]]\\textbf{Câu 3.}[[br]]a) Phân thức $\\dfrac{1}{2a+4}$ xác định khi $2a+4\\ne 0$ hay $a\\ne -2$. \\hfill \\textit{(0,25đ)}[[br]]b) … \\hfill \\textit{(0,25đ)}" — giữ đúng dạng "\\textbf{1 – C}" (gạch ngang dài –); phần Câu 3 đặt CUỐI chuỗi.
+- Luật: không văn nói, không viết tắt, không ⇔/\\Rightarrow, không \\times, số trong $…$, không chấm phẩy nối hai công thức, JSON hợp lệ (gạch chéo ngược nhân đôi).
+- "ghi_chu": chỗ nghi ngờ hoặc chuỗi rỗng.
+
+## Mẫu (Phần I bản trước — chỉ xem cách trình bày; lí do Câu 1, 2, 4 có thể giữ)
+''' + mau)
+    vid = "kt-9c-ch1-sua5"
+    viec = {"id": vid, "model": "gemini-4-hydrogen-medium", "prompt": prompt, "files": [],
+            "schema": "scripts/gemini/schema/dap-an-kt-ch1-9c-sua5.json", "timeout": "600s",
+            "meta": {"loai": "de-kiem-tra", "seed_dich": "chuong-01 9C kiem-tra-chuong/ Phần I"}}
+    out = REPO / "storage/gemini/hang-doi" / f"{vid}.json"
+    out.write_text(json.dumps(viec, ensure_ascii=False, indent=1))
+    print("Đã ghi", out.relative_to(REPO), f"({len(prompt) // 1000}k ký tự)")
+
+
 def main():
+    if "--sua5" in sys.argv:
+        return main_sua5()
+    if "--sua4" in sys.argv:
+        return main_sua4()
     if "--cau9" in sys.argv:
         return main_cau9()
     mau = json.loads(MAU.read_text())

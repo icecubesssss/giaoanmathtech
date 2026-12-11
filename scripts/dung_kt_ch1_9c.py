@@ -25,7 +25,12 @@ from khung_ch1_9c_luat_30_11 import BANK, DE_KT as _DE_KT_KHUNG  # noqa: E402
 
 # Thầy duyệt 10/12/2026 (sau bản đầu): THAY Câu 9 gk1-ngo-sy-lien-2024-9A5-1d (nghiệm 19/7; −2/3) bằng câu cùng dạng
 # nghiệm đẹp gk1-dich-vong-hau-2025-I4 (nghiệm (0;4)). Điều phối sửa DE_KT trong khung; khi khung đã đổi, map này vô hại.
-THAY_MA = {"Câu 9": "gk1-dich-vong-hau-2025-I4"}
+# Lượt 4 (Thầy 10/12): Câu 1 trùng ý Câu 5d, Câu 3 trùng chủ đề Câu 2, Câu 5 + 6a là Ví dụ SGK CTST có lời giải ⇒ thay.
+THAY_MA = {"Câu 9": "gk1-dich-vong-hau-2025-I4", "Câu 1": "sgk-1.20",
+           # Câu 3: lượt 5 (Thầy chốt phương án c) — trả lời ngắn ĐKXĐ phân thức, phục vụ Câu 9 ẩn ở mẫu.
+           # Bài 2a, 2b tr.30 cùng sách đã dùng ở P1 (khung) nên lấy Thực hành 2 tr.27 (không phải ví dụ có lời giải).
+           "Câu 3": "ngoai:SGK CTST 8 tập 1 tr.27 Thực hành 2a, 2b",
+           "Câu 5": "gk1-phuc-loi-2024-1.1", "Câu 6a": "tl-pthpt2-26-tr6"}
 # Thầy chốt 10/12/2026 (lượt 3): Câu 6b giải hệ là TH (không phải NB) ⇒ NB 3,5 · TH 4,5 · VD 2.
 THAY_MUC = {"Câu 6b": "TH"}
 DE_KT = [(c, THAY_MA.get(c, ma), THAY_MUC.get(c, muc), *rest) for c, ma, muc, *rest in _DE_KT_KHUNG]
@@ -33,6 +38,8 @@ DE_KT = [(c, THAY_MA.get(c, ma), THAY_MUC.get(c, muc), *rest) for c, ma, muc, *r
 D = ROOT / "inputs/seeds/lop-9/dai-so/lop-c/chuong-01-phuong-trinh-va-he-hai-phuong-trinh-bac-nhat-hai-an"
 KT = D / "kiem-tra-chuong"
 XONG = ROOT / "storage/gemini/xong/kt-9c-ch1-dap-an.json"
+XONG_S4 = ROOT / "storage/gemini/xong/kt-9c-ch1-sua4.json"  # Phần I + Câu 5 + Câu 6 sau lượt thay câu 4
+XONG_S5 = ROOT / "storage/gemini/xong/kt-9c-ch1-sua5.json"  # Phần I sau lượt 5 (Câu 3 trả lời ngắn)
 XONG_C9 = ROOT / "storage/gemini/xong/kt-9c-ch1-cau9.json"  # đáp án Câu 9 mới (thay Câu 9 của XONG)
 PHUT = 90
 
@@ -43,30 +50,35 @@ def he(a: str, b: str, gian: str = "") -> str:
 
 # ── Đề HS (nguyên văn ngân hàng → LaTeX). Khoá = nhãn câu in trên đề. ─────────────────────
 TN = {  # câu: (mã, statement, options A–D, đáp án đúng)
-    "Câu 1": ("gk1-lomonoxop-2024-C1",
-              "Phương trình nào sau đây \\textbf{không} là phương trình bậc nhất hai ẩn?",
-              [r"$4x+\dfrac{1}{3}y=0$", r"$\sqrt{2}x-3y=6$", r"$0x+0y=2$", r"$0x-\sqrt{3}y=5$"], "C"),
+    "Câu 1": ("sgk-1.20",
+              "Trên mặt phẳng toạ độ $Oxy$, cho các điểm $A(1;2)$, $B(5;6)$, $C(2;3)$, $D(-1;-1)$. Đường thẳng "
+              "$4x-3y=-1$ đi qua hai điểm nào trong các điểm đã cho?",
+              ["$A$ và $B$.", "$B$ và $C$.", "$C$ và $D$.", "$D$ và $A$."], "C"),
     "Câu 2": ("tl-pthpt2-18-tr4",
               "Tập nghiệm của phương trình $0x-4y=3$ được biểu diễn bởi",
               ["đồ thị hàm số $x=3+4y$", "đồ thị hàm số $y=3$", r"đồ thị hàm số $y=\dfrac{3}{4}$",
                r"đồ thị hàm số $y=-\dfrac{3}{4}$"], "D"),
-    "Câu 3": ("ctst-cc-tn5",
-              "Đường thẳng biểu diễn tất cả các nghiệm của phương trình $3x-y=2$",
-              ["vuông góc với trục tung.", "vuông góc với trục hoành.", "đi qua gốc toạ độ.",
-               "đi qua điểm $A(1;1)$."], "D"),
     "Câu 4": ("cd-bt-c1-2",
               "Nghiệm của hệ phương trình " + he("x+y=9", "x-y=-1") + " là:",
               ["$(x;y)=(4;5)$.", "$(x;y)=(5;4)$.", "$(x;y)=(-5;-4)$.", "$(x;y)=(-4;-5)$."], "A"),
 }
 
+# Câu ngoài ngân hàng (đã mở ảnh trang): mã → nguồn
+NGOAI = {"ngoai:SGK CTST 8 tập 1 tr.27 Thực hành 2a, 2b": "SGK Toán 8 tập một (Chân trời sáng tạo), Bài 1, Thực hành 2 (tr.in 27, tr.PDF 28)"}
+
+# Phần I, câu trả lời ngắn (không phương án) — nguyên văn ảnh trang
+TLN = {"Câu 3": ("ngoai:SGK CTST 8 tập 1 tr.27 Thực hành 2a, 2b",
+                 r"\textbf{(0,5 điểm)} Viết điều kiện xác định của mỗi phân thức:\qquad "
+                 r"a) $\dfrac{1}{2a+4}$;\qquad b) $\dfrac{xy^2}{x-2y}$.")}
+
 TL = {  # câu: (level, dang_id, statement)
     "Câu 5": (1, "NB5",
-              r"\textbf{(1,0 điểm)} Trong các phương trình sau, phương trình nào là phương trình bậc nhất hai ẩn? "
-              r"Xác định các hệ số $a$, $b$, $c$ của phương trình bậc nhất hai ẩn đó.[[br]]"
-              r"a) $3x+5y=-3$;\qquad b) $0x-2y=7$;\qquad c) $-4x+0y=5$;\qquad d) $0x+0y=8$."),
+              r"\textbf{(1,0 điểm)} Trong các phương trình sau, phương trình nào là phương trình bậc nhất hai ẩn $x$, $y$?[[br]]"
+              r"a) $3x^2-1=0$.\qquad b) $y-1=6(z-2)$.\qquad c) $5x+\dfrac{y}{3}=1$.[[br]]"
+              r"d) $3(x-1)+y=0$.\qquad e) $x+0y=5$.\qquad f) $7x+0y=-1$."),
     "Câu 6": (1, "NB6",
-              r"\textbf{(1,0 điểm)}[[br]]a) \textbf{(0,5 điểm)} Cho hệ phương trình " + he("2x+3y=7", "x-3y=-1")
-              + r". Trong hai cặp số $(2;1)$ và $(-1;3)$, cặp số nào là nghiệm của hệ phương trình đã cho?"),
+              r"\textbf{(1,0 điểm)}[[br]]a) \textbf{(0,5 điểm)} Cho hệ phương trình " + he("x+2y=1", "3x-2y=3")
+              + r". Trong các cặp số $(3;-1)$ và $(1;0)$, cặp số nào là nghiệm của hệ phương trình đã cho?"),
     # Câu 6b tách khối riêng (nhãn "b)") vì khác mức: 6a NB, 6b TH — mỗi khối một mức (Thầy chốt 10/12)
     "Câu 6b": (2, "TH1", r"\textbf{(0,5 điểm)} Giải hệ phương trình " + he("x+y=2", "x+3y=6") + "."),
     "Câu 7": (2, "TH2",
@@ -92,6 +104,8 @@ TL = {  # câu: (level, dang_id, statement)
 
 # Chỗ đổi chữ so với nguyên văn ngân hàng (báo Thầy).
 SUA_CHU = [
+    "Câu 6a (tl-pthpt2-26-tr6): đề gốc liệt kê hai cặp số thành ý a) $(3;-1)$, b) $(1;0)$; đổi thành \"Trong các cặp số "
+    "$(3;-1)$ và $(1;0)$\" vì Câu 6 đã có ý a), b).",
     "Câu 6b (gk1-ngo-gia-tu-2024-1d): lệnh gốc \"Giải các phương trình, hệ phương trình sau: d)\" đổi thành "
     "\"Giải hệ phương trình\" (chỉ lấy ý d).",
     "Câu 8 (gk1-tung-thien-2026-3.2): đề gốc in \"Bạn bình\" (lỗi in) sửa thành \"Bạn Bình\"; bỏ dấu cách trước \"?\". "
@@ -100,13 +114,14 @@ SUA_CHU = [
 
 # Ma trận: câu/ý → (nội dung, hình thức, đáp số ngắn). Mức/điểm/phút/mã lấy từ DE_KT.
 MA_TRAN = {
-    "Câu 1": ("Nhận biết phương trình bậc nhất hai ẩn (C1-01)", "trắc nghiệm", "C. $0x+0y=2$"),
+    "Câu 1": ("Điểm thuộc đường thẳng $ax+by=c$ (nghiệm của phương trình bậc nhất hai ẩn, C1-01)", "trắc nghiệm",
+              "C. $C$ và $D$"),
     "Câu 2": ("Đường thẳng biểu diễn tập nghiệm của $0x-4y=3$ (C1-01)", "trắc nghiệm", r"D. $y=-\dfrac{3}{4}$"),
-    "Câu 3": ("Đường thẳng biểu diễn tập nghiệm của $3x-y=2$ (C1-01)", "trắc nghiệm", "D. đi qua $A(1;1)$"),
+    "Câu 3": ("Viết điều kiện xác định của phân thức (kiến thức nền lớp 8 cho hệ ẩn ở mẫu, trả lời ngắn)", "điền khuyết",
+              r"a) $a\ne -2$; b) $x\ne 2y$"),
     "Câu 4": ("Nghiệm của hệ bậc nhất hai ẩn cơ bản (C1-02)", "trắc nghiệm", "A. $(4;5)$"),
-    "Câu 5": ("Nhận biết phương trình bậc nhất hai ẩn, xác định hệ số $a$, $b$, $c$ (C1-01)", "tự luận",
-              "a), b), c) là; d) không"),
-    "Câu 6a": ("Kiểm tra cặp số là nghiệm của hệ (C1-01)", "tự luận", "$(2;1)$"),
+    "Câu 5": ("Nhận biết phương trình bậc nhất hai ẩn $x$, $y$ (C1-01)", "tự luận", "c), d), e), f) là; a), b) không"),
+    "Câu 6a": ("Kiểm tra cặp số là nghiệm của hệ (C1-01)", "tự luận", "$(1;0)$"),
     "Câu 6b": ("Giải hệ bằng phương pháp cộng đại số hoặc thế (C1-02)", "tự luận", "$(x;y)=(0;2)$"),
     "Câu 7a": ("Hệ quy về bậc nhất: phá ngoặc, khử $xy$ (C1-03)", "tự luận", "$(x;y)=(4;3)$"),
     "Câu 7b": ("Hệ quy về bậc nhất: khử mẫu hằng (C1-03)", "tự luận", "$(x;y)=(1;3)$"),
@@ -131,11 +146,15 @@ def kiem_dap_so() -> list[str]:
         if thuc != mong:
             loi.append(f"{ten}: tính ra {thuc} ≠ {mong}")
     # Câu 1: 0x+0y=2 có a=b=0; các PT khác có (a,b)≠(0,0)
-    can("Câu 1", [(a, b) == (0, 0) for a, b in [(4, R(1, 3)), (2 ** 0.5, -3), (0, 0), (0, -3 ** 0.5)]].index(True), 2)
+    can("Câu 1", [4 * a - 3 * b == -1 for a, b in [(1, 2), (5, 6), (2, 3), (-1, -1)]], [False, False, True, True])
     can("Câu 2", solve(0 * x - 4 * y - 3, y), [R(-3, 4)])
-    can("Câu 3", (3 * 1 - 1 == 2, 3 * 0 - 0 == 2), (True, False))
+    a_ = symbols("a")
+    can("Câu 3a", solve(2 * a_ + 4, a_), [-2])
+    can("Câu 3b", solve(x - 2 * y, x), [2 * y])
     can("Câu 4", solve([x + y - 9, x - y + 1], [x, y]), {x: 4, y: 5})
-    can("Câu 6a", [(2 * a + 3 * b == 7 and a - 3 * b == -1) for a, b in [(2, 1), (-1, 3)]], [True, False])
+    can("Câu 6a", [(a + 2 * b == 1 and 3 * a - 2 * b == 3) for a, b in [(3, -1), (1, 0)]], [False, True])
+    # Câu 5: c) 5x+y/3=1, d) 3x+y=3, e), f) là; a) bậc hai, b) có ẩn z
+    can("Câu 5d", expand(3 * (x - 1) + y), 3 * x + y - 3)
     can("Câu 6b", solve([x + y - 2, x + 3 * y - 6], [x, y]), {x: 0, y: 2})
     can("Câu 7a", solve([expand((x - 2) * (y + 3) - x * y), expand((x + 2) * (y - 1) - x * y)], [x, y]), {x: 4, y: 3})
     can("Câu 7b", solve([(x + 1) / 2 + (y + 3) / 3 - 3, (2 * x + 1) / 3 - (3 * y - 2) / 14 - R(1, 2)], [x, y]),
@@ -149,6 +168,12 @@ def kiem_dap_so() -> list[str]:
 
 def so(x: float) -> str:
     return f"{x:g}".replace(".", "{,}")
+
+
+def nap_rows() -> dict:
+    rows = {r["ma"]: r for r in json.loads(BANK.read_text())["rows"]}
+    rows.update({m: {"nguon": n} for m, n in NGOAI.items()})
+    return rows
 
 
 def nguon_ngan(r: dict) -> str:
@@ -209,10 +234,16 @@ def de_spec(rows: dict) -> dict:
 
 
 def to_de() -> dict:
-    review = [{"type": "para", "text": "\\textbf{PHẦN I. TRẮC NGHIỆM (2,0 điểm).} \\textit{Mỗi câu 0,5 điểm. Chọn phương án đúng.}"}]
-    for i, (c, (_ma, st, op, da)) in enumerate(TN.items(), 1):
-        review.append({"type": "problem", "label": f"{c}.", "level": 1, "tier": "onclass", "dang_id": f"NB{i}",
-                       "statement": st, "options": op, "answer": da})
+    review = [{"type": "para", "text": "\\textbf{PHẦN I. TRẮC NGHIỆM VÀ TRẢ LỜI NGẮN (2,0 điểm).} \\textit{Mỗi câu "
+               "0,5 điểm. Câu 1, 2, 4: chọn phương án đúng. Câu 3: viết câu trả lời.}"}]
+    for i, c in enumerate(["Câu 1", "Câu 2", "Câu 3", "Câu 4"], 1):
+        if c in TN:
+            _ma, st, op, da = TN[c]
+            review.append({"type": "problem", "label": f"{c}.", "level": 1, "tier": "onclass", "dang_id": f"NB{i}",
+                           "statement": st, "options": op, "answer": da})
+        else:
+            review.append({"type": "problem", "label": f"{c}.", "level": 1, "tier": "onclass", "dang_id": f"NB{i}",
+                           "statement": TLN[c][1]})
 
     def p(c):
         lv, did, st = TL[c]
@@ -220,7 +251,9 @@ def to_de() -> dict:
     stages = [
         {"kind": "review", "number": 1, "title": "", "blocks": review},
         {"kind": "concept", "number": 2, "title": "",
-         "blocks": [{"type": "para", "text": "\\textbf{PHẦN II. TỰ LUẬN (8,0 điểm).}"}, p("Câu 5"), p("Câu 6"), p("Câu 6b")]},
+         "blocks": [{"type": "para", "text": "\\textbf{PHẦN II. TỰ LUẬN (8,0 điểm).}"}, p("Câu 5"),
+                    # giữ Câu 6a + 6b cùng trang (soi PDF 10/12: 6b rơi sang trang 2)
+                    {"type": "para", "text": "\\stageneedspace{5.5cm}"}, p("Câu 6"), p("Câu 6b")]},
         {"kind": "practice1", "number": 3, "title": "",
          # chống mồ côi nhãn "Câu 7." cuối trang 1 (soi PDF 10/12): đòi đủ chỗ cho cả câu
          "blocks": [{"type": "para", "text": "\\stageneedspace{4.5cm}"}, p("Câu 7"), p("Câu 8")]},
@@ -262,6 +295,13 @@ def soat_gemini(kq: dict) -> list[str]:
     for c, (_ma, _st, _op, da) in TN.items():
         if not re.search(rf"\\textbf{{{c[4:]}\s*[–-]\s*{da}}}", p1):
             loi.append(f"Phần I thiếu '{c[4:]} – {da}'")
+    c3 = p1[p1.find("Câu 3"):]
+    tong3 = sum(float(x.replace(",", ".")) for x in re.findall(r"\((\d+(?:,\d+)?)đ\)", c3))
+    if abs(tong3 - 0.5) > 1e-9:
+        loi.append(f"barem Câu 3 cộng {tong3} ≠ 0,5")
+    for can in [r"a\ne-2", r"x\ne2y", "2a+4", "x-2y"]:
+        if can not in re.sub(r"\s", "", c3):
+            loi.append(f"Câu 3 thiếu {can}")
     cau = {c["ma"]: c["text"] for c in kq["cau"]}
     for k, d in DIEM_Y.items():
         so_cau, y = re.match(r"(\d+)([ab]?)", k).groups()
@@ -280,7 +320,7 @@ def soat_gemini(kq: dict) -> list[str]:
         if abs(tong - d) > 1e-9:
             loi.append(f"barem {k}: cộng {tong} ≠ {d}")
     toan = re.sub(r"\s|\\,|\\left|\\right", "", " ".join(cau.values()))
-    for can in ["a=3", "b=5", "c=-3", "a=-4", "y=2", "x=0", "3x-2y=6", "x=4", "y=3", "3x+2y=9", "28x-9y=1", "x=1",
+    for can in ["3x+y=3", "a=5", r"b=\dfrac{1}{3}", "a=7", "(1;0)", "y=2", "x=0", "3x-2y=6", "x=4", "y=3", "3x+2y=9", "28x-9y=1", "x=1",
                 "0{,}9x+0{,}8y=790", "x+y=950", "300", "650", "u=1", "v=2", "y=4",
                 r"\dfrac{1}{12}", "y=30", "x=20", r"x\ne-1", r"y\ne2"]:
         if can not in toan:
@@ -329,7 +369,7 @@ def ghi(path: Path, obj: dict) -> None:
 
 
 def main() -> int:
-    rows = {r["ma"]: r for r in json.loads(BANK.read_text())["rows"]}
+    rows = nap_rows()
     loi = kiem_dap_so()
     nhan = [c for c, *_ in DE_KT]
     if nhan != list(MA_TRAN):
@@ -337,7 +377,7 @@ def main() -> int:
     for c, ma, *_ in DE_KT:
         if ma not in rows:
             loi.append(f"{c}: mã {ma} không có trong ngân hàng")
-    for c, (ma, *_r) in TN.items():
+    for c, (ma, *_r) in list(TN.items()) + list(TLN.items()):
         if dict((k, m) for k, m, *_ in DE_KT)[c] != ma:
             loi.append(f"{c}: mã tờ đề {ma} lệch DE_KT")
     if abs(sum(r[3] for r in DE_KT) - 10) > 1e-9 or sum(r[4] for r in DE_KT) > PHUT:
@@ -367,6 +407,26 @@ def main() -> int:
         for c in kq["cau"]:
             if c["ma"] == "Câu 9":
                 c["text"] = c9["text"]
+        s4 = json.loads(XONG_S4.read_text())
+        s4 = s4.get("ket_qua") or s4
+        if isinstance(s4, str):
+            import ast
+            s4 = ast.literal_eval(s4)
+        if s4.get("ghi_chu"):
+            print("ghi_chu Gemini lượt 4:", s4["ghi_chu"])
+        s5 = json.loads(XONG_S5.read_text())
+        s5 = s5.get("ket_qua") or s5
+        if isinstance(s5, str):
+            import ast
+            s5 = ast.literal_eval(s5)
+        if s5.get("ghi_chu"):
+            print("ghi_chu Gemini lượt 5:", s5["ghi_chu"])
+        kq["phan_1"] = s5["phan_1"]  # lượt 5: Phần I có Câu 3 trả lời ngắn
+        for c in kq["cau"]:
+            if c["ma"] == "Câu 5":
+                c["text"] = s4["cau5"]
+            if c["ma"] == "Câu 6":
+                c["text"] = s4["cau6"]
         cu9 = r"Câu 9 thiếu điều kiện $x\ne 2$, $y\ne 1$"
         l2 = [] if kq["tru_diem"].count(cu9) == 1 else ["tru_diem: không thấy dòng điều kiện Câu 9 cũ"]
         kq["tru_diem"] = kq["tru_diem"].replace(cu9, r"Câu 9 thiếu điều kiện $x\ne -1$, $y\ne 2$")

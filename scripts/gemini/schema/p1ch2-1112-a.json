@@ -1,0 +1,127 @@
+{
+ "type": "object",
+ "required": [
+  "the",
+  "mo_man",
+  "nhac_lai",
+  "dich",
+  "gv",
+  "so_do",
+  "vi_du",
+  "ghi_chu"
+ ],
+ "properties": {
+  "the": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "title",
+     "text"
+    ],
+    "properties": {
+     "title": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "mo_man": {
+   "type": "string"
+  },
+  "nhac_lai": {
+   "type": "string"
+  },
+  "dich": {
+   "type": "string"
+  },
+  "gv": {
+   "type": "object",
+   "required": [
+    "review",
+    "concept",
+    "practice1",
+    "practice2",
+    "reflection"
+   ],
+   "properties": {
+    "review": {
+     "type": "string"
+    },
+    "concept": {
+     "type": "string"
+    },
+    "practice1": {
+     "type": "string"
+    },
+    "practice2": {
+     "type": "string"
+    },
+    "reflection": {
+     "type": "string"
+    }
+   }
+  },
+  "so_do": {
+   "type": "object",
+   "required": [
+    "root",
+    "branches",
+    "dap_an"
+   ],
+   "properties": {
+    "root": {
+     "type": "string"
+    },
+    "dap_an": {
+     "type": "string"
+    },
+    "branches": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "children"
+      ],
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "children": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "vi_du": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "solution"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "solution": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

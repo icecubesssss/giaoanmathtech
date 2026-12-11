@@ -7,6 +7,7 @@ Bốn việc (đề, đáp số do Claude chốt, lấy từ scripts/dung_phieu_
   p3c1-btvn  : lời giải 7 bài TH + 4 bài VD BTVN.
   p3c1-nb2   : (lượt 3, Thầy 10/12) lời giải 3 câu NB thay câu sai mức (tm="moi…").
   p3c1-nb3   : (lượt 4, Thầy 10/12) lời giải câu NB tàu lửa thay Bài 22 trồng cây (tm="moi4").
+  p3c1-nb4   : (lượt 5) lời giải 2 câu NB bổ sung: trắc nghiệm phép tính phân số (moi5), xí nghiệp Quý I (moi6).
   p3c1-khung : kiểm tra bài cũ, nhắc lại kiến thức, thẻ lý thuyết, mẹo, sơ đồ tư duy.
 
   .venv/bin/python scripts/gemini/viec_1012_p3_ch1_9c.py
@@ -97,6 +98,22 @@ def nb3_viec():
 {"sua": [{"label": "TMmoi4", "statement": "", "options": [], "answer": "...", "solution": "..."}], "ghi_chu": "tự kiểm đáp án; nghi ngờ nếu có"}'''
 
 
+def nb4_viec():
+    moi = [x for x in D.NB_LOP if x["tm"] in ("moi5", "moi6")]
+    tn = "\n".join(f"{chr(65 + i)}. {o}" for i, o in enumerate(moi[0]["options"]))
+    return r'''Bạn viết lời giải hai câu Nhận biết (NB) cho phiếu Đại số lớp 9 (lớp học sinh yếu). Câu NB là câu ôn kiến thức một bước, đề lấy nguyên văn SGK, KHÔNG được sửa đề, KHÔNG đổi phương án.
+
+- TMmoi5 là câu trắc nghiệm, phương án đã cố định (đúng là C):
+''' + tn + r'''
+  "solution": 2 dòng nối bằng [[br]]. Dòng 1: tính phương án C (quy đồng mẫu rồi trừ). Dòng 2: "Các phép tính A, B, D sai vì …" nêu kết quả đúng của từng phép tính (A ra $0$, B ra $\dfrac{-2}{15}$, D ra $-1$), rồi "Vậy chọn C." "options": []; "answer": "C".
+- TMmoi6: "solution" 1–2 dòng: cả quý là $1$ (kế hoạch), phần kế hoạch tháng Ba bằng $1$ trừ phần đã đạt của tháng Giêng và tháng Hai, quy đồng mẫu $56$; kết quả có đơn vị "(kế hoạch)". "options": []; "answer": đáp án ngắn.
+- "statement": "".
+
+''' + CHUNG + "\n\n## Hai câu\n" + khoi(moi) + '''
+## Đầu ra JSON
+{"sua": [{"label": "TMmoi5", "statement": "", "options": [], "answer": "C", "solution": "..."}, {"label": "TMmoi6", ...}], "ghi_chu": "tự kiểm đáp án; nghi ngờ nếu có"}'''
+
+
 def lop_viec():
     return r'''Bạn viết lời giải cho phiếu Đại số lớp 9 (lớp học sinh yếu), Bài 3 "Giải bài toán bằng cách lập hệ phương trình", buổi làm chung – làm riêng. Ba phần.
 
@@ -183,7 +200,8 @@ def main():
     viec = (("p3c1-nb", "p3-ch1-9c-sua.json", nb_viec()), ("p3c1-lop", "p3-ch1-9c-sua.json", lop_viec()),
             ("p3c1-btvn", "p3-ch1-9c-sua.json", btvn_viec()),
             ("p3c1-nb2", "p3-ch1-9c-sua.json", nb2_viec()),
-            ("p3c1-nb3", "p3-ch1-9c-sua.json", nb3_viec()), ("p3c1-khung", "p3-ch1-9c-khung.json", khung_viec()))
+            ("p3c1-nb3", "p3-ch1-9c-sua.json", nb3_viec()),
+            ("p3c1-nb4", "p3-ch1-9c-sua.json", nb4_viec()), ("p3c1-khung", "p3-ch1-9c-khung.json", khung_viec()))
     chon = sys.argv[1:]
     for id_, schema, prompt in viec:
         if chon and id_ not in chon:

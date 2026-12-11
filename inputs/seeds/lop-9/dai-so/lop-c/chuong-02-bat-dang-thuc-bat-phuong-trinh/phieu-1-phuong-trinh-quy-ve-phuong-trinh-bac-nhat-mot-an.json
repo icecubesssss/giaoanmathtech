@@ -1,0 +1,874 @@
+{
+ "slug": "phieu-1-phuong-trinh-quy-ve-phuong-trinh-bac-nhat-mot-an",
+ "title": "Bài 4. Phương trình quy về phương trình bậc nhất một ẩn, giải bài toán bằng cách lập phương trình",
+ "eyebrow": "ĐẠI SỐ — CHƯƠNG II · PHIẾU 1",
+ "grade_label": "Lớp 9 • Ôn vào 10",
+ "class_tier": "C",
+ "chuong": "chuong-02-bat-dang-thuc-bat-phuong-trinh",
+ "btvn_phieu_rieng": true,
+ "luat_16_11": true,
+ "luat_30_11": true,
+ "don_trang": true,
+ "stages": [
+  {
+   "kind": "review",
+   "number": 1,
+   "title": "Khám phá",
+   "teacher_note": "Khoảng 5 phút: cho học sinh đọc bài toán quả bóng gôn, tự nêu $h=0$ và trả lời tích bằng $0$ khi nào, chưa giải vội. Nhắc nhanh 4 kiến thức lớp 8 để học sinh có công cụ trước khi vào bài mới.",
+   "blocks": [
+    {
+     "type": "opener",
+     "title": "MỞ MÀN THỰC TẾ (3--5 phút)",
+     "text": "Độ cao $h$ (mét) của một quả bóng gôn sau khi được đánh $t$ giây được cho bởi công thức $h=t(20-5t)$. Có thể tính được thời gian bay của quả bóng từ khi được đánh đến khi chạm đất không?[[br]]Khi quả bóng chạm đất thì độ cao $h$ bằng bao nhiêu?[[br]]Tích $t(20-5t)$ bằng $0$ khi nào?"
+    },
+    {
+     "type": "para",
+     "text": "\\textbf{Nhắc lại kiến thức đã học.}"
+    },
+    {
+     "type": "noted",
+     "variant": "note",
+     "text": "$\\bullet$\\; Giải phương trình bậc nhất một ẩn $ax+b=0$ ($a\\ne0$) có nghiệm $x=-\\dfrac{b}{a}$ (Toán 8).[[br]]$\\bullet$\\; Phân tích đa thức thành nhân tử bằng đặt nhân tử chung và hằng đẳng thức $A^2-B^2=(A-B)(A+B)$, $(A\\pm B)^2=A^2\\pm2AB+B^2$ (Toán 8).[[br]]$\\bullet$\\; Điều kiện xác định của phân thức $\\dfrac{A}{B}$ là $B\\ne0$ (Toán 8).[[br]]$\\bullet$\\; Mẫu thức chung: phân tích các mẫu thành nhân tử, ví dụ $2x+6=2(x+3)$, $x^2-9=(x-3)(x+3)$ có MTC $2(x-3)(x+3)$ (Toán 8)."
+    }
+   ]
+  },
+  {
+   "kind": "concept",
+   "number": 2,
+   "title": "Kiến thức cần nhớ",
+   "teacher_note": "Khoảng 15 phút: thẻ 1 và 3 là khái niệm, thẻ Dạng 1 đến Dạng 3 là phương pháp giải. Nhấn mạnh không chia hai vế cho biểu thức chứa ẩn, luôn viết ĐKXĐ trước và đối chiếu sau khi giải, mỗi phép biến đổi viết một dòng.",
+   "blocks": [
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "1. Phương trình tích",
+     "text": "$\\bullet$\\; Dạng $(ax+b)(cx+d)=0$ ($a\\ne0$, $c\\ne0$): tích bằng $0$ khi có một nhân tử bằng $0$.[[br]]$\\bullet$\\; Cách giải: giải hai phương trình $ax+b=0$ và $cx+d=0$, rồi lấy tất cả các nghiệm."
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "DẠNG 1. Đưa về phương trình tích",
+     "text": "\\nhanly{Phương pháp giải.}[[br]]$\\bullet$\\; Chuyển mọi hạng tử sang vế trái để vế phải bằng $0$.[[br]]$\\bullet$\\; Phân tích vế trái thành nhân tử (đặt nhân tử chung, đổi dấu $A(3-x)=-A(x-3)$, hằng đẳng thức $A^2-B^2=(A-B)(A+B)$).[[br]]$\\bullet$\\; Giải phương trình tích rồi kết luận.[[br]]$\\bullet$\\; Lưu ý: không chia hai vế cho biểu thức chứa ẩn (dễ làm mất nghiệm)."
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "2. Điều kiện xác định của phương trình",
+     "text": "$\\bullet$\\; Điều kiện xác định (ĐKXĐ) là điều kiện để tất cả các mẫu trong phương trình khác $0$.[[br]]$\\bullet$\\; Ví dụ: $\\dfrac{1}{x-2}+3=\\dfrac{x}{x+1}$ có ĐKXĐ là $x\\ne2$ và $x\\ne-1$.[[br]]$\\bullet$\\; Giá trị tìm được không thoả mãn ĐKXĐ không thể là nghiệm của phương trình."
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "DẠNG 2. Giải phương trình chứa ẩn ở mẫu",
+     "text": "\\nhanly{Phương pháp giải.}[[br]]$\\bullet$\\; Bước 1: Tìm điều kiện xác định (ĐKXĐ) của phương trình.[[br]]$\\bullet$\\; Bước 2: Quy đồng mẫu hai vế rồi khử mẫu.[[br]]$\\bullet$\\; Bước 3: Giải phương trình vừa nhận được.[[br]]$\\bullet$\\; Bước 4: Đối chiếu ĐKXĐ, loại giá trị không thoả mãn và kết luận."
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "DẠNG 3. Giải bài toán bằng cách lập phương trình",
+     "text": "\\nhanly{Phương pháp giải.}[[br]]$\\bullet$\\; Bước 1: Chọn ẩn, đặt đơn vị và điều kiện; biểu diễn các đại lượng chưa biết theo ẩn; lập phương trình.[[br]]$\\bullet$\\; Bước 2: Giải phương trình.[[br]]$\\bullet$\\; Bước 3: Đối chiếu điều kiện rồi trả lời câu hỏi.[[br]]$\\bullet$\\; Công thức hay dùng: quãng đường $=$ vận tốc $\\times$ thời gian, thời gian $=\\dfrac{\\text{quãng đường}}{\\text{vận tốc}}$; thời gian làm $=\\dfrac{\\text{số sản phẩm}}{\\text{năng suất}}$."
+    }
+   ]
+  },
+  {
+   "kind": "practice1",
+   "number": 3,
+   "title": "Luyện tập 1 — Nhận biết",
+   "teacher_note": "Khoảng 45 phút: Bài 1–20 ở mức nhận biết, học sinh làm nhanh và chữa nhanh tại chỗ. Bài 3, 4 ôn giải phương trình bậc nhất; Bài 7–13 ôn phân tích nhân tử phục vụ Bài 21–24; Bài 14–18 ôn ĐKXĐ và mẫu thức chung phục vụ Bài 25–28.",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "\\textbf{Đích của buổi học:} Bài 30 — giải bài toán bằng cách lập phương trình (chuyển động, ẩn ở mẫu), dạng bài có trong đề tuyển sinh vào 10 Hà Nội."
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — phương trình bậc nhất, phương trình tích"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 1.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB1",
+     "statement": "[NB] Phương trình $(x+1)(2-3x)=0$ có nghiệm là: [[nguon:GK1 THCS và THPT M.V. Lô-mô-nô-xốp 2026--2027, Đề số 03, Phần I Câu 2]]",
+     "solution": "$x+1=0$ nên $x=-1$.[[br]]\\hspace*{1.4em}$2-3x=0$ nên $x=\\dfrac{2}{3}$.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$x=-1$",
+      "$x=-1$; $x=\\dfrac{2}{3}$",
+      "$x=-1$; $x=2$",
+      "$x=-1$; $x=-\\dfrac{2}{3}$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 2.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB2",
+     "statement": "Cho phương trình $(x+3)(2x-5)=0$.[[br]][NB] Các giá trị $x=-3$, $x=\\dfrac{5}{2}$ có phải là nghiệm của phương trình không? Tại sao? [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 1, Hoạt động khám phá 1a]]",
+     "solution": "Thay $x=-3$ vào vế trái, ta được $(-3+3)(2\\cdot(-3)-5)=0\\cdot(-11)=0$, bằng vế phải.[[br]]\\hspace*{1.4em}Thay $x=\\dfrac{5}{2}$ vào vế trái, ta được $\\left(\\dfrac{5}{2}+3\\right)\\left(2\\cdot\\dfrac{5}{2}-5\\right)=\\dfrac{11}{2}\\cdot 0=0$, bằng vế phải.[[br]]\\hspace*{1.4em}Vậy $x=-3$ và $x=\\dfrac{5}{2}$ đều là nghiệm của phương trình.",
+     "hints": [],
+     "answer": "Có. Thay $x=-3$ thì nhân tử $x+3=0$, tích bằng $0$; thay $x=\\dfrac{5}{2}$ thì $2x-5=0$, tích bằng $0$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 3.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB3",
+     "statement": "Giải các phương trình:[[br]]a) [NB] $6x+4=0$;\\qquad b) [NB] $-14x-28=0$;\\qquad c) [NB] $\\dfrac{1}{3}x-5=0$. [[nguon:SGK Toán 8 Cánh Diều tập hai, tr.44, Bài tập 3a, 3b, 3c]]",
+     "solution": "a) $6x+4=0$[[br]]\\hspace*{1.4em}Chuyển vế, ta được $6x=-4$.[[br]]\\hspace*{1.4em}Chia cả hai vế cho $6$, ta được $x=-\\dfrac{2}{3}$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=-\\dfrac{2}{3}$.[[br]]\\hspace*{1.4em}b) $-14x-28=0$[[br]]\\hspace*{1.4em}Chuyển vế, ta được $-14x=28$.[[br]]\\hspace*{1.4em}Chia cả hai vế cho $-14$, ta được $x=-2$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=-2$.[[br]]\\hspace*{1.4em}c) $\\dfrac{1}{3}x-5=0$[[br]]\\hspace*{1.4em}Chuyển vế, ta được $\\dfrac{1}{3}x=5$.[[br]]\\hspace*{1.4em}Nhân cả hai vế với $3$, ta được $x=15$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=15$.",
+     "hints": [],
+     "answer": "a) $x=-\\dfrac{2}{3}$ · b) $x=-2$ · c) $x=15$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 4.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB4",
+     "statement": "Giải các phương trình sau:[[br]]a) [NB] $5x-30=0$;\\qquad b) [NB] $4-3x=11$. [[nguon:SGK Toán 8 Chân trời sáng tạo tập hai, tr.36, Bài tập 3a, 3b]]",
+     "solution": "a) $5x-30=0$[[br]]\\hspace*{1.4em}Chuyển vế, ta được $5x=30$.[[br]]\\hspace*{1.4em}Chia cả hai vế cho $5$, ta được $x=6$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=6$.[[br]]\\hspace*{1.4em}b) $4-3x=11$[[br]]\\hspace*{1.4em}Chuyển vế, ta được $-3x=7$.[[br]]\\hspace*{1.4em}Chia cả hai vế cho $-3$, ta được $x=-\\dfrac{7}{3}$.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=-\\dfrac{7}{3}$.",
+     "hints": [],
+     "answer": "a) $x=6$ · b) $x=-\\dfrac{7}{3}$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 5.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB5",
+     "statement": "Giải các phương trình:[[br]]a) [NB] $5x(2x-3)=0$;\\qquad b) [NB] $(2x-5)(3x+6)=0$;[[br]]c) [NB] $\\left(\\dfrac{2}{3}x-1\\right)\\left(\\dfrac{1}{2}x+3\\right)=0$;\\qquad d) [NB] $(2{,}5t-7{,}5)(0{,}2t+5)=0$. [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 1, Bài tập 1]]",
+     "solution": "a) $5x(2x-3)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$5x=0$ nên $x=0$.[[br]]\\hspace*{1.4em}$2x-3=0$ nên $x=\\dfrac{3}{2}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=0$ và $x=\\dfrac{3}{2}$.[[br]]\\hspace*{1.4em}b) $(2x-5)(3x+6)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$2x-5=0$ nên $x=\\dfrac{5}{2}$.[[br]]\\hspace*{1.4em}$3x+6=0$ nên $x=-2$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=\\dfrac{5}{2}$ và $x=-2$.[[br]]\\hspace*{1.4em}c) $\\left(\\dfrac{2}{3}x-1\\right)\\left(\\dfrac{1}{2}x+3\\right)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$\\dfrac{2}{3}x-1=0$ nên $x=\\dfrac{3}{2}$.[[br]]\\hspace*{1.4em}$\\dfrac{1}{2}x+3=0$ nên $x=-6$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=\\dfrac{3}{2}$ và $x=-6$.[[br]]\\hspace*{1.4em}d) $(2{,}5t-7{,}5)(0{,}2t+5)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$2{,}5t-7{,}5=0$ nên $t=3$.[[br]]\\hspace*{1.4em}$0{,}2t+5=0$ nên $t=-25$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $t=3$ và $t=-25$.",
+     "hints": [],
+     "answer": "a) $x=0$; $x=\\dfrac{3}{2}$ · b) $x=\\dfrac{5}{2}$; $x=-2$ · c) $x=\\dfrac{3}{2}$; $x=-6$ · d) $t=3$; $t=-25$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 6.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB6",
+     "statement": "[NB] Giải phương trình $(x-\\sqrt{3})(2x-4)=0$. [[nguon:CK1 Cụm chuyên môn số 14 (Hà Nội) 2025--2026, Bài 1.1b]]",
+     "solution": "$(x-\\sqrt{3})(2x-4)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x-\\sqrt{3}=0$ nên $x=\\sqrt{3}$.[[br]]\\hspace*{1.4em}$2x-4=0$ nên $x=2$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=\\sqrt{3}$ và $x=2$.",
+     "hints": [],
+     "answer": "$x=\\sqrt{3}$; $x=2$"
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — phân tích đa thức thành nhân tử"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 7.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB7",
+     "statement": "[NB] Phương trình $x^2-2x=0$ có các nghiệm là: [[nguon:CK2 THCS Phan Đình Phùng (Đà Nẵng) 2025--2026, Phần I Câu 2]]",
+     "solution": "Đặt nhân tử chung $x$, ta được $x(x-2)=0$.[[br]]\\hspace*{1.4em}$x=0$ hoặc $x-2=0$.[[br]]\\hspace*{1.4em}$x-2=0$ nên $x=2$.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$x_1=0$, $x_2=-\\dfrac{1}{2}$",
+      "$x_1=0$, $x_2=-2$",
+      "$x_1=0$, $x_2=2$",
+      "$x_1=0$, $x_2=\\dfrac{1}{2}$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 8.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB8",
+     "statement": "Phân tích các đa thức sau thành nhân tử:[[br]]a) [NB] $P=6x-2x^3$;\\qquad b) [NB] $Q=5x^3-15x^2y$. [[nguon:SGK Toán 8 Chân trời sáng tạo tập một, tr.24, Thực hành 1a, 1b]]",
+     "solution": "a) Đặt nhân tử chung $2x$:[[br]]\\hspace*{1.4em}$P=6x-2x^3=2x(3-x^2)$.[[br]]\\hspace*{1.4em}Vậy $P=2x(3-x^2)$.[[br]]\\hspace*{1.4em}b) Đặt nhân tử chung $5x^2$:[[br]]\\hspace*{1.4em}$Q=5x^3-15x^2y=5x^2(x-3y)$.[[br]]\\hspace*{1.4em}Vậy $Q=5x^2(x-3y)$.",
+     "hints": [],
+     "answer": "a) $P=2x(3-x^2)$ · b) $Q=5x^2(x-3y)$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 9.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB9",
+     "statement": "[NB] Phân tích đa thức sau thành nhân tử: $6ab-9ab^2$. [[nguon:SGK Toán 8 Chân trời sáng tạo tập một, tr.25, Bài tập 1b]]",
+     "solution": "Đặt nhân tử chung $3ab$:[[br]]\\hspace*{1.4em}$6ab-9ab^2=3ab(2-3b)$.[[br]]\\hspace*{1.4em}Vậy $6ab-9ab^2=3ab(2-3b)$.",
+     "hints": [],
+     "answer": "$3ab(2-3b)$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 10.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB10",
+     "statement": "[NB] Phân tích đa thức sau thành nhân tử: $(2y-3)x+4y(2y-3)$. [[nguon:SGK Toán 8 Cánh Diều tập một, tr.28, Bài tập cuối chương I, Bài 5c]]",
+     "solution": "Đặt nhân tử chung $(2y-3)$:[[br]]\\hspace*{1.4em}$(2y-3)x+4y(2y-3)=(2y-3)(x+4y)$.[[br]]\\hspace*{1.4em}Vậy $(2y-3)x+4y(2y-3)=(2y-3)(x+4y)$.",
+     "hints": [],
+     "answer": "$(2y-3)(x+4y)$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 11.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB11",
+     "statement": "Phân tích các đa thức sau thành nhân tử:[[br]]a) [NB] $9x^2-16$;\\qquad b) [NB] $4x^2-12xy+9y^2$. [[nguon:SGK Toán 8 Chân trời sáng tạo tập một, tr.24, Thực hành 2a, 2b]]",
+     "solution": "a) Dùng hằng đẳng thức $A^2-B^2=(A-B)(A+B)$:[[br]]\\hspace*{1.4em}$9x^2-16=(3x)^2-4^2=(3x-4)(3x+4)$.[[br]]\\hspace*{1.4em}Vậy $9x^2-16=(3x-4)(3x+4)$.[[br]]\\hspace*{1.4em}b) Dùng hằng đẳng thức $A^2-2AB+B^2=(A-B)^2$:[[br]]\\hspace*{1.4em}$4x^2-12xy+9y^2=(2x)^2-2\\cdot 2x\\cdot 3y+(3y)^2=(2x-3y)^2$.[[br]]\\hspace*{1.4em}Vậy $4x^2-12xy+9y^2=(2x-3y)^2$.",
+     "hints": [],
+     "answer": "a) $(3x-4)(3x+4)$ · b) $(2x-3y)^2$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 12.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB12",
+     "statement": "[NB] Phân tích đa thức sau thành nhân tử: $(x+2)^2-9$. [[nguon:SGK Toán 8 Chân trời sáng tạo tập một, tr.25, Bài tập 2b]]",
+     "solution": "Dùng hằng đẳng thức $A^2-B^2=(A-B)(A+B)$:[[br]]\\hspace*{1.4em}$(x+2)^2-9=(x+2)^2-3^2=(x+2-3)(x+2+3)=(x-1)(x+5)$.[[br]]\\hspace*{1.4em}Vậy $(x+2)^2-9=(x-1)(x+5)$.",
+     "hints": [],
+     "answer": "$(x-1)(x+5)$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 13.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB13",
+     "statement": "[NB] Phân tích đa thức sau thành nhân tử: $4a^2+4a+1$. [[nguon:SGK Toán 8 Chân trời sáng tạo tập một, tr.25, Bài tập 3a]]",
+     "solution": "Dùng hằng đẳng thức $A^2+2AB+B^2=(A+B)^2$:[[br]]\\hspace*{1.4em}$4a^2+4a+1=(2a)^2+2\\cdot 2a\\cdot 1+1^2=(2a+1)^2$.[[br]]\\hspace*{1.4em}Vậy $4a^2+4a+1=(2a+1)^2$.",
+     "hints": [],
+     "answer": "$(2a+1)^2$"
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — điều kiện xác định, mẫu thức chung"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 14.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB14",
+     "statement": "[NB] Điều kiện xác định của phương trình $\\dfrac{2x+3}{x-4}+2=\\dfrac{1}{x-3}$ là [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài tập cuối chương 1, Câu 2]]",
+     "solution": "Hai mẫu thức khác $0$ là $x-4\\ne 0$ và $x-3\\ne 0$.[[br]]\\hspace*{1.4em}Ta có $x\\ne 4$ và $x\\ne 3$.[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$x\\ne 4$",
+      "$x\\ne 3$",
+      "$x\\ne 4$ và $x\\ne 3$",
+      "$x=4$ và $x=3$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 15.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB15",
+     "statement": "Viết điều kiện xác định của mỗi phân thức sau:[[br]]a) [NB] $\\dfrac{y}{3y+3}$;\\qquad b) [NB] $\\dfrac{4x}{x^2+16}$. [[nguon:SGK Toán 8 Cánh Diều tập một, tr.37, Bài tập 1a, 1b]]",
+     "solution": "a) Phân thức xác định khi $3y+3\\ne 0$, tức là $y\\ne -1$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định là $y\\ne -1$.[[br]]\\hspace*{1.4em}b) Vì $x^2\\ge 0$ với mọi $x$ nên $x^2+16\\ge 16>0$ với mọi $x$, mẫu thức luôn khác $0$.[[br]]\\hspace*{1.4em}Vậy phân thức xác định với mọi $x$.",
+     "hints": [],
+     "answer": "a) $y\\ne -1$ · b) xác định với mọi $x$ (vì $x^2+16>0$ với mọi $x$)"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 16.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB16",
+     "statement": "Tìm điều kiện xác định của mỗi phương trình sau:[[br]]a) [NB] $\\dfrac{5}{x+7}=\\dfrac{-14}{x-5}$;\\qquad b) [NB] $\\dfrac{3}{3x-2}=\\dfrac{x}{x+2}-1$. [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 1, Thực hành 3]]",
+     "solution": "a) Điều kiện xác định: $x+7\\ne 0$ và $x-5\\ne 0$, tức là $x\\ne -7$ và $x\\ne 5$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định là $x\\ne -7$ và $x\\ne 5$.[[br]]\\hspace*{1.4em}b) Điều kiện xác định: $3x-2\\ne 0$ và $x+2\\ne 0$, tức là $x\\ne \\dfrac{2}{3}$ và $x\\ne -2$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định là $x\\ne \\dfrac{2}{3}$ và $x\\ne -2$.",
+     "hints": [],
+     "answer": "a) $x\\ne -7$ và $x\\ne 5$ · b) $x\\ne \\dfrac{2}{3}$ và $x\\ne -2$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 17.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB17",
+     "statement": "Xét hai phương trình $2x+\\dfrac{1}{x-2}-4=\\dfrac{1}{x-2}$ (1) và $2x-4=0$ (2).[[br]][NB] $x=2$ có là nghiệm của phương trình (1) không? Tại sao? [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 1, Hoạt động khám phá 2c]]",
+     "solution": "Điều kiện xác định của phương trình (1) là $x-2\\ne 0$ nên $x\\ne 2$.[[br]]\\hspace*{1.4em}$x=2$ làm mẫu $x-2=0$, không thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy $x=2$ không là nghiệm của phương trình (1).",
+     "hints": [],
+     "answer": "Không, vì tại $x=2$ mẫu $x-2=0$, phương trình (1) không xác định."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 18.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB18",
+     "statement": "[NB] Tìm MTC của hai phân thức $\\dfrac{5}{2x+6}$ và $\\dfrac{3}{x^2-9}$. [[nguon:SGK Toán 8 Cánh Diều tập một, tr.33, Hoạt động 6]]",
+     "solution": "Phân tích các mẫu thức thành nhân tử: $2x+6=2(x+3)$ và $x^2-9=(x-3)(x+3)$.[[br]]\\hspace*{1.4em}Vậy MTC của hai phân thức là $2(x-3)(x+3)$.",
+     "hints": [],
+     "answer": "$2(x-3)(x+3)$"
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — giải phương trình chứa ẩn ở mẫu"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 19.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB19",
+     "statement": "[NB] Nghiệm của phương trình $\\dfrac{1}{x}-\\dfrac{3}{2x}=\\dfrac{1}{6}$ là: [[nguon:SGK Toán 9 Cánh Diều tập một, Bài tập cuối chương I, Câu 1]]",
+     "solution": "Điều kiện xác định: $x\\ne 0$.[[br]]\\hspace*{1.4em}Thay $x=-3$ vào vế trái, ta được $\\dfrac{1}{-3}-\\dfrac{3}{2\\cdot(-3)}=-\\dfrac{1}{3}+\\dfrac{1}{2}=\\dfrac{1}{6}$, bằng vế phải.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$x=3$",
+      "$x=-3$",
+      "$x=6$",
+      "$x=-6$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 20.",
+     "level": 1,
+     "tier": "onclass",
+     "dang_id": "NB20",
+     "statement": "[NB] Nghiệm của phương trình $\\dfrac{x+2}{x-4}-1=\\dfrac{30}{(x+3)(x-4)}$ là [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài tập cuối chương 1, Câu 3]]",
+     "solution": "Điều kiện xác định: $x\\ne -3$ và $x\\ne 4$, nên loại B và C.[[br]]\\hspace*{1.4em}Thay $x=2$ vào phương trình: vế trái là $\\dfrac{2+2}{2-4}-1=-3$, vế phải là $\\dfrac{30}{(2+3)(2-4)}=-3$, hai vế bằng nhau.[[br]]\\hspace*{1.4em}Vậy chọn A.",
+     "hints": [],
+     "options": [
+      "$x=2$",
+      "$x=-3$",
+      "$x=4$",
+      "$x=-2$"
+     ],
+     "answer": "A"
+    }
+   ]
+  },
+  {
+   "kind": "practice2",
+   "number": 4,
+   "title": "Luyện tập 2 — Thông hiểu, vận dụng",
+   "teacher_note": "Khoảng 24 phút làm ví dụ cùng lớp (học sinh điền ô) và 72 phút học sinh tự làm, không gợi ý. Ví dụ 1 chuẩn bị cho Bài 21–24, Ví dụ 2 chuẩn bị cho Bài 25–28, Ví dụ 3 và 4 chuẩn bị cho Bài 29–30; lưu ý Bài 27, 28 có giá trị bị loại và Bài 30 làm cá nhân rồi gọi lên bảng.",
+   "blocks": [
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu — đưa về phương trình tích"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 1.} Giải các phương trình:[[br]]a) $(2x-3)^2=(x+7)^2$;\\qquad b) $x^2-9=3(x+3)$. [[nguon:SGK Toán 9 Cánh Diều tập một, §1, Ví dụ 2]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Chuyển vế, ta được $(2x-3)^2-[[fill:(x+7)^2]]=0$.[[br]]\\hspace*{1.4em}Áp dụng hằng đẳng thức hiệu hai bình phương, ta được[[br]]\\hspace*{1.4em}$(2x-3-x-7)(2x-3+x+7)=0$[[br]]\\hspace*{1.4em}$[[fill:(x-10)]][[fill:(3x+4)]]=0$.[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x-10=0$ nên $x=[[fill:10]]$.[[br]]\\hspace*{1.4em}$3x+4=0$ nên $x=[[fill:-\\dfrac{4}{3}]]$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=[[fill:10]]$ và $x=[[fill:-\\dfrac{4}{3}]]$.[[br]]\\hspace*{1.4em}b) Chuyển vế, ta được $x^2-9-[[fill:3(x+3)]]=0$.[[br]]\\hspace*{1.4em}Phân tích đa thức thành nhân tử, ta được $[[fill:(x+3)]](x-3)-3(x+3)=0$.[[br]]\\hspace*{1.4em}Đặt nhân tử chung, ta được $(x+3)([[fill:x-6]])=0$.[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x+3=0$ nên $x=[[fill:-3]]$.[[br]]\\hspace*{1.4em}$x-6=0$ nên $x=[[fill:6]]$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=[[fill:-3]]$ và $x=[[fill:6]]$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 21.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH1",
+     "statement": "[TH] Giải phương trình $x(x-6)+2(x-6)=0$. [[nguon:CK1 phường Giảng Võ (Hà Nội) 2025--2026, Bài I.1a]]",
+     "solution": "$x(x-6)+2(x-6)=0$[[br]]\\hspace*{1.4em}Đặt nhân tử chung $(x-6)$, ta được $(x-6)(x+2)=0$.[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x-6=0$ nên $x=6$.[[br]]\\hspace*{1.4em}$x+2=0$ nên $x=-2$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=6$ và $x=-2$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 22.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH2",
+     "statement": "[TH] Giải phương trình: $x^2-4+(x-2)(2x+1)=0$. [[nguon:CK1 Phòng GD\\&ĐT Hai Bà Trưng (Hà Nội) 2024--2025, Bài I.1a]]",
+     "solution": "$x^2-4+(x-2)(2x+1)=0$[[br]]\\hspace*{1.4em}Dùng hằng đẳng thức $x^2-4=(x-2)(x+2)$, ta được $(x-2)(x+2)+(x-2)(2x+1)=0$.[[br]]\\hspace*{1.4em}Đặt nhân tử chung $(x-2)$, ta được $(x-2)(x+2+2x+1)=0$.[[br]]\\hspace*{1.4em}Thu gọn, ta được $(x-2)(3x+3)=0$.[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x-2=0$ nên $x=2$.[[br]]\\hspace*{1.4em}$3x+3=0$ nên $x=-1$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=2$ và $x=-1$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 23.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH3",
+     "statement": "[TH] Giải phương trình $(3x-4)^2-(x+2)^2=0$. [[nguon:CK1 THCS Hát Môn 2025--2026, Bài III.1a]]",
+     "solution": "$(3x-4)^2-(x+2)^2=0$[[br]]\\hspace*{1.4em}Dùng hằng đẳng thức $A^2-B^2=(A-B)(A+B)$, ta được $[(3x-4)-(x+2)][(3x-4)+(x+2)]=0$.[[br]]\\hspace*{1.4em}Thu gọn, ta được $(2x-6)(4x-2)=0$.[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$2x-6=0$ nên $x=3$.[[br]]\\hspace*{1.4em}$4x-2=0$ nên $x=\\dfrac{1}{2}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=3$ và $x=\\dfrac{1}{2}$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 24.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH4",
+     "statement": "[TH] Giải phương trình: $x^2(x-3)+4(3-x)=0$. [[nguon:CK1 Phòng GD\\&ĐT Cầu Giấy (Hà Nội) 2024--2025, Câu III.b]]",
+     "solution": "$x^2(x-3)+4(3-x)=0$[[br]]\\hspace*{1.4em}Đổi dấu $4(3-x)=-4(x-3)$, ta được $x^2(x-3)-4(x-3)=0$.[[br]]\\hspace*{1.4em}Đặt nhân tử chung $(x-3)$, ta được $(x-3)(x^2-4)=0$.[[br]]\\hspace*{1.4em}Dùng hằng đẳng thức $x^2-4=(x-2)(x+2)$, ta được $(x-3)(x-2)(x+2)=0$.[[br]]\\hspace*{1.4em}Ta giải ba phương trình sau:[[br]]\\hspace*{1.4em}$x-3=0$ nên $x=3$.[[br]]\\hspace*{1.4em}$x-2=0$ nên $x=2$.[[br]]\\hspace*{1.4em}$x+2=0$ nên $x=-2$.[[br]]\\hspace*{1.4em}Vậy phương trình có ba nghiệm $x=3$, $x=2$ và $x=-2$.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu — phương trình chứa ẩn ở mẫu"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 2.} Giải các phương trình:[[br]]a) $\\dfrac{x+3}{x-3}+\\dfrac{x-2}{x}=2$;\\qquad b) $\\dfrac{3}{x-2}+\\dfrac{2}{x+1}=\\dfrac{2x+5}{(x-2)(x+1)}$. [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 1, Ví dụ 4]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Điều kiện xác định: $x\\ne [[fill:3]]$ và $x\\ne [[fill:0]]$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{x(x+3)+(x-2)(x-3)}{[[fill:x(x-3)]]}=\\dfrac{2x(x-3)}{x(x-3)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $x(x+3)+(x-2)(x-3)=[[fill:2x(x-3)]]$.[[br]]\\hspace*{1.4em}Khai triển, ta được $x^2+3x+x^2-5x+6=2x^2-6x$.[[br]]\\hspace*{1.4em}Rút gọn và chuyển vế, ta được $[[fill:4x+6]]=0$[[br]]\\hspace*{1.4em}$x=[[fill:-\\dfrac{3}{2}]]$.[[br]]\\hspace*{1.4em}$x=-\\dfrac{3}{2}$ [[fill:thoả mãn]] điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=[[fill:-\\dfrac{3}{2}]]$.[[br]]\\hspace*{1.4em}b) Điều kiện xác định: $x\\ne [[fill:2]]$ và $x\\ne [[fill:-1]]$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{[[fill:3(x+1)+2(x-2)]]}{(x-2)(x+1)}=\\dfrac{2x+5}{(x-2)(x+1)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $[[fill:3(x+1)+2(x-2)]]=2x+5$.[[br]]\\hspace*{1.4em}Khai triển, ta được $3x+3+2x-4=2x+5$.[[br]]\\hspace*{1.4em}Rút gọn và chuyển vế, ta được $[[fill:3x]]=6$[[br]]\\hspace*{1.4em}$x=[[fill:2]]$.[[br]]\\hspace*{1.4em}$x=[[fill:2]]$ [[fill:không thoả mãn]] điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình [[fill:vô nghiệm]]."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 25.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH5",
+     "statement": "[TH] Giải phương trình $\\dfrac{60}{x}=\\dfrac{90}{x+20}$. [[nguon:CK1 THCS Ái Mộ 2025--2026, mã đề 902, Bài I.2]]",
+     "solution": "$\\dfrac{60}{x}=\\dfrac{90}{x+20}$[[br]]\\hspace*{1.4em}Điều kiện xác định: $x\\ne 0$ và $x\\ne -20$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{60(x+20)}{x(x+20)}=\\dfrac{90x}{x(x+20)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $60(x+20)=90x$.[[br]]\\hspace*{1.4em}Khai triển vế trái, ta được $60x+1200=90x$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $60x-90x=-1200$.[[br]]\\hspace*{1.4em}Thu gọn, ta được $-30x=-1200$.[[br]]\\hspace*{1.4em}Chia cả hai vế cho $-30$, ta được $x=40$.[[br]]\\hspace*{1.4em}$x=40$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=40$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 26.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH6",
+     "statement": "[TH] Giải phương trình $\\dfrac{x-1}{x-2}+3=\\dfrac{x-8}{2-x}$. [[nguon:CK1 Phòng GD\\&ĐT Ba Đình (Hà Nội) 2024--2025, Bài I.1b]]",
+     "solution": "$\\dfrac{x-1}{x-2}+3=\\dfrac{x-8}{2-x}$[[br]]\\hspace*{1.4em}Điều kiện xác định: $x\\ne 2$.[[br]]\\hspace*{1.4em}Đổi dấu $\\dfrac{x-8}{2-x}=\\dfrac{8-x}{x-2}$, ta được $\\dfrac{x-1}{x-2}+3=\\dfrac{8-x}{x-2}$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{x-1+3(x-2)}{x-2}=\\dfrac{8-x}{x-2}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $x-1+3(x-2)=8-x$.[[br]]\\hspace*{1.4em}Khai triển và thu gọn vế trái, ta được $4x-7=8-x$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $4x+x=8+7$.[[br]]\\hspace*{1.4em}Thu gọn, ta được $5x=15$.[[br]]\\hspace*{1.4em}Chia cả hai vế cho $5$, ta được $x=3$.[[br]]\\hspace*{1.4em}$x=3$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=3$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 27.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH7",
+     "statement": "[TH] Giải phương trình $\\dfrac{x+3}{x-3}-\\dfrac{3}{x}=\\dfrac{18}{x^2-3x}$. [[nguon:Kiểm tra tháng 10 THCS Chu Văn An 2026--2027, Đề 2, Bài 1.2]]",
+     "solution": "$\\dfrac{x+3}{x-3}-\\dfrac{3}{x}=\\dfrac{18}{x^2-3x}$[[br]]\\hspace*{1.4em}Ta có $x^2-3x=x(x-3)$.[[br]]\\hspace*{1.4em}Điều kiện xác định: $x\\ne 0$ và $x\\ne 3$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{x(x+3)-3(x-3)}{x(x-3)}=\\dfrac{18}{x(x-3)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $x(x+3)-3(x-3)=18$.[[br]]\\hspace*{1.4em}Khai triển vế trái, ta được $x^2+3x-3x+9=18$.[[br]]\\hspace*{1.4em}Thu gọn, ta được $x^2+9=18$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $x^2-9=0$.[[br]]\\hspace*{1.4em}Dùng hằng đẳng thức, ta được $(x-3)(x+3)=0$.[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x-3=0$ nên $x=3$.[[br]]\\hspace*{1.4em}$x+3=0$ nên $x=-3$.[[br]]\\hspace*{1.4em}$x=3$ không thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}$x=-3$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=-3$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 28.",
+     "level": 2,
+     "tier": "onclass",
+     "dang_id": "TH8",
+     "statement": "[TH] Giải phương trình: $\\dfrac{2x}{2x-1}-\\dfrac{3-x}{(2x-1)(x+2)}=\\dfrac{3}{x+2}$. [[nguon:CK1 THCS Ngọc Lâm (Hà Nội) 2025--2026, mã đề 901, Bài I.3]]",
+     "solution": "$\\dfrac{2x}{2x-1}-\\dfrac{3-x}{(2x-1)(x+2)}=\\dfrac{3}{x+2}$[[br]]\\hspace*{1.4em}Điều kiện xác định: $x\\ne \\dfrac{1}{2}$ và $x\\ne -2$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{2x(x+2)-(3-x)}{(2x-1)(x+2)}=\\dfrac{3(2x-1)}{(2x-1)(x+2)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $2x(x+2)-(3-x)=3(2x-1)$.[[br]]\\hspace*{1.4em}Khai triển hai vế, ta được $2x^2+4x-3+x=6x-3$.[[br]]\\hspace*{1.4em}Thu gọn vế trái, ta được $2x^2+5x-3=6x-3$.[[br]]\\hspace*{1.4em}Chuyển vế và thu gọn, ta được $2x^2-x=0$.[[br]]\\hspace*{1.4em}Đặt nhân tử chung $x$, ta được $x(2x-1)=0$.[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x=0$.[[br]]\\hspace*{1.4em}$2x-1=0$ nên $x=\\dfrac{1}{2}$.[[br]]\\hspace*{1.4em}$x=0$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}$x=\\dfrac{1}{2}$ không thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=0$.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Vận dụng — giải bài toán bằng cách lập phương trình"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 3.} Một công nhân dự định làm 14 sản phẩm trong thời gian đã định. Nhưng trên thực tế công ty đã giao 21 sản phẩm nên để hoàn thành đúng thời gian đã định, người đó phải làm mỗi giờ thêm 3 sản phẩm. Tính năng suất dự định của công nhân đó. [[nguon:Tài liệu MathTech `Phương trình quy về phương trình bậc nhất một ẩn', Dạng 3, Ví dụ 5]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Gọi năng suất dự định của công nhân đó là $x$ (sản phẩm/giờ, $[[fill:x>0]]$).[[br]]\\hspace*{1.4em}Năng suất thực tế của công nhân đó là $[[fill:x+3]]$ (sản phẩm/giờ).[[br]]\\hspace*{1.4em}Thời gian dự định làm 14 sản phẩm là $[[fill:\\dfrac{14}{x}]]$ (giờ).[[br]]\\hspace*{1.4em}Thời gian thực tế làm 21 sản phẩm là $[[fill:\\dfrac{21}{x+3}]]$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình: $[[fill:\\dfrac{14}{x}]]=[[fill:\\dfrac{21}{x+3}]]$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $[[fill:14(x+3)]]=21x$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $[[fill:7x]]=42$.[[br]]\\hspace*{1.4em}Giải ra, ta được $x=[[fill:6]]$ ([[fill:thoả mãn]] điều kiện).[[br]]\\hspace*{1.4em}Vậy năng suất dự định của công nhân đó là $[[fill:6]]$ sản phẩm/giờ."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 29.",
+     "level": 3,
+     "tier": "onclass",
+     "dang_id": "VD1",
+     "statement": "[VD] Một tổ sản xuất lập kế hoạch may áo với số lượng áo mỗi ngày may được là như nhau. Trong 3 ngày đầu, mỗi ngày tổ đã may theo đúng kế hoạch. Trong 7 ngày tiếp theo, nhờ cải tiến kĩ thuật nên mỗi ngày tổ đã may được nhiều hơn 5 chiếc áo so với kế hoạch. Vì vậy sau 10 ngày, tổ đã may được tổng số 335 chiếc áo. Hỏi theo kế hoạch, mỗi ngày tổ sản xuất may bao nhiêu chiếc áo? [[nguon:Đề tuyển sinh vào 10 THPT Hà Nội 2026--2027, Câu III.1]]",
+     "solution": "Gọi số chiếc áo mỗi ngày tổ sản xuất may theo kế hoạch là $x$ (chiếc, $x\\in\\mathbb{N}^*$).[[br]]\\hspace*{1.4em}Số áo may được trong 3 ngày đầu là $3x$ (chiếc).[[br]]\\hspace*{1.4em}Thực tế mỗi ngày trong 7 ngày tiếp theo tổ may được $x+5$ (chiếc).[[br]]\\hspace*{1.4em}Số áo may được trong 7 ngày tiếp theo là $7(x+5)$ (chiếc).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình: $3x+7(x+5)=335$.[[br]]\\hspace*{1.4em}Khai triển vế trái, ta được $3x+7x+35=335$.[[br]]\\hspace*{1.4em}Thu gọn và chuyển vế, ta được $10x=300$.[[br]]\\hspace*{1.4em}Chia cả hai vế cho $10$, ta được $x=30$.[[br]]\\hspace*{1.4em}$x=30$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Vậy theo kế hoạch, mỗi ngày tổ sản xuất may $30$ chiếc áo.",
+     "hints": []
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\textbf{Ví dụ 4.} Hai bạn Phong và Khang cùng hẹn nhau đạp xe đến một địa điểm cách vị trí bạn Phong 6 km và cách vị trí bạn Khang 7 km. Hai bạn cùng xuất phát và đến địa điểm đã hẹn cùng một lúc. Tính tốc độ của mỗi bạn, biết tốc độ của bạn Khang hơn tốc độ của bạn Phong là 2 km/h. [[nguon:SGK Toán 9 Cánh Diều tập một, §1, Ví dụ 6]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Gọi tốc độ của bạn Phong là $x$ (km/h, $[[fill:x>0]]$).[[br]]\\hspace*{1.4em}Tốc độ của bạn Khang là $[[fill:x+2]]$ (km/h).[[br]]\\hspace*{1.4em}Thời gian bạn Phong đi là $[[fill:\\dfrac{6}{x}]]$ (giờ).[[br]]\\hspace*{1.4em}Thời gian bạn Khang đi là $[[fill:\\dfrac{7}{x+2}]]$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình: $[[fill:\\dfrac{6}{x}]]=[[fill:\\dfrac{7}{x+2}]]$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $[[fill:6(x+2)]]=7x$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $x=[[fill:12]]$ ([[fill:thoả mãn]] điều kiện).[[br]]\\hspace*{1.4em}Tốc độ của bạn Khang là $[[fill:12]]+2=[[fill:14]]$ (km/h).[[br]]\\hspace*{1.4em}Vậy tốc độ của bạn Phong là $[[fill:12]]$ km/h, tốc độ của bạn Khang là $[[fill:14]]$ km/h."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 30.",
+     "level": 3,
+     "tier": "onclass",
+     "dang_id": "VD2",
+     "statement": "[VD] Một ô tô phải đi quãng đường $AB$ dài 120 km trong một thời gian nhất định. Ô tô đi nửa quãng đường đầu với vận tốc lớn hơn vận tốc dự định là 5 km/h và đi nửa quãng đường sau với vận tốc kém vận tốc dự định là 4 km/h. Biết ô tô đến $B$ đúng thời gian dự định. Tính thời gian ô tô dự định đi quãng đường $AB$. [[nguon:Đề minh hoạ vào 10 Phòng GD\\&ĐT Đống Đa 2025--2026, Đề 06, Bài III.1]]",
+     "solution": "Gọi vận tốc dự định của ô tô là $x$ (km/h, $x>4$).[[br]]\\hspace*{1.4em}Quãng đường mỗi nửa là $\\dfrac{120}{2}=60$ (km).[[br]]\\hspace*{1.4em}Thời gian dự định đi hết quãng đường $AB$ là $\\dfrac{120}{x}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc đi nửa quãng đường đầu là $x+5$ (km/h) nên thời gian đi là $\\dfrac{60}{x+5}$ (giờ).[[br]]\\hspace*{1.4em}Vận tốc đi nửa quãng đường sau là $x-4$ (km/h) nên thời gian đi là $\\dfrac{60}{x-4}$ (giờ).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình: $\\dfrac{60}{x+5}+\\dfrac{60}{x-4}=\\dfrac{120}{x}$.[[br]]\\hspace*{1.4em}Điều kiện xác định: $x\\ne 0$, $x\\ne -5$ và $x\\ne 4$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{60x(x-4)+60x(x+5)}{x(x+5)(x-4)}=\\dfrac{120(x+5)(x-4)}{x(x+5)(x-4)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $60x(x-4)+60x(x+5)=120(x+5)(x-4)$.[[br]]\\hspace*{1.4em}Khai triển hai vế, ta được $60x^2-240x+60x^2+300x=120(x^2+x-20)$.[[br]]\\hspace*{1.4em}Thu gọn hai vế, ta được $120x^2+60x=120x^2+120x-2400$.[[br]]\\hspace*{1.4em}Chuyển vế và thu gọn, ta được $-60x=-2400$.[[br]]\\hspace*{1.4em}Chia cả hai vế cho $-60$, ta được $x=40$.[[br]]\\hspace*{1.4em}$x=40$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Thời gian ô tô dự định đi quãng đường $AB$ là $\\dfrac{120}{40}=3$ (giờ).[[br]]\\hspace*{1.4em}Vậy thời gian ô tô dự định đi quãng đường $AB$ là $3$ giờ.",
+     "hints": []
+    }
+   ]
+  },
+  {
+   "kind": "reflection",
+   "number": 5,
+   "title": "Tổng kết",
+   "teacher_note": "Khoảng 3 phút cho học sinh điền sơ đồ tư duy tổng kết bài. Giao BTVN Bài 31–56 in phiếu riêng (khoảng 91 phút); buổi sau chữa Bài 52, 54, 56 trước.",
+   "solution": "Đáp án sơ đồ tư duy: bằng 0 · $cx+d=0$ · bằng 0 · nhân tử · ĐKXĐ · ĐKXĐ · điều kiện · vận tốc $\\times$ thời gian",
+   "blocks": [
+    {
+     "type": "mindmap",
+     "caption": "Điền các ô trống để tự tóm tắt buổi học",
+     "root": "Phương trình quy về phương trình bậc nhất một ẩn",
+     "branches": [
+      {
+       "label": "Phương trình tích",
+       "children": [
+        {
+         "label": "Tích bằng 0 khi nhân tử [[blank:2.4cm]]"
+        },
+        {
+         "label": "Giải $ax+b=0$ và [[blank:2.4cm]]"
+        }
+       ]
+      },
+      {
+       "label": "Đưa về phương trình tích",
+       "children": [
+        {
+         "label": "Chuyển vế để vế phải [[blank:2.4cm]]"
+        },
+        {
+         "label": "Phân tích vế trái thành [[blank:2.4cm]]"
+        }
+       ]
+      },
+      {
+       "label": "Phương trình chứa ẩn ở mẫu",
+       "children": [
+        {
+         "label": "Bước 1: tìm [[blank:2.4cm]]"
+        },
+        {
+         "label": "Giải xong đối chiếu [[blank:2.4cm]]"
+        }
+       ]
+      },
+      {
+       "label": "Lập phương trình",
+       "children": [
+        {
+         "label": "Chọn ẩn, đặt đơn vị và [[blank:2.4cm]]"
+        },
+        {
+         "label": "Quãng đường bằng [[blank:2.4cm]]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "para",
+     "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 31.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB21",
+     "statement": "[NB] Phương trình $(6-2x)(x+1)=0$ có nghiệm là: [[nguon:Tài liệu ôn theo chủ đề, Chủ đề 1, Bài tập tự luyện, Trắc nghiệm Câu 1]]",
+     "solution": "Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$6-2x=0$ nên $x=3$.[[br]]\\hspace*{1.4em}$x+1=0$ nên $x=-1$.[[br]]\\hspace*{1.4em}Vậy chọn B.",
+     "hints": [],
+     "options": [
+      "$x=1$ và $x=3$",
+      "$x=-1$ và $x=3$",
+      "$x=1$ và $x=-3$",
+      "$x=-1$ và $x=\\dfrac{1}{3}$"
+     ],
+     "answer": "B"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 32.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB22",
+     "statement": "[NB] Giải phương trình $(-x+5)(x-7)=0$. [[nguon:CK1 THCS Ái Mộ 2025--2026, mã đề 902, Bài I.1]]",
+     "solution": "$(-x+5)(x-7)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$-x+5=0$ nên $x=5$.[[br]]\\hspace*{1.4em}$x-7=0$ nên $x=7$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=5$ và $x=7$.",
+     "hints": [],
+     "answer": "$x=5$; $x=7$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 33.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB23",
+     "statement": "[NB] Giải phương trình $(3-x)\\left(\\dfrac{1}{2}x+1\\right)=0$. [[nguon:GK1 THCS Lý Nam Đế (Hà Nội) 2024--2025, Bài Ia]]",
+     "solution": "$(3-x)\\left(\\dfrac{1}{2}x+1\\right)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$3-x=0$ nên $x=3$.[[br]]\\hspace*{1.4em}$\\dfrac{1}{2}x+1=0$ nên $\\dfrac{1}{2}x=-1$.[[br]]\\hspace*{1.4em}Nhân hai vế với $2$, ta được $x=-2$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=3$ và $x=-2$.",
+     "hints": [],
+     "answer": "$x=3$; $x=-2$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 34.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB24",
+     "statement": "[NB] Giải phương trình $(1{,}3x+0{,}26)(0{,}2x-4)=0$. [[nguon:SGK Toán 9 Cánh Diều tập một, §1, Bài tập 1b]]",
+     "solution": "$(1{,}3x+0{,}26)(0{,}2x-4)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$1{,}3x+0{,}26=0$ nên $1{,}3x=-0{,}26$.[[br]]\\hspace*{1.4em}Chia hai vế cho $1{,}3$, ta được $x=-0{,}2$.[[br]]\\hspace*{1.4em}$0{,}2x-4=0$ nên $0{,}2x=4$.[[br]]\\hspace*{1.4em}Chia hai vế cho $0{,}2$, ta được $x=20$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=-0{,}2$ và $x=20$.",
+     "hints": [],
+     "answer": "$x=-0{,}2$; $x=20$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 35.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB25",
+     "statement": "[NB] Giải phương trình $(2x+4)(x-\\sqrt{2})=0$. [[nguon:CK1 THCS Ngô Sĩ Liên (Hoàn Kiếm, Hà Nội) 2024--2025, Bài 2a]]",
+     "solution": "$(2x+4)(x-\\sqrt{2})=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$2x+4=0$ nên $2x=-4$.[[br]]\\hspace*{1.4em}Chia hai vế cho $2$, ta được $x=-2$.[[br]]\\hspace*{1.4em}$x-\\sqrt{2}=0$ nên $x=\\sqrt{2}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=-2$ và $x=\\sqrt{2}$.",
+     "hints": [],
+     "answer": "$x=-2$; $x=\\sqrt{2}$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 36.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB26",
+     "statement": "[NB] Giải phương trình $(x-1)(3-2x)(3x+7)=0$. [[nguon:Tài liệu ôn theo chủ đề, Chủ đề 1, Bài tập tự luyện, Tự luận Bài 1d]]",
+     "solution": "$(x-1)(3-2x)(3x+7)=0$[[br]]\\hspace*{1.4em}Ta giải ba phương trình sau:[[br]]\\hspace*{1.4em}$x-1=0$ nên $x=1$.[[br]]\\hspace*{1.4em}$3-2x=0$ nên $2x=3$.[[br]]\\hspace*{1.4em}Chia hai vế cho $2$, ta được $x=\\dfrac{3}{2}$.[[br]]\\hspace*{1.4em}$3x+7=0$ nên $3x=-7$.[[br]]\\hspace*{1.4em}Chia hai vế cho $3$, ta được $x=-\\dfrac{7}{3}$.[[br]]\\hspace*{1.4em}Vậy phương trình có ba nghiệm $x=1$, $x=\\dfrac{3}{2}$ và $x=-\\dfrac{7}{3}$.",
+     "hints": [],
+     "answer": "$x=1$; $x=\\dfrac{3}{2}$; $x=-\\dfrac{7}{3}$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 37.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB27",
+     "statement": "[NB] Phân tích đa thức sau thành nhân tử: $x^3+4x$. [[nguon:SGK Toán 8 Chân trời sáng tạo tập một, tr.25, Bài tập 1a]]",
+     "solution": "Đặt nhân tử chung $x$, ta có:[[br]]\\hspace*{1.4em}$x^3+4x=x(x^2+4)$.[[br]]\\hspace*{1.4em}Vậy $x^3+4x=x(x^2+4)$.",
+     "hints": [],
+     "answer": "$x(x^2+4)$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 38.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB28",
+     "statement": "[NB] Phân tích đa thức sau thành nhân tử: $4x^2-1$. [[nguon:SGK Toán 8 Chân trời sáng tạo tập một, tr.25, Bài tập 2a]]",
+     "solution": "Dùng hằng đẳng thức $A^2-B^2=(A-B)(A+B)$, ta có:[[br]]\\hspace*{1.4em}$4x^2-1=(2x)^2-1^2=(2x-1)(2x+1)$.[[br]]\\hspace*{1.4em}Vậy $4x^2-1=(2x-1)(2x+1)$.",
+     "hints": [],
+     "answer": "$(2x-1)(2x+1)$"
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — điều kiện xác định, kiểm tra nghiệm"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 39.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB29",
+     "statement": "[NB] Tìm điều kiện xác định của phương trình: $1+\\dfrac{2}{x-3}=\\dfrac{3}{x+1}$. [[nguon:Tài liệu MathTech `Phương trình quy về phương trình bậc nhất một ẩn', mục I.2, Ví dụ 1]]",
+     "solution": "Để các mẫu thức khác $0$, ta cần $x-3\\ne 0$ và $x+1\\ne 0$.[[br]]\\hspace*{1.4em}$x-3\\ne 0$ nên $x\\ne 3$.[[br]]\\hspace*{1.4em}$x+1\\ne 0$ nên $x\\ne -1$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định của phương trình là $x\\ne 3$ và $x\\ne -1$.",
+     "hints": [],
+     "answer": "$x\\ne 3$ và $x\\ne -1$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 40.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB30",
+     "statement": "Cho phương trình: $\\dfrac{x+2}{x}=\\dfrac{x-3}{x-2}$ (1).[[br]][NB] Tìm điều kiện của $x$ để cả hai mẫu thức có trong phương trình (1) là khác $0$. [[nguon:SGK Toán 9 Cánh Diều tập một, §1, Hoạt động 2]]",
+     "solution": "Hai mẫu thức của phương trình là $x$ và $x-2$.[[br]]\\hspace*{1.4em}Để cả hai mẫu thức khác $0$, ta cần $x\\ne 0$ và $x-2\\ne 0$.[[br]]\\hspace*{1.4em}$x-2\\ne 0$ nên $x\\ne 2$.[[br]]\\hspace*{1.4em}Vậy điều kiện của $x$ là $x\\ne 0$ và $x\\ne 2$.",
+     "hints": [],
+     "answer": "$x\\ne 0$ và $x\\ne 2$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 41.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB31",
+     "statement": "[NB] Tìm điều kiện xác định của phương trình sau: $\\dfrac{x-8}{x-7}=8+\\dfrac{1}{1-x}$. [[nguon:SGK Toán 9 Cánh Diều tập một, §1, Luyện tập 3]]",
+     "solution": "Để các mẫu thức khác $0$, ta cần $x-7\\ne 0$ và $1-x\\ne 0$.[[br]]\\hspace*{1.4em}$x-7\\ne 0$ nên $x\\ne 7$.[[br]]\\hspace*{1.4em}$1-x\\ne 0$ nên $x\\ne 1$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định của phương trình là $x\\ne 7$ và $x\\ne 1$.",
+     "hints": [],
+     "answer": "$x\\ne 7$ và $x\\ne 1$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 42.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB32",
+     "statement": "[NB] Viết điều kiện xác định của phân thức $\\dfrac{x+y}{x-y}$. [[nguon:SGK Toán 8 Cánh Diều tập một, tr.37, Bài tập 1c]]",
+     "solution": "Để mẫu thức khác $0$, ta cần $x-y\\ne 0$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $x\\ne y$.[[br]]\\hspace*{1.4em}Vậy điều kiện xác định của phân thức là $x\\ne y$.",
+     "hints": [],
+     "answer": "$x\\ne y$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 43.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB33",
+     "statement": "Cho phương trình $\\dfrac{x}{x-2}=\\dfrac{1}{x+1}+1$.[[br]][NB] $x=-4$ có là nghiệm của phương trình đã cho không? [[nguon:SGK Toán 9 Chân trời sáng tạo tập một, Bài 1, Hoạt động khám phá 3c]]",
+     "solution": "Điều kiện xác định: $x\\ne 2$ và $x\\ne -1$.[[br]]\\hspace*{1.4em}Giá trị $x=-4$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Thay $x=-4$ vào vế trái, ta được $\\dfrac{-4}{-4-2}=\\dfrac{-4}{-6}=\\dfrac{2}{3}$.[[br]]\\hspace*{1.4em}Thay $x=-4$ vào vế phải, ta được $\\dfrac{1}{-4+1}+1=\\dfrac{1}{-3}+1=\\dfrac{2}{3}$.[[br]]\\hspace*{1.4em}Hai vế có giá trị bằng nhau.[[br]]\\hspace*{1.4em}Vậy $x=-4$ là nghiệm của phương trình đã cho.",
+     "hints": [],
+     "answer": "Có: $x=-4$ thoả mãn ĐKXĐ ($x\\ne2$, $x\\ne-1$), hai vế đều bằng $\\dfrac{2}{3}$"
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết — giải phương trình chứa ẩn ở mẫu"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 44.",
+     "level": 1,
+     "tier": "btvn",
+     "dang_id": "NB34",
+     "statement": "[NB] Phương trình $\\dfrac{x-3}{x-1}=\\dfrac{2x+1}{x-1}$ có nghiệm là: [[nguon:Tài liệu ôn theo chủ đề, Chủ đề 1, Bài tập tự luyện, Trắc nghiệm Câu 3]]",
+     "solution": "Điều kiện xác định: $x\\ne 1$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $x-3=2x+1$ nên $x=-4$ (thoả mãn điều kiện xác định).[[br]]\\hspace*{1.4em}Vậy chọn C.",
+     "hints": [],
+     "options": [
+      "$x=-\\dfrac{4}{3}$",
+      "$x=-2$",
+      "$x=-4$",
+      "$x=2$"
+     ],
+     "answer": "C"
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu — đưa về phương trình tích"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 45.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH9",
+     "statement": "[TH] Giải phương trình $3x(x+1)-5(x+1)=0$. [[nguon:GK1 THCS Chuyên Mỹ 2025--2026, Bài 1a]]",
+     "solution": "Đặt nhân tử chung $(x+1)$, ta được:[[br]]\\hspace*{1.4em}$(x+1)(3x-5)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x+1=0$ nên $x=-1$.[[br]]\\hspace*{1.4em}$3x-5=0$ nên $3x=5$.[[br]]\\hspace*{1.4em}Chia hai vế cho $3$, ta được $x=\\dfrac{5}{3}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=-1$ và $x=\\dfrac{5}{3}$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 46.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH10",
+     "statement": "[TH] Giải phương trình: $(3x-1)^2-(x+3)(3x-1)=0$. [[nguon:GK1 THCS Giảng Võ 2025--2026, Bài I.2]]",
+     "solution": "Đặt nhân tử chung $(3x-1)$, ta được:[[br]]\\hspace*{1.4em}$(3x-1)[(3x-1)-(x+3)]=0$[[br]]\\hspace*{1.4em}$(3x-1)(3x-1-x-3)=0$[[br]]\\hspace*{1.4em}$(3x-1)(2x-4)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$3x-1=0$ nên $3x=1$.[[br]]\\hspace*{1.4em}Chia hai vế cho $3$, ta được $x=\\dfrac{1}{3}$.[[br]]\\hspace*{1.4em}$2x-4=0$ nên $2x=4$.[[br]]\\hspace*{1.4em}Chia hai vế cho $2$, ta được $x=2$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=\\dfrac{1}{3}$ và $x=2$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 47.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH11",
+     "statement": "[TH] Giải phương trình $3x(x+4)+x^2-16=0$. [[nguon:GK1 THCS Đền Lừ 2025--2026, Bài Ib]]",
+     "solution": "Dùng hằng đẳng thức $A^2-B^2=(A-B)(A+B)$ cho $x^2-16$, ta được:[[br]]\\hspace*{1.4em}$3x(x+4)+(x-4)(x+4)=0$[[br]]\\hspace*{1.4em}Đặt nhân tử chung $(x+4)$, ta được:[[br]]\\hspace*{1.4em}$(x+4)(3x+x-4)=0$[[br]]\\hspace*{1.4em}$(x+4)(4x-4)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x+4=0$ nên $x=-4$.[[br]]\\hspace*{1.4em}$4x-4=0$ nên $4x=4$.[[br]]\\hspace*{1.4em}Chia hai vế cho $4$, ta được $x=1$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=-4$ và $x=1$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 48.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH12",
+     "statement": "[TH] Giải phương trình: $(3x-2)^2-(2x+5)^2=0$. [[nguon:GK1 THCS Giảng Võ 2 2026--2027, Bài I.1]]",
+     "solution": "Dùng hằng đẳng thức $A^2-B^2=(A-B)(A+B)$, ta được:[[br]]\\hspace*{1.4em}$[(3x-2)-(2x+5)][(3x-2)+(2x+5)]=0$[[br]]\\hspace*{1.4em}$(3x-2-2x-5)(3x-2+2x+5)=0$[[br]]\\hspace*{1.4em}$(x-7)(5x+3)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x-7=0$ nên $x=7$.[[br]]\\hspace*{1.4em}$5x+3=0$ nên $5x=-3$.[[br]]\\hspace*{1.4em}Chia hai vế cho $5$, ta được $x=-\\dfrac{3}{5}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=7$ và $x=-\\dfrac{3}{5}$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 49.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH13",
+     "statement": "[TH] Giải phương trình $(3x-2)(x+1)=x^2-1$. [[nguon:GK1 THCS Chu Văn An (Hà Nội) 2024--2025, Bài 1a]]",
+     "solution": "Chuyển vế, ta được $(3x-2)(x+1)-(x^2-1)=0$.[[br]]\\hspace*{1.4em}Dùng hằng đẳng thức $x^2-1=(x-1)(x+1)$, ta được:[[br]]\\hspace*{1.4em}$(3x-2)(x+1)-(x-1)(x+1)=0$[[br]]\\hspace*{1.4em}Đặt nhân tử chung $(x+1)$, ta được:[[br]]\\hspace*{1.4em}$(x+1)[(3x-2)-(x-1)]=0$[[br]]\\hspace*{1.4em}$(x+1)(3x-2-x+1)=0$[[br]]\\hspace*{1.4em}$(x+1)(2x-1)=0$[[br]]\\hspace*{1.4em}Ta giải hai phương trình sau:[[br]]\\hspace*{1.4em}$x+1=0$ nên $x=-1$.[[br]]\\hspace*{1.4em}$2x-1=0$ nên $2x=1$.[[br]]\\hspace*{1.4em}Chia hai vế cho $2$, ta được $x=\\dfrac{1}{2}$.[[br]]\\hspace*{1.4em}Vậy phương trình có hai nghiệm $x=-1$ và $x=\\dfrac{1}{2}$.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu — phương trình chứa ẩn ở mẫu"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 50.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH14",
+     "statement": "[TH] Giải phương trình: $\\dfrac{x}{2x-1}=\\dfrac{x-2}{2x+5}$. [[nguon:CK1 THCS Nguyễn Bỉnh Khiêm (Hà Nội) 2025--2026, mã đề 901, Câu 1.3]]",
+     "solution": "Điều kiện xác định: $x\\ne \\dfrac{1}{2}$ và $x\\ne -\\dfrac{5}{2}$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{x(2x+5)}{(2x-1)(2x+5)}=\\dfrac{(x-2)(2x-1)}{(2x-1)(2x+5)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $x(2x+5)=(x-2)(2x-1)$.[[br]]\\hspace*{1.4em}Khai triển hai vế, ta được $2x^2+5x=2x^2-5x+2$.[[br]]\\hspace*{1.4em}Chuyển vế và thu gọn, ta được $10x=2$.[[br]]\\hspace*{1.4em}Chia hai vế cho $10$, ta được $x=\\dfrac{1}{5}$.[[br]]\\hspace*{1.4em}$x=\\dfrac{1}{5}$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=\\dfrac{1}{5}$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 51.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH15",
+     "statement": "[TH] Giải phương trình $\\dfrac{2}{x+2}-\\dfrac{5}{x-2}=\\dfrac{x+6}{x^2-4}$. [[nguon:GK1 THCS Cổ Nhuế 2 2025--2026, Bài Ib]]",
+     "solution": "Ta có $x^2-4=(x-2)(x+2)$.[[br]]\\hspace*{1.4em}Điều kiện xác định: $x\\ne 2$ và $x\\ne -2$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{2(x-2)-5(x+2)}{(x-2)(x+2)}=\\dfrac{x+6}{(x-2)(x+2)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $2(x-2)-5(x+2)=x+6$.[[br]]\\hspace*{1.4em}Khai triển vế trái, ta được $2x-4-5x-10=x+6$.[[br]]\\hspace*{1.4em}Thu gọn vế trái, ta được $-3x-14=x+6$.[[br]]\\hspace*{1.4em}Chuyển vế và thu gọn, ta được $-4x=20$.[[br]]\\hspace*{1.4em}Chia hai vế cho $-4$, ta được $x=-5$.[[br]]\\hspace*{1.4em}$x=-5$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=-5$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 52.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH16",
+     "statement": "[TH] Giải phương trình $\\dfrac{x+2}{x-2}-\\dfrac{x-2}{2+x}=\\dfrac{x^2+16}{x^2-4}$. [[nguon:GK1 THCS Ái Mộ 2025--2026, Đề số 1, Bài Ib]]",
+     "solution": "Ta có $x^2-4=(x-2)(x+2)$.[[br]]\\hspace*{1.4em}Điều kiện xác định: $x\\ne 2$ và $x\\ne -2$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{(x+2)^2-(x-2)^2}{(x-2)(x+2)}=\\dfrac{x^2+16}{(x-2)(x+2)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $(x+2)^2-(x-2)^2=x^2+16$.[[br]]\\hspace*{1.4em}Khai triển vế trái, ta được $(x^2+4x+4)-(x^2-4x+4)=x^2+16$.[[br]]\\hspace*{1.4em}Thu gọn vế trái, ta được $8x=x^2+16$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $x^2-8x+16=0$.[[br]]\\hspace*{1.4em}Dùng hằng đẳng thức $A^2-2AB+B^2=(A-B)^2$, ta được $(x-4)^2=0$.[[br]]\\hspace*{1.4em}$x-4=0$ nên $x=4$.[[br]]\\hspace*{1.4em}$x=4$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=4$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 53.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH17",
+     "statement": "[TH] Giải phương trình $\\dfrac{x}{x-5}-\\dfrac{2}{x+5}=\\dfrac{x^2}{x^2-25}$. [[nguon:CK1 THCS Tân Triều (Hà Nội) 2025--2026, Câu 1.1]]",
+     "solution": "Ta có $x^2-25=(x-5)(x+5)$.[[br]]\\hspace*{1.4em}Điều kiện xác định: $x\\ne 5$ và $x\\ne -5$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{x(x+5)-2(x-5)}{(x-5)(x+5)}=\\dfrac{x^2}{(x-5)(x+5)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $x(x+5)-2(x-5)=x^2$.[[br]]\\hspace*{1.4em}Khai triển vế trái, ta được $x^2+5x-2x+10=x^2$.[[br]]\\hspace*{1.4em}Chuyển vế và thu gọn, ta được $3x+10=0$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $3x=-10$.[[br]]\\hspace*{1.4em}Chia hai vế cho $3$, ta được $x=-\\dfrac{10}{3}$.[[br]]\\hspace*{1.4em}$x=-\\dfrac{10}{3}$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=-\\dfrac{10}{3}$.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 54.",
+     "level": 2,
+     "tier": "btvn",
+     "dang_id": "TH18",
+     "statement": "[TH] Giải phương trình: $1+\\dfrac{2x-5}{x-2}-\\dfrac{3x-5}{x-1}=0$ (với $x\\ne 1$; $x\\ne 2$). [[nguon:CK1 Phòng GD\\&ĐT Gia Lâm (Hà Nội) 2024--2025, Bài 2a]]",
+     "solution": "Điều kiện xác định: $x\\ne 1$ và $x\\ne 2$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu thức chung $(x-1)(x-2)$, ta được $\\dfrac{(x-1)(x-2)+(2x-5)(x-1)-(3x-5)(x-2)}{(x-1)(x-2)}=0$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $(x-1)(x-2)+(2x-5)(x-1)-(3x-5)(x-2)=0$.[[br]]\\hspace*{1.4em}Khai triển, ta được $(x^2-3x+2)+(2x^2-7x+5)-(3x^2-11x+10)=0$.[[br]]\\hspace*{1.4em}Bỏ dấu ngoặc, ta được $x^2-3x+2+2x^2-7x+5-3x^2+11x-10=0$.[[br]]\\hspace*{1.4em}Thu gọn vế trái, ta được $x-3=0$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $x=3$.[[br]]\\hspace*{1.4em}$x=3$ thoả mãn điều kiện xác định.[[br]]\\hspace*{1.4em}Vậy phương trình có nghiệm $x=3$.",
+     "hints": []
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Vận dụng — giải bài toán bằng cách lập phương trình"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 55.",
+     "level": 3,
+     "tier": "btvn",
+     "dang_id": "VD3",
+     "statement": "[VD] Một tổ sản xuất dự định hoàn thành một số sản phẩm trong một thời gian nhất định. Theo kế hoạch, mỗi ngày tổ phải sản xuất 40 sản phẩm. Khi thực hiện, nhờ cải tiến kĩ thuật, mỗi ngày tổ đã sản xuất được nhiều hơn kế hoạch 10 sản phẩm. Vì vậy, tổ đã hoàn thành công việc sớm hơn kế hoạch 3 ngày và sản xuất thêm được 30 sản phẩm so với kế hoạch. Hỏi theo kế hoạch, tổ phải sản xuất bao nhiêu sản phẩm? [[nguon:GK1 THCS Giảng Võ 2 2026--2027, Bài II.2]]",
+     "solution": "Gọi số sản phẩm tổ phải sản xuất theo kế hoạch là $x$ (sản phẩm, $x\\in\\mathbb{N}^*$).[[br]]\\hspace*{1.4em}Thời gian hoàn thành theo kế hoạch là $\\dfrac{x}{40}$ (ngày).[[br]]\\hspace*{1.4em}Số sản phẩm thực tế tổ sản xuất được là $x+30$ (sản phẩm).[[br]]\\hspace*{1.4em}Số sản phẩm thực tế mỗi ngày tổ sản xuất được là $40+10=50$ (sản phẩm).[[br]]\\hspace*{1.4em}Thời gian hoàn thành thực tế là $\\dfrac{x+30}{50}$ (ngày).[[br]]\\hspace*{1.4em}Theo đề bài, tổ hoàn thành sớm hơn kế hoạch $3$ ngày nên ta có phương trình: $\\dfrac{x}{40}-\\dfrac{x+30}{50}=3$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế với mẫu chung $200$, ta được $\\dfrac{5x-4(x+30)}{200}=\\dfrac{600}{200}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $5x-4(x+30)=600$.[[br]]\\hspace*{1.4em}Khai triển vế trái, ta được $5x-4x-120=600$.[[br]]\\hspace*{1.4em}Thu gọn, ta được $x-120=600$.[[br]]\\hspace*{1.4em}Chuyển vế, ta được $x=720$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Vậy theo kế hoạch, tổ phải sản xuất $720$ sản phẩm.",
+     "hints": []
+    },
+    {
+     "type": "problem",
+     "label": "Bài 56.",
+     "level": 3,
+     "tier": "btvn",
+     "dang_id": "VD4",
+     "statement": "[VD] Để chuẩn bị cho chuyến đi du lịch xuyên Việt, anh Nam dự định dùng 1,8 triệu đồng để đổ xăng. Nhưng do giá xăng tăng thêm 6 nghìn đồng/lít nên với số tiền trên, anh Nam chỉ đổ được số lít xăng bằng $0{,}8$ lần so với số lượng dự kiến. Tính giá tiền mỗi lít xăng trước khi tăng giá? [[nguon:CK2 THCS Trưng Vương 2025--2026, Bài III.2]]",
+     "solution": "Đổi $1{,}8$ triệu đồng $=1800$ nghìn đồng.[[br]]\\hspace*{1.4em}Gọi giá tiền mỗi lít xăng trước khi tăng giá là $x$ (nghìn đồng, $x>0$).[[br]]\\hspace*{1.4em}Giá tiền mỗi lít xăng sau khi tăng giá là $x+6$ (nghìn đồng).[[br]]\\hspace*{1.4em}Số lít xăng dự kiến đổ được là $\\dfrac{1800}{x}$ (lít).[[br]]\\hspace*{1.4em}Số lít xăng thực tế đổ được là $\\dfrac{1800}{x+6}$ (lít).[[br]]\\hspace*{1.4em}Theo đề bài, ta có phương trình: $\\dfrac{1800}{x+6}=0{,}8\\cdot\\dfrac{1800}{x}$.[[br]]\\hspace*{1.4em}Chia hai vế cho $1800$, ta được $\\dfrac{1}{x+6}=\\dfrac{0{,}8}{x}$.[[br]]\\hspace*{1.4em}Quy đồng mẫu hai vế, ta được $\\dfrac{x}{x(x+6)}=\\dfrac{0{,}8(x+6)}{x(x+6)}$.[[br]]\\hspace*{1.4em}Khử mẫu, ta được $x=0{,}8(x+6)$.[[br]]\\hspace*{1.4em}Khai triển vế phải, ta được $x=0{,}8x+4{,}8$.[[br]]\\hspace*{1.4em}Chuyển vế và thu gọn, ta được $0{,}2x=4{,}8$.[[br]]\\hspace*{1.4em}Chia hai vế cho $0{,}2$, ta được $x=24$ (thoả mãn điều kiện).[[br]]\\hspace*{1.4em}Vậy giá tiền mỗi lít xăng trước khi tăng giá là $24$ nghìn đồng/lít.",
+     "hints": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "type": "object",
+ "required": [
+  "lop",
+  "btvn",
+  "de_kt",
+  "ghi_chu"
+ ],
+ "properties": {
+  "lop": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "loai",
+     "ma",
+     "muc",
+     "n_the",
+     "ghi_chu",
+     "dap_so"
+    ],
+    "properties": {
+     "loai": {
+      "type": "string",
+      "enum": [
+       "bai",
+       "vd"
+      ]
+     },
+     "ma": {
+      "type": "string"
+     },
+     "muc": {
+      "type": "string",
+      "enum": [
+       "NB",
+       "TH",
+       "VD"
+      ]
+     },
+     "n_the": {
+      "type": "integer"
+     },
+     "ghi_chu": {
+      "type": "string"
+     },
+     "dap_so": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "btvn": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "loai",
+     "ma",
+     "muc",
+     "n_the",
+     "ghi_chu",
+     "dap_so"
+    ],
+    "properties": {
+     "loai": {
+      "type": "string",
+      "enum": [
+       "bai",
+       "vd"
+      ]
+     },
+     "ma": {
+      "type": "string"
+     },
+     "muc": {
+      "type": "string",
+      "enum": [
+       "NB",
+       "TH",
+       "VD"
+      ]
+     },
+     "n_the": {
+      "type": "integer"
+     },
+     "ghi_chu": {
+      "type": "string"
+     },
+     "dap_so": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "de_kt": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "cau",
+     "ma",
+     "muc",
+     "diem",
+     "phut",
+     "ghi_chu",
+     "dap_so"
+    ],
+    "properties": {
+     "cau": {
+      "type": "string"
+     },
+     "ma": {
+      "type": "string"
+     },
+     "muc": {
+      "type": "string",
+      "enum": [
+       "NB",
+       "TH",
+       "VD"
+      ]
+     },
+     "diem": {
+      "type": "number"
+     },
+     "phut": {
+      "type": "integer"
+     },
+     "ghi_chu": {
+      "type": "string"
+     },
+     "dap_so": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

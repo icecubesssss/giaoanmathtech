@@ -1,930 +1,3056 @@
 {
   "slug": "thuyet-minh-lop-9c-chuong-02-bdt-bpt",
-  "title": "Chương II (SGK KNTT): Bất đẳng thức. Bất phương trình bậc nhất một ẩn — Kế hoạch 4 buổi (12 tiết)",
+  "title": "Chương II. Phương trình và bất phương trình bậc nhất một ẩn (Bài 4 – Bài 6 SGK) — bản luật 30/11",
   "grade": "lop-9",
   "subject": "dai-so",
   "tier": "C",
   "tuan": "09-12",
-  "lythuyet": [
-    "Dạy đúng trình tự SGK: PT quy về bậc nhất $\\rightarrow$ BĐT $\\rightarrow$ BPT $\\rightarrow$ Luyện tập chung. Đảm bảo đủ 12 tiết trong 4 tuần.",
-    "Chương này gánh khoảng 3,5 điểm ở kì thi Giữa kì 1 (chắc chắn có PT quy về bậc nhất, giải BPT và toán thực tế).",
-    "Ở kì thi Cuối kì 1, chương này chiếm khoảng 1-1,5 điểm tập trung vào: giải BPT chứa phân số, toán thực tế và câu phụ bài rút gọn.",
-    "Với lớp C, dồn toàn lực lấy điểm các dạng cơ bản. Cắt bỏ hoàn toàn dạng biểu diễn tập nghiệm trên trục số và các bài BĐT khó (Cô-si, cực trị).",
-    "Chẻ nhỏ các bước ở mức độ Nhận biết để làm nền tảng trực tiếp cho các bài Thông hiểu và Vận dụng. Không dạy Nhận biết kiểu rời rạc.",
-    "Lưu ý khi giải BPT: Tuyệt đối không dạy nhân chéo. Bắt buộc quy đồng với mẫu dương rồi mới khử mẫu. Nhấn mạnh việc đổi chiều khi nhân/chia với số âm."
-  ],
-  "vidu": [
-    "Ví dụ mồi: Cho học sinh giải song song hai BPT $2x-6 > 0$ và $-2x-4 > 0$ để tự nhận ra điểm khác biệt cốt lõi là bước đổi chiều.",
-    "Ví dụ thực tế: Đưa bài toán mua sắm ngân sách giới hạn để học sinh tự suy luận từ khóa 'tối đa' tương đương với dấu $\\le$.",
-    "Hướng dẫn ghép bước: Yêu cầu học sinh làm riêng biệt bước tìm ĐKXĐ và bước quy đồng trước, sau đó mới ráp chúng lại thành bước mở đầu để giải phương trình chứa ẩn ở mẫu."
-  ],
-  "dang_vd": [
-    "Giải phương trình chứa ẩn ở mẫu cần quy đồng mẫu thức chung phức tạp hoặc phải đổi dấu.",
-    "Chứng minh các bất đẳng thức cơ bản bằng cách phối hợp linh hoạt tính chất cộng và nhân.",
-    "Giải các bài toán thực tế mang tính lựa chọn phương án tối ưu (ví dụ chọn gói cước tiết kiệm hơn) bằng cách lập BPT."
-  ],
-  "loisai": [
-    "Quên đặt điều kiện xác định hoặc làm xong quên đối chiếu lại điều kiện.",
-    "Không chịu đổi chiều bất phương trình khi nhân hay chia cả hai vế cho số âm.",
-    "Nhầm dấu khi phá ngoặc hoặc khi chuyển vế.",
-    "Làm toán thực tế hay quên đặt điều kiện cho ẩn, thiếu đơn vị hoặc làm tròn kết quả sai yêu cầu."
-  ],
-  "kienthuc_nb": [
-    "Nắm chắc các bước biến đổi cơ bản: phá ngoặc, chuyển vế, quy đồng tìm mẫu chung để giải các phương trình bậc nhất và quy về bậc nhất.",
-    "Nhận biết và đọc đúng các kí hiệu bất đẳng thức $>, <, \\ge, \\le$.",
-    "Nắm được quy tắc cộng cùng một số vào hai vế của bất đẳng thức.",
-    "Nắm chắc quy tắc nhân hai vế: nhân số dương thì giữ nguyên chiều, nhân số âm bắt buộc phải đổi chiều.",
-    "Tìm điều kiện xác định (ĐKXĐ) của bất phương trình chứa ẩn ở mẫu thức."
+  "chuong": "chuong-02",
+  "luat_16_11": true,
+  "luat_30_11": true,
+  "thoiluong": [
+    "SGK KNTT chương II: 12 tiết (SGV tr.~48) --- Bài 4 (3 tiết), Bài 5 (2), Luyện tập chung (2), Bài 6 (3), Bài tập cuối chương II (2).",
+    "Quỹ giờ trung tâm: 4 ca $\\times$ 180 phút; mỗi ca luyện tập trên lớp 120 phút (Phiếu 4: 57 phút vì có kiểm tra chương 90 phút); ví dụ GV làm mẫu không quá 45 phút; BTVN khoảng 90 phút mỗi phiếu.",
+    "Số phiếu bám theo 3 dạng VD được chọn cho lớp 9C (lập phương trình, chứng minh bất đẳng thức bằng xét hiệu, lập bất phương trình) tương ứng 3 phiếu chuyên đề, cộng Phiếu 4 ôn tập và kiểm tra chương.",
+    "Phiếu 1: Bài 4 --- phương trình tích, phương trình chứa ẩn ở mẫu, giải bài toán bằng cách lập phương trình; đích VD: lập phương trình (lớp 117,0 phút; NB 30 thẻ, TH 8, VD 2; tỉ lệ phút 38-41-21; BTVN 91,0 phút).",
+    "Phiếu 2: Bài 5 $+$ Luyện tập chung --- khái niệm bất đẳng thức, tính chất bắc cầu, phép cộng và phép nhân hai vế, chứng minh bất đẳng thức; đích VD: chứng minh bất đẳng thức bằng xét hiệu.",
+    "Phiếu 2 --- số liệu: lớp 120,0 phút; NB 32 thẻ, TH 8, VD 2; tỉ lệ phút 40-40-20; BTVN 85,8 phút.",
+    "Phiếu 3: Bài 6 --- khái niệm và nghiệm bất phương trình bậc nhất một ẩn, giải và quy về bất phương trình bậc nhất, giải bài toán bằng cách lập bất phương trình; đích VD: lập bất phương trình.",
+    "Phiếu 3 --- số liệu: lớp 118,5 phút; NB 31 thẻ, TH 8, VD 2; tỉ lệ phút 39-41-20; BTVN 91,0 phút.",
+    "Phiếu 4: Bài tập cuối chương II --- ôn tập toàn chương (C2-01 đến C2-05 và C2-08 đến C2-10) kết hợp đề kiểm tra chương 90 phút gồm 13 câu (100\\% câu ngân hàng; điểm NB 4, TH 4, VD 2).",
+    "Phiếu 4 --- số liệu: lớp 58,5 phút / 57 phút; NB 15 thẻ, TH 4, VD 1; tỉ lệ phút 38-41-21; BTVN 94,9 phút.",
+    "Bỏ khỏi 9C (Thầy tick 11/12): C2-06 giá trị lớn nhất, nhỏ nhất của biểu thức ($\\le 9\\%$ mọi kỳ, phần lớn VDC, dùng bất đẳng thức Cô-si).",
+    "Bỏ khỏi 9C (Thầy tick 11/12): C2-07 cực trị trong bài toán thực tế (câu cuối 0,5 điểm, VDC, lập hàm rồi hoàn phương hoặc dùng Cô-si).",
+    "\\textbf{Luật soạn (30/11, 01/12/2026):} mỗi phiếu xếp hết NB rồi hết TH rồi đến VD; mỗi bài một mức.",
+    "Bài TH và VD chỉ có đề; điền khuyết chỉ dùng ở ví dụ; không dạy biểu diễn tập nghiệm bất phương trình trên trục số; mỗi đề gốc chỉ dùng một lần trong cả chương.",
+    "\\textbf{Nguồn câu NB:} không lấy bài trong SGK KNTT và không tự soạn; chọn từ SGK Cánh Diều, Chân trời sáng tạo lớp 6--9, tài liệu MathTech và đề thi (bài ngoài ngân hàng ghi rõ sách, trang, số bài).",
+    "Riêng bài 2.31, 2.32 và Vận dụng Bài 6 của SGK KNTT dùng ở mức VD.",
+    "\\textbf{Tỉ lệ NB lệch mốc 40 (có chủ đích):} lớp Phiếu 1 ở mức 38\\%, Phiếu 3 ở mức 39\\%; Phiếu 2 giữ 40-40-20, Phiếu 4 ở mức 38-41-21.",
+    "Hai phiếu này đã bù NB lớp 6--8, mỗi câu một bước (giải PT bậc nhất, phân tích thành nhân tử, ĐKXĐ, MTC; bỏ ngoặc, nhân đơn thức với đa thức, BCNN, phần trăm, tiền lãi) và bớt TH trùng kiểu."
   ],
   "kien_thuc_nen": [
-    "Giải phương trình bậc nhất một ẩn và quy tắc chuyển vế, nhân chia hai vế (Toán 8)",
-    "Quy đồng mẫu thức và điều kiện xác định của phân thức đại số (Toán 8)",
-    "Hằng đẳng thức đáng nhớ và phân tích đa thức thành nhân tử (Toán 8)",
-    "Thứ tự trong tập hợp số thực và so sánh hai số thực (Toán 7)"
+    "Bội chung nhỏ nhất (Toán 6) --- dùng khi tìm mẫu số chung để khử mẫu ở bất phương trình có hệ số phân số; tỉ số phần trăm (Toán 6) --- dùng khi lập bất phương trình bài toán giá bán, gửi tiết kiệm.",
+    "Nhân đơn thức với đa thức (Toán 7) --- dùng khi khai triển hai vế để đưa phương trình hoặc bất phương trình về dạng bậc nhất.",
+    "Biểu thức đại số tính tiền lãi theo lãi suất phần trăm (Toán 7) --- dùng khi lập phương trình hoặc bất phương trình trong bài toán gửi tiết kiệm.",
+    "Quy tắc bỏ dấu ngoặc có dấu trừ đằng trước (Toán 8) --- dùng khi rút gọn biểu thức hai vế trong giải phương trình và bất phương trình.",
+    "Phân tích đa thức thành nhân tử bằng đặt nhân tử chung và hằng đẳng thức (Toán 8) --- dùng khi đưa phương trình về phương trình tích và phân tích mẫu thức.",
+    "Giải phương trình bậc nhất một ẩn (Toán 8) --- dùng sau khi cho từng nhân tử của phương trình tích bằng 0. Điều kiện xác định của phân thức và mẫu thức chung (Toán 8) --- dùng khi giải phương trình chứa ẩn ở mẫu."
   ],
-  "thoiluong": [
-    "Buổi 1: 90 phút (Bài 4 Phương trình quy về phương trình bậc nhất một ẩn: 1 ca, SGK 3 tiết)",
-    "Buổi 2: 90 phút (Bài 5 Bất đẳng thức và tính chất: 1 ca, SGK 3 tiết)",
-    "Buổi 3: 90 phút (Bài 6 Bất phương trình bậc nhất một ẩn: 1 ca, SGK 3 tiết)",
-    "Buổi 4: 90 phút (Luyện tập chung và Kiểm tra cuối chương II: 45 phút luyện tập $+$ 45 phút kiểm tra chương, 1 ca, SGK 3 tiết)",
-    "\\textbf{Tổng 4 ca = 360 phút $\\approx$ 8 tiết} (SGK chương II: 12 tiết)"
+  "lythuyet": [
+    "\\textbf{Phương trình tích:} với phương trình dạng $(ax+b)(cx+d)=0$ ($a\\ne 0$, $c\\ne 0$), giải lần lượt hai phương trình bậc nhất $ax+b=0$ và $cx+d=0$ rồi kết luận nghiệm.",
+    "\\textbf{Đưa về phương trình tích:} chuyển toàn bộ các hạng tử sang vế trái $\\rightarrow$ đặt nhân tử chung hoặc dùng hằng đẳng thức để phân tích thành tích $\\rightarrow$ giải từng phương trình bậc nhất rồi kết luận.",
+    "\\textbf{Phương trình chứa ẩn ở mẫu:} thực hiện 4 bước: tìm điều kiện xác định của phương trình $\\rightarrow$ quy đồng mẫu hai vế rồi khử mẫu $\\rightarrow$ giải phương trình vừa nhận được $\\rightarrow$ đối chiếu điều kiện xác định rồi kết luận.",
+    "\\textbf{Giải bài toán bằng cách lập phương trình:} chọn ẩn và đặt điều kiện $\\rightarrow$ biểu diễn các đại lượng theo ẩn $\\rightarrow$ lập phương trình $\\rightarrow$ giải phương trình $\\rightarrow$ đối chiếu điều kiện rồi trả lời.",
+    "\\textbf{Bất đẳng thức:} nhận biết các hệ thức $a>b$, $a<b$, $a\\ge b$, $a\\le b$; phân biệt hai bất đẳng thức cùng chiều (như $a>b$ và $c>d$) và hai bất đẳng thức ngược chiều (như $a>b$ và $c<d$).",
+    "\\textbf{Tính chất của bất đẳng thức:} tính chất bắc cầu ($a<b$ và $b<c \\Rightarrow a<c$); cộng cùng một số vào hai vế ($a<b \\Rightarrow a+c<b+c$); nhân hai vế với số dương thì giữ nguyên chiều ($a<b$, $c>0 \\Rightarrow ac<bc$), nhân hai vế với số âm thì đổi chiều ($a<b$, $c<0 \\Rightarrow ac>bc$).",
+    "\\textbf{Chứng minh bất đẳng thức:} ngoài biến đổi trực tiếp từ giả thiết bằng tính chất, dùng cách xét hiệu $A-B$ rồi đưa về bình phương hoặc tổng các bình phương không âm.",
+    "\\textbf{Bất phương trình bậc nhất một ẩn:} nhận biết dạng $ax+b>0$ (hoặc $<$, $\\ge$, $\\le$) với $a\\ne 0$ và nghiệm của bất phương trình; giải bằng quy tắc chuyển vế và quy tắc nhân (nhân, chia cho số âm thì đổi chiều), quy về bậc nhất bằng bỏ dấu ngoặc và khử mẫu dương.",
+    "\\textbf{Lưu ý thuật ngữ (SGV tr.~48):} không sử dụng kí hiệu tương đương và không nhắc khái niệm phương trình tương đương, bất phương trình tương đương."
+  ],
+  "vidu": [
+    "Phiếu 1: đưa về phương trình tích bằng hằng đẳng thức và đặt nhân tử chung (CD 9 §1 Ví dụ 2); giải phương trình chứa ẩn ở mẫu có loại nghiệm theo ĐKXĐ (CTST 9 Bài 1 Ví dụ 4); lập phương trình chứa ẩn ở mẫu dạng chuyển động cùng đến hẹn (CD 9 §1 Ví dụ 6) và dạng năng suất công nhân (tài liệu PT quy về, Dạng 3 Ví dụ 5) --- hai ví dụ sau dành cho dạng VD.",
+    "Phiếu 2: kiểm tra suy luận kết hợp nhân, cộng và bắc cầu (tài liệu Chủ đề 1-2-3, Chủ đề 2 Dạng 1 Ví dụ 1); chứng minh bất đẳng thức bằng cộng thêm biến vào hai vế (CD 9 Chương II §1 Ví dụ 3) và từ điều kiện $a^2\\le 1$ (CD 9 Chương II §1 Ví dụ 5); ghép nhóm đưa về tổng hai bình phương (tài liệu Chủ đề 2, Dạng 2 Ví dụ 2) và xét hiệu nhân 2 đưa về tổng ba bình phương (tài liệu Bất đẳng thức, Mở rộng Ví dụ 5) --- hai ví dụ sau dành cho dạng VD.",
+    "Phiếu 3: giải bất phương trình quy về bậc nhất có dấu ngoặc và mẫu số (tài liệu Chủ đề 2, BPT bậc nhất một ẩn Dạng 4); lập bất phương trình bài toán diện tích hình học thực tế (tài liệu BPT bậc nhất một ẩn, Dạng 3 Ví dụ 5); lập bất phương trình bài toán lợi nhuận doanh nghiệp 1 năm (CD 9 Chương II §2 Ví dụ 8) --- hai ví dụ sau cho dạng lập bất phương trình (ví dụ diện tích ở mức TH, ví dụ lợi nhuận ở mức VD).",
+    "Phiếu 4: không có ví dụ mẫu do dành thời lượng cho ôn tập tổng hợp và kiểm tra chương.",
+    "Mọi ví dụ đều là bài giải mẫu trình bày theo chuẩn bài thi và có ô điền khuyết; các bài tập không có ô điền khuyết."
+  ],
+  "dang_vd": [
+    "\\textbf{Giải bài toán bằng cách lập phương trình (C2-03)} --- xuất hiện trong 20\\% đề GK1, 16\\% đề CK1, 10\\% đề Vào 10 và cả hai đề Sở Hà Nội 2025, 2026; kiểu bài hay gặp là chuyển động (cùng đến hẹn, hai nửa quãng đường, dòng nước), năng suất (may áo hai giai đoạn, làm thêm sản phẩm) và tăng giá xăng.",
+    "\\textbf{Chứng minh bất đẳng thức (C2-05)} --- xuất hiện trong 7\\% đề GK1 và 12\\% đề CK1, phần lớn chứng minh từ giả thiết bằng tính chất (TH), còn dạng xét hiệu đưa về bình phương hoặc tổng các bình phương không âm (VD) ít gặp hơn; kỹ thuật hay gặp là xét hiệu $A-B$ rồi ghép nhóm hằng đẳng thức hoặc nhân 2 để tách thành tổng ba bình phương.",
+    "\\textbf{Giải bài toán bằng cách lập bất phương trình (C2-10)} --- xuất hiện trong 41\\% đề GK1, 18\\% đề CK1, 18\\% đề Vào 10 (có trong đề Sở 2026); đa số bài ở mức TH (thang máy, gửi tiết kiệm, mua vở, điểm trung bình), bài lên mức VD có hai lớp quan hệ hoặc điều kiện phụ (lợi nhuận, diện tích hộp giấy, làm tròn điểm trung bình, thi tuyển dụng, ném bóng rổ).",
+    "Số liệu lấy từ tab Dạng Ch.II lớp 9C (\\% đề bằng số đề có ít nhất một ý thuộc dạng chia tổng số đề đã mở cùng kỳ), với mẫu số gồm 77 đề GK1, 48 đề CK1, 35 đề GK2, 32 đề CK2 và 48 đề Vào 10 (thi thử và đề Sở)."
+  ],
+  "loisai": [
+    "Phương trình chứa ẩn ở mẫu: quên tìm điều kiện xác định hoặc giải xong quên đối chiếu nên nhận cả nghiệm ngoại lai (chẳng hạn nhận $x = 2$ làm mẫu $x - 2 = 0$).",
+    "Đưa về phương trình tích: chia hai vế cho biểu thức chứa ẩn gây mất nghiệm thay vì chuyển vế và đặt nhân tử chung (từ $x(x - 2) = 3(x - 2)$ mà chia hai vế cho $x - 2$ sẽ mất nghiệm $x = 2$).",
+    "Khử mẫu phương trình: đổi dấu mẫu thức nhưng quên đổi dấu tử thức, chẳng hạn viết $\\frac{1}{3 - x} = \\frac{1}{x - 3}$ thay vì $-\\frac{1}{x - 3}$.",
+    "Quy đồng hai vế phương trình hoặc bất phương trình: nhân thiếu mẫu thức chung vào số hạng nguyên không có mẫu.",
+    "Giải bất phương trình bậc nhất một ẩn: nhân hoặc chia hai vế cho số âm nhưng quên đổi chiều (từ $-2x \\le 6$ viết nhầm $x \\le -3$ thay vì $x \\ge -3$).",
+    "Giải bất phương trình có mẫu số: nhân chéo thay cho quy đồng rồi khử mẫu dương, dễ sai chiều bất đẳng thức.",
+    "Phá ngoặc thu gọn hai vế: bỏ dấu ngoặc có dấu trừ đằng trước nhưng quên đổi dấu toàn bộ hạng tử bên trong, như viết $2x - (3x - 5) = 2x - 3x - 5$.",
+    "Lập bất phương trình từ bài toán thực tế: dịch sai dấu với các từ khóa \"ít nhất\" ($\\ge$), \"không quá\" hay \"tối đa\" ($\\le$); quên điều kiện nguyên dương của ẩn hoặc làm tròn sai hướng (như $x \\ge 12{,}3$ với $x \\in \\mathbb{N}^*$ phải chọn ít nhất $13$ thay vì $12$).",
+    "Chứng minh bất đẳng thức: biến đổi từ điều phải chứng minh ra hệ thức đúng mà không chỉ rõ phép biến đổi ngược lại hoặc không xét hiệu $A - B$."
+  ],
+  "kienthuc_nb": [
+    "Nhận biết nghiệm và giải phương trình tích dạng sẵn (hệ số nguyên, phân số, thập phân, chứa căn thức, ba nhân tử); đưa về phương trình tích bằng đặt nhân tử chung đơn giản và giải phương trình bậc nhất một ẩn và phân tích đa thức thành nhân tử (đặt nhân tử chung, hằng đẳng thức).",
+    "Tìm điều kiện xác định của phương trình chứa ẩn ở mẫu, kiểm tra một giá trị có là nghiệm hoặc thỏa điều kiện xác định, viết điều kiện xác định của phân thức, tìm mẫu thức chung và giải phương trình chứa ẩn ở mẫu đơn giản.",
+    "Nhận biết bất đẳng thức và tính không âm của bình phương ($y^2 \\ge 0$), đọc và viết bất đẳng thức từ các cụm từ quen thuộc (lớn hơn, nhỏ hơn, không lớn hơn, không nhỏ hơn, ít nhất, tối thiểu, không vượt quá, số không âm, số không dương) và nhận biết hai bất đẳng thức cùng chiều.",
+    "Vận dụng cơ bản tính chất bắc cầu, liên hệ thứ tự với phép cộng và phép nhân hai vế với số dương hoặc số âm (kể cả chia số âm), nhận biết phát biểu đúng hoặc sai về biến đổi bất đẳng thức.",
+    "Nhận biết bất phương trình bậc nhất một ẩn, xác định hệ số $a, b$ và điều kiện $a \\ne 0$, kiểm tra nghiệm và giải bất phương trình một bước hoặc hai bước (quy tắc chuyển vế, nhân và chia với số dương hoặc số âm).",
+    "Kĩ năng nền hỗ trợ giải bất phương trình và bài toán thực tế ở mức nhận biết: bỏ dấu ngoặc có dấu trừ đằng trước, nhân đơn thức với đa thức, tìm BCNN, tính giá trị phần trăm của một số, dịch câu văn sang bất phương trình một ẩn và viết biểu thức tiền lãi."
   ],
   "phieu": [
     {
-      "code": "A",
-      "title": "Buổi 1 (Tuần 9): Phương trình quy về phương trình bậc nhất một ẩn (Bài 4)",
+      "code": "1",
+      "title": "Phiếu 1 — Bài 4: Phương trình quy về phương trình bậc nhất một ẩn (có lập phương trình)",
+      "so_ca": 1,
       "rows": [
         {
-          "dang": "Quy tắc chuyển vế và giải phương trình bậc nhất một ẩn cơ bản (Toán 8)",
+          "dang": "\\textbf{Bài 1.} TN PT tích dạng sẵn cơ bản — đáp số: B (x = -1; x = 2/3). Đề: Phương trình (x + 1)(2 − 3x) = 0 có nghiệm là: A. x = −1; B. x = −1; x = 2/3; C. x = −1; x = 2; D. x = −1; x = −2/3. \\textit{(Đề giữa kì I THCS \\& THPT M.V. Lô-mô-nô-xốp (Đề số 03) 2026-2027, Phần I Câu 2)}",
           "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-pt-pa-01"
-          ],
-          "decompose": "none",
-          "loai": "NB kiến thức cũ"
-        },
-        {
-          "dang": "Khai triển phá ngoặc bằng quy tắc phân phối: $a(bx + c)$",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-pt-pa-02"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Chuyển vế đổi dấu hạng tử đưa về dạng $ax = b$",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-pt-pa-03"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Quy đồng và khử mẫu số (mẫu là các số nguyên dương)",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-pt-pa-04"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Giải phương trình bậc nhất một bước đơn giản (thừa số của PT tích)",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-pt-pa-05"
-          ],
-          "decompose": "none",
           "loai": "NB lẻ LT",
-          "gian_giao": "dien-khuyet"
-        },
-        {
-          "dang": "Nhận diện và đặt nhân tử chung cơ bản để đưa về phương trình tích",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-pt-pa-06"
-          ],
           "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Tìm điều kiện xác định (ĐKXĐ) của phương trình chứa ẩn ở mẫu",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
           "source_refs": [
-            "sgk-b04-2.4"
+            "gk1-m-v-lomonoxop-2026-2"
           ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
+          "gian_giao": "",
+          "stt": 1
         },
         {
-          "dang": "Đối chiếu giá trị tìm được với ĐKXĐ để kết luận nghiệm",
+          "dang": "\\textbf{Bài 2.} TL kiểm tra khái niệm nghiệm của PT tích — đáp số: Có, vì làm một nhân tử bằng 0. Đề (ý a): Cho phương trình (x + 3)(2x − 5) = 0. (1) a) Các giá trị x = −3, x = 5/2 có phải là nghiệm của phương trình không? Tại sao? b) Nếu số x$_0$ khác −3 và khác 5/2 thì x$_0$ có phải là nghiệm của phương trình không? Tại sao? \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 1, Hoạt động khám phá 1 (tr.6, tr.PDF 8))}",
           "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
           "lythuyet": 0,
-          "vidu": 1,
+          "source_refs": [
+            "ctst9-tr008-2"
+          ],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} Giải các phương trình: $6x + 4 = 0$; $-14x - 28 = 0$; $\\frac{1}{3}x - 5 = 0$ — đáp số: $x = -\\frac{2}{3}$; $x = -2$; $x = 15$ \\textit{(nguyên văn SGK CD 8 tập 2 tr.44 Bài 3a, 3b, 3c)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
           "onclass": 3,
           "btvn": 0,
-          "source_refs": [
-            "sgk-ltc-2.22"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 3
         },
         {
-          "dang": "Phân tích đa thức thành nhân tử để giải phương trình tích",
+          "dang": "\\textbf{Bài 4.} Giải các phương trình sau: $5x - 30 = 0$; $4 - 3x = 11$ — đáp số: $x = 6$; $x = -\\frac{7}{3}$ \\textit{(nguyên văn SGK CTST 8 tập 2 tr.36 Bài 3a, 3b)}",
           "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "sgk-b04-2.1"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Quy đồng mẫu thức và khử mẫu phương trình chứa ẩn ở mẫu",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "sgk-b04-2.5"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Phân tích mẫu thức $x^2 - a^2$ thành nhân tử tìm mẫu thức chung",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "sgk-ltc-2.26"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Giải phương trình tích dạng $(ax + b)(cx + d) = 0$",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "sgk-b04-2.1",
-            "sgk-b04-2.2"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải phương trình chứa ẩn ở mẫu đưa về bậc nhất",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "sgk-b04-2.5",
-            "tl-pt-pa-07"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải phương trình quy về bậc nhất bằng phân tích nhân tử",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "sgk-ltc-2.26",
-            "sgk-b04-2.3"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải phương trình chứa ẩn ở mẫu có bước đổi dấu mẫu thức",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-pt-pa-07",
-            "tl-pt-pa-08"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải phương trình chứa ẩn ở mẫu nâng cao có mẫu bậc hai",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "sgk-ltc-2.27"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        },
-        {
-          "dang": "Giải phương trình tích đưa về hằng đẳng thức đáng nhớ trong đề thi",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-pt-pa-12"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        }
-      ]
-    },
-    {
-      "code": "B",
-      "title": "Buổi 2 (Tuần 10): Bất đẳng thức và tính chất (Bài 5)",
-      "rows": [
-        {
-          "dang": "So sánh hai số thực và biểu diễn thứ tự trên trục số (Toán 7)",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bdt-pb-01"
-          ],
-          "decompose": "none",
-          "loai": "NB kiến thức cũ"
-        },
-        {
-          "dang": "Nhận biết bất đẳng thức và viết hệ thức dạng $a < b, a \\le b$",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bdt-pb-02"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Sử dụng tính chất liên hệ giữa thứ tự và phép cộng",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bdt-pb-03"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Sử dụng tính chất liên hệ giữa thứ tự và phép nhân với số dương",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bdt-pb-04"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Sử dụng tính chất nhân với số âm và quy tắc đổi chiều bất đẳng thức",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bdt-pb-05"
-          ],
-          "decompose": "none",
           "loai": "NB lẻ LT",
-          "gian_giao": "dien-khuyet"
-        },
-        {
-          "dang": "Sử dụng tính chất bắc cầu của bất đẳng thức",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bdt-pb-06"
-          ],
           "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Chuyển dịch các từ khóa thực tế (tối đa, ít nhất, không vượt quá) thành BĐT",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bdt-pb-07"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Khẳng định Đúng/Sai về các tính chất của bất đẳng thức",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
+          "vidu": 0,
+          "onclass": 2,
           "btvn": 0,
-          "source_refs": [
-            "sgk-ltc-2.25"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 4
         },
         {
-          "dang": "Cộng hoặc nhân cùng một số vào hai vế để chứng minh BĐT dạng $am + c < bm + c$",
+          "dang": "\\textbf{Bài 5.} TL PT tích 4 ý: đơn thức, nguyên, phân số, thập phân — đáp số: a) 0; 3/2 b) 5/2; -2 c) 3/2; -6 d) 3; -25. Đề: Giải các phương trình: a) 5x(2x − 3) = 0; b) (2x − 5)(3x + 6) = 0; c) ((2/3)x − 1)((1/2)x + 3) = 0; d) (2,5t − 7,5)(0,2t + 5) = 0. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 1, Bài tập 1 (tr.9, tr.PDF 11))}",
           "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "sgk-b05-2.9"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Xét hiệu hai biểu thức $A - B$ để so sánh $A$ và $B$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "sgk-b05-lt-2.15"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Phối hợp tính chất nhân và cộng để so sánh hai biểu thức chứa biến",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "sgk-ltc-2.28"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Chứng minh bất đẳng thức bằng cách sử dụng phối hợp tính chất cộng và nhân",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "sgk-b05-2.9",
-            "sgk-b05-2.10"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "So sánh hai biểu thức bằng phương pháp xét hiệu",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "sgk-b05-lt-2.15",
-            "sgk-b05-2.11"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "So sánh các biểu thức chứa biến bằng tính chất bất đẳng thức",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "sgk-ltc-2.28",
-            "sgk-b05-lt-2.13"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải bài toán thực tế đơn giản bằng cách thiết lập bất đẳng thức",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bdt-pb-08",
-            "tl-bdt-pb-09"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Chứng minh bất đẳng thức chứa biến bằng cách xét hiệu đưa về bình phương",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-bdt-pb-12"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        },
-        {
-          "dang": "Vận dụng bất đẳng thức để tìm giá trị lớn nhất, nhỏ nhất cơ bản",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-bdt-pb-13"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        }
-      ]
-    },
-    {
-      "code": "C",
-      "title": "Buổi 3 (Tuần 11): Bất phương trình bậc nhất một ẩn (Bài 6)",
-      "rows": [
-        {
-          "dang": "Quy tắc cộng và nhân số âm/dương đổi chiều của bất đẳng thức (Bài 5)",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bpt-pc-01"
-          ],
-          "decompose": "none",
-          "loai": "NB kiến thức cũ"
-        },
-        {
-          "dang": "Nhận biết bất phương trình bậc nhất một ẩn dạng $ax + b > 0$",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-phuc-loi-2024-nb1"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Kiểm tra một số cụ thể có là nghiệm của bất phương trình hay không",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "sgk-ltc-2.21"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Quy tắc chuyển vế đổi dấu trong bất phương trình",
-          "band": "NB",
-          "lythuyet": 1,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bpt-pc-02"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhân hoặc chia hai vế với số dương giữ nguyên chiều BPT",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bpt-pc-03"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhân hoặc chia hai vế với số âm và quy tắc đổi chiều BPT",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-bpt-pc-04"
-          ],
-          "decompose": "none",
           "loai": "NB lẻ LT",
-          "gian_giao": "dien-khuyet"
-        },
-        {
-          "dang": "Giải nhanh bất phương trình bậc nhất một bước đơn giản",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "sgk-b06-2.16"
-          ],
           "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Khẳng định Đúng/Sai về các bẫy đổi chiều khi giải bất phương trình",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 0,
-          "source_refs": [
-            "sgk-ltc-2.24"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Phá ngoặc và chuyển vế thu gọn bất phương trình bậc nhất",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-thanh-quan-2024-bpt1"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Quy đồng mẫu số dương và khử mẫu giải bất phương trình",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-thanh-quan-2024-bpt2"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Khai triển hằng đẳng thức rút gọn triệt tiêu hạng tử bậc hai",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "gk1-den-lu-2025-bpt"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Giải bất phương trình quy về bậc nhất bằng phá ngoặc thu gọn",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-thanh-quan-2024-bpt1",
-            "sgk-b06-2.17"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải bất phương trình quy về bậc nhất bằng quy đồng khử mẫu",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-thanh-quan-2024-bpt2",
-            "gk1-tam-hiep-2025-bpt"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải bất phương trình đưa về bậc nhất bằng khai triển hằng đẳng thức",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-den-lu-2025-bpt",
-            "gk1-cau-giay-2024-bpt"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Giải bất phương trình và tìm nghiệm nguyên thỏa mãn điều kiện",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-luong-the-vinh-2024-bpt1",
-            "v10-ha-noi-2023-bpt"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Tìm nghiệm nguyên lớn nhất hoặc nhỏ nhất của bất phương trình",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "gk1-luong-the-vinh-2024-bpt2"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        },
-        {
-          "dang": "Tìm x thỏa mãn bất phương trình dạng phân thức trong đề thi vào 10",
-          "band": "VD",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "v10-ha-noi-2021-bpt"
-          ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
-        }
-      ]
-    },
-    {
-      "code": "D",
-      "title": "Buổi 4 (Tuần 12): Luyện tập chung, Giải bài toán thực tế \\& Kiểm tra chương II",
-      "kiem_tra_phut": 45,
-      "rows": [
-        {
-          "dang": "Nhắc lại các bước giải bài toán bằng cách lập phương trình (Toán 8)",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tt-pd-01"
-          ],
-          "decompose": "none",
-          "loai": "NB kiến thức cũ"
-        },
-        {
-          "dang": "Chọn ẩn và đặt điều kiện thích hợp cho ẩn trong bài toán thực tế",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tt-pd-02"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Biểu diễn đại lượng chưa biết theo ẩn và các đại lượng đã biết",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tt-pd-03"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT",
-          "gian_giao": "dien-khuyet"
-        },
-        {
-          "dang": "Thiết lập bất phương trình biểu diễn điều kiện thực tế (kinh tế, năng suất)",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tt-pd-04"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Đối chiếu giá trị tìm được với điều kiện bài toán thực tế và kết luận",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tt-pd-05"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Kiểm tra nghiệm của phương trình và bất phương trình trong bài ôn tập",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 1,
-          "source_refs": [
-            "sgk-ltc-2.23"
-          ],
-          "decompose": "none",
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Lập bất phương trình tính cước phí dịch vụ di chuyển hoặc tiêu dùng",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 3,
-          "btvn": 3,
-          "source_refs": [
-            "sgk-b06-2.19"
-          ],
-          "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Lập bất phương trình tính điểm trung bình hoặc chỉ số định mức",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 1,
+          "vidu": 0,
           "onclass": 4,
-          "btvn": 4,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "sgk-ltc-2.31"
+            "ctst9-tr011-4"
           ],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} TL PT tích dạng sẵn, chứa căn thức — đáp số: x = $\\surd$3; x = 2. Đề (ý b): Giải các phương trình sau: a) $\\surd$(4x − 8) + $\\surd$(x − 2) = 9 b) (x − $\\surd$3)(2x − 4) = 0 \\textit{(học kỳ I Cụm chuyên môn số 14 (Hà Nội) 2025-2026, Bài 1.1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
           "decompose": "none",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Giải bài toán thực tế cước taxi hoặc tiền điện bằng cách lập bất phương trình",
-          "band": "TH",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
           "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 3,
           "source_refs": [
-            "sgk-b06-2.19",
-            "sgk-b06-2.18"
+            "ck1-cum-chuyen-mon-so-14-2025-11"
           ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
+          "gian_giao": "",
+          "stt": 6
         },
         {
-          "dang": "Giải bài toán thực tế tính điểm thi tuyển hoặc năng lực bằng cách lập BPT",
-          "band": "TH",
+          "dang": "\\textbf{Bài 7.} TN đưa về PT tích bằng đặt nhân tử chung đơn giản — đáp số: C (x = 0; x = 2). Đề: Phương trình x$^2$ − 2x = 0 có các nghiệm là: A. x$_1$ = 0, x$_2$ = −1/2. B. x$_1$ = 0, x$_2$ = −2. C. x$_1$ = 0, x$_2$ = 2. D. x$_1$ = 0, x$_2$ = 1/2. \\textit{(Đề cuối kì II THCS Phan Đình Phùng (Đà Nẵng) 2025-2026, Phần I Câu 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
           "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 2,
-          "btvn": 3,
           "source_refs": [
-            "sgk-ltc-2.31",
-            "sgk-ltc-2.32"
+            "ck2-phan-dinh-phung-2025-I2"
           ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
+          "gian_giao": "",
+          "stt": 7
         },
         {
-          "dang": "Giải bài toán thực tế kinh doanh lợi nhuận bằng cách lập bất phương trình",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
+          "dang": "\\textbf{Bài 8.} Phân tích các đa thức sau thành nhân tử: $P = 6x - 2x^3$; $Q = 5x^3 - 15x^2y$ (đặt nhân tử chung) — đáp số: $2x(3 - x^2)$; $5x^2(x - 3y)$ \\textit{(nguyên văn SGK CTST 8 tập 1 tr.24 Thực hành 1a, 1b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
           "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "gk1-luong-the-vinh-2024-tt",
-            "gk1-nghia-tan-2025-tt"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 8
         },
         {
-          "dang": "Giải bài toán thực tế lựa chọn phương án kinh tế tối ưu bằng phương trình và BPT",
-          "band": "VD",
+          "dang": "\\textbf{Bài 9.} Phân tích thành nhân tử: $6ab - 9ab^2$ (đặt nhân tử chung) — đáp số: $3ab(2 - 3b)$ \\textit{(nguyên văn SGK CTST 8 tập 1 tr.25 Bài 1b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
           "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10.} Phân tích thành nhân tử: $(2y - 3)x + 4y(2y - 3)$ (nhân tử chung là nhị thức) — đáp số: $(2y - 3)(x + 4y)$ \\textit{(nguyên văn SGK CD 8 tập 1 tr.28 Bài tập cuối chương I, Bài 5c)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11.} Phân tích thành nhân tử: $9x^2 - 16$; $4x^2 - 12xy + 9y^2$ (hằng đẳng thức) — đáp số: $(3x - 4)(3x + 4)$; $(2x - 3y)^2$ \\textit{(nguyên văn SGK CTST 8 tập 1 tr.24 Thực hành 2a, 2b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12.} Phân tích thành nhân tử: $(x + 2)^2 - 9$ — đáp số: $(x - 1)(x + 5)$ \\textit{(nguyên văn SGK CTST 8 tập 1 tr.25 Bài 2b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13.} Phân tích thành nhân tử: $4a^2 + 4a + 1$ — đáp số: $(2a + 1)^2$ \\textit{(nguyên văn SGK CTST 8 tập 1 tr.25 Bài 3a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14.} TN tìm ĐKXĐ của PT chứa ẩn ở mẫu — đáp số: C (x $\\ne$ 4 và x $\\ne$ 3). Đề: Điều kiện xác định của phương trình (2x + 3)/(x − 4) + 2 = 1/(x − 3) là A. x $\\ne$ 4. B. x $\\ne$ 3. C. x $\\ne$ 4 và x $\\ne$ 3. D. x = 4 và x = 3. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 1, Câu 2 (tr.22, tr.PDF 24))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "ctst9-tr024-2"
+          ],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15.} Viết điều kiện xác định của mỗi phân thức sau: $\\frac{y}{3y+3}$; $\\frac{4x}{x^2+16}$ — đáp số: $y \\ne -1$; mọi $x$ (vì $x^2 + 16 > 0$) \\textit{(nguyên văn SGK CD 8 tập 1 tr.37 Bài 1a, 1b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 15
+        },
+        {
+          "dang": "\\textbf{Bài 16.} TL tìm ĐKXĐ của PT chứa ẩn ở mẫu, 2 ý — đáp số: a) x $\\ne$ -7; x $\\ne$ 5 b) x $\\ne$ 2/3; x $\\ne$ -2. Đề: Tìm điều kiện xác định của mỗi phương trình sau: a) 5/(x + 7) = (−14)/(x − 5); b) 3/(3x − 2) = x/(x + 2) − 1. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 1, Thực hành 3 (tr.8, tr.PDF 10))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr010-2"
+          ],
+          "gian_giao": "",
+          "stt": 16
+        },
+        {
+          "dang": "\\textbf{Bài 17.} TL kiểm tra đối chiếu giá trị với ĐKXĐ của PT mẫu — đáp số: Không, vì x = 2 làm mẫu bằng 0 (không thỏa ĐKXĐ). Đề (ý c): Xét hai phương trình 2x + 1/(x − 2) − 4 = 1/(x − 2) (1) và 2x − 4 = 0 (2). a) Có thể biến đổi như thế nào để chuyển phương trình (1) về phương trình (2)? b) x = 2 có là nghiệm của phương trình (2) không? Tại sao? c) x = 2 có là nghiệm của phương trình (1) không? Tại sao? \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 1, Hoạt động khám phá 2 (tr.7, tr.PDF 9))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr009-5"
+          ],
+          "gian_giao": "",
+          "stt": 17
+        },
+        {
+          "dang": "\\textbf{Bài 18.} Tìm MTC của hai phân thức $\\frac{5}{2x+6}$ và $\\frac{3}{x^2-9}$ — đáp số: $2(x - 3)(x + 3)$ \\textit{(nguyên văn SGK CD 8 tập 1 tr.33 Hoạt động 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 18
+        },
+        {
+          "dang": "\\textbf{Bài 19.} TN giải PT chứa ẩn ở mẫu có mẫu đơn thức — đáp số: B (x = -3). Đề: Nghiệm của phương trình 1/x − 3/(2x) = 1/6 là: A. x = 3. B. x = −3. C. x = 6. D. x = −6. \\textit{(SGK Cánh Diều 9 tập 1, Bài tập cuối chương I, Câu 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr027-1"
+          ],
+          "gian_giao": "",
+          "stt": 19
+        },
+        {
+          "dang": "\\textbf{Bài 20.} TN giải nhanh PT chứa ẩn ở mẫu hai nhị thức — đáp số: A (x = 2). Đề: Nghiệm của phương trình (x + 2)/(x − 4) − 1 = 30/((x + 3)(x − 4)) là A. x = 2. B. x = −3. C. x = 4. D. x = −2. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 1, Câu 3 (tr.22, tr.PDF 24))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr024-3"
+          ],
+          "gian_giao": "",
+          "stt": 20
+        },
+        {
+          "dang": "\\textbf{Bài 21.} \\textit{(có ví dụ mẫu: }Ví dụ: đưa về PT tích bằng HĐT và đặt nhân tử chung — đáp số: a) x = 10; x = -4/3 b) x = -3; x = 6 \\textit{(SGK Cánh Diều 9 tập 1, Chương I §1, Ví dụ 2)}\\textit{)} Đưa về PT tích: đặt nhân tử chung cơ bản — đáp số: x = 6; x = -2. Đề (ý a): 1) Giải các phương trình sau a) x(x − 6) + 2(x − 6) = 0 b) 2/(x + 1) = (3x − 11)/((x + 1)(x − 2)) \\textit{(Đề học kì I phường Giảng Võ (Hà Nội) 2025-2026, Bài I.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "sgk-ltc-2.30"
+            "cd9-tr007-3",
+            "ck1-giang-vo-2025-I1"
           ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
+          "gian_giao": "dien-khuyet",
+          "stt": 21
         },
         {
-          "dang": "Giải bài toán thực tế kinh tế doanh thu rạp chiếu phim trong đề thi thật",
-          "band": "VD",
+          "dang": "\\textbf{Bài 22.} Đưa về PT tích: dùng HĐT rồi đặt nhân tử chung — đáp số: x = 2; x = -1. Đề: Giải phương trình: x$^2$ − 4 + (x − 2)(2x + 1) = 0 \\textit{(chất lượng học kỳ I Phòng GD\\&ĐT Hai Bà Trưng (Hà Nội) 2024-2025, Bài I.1a)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
           "lythuyet": 0,
+          "source_refs": [
+            "ck1-hai-ba-trung-2024-I1a"
+          ],
+          "gian_giao": "",
+          "stt": 22
+        },
+        {
+          "dang": "\\textbf{Bài 23.} Đưa về PT tích: HĐT hiệu hai bình phương — đáp số: x = 3; x = 1/2. Đề: Giải phương trình, bất phương trình sau: a) (3x − 4)$^2$ − (x + 2)$^2$ = 0 \\textit{(học kì I THCS Hát Môn 2025-2026, Bài III.1a)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-hat-mon-2025-III1a"
+          ],
+          "gian_giao": "",
+          "stt": 23
+        },
+        {
+          "dang": "\\textbf{Bài 24.} Đưa về PT tích: đổi dấu và dùng HĐT ra 3 nghiệm — đáp số: x = 3; x = 2; x = -2. Đề: Giải phương trình: x$^2$(x - 3) + 4(3 - x) = 0. \\textit{(Đề cuối kì I Phòng GD\\&ĐT Cầu Giấy (Hà Nội) 2024-2025, Câu III.b)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-cau-giay-2024-IIIb"
+          ],
+          "gian_giao": "",
+          "stt": 24
+        },
+        {
+          "dang": "\\textbf{Bài 25.} \\textit{(có ví dụ mẫu: }Ví dụ: giải PT chứa ẩn ở mẫu (có loại nghiệm ĐKXĐ) — đáp số: a) x = -3/2 b) Vô nghiệm (loại x = 2) \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 1, Ví dụ 4 (tr.9, tr.PDF 11))}\\textit{)} PT chứa ẩn ở mẫu: dạng tỉ lệ thức cơ bản — đáp số: x = 40. Đề: Giải các phương trình sau: 2. 60/x = 90/(x + 20) \\textit{(cuối kỳ I THCS Ái Mộ 2025-2026 (Mã đề 902), Bài I.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "gk1-thanh-quan-2024-tt"
+            "ctst9-tr011-1",
+            "ck1-ai-mo-2025-I2"
           ],
-          "decompose": "vd",
-          "loai": "VD lẻ"
+          "gian_giao": "dien-khuyet",
+          "stt": 25
+        },
+        {
+          "dang": "\\textbf{Bài 26.} PT chứa ẩn ở mẫu: đổi dấu mẫu và hệ số 3 — đáp số: x = 3. Đề (ý b): 1) Giải các phương trình sau a) x(x - 7) + x - 7 = 0; b) (x - 1)/(x - 2) + 3 = (x - 8)/(2 - x). \\textit{(Đề cuối kì I Phòng GD\\&ĐT Ba Đình 2024-2025, Bài I.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ba-dinh-2024-I1"
+          ],
+          "gian_giao": "",
+          "stt": 26
+        },
+        {
+          "dang": "\\textbf{Bài 27.} PT chứa ẩn ở mẫu: MTC x(x-3), đối chiếu loại nghiệm — đáp số: x = -3 (loại x = 3). Đề (ý 2): Bài 1. (1,5 điểm) Giải các phương trình sau 1) (x + 3)(2x − 1) = 0 2) (x + 3)/(x − 3) − 3/x = 18/(x$^2$ − 3x) \\textit{(tháng 10 (giữa HKI, Đề 2) THCS Chu Văn An 2026-2027, Bài 1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-chu-van-an-2026-1"
+          ],
+          "gian_giao": "",
+          "stt": 27
+        },
+        {
+          "dang": "\\textbf{Bài 28.} PT chứa ẩn ở mẫu: khử mẫu ra PT tích, loại 1 nghiệm — đáp số: x = 0 (loại x = 1/2). Đề: Giải phương trình: 2x/(2x − 1) − (3 − x)/((2x − 1)(x + 2)) = 3/(x + 2) \\textit{(Đề học kì I THCS Ngọc Lâm (Hà Nội) 2025-2026 (Mã đề 901), Bài I.3)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ngoc-lam-2025-I3"
+          ],
+          "gian_giao": "",
+          "stt": 28
+        },
+        {
+          "dang": "\\textbf{Bài 29.} \\textit{(có ví dụ mẫu: }Ví dụ: lập PT ẩn ở mẫu dạng chuyển động cùng đến hẹn — đáp số: Phong: 12 km/h; Khang: 14 km/h \\textit{(SGK Cánh Diều 9 tập 1, Chương I §1, Ví dụ 6)}; Ví dụ: lập PT ẩn ở mẫu dạng năng suất công nhân — đáp số: 6 sản phẩm/giờ \\textit{(Tài liệu Mathtech - Phương trình quy về phương trình bậc nhất một ẩn, Dạng 3 - Ví dụ 5)}\\textit{)} Lập PT bậc nhất: bài toán năng suất hai giai đoạn may áo — đáp số: 30 chiếc áo. Đề: Một tổ sản xuất lập kế hoạch may áo với số lượng áo mỗi ngày may được là như nhau. Trong 3 ngày đầu, mỗi ngày tổ đã may theo đúng kế hoạch. Trong 7 ngày tiếp theo, nhờ cải tiến kĩ thuật nên mỗi ngày tổ đã may được nhiều hơn 5 chiếc áo so với kế hoạch. Vì vậy sau 10 ngày, tổ đã may được tổng số 335 chiếc áo. Hỏi theo kế hoạch, … \\textit{(Đề tuyển sinh vào 10 THPT Hà Nội 2026-2027 (Đề chính thức), Câu III.1)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 2,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "cd9-tr010-3",
+            "tl-ptqv-tr006-2",
+            "so-hn-2026-tr001-1"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 29
+        },
+        {
+          "dang": "\\textbf{Bài 30.} Lập PT ẩn ở mẫu: chuyển động hai nửa quãng đường AB — đáp số: 3 giờ. Đề: Một ô tô phải đi quãng đường AB dài 120 km trong một thời gian nhất định. Ô tô đi nửa quãng đường đầu với vận tốc lớn hơn vận tốc dự định là 5km/h và đi nửa quãng đường sau với vận tốc kém vận tốc dự định là 4km/h. Biết ô tô đến B đúng thời gian dự định. Tính thời gian ô tô dự định đi quãng đường AB. \\textit{(Bộ đề minh họa tuyển sinh lớp 10 Phòng GD\\&ĐT Đống Đa 2025-2026, Đề 06 (THCS Huy Văn 2024-2025), Bài III.1)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "de-thi-thu-ha-noi-dong-da-2025-d6-III1"
+          ],
+          "gian_giao": "",
+          "stt": 30
+        },
+        {
+          "dang": "\\textbf{Bài 31 (BTVN).} TN PT tích dạng sẵn cơ bản — đáp số: B (x = -1; x = 3). Đề: Phương trình (6 − 2x)(x + 1) = 0 có nghiệm là: A. x = 1 và x = 3. B. x = −1 và x = 3. C. x = 1 và x = −3. D. x = −1 và x = 1/3. \\textit{(Chủ đề 1. Phương trình và hệ hai phương trình bậc nhất, Bài tập tự luyện - A. Câu hỏi trắc nghiệm, Câu 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr006-1"
+          ],
+          "gian_giao": "",
+          "stt": 31
+        },
+        {
+          "dang": "\\textbf{Bài 32 (BTVN).} TL PT tích dạng sẵn, hệ số nguyên — đáp số: x = 5; x = 7. Đề: Giải các phương trình sau: 1. (−x + 5)(x − 7) = 0 \\textit{(cuối kỳ I THCS Ái Mộ 2025-2026 (Mã đề 902), Bài I.1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ai-mo-2025-I1"
+          ],
+          "gian_giao": "",
+          "stt": 32
+        },
+        {
+          "dang": "\\textbf{Bài 33 (BTVN).} TL PT tích dạng sẵn, hệ số phân số — đáp số: x = 3; x = -2. Đề (ý a): Giải phương trình và hệ phương trình sau: a) (3 − x)((1/2)x + 1) = 0 b) (x + 1)/(x − 1) − (x − 1)/(x + 1) = 16/(x$^2$ − 1) c) \\{3x − 2y = 8; 2x + y = 3\\} d) \\{2/(x − 1) + 2/(y + 1) = 1; 1/(x − 1) − 1/(y + 1) = 0\\} \\textit{(Đề giữa kì I THCS Lý Nam Đế (Hà Nội) 2024-2025, Bài I)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ly-nam-de-2024-I"
+          ],
+          "gian_giao": "",
+          "stt": 33
+        },
+        {
+          "dang": "\\textbf{Bài 34 (BTVN).} TL PT tích dạng sẵn, hệ số thập phân — đáp số: x = -0,2; x = 20. Đề (ý b): Giải các phương trình: a) (9x − 4)(2x + 5) = 0; b) (1,3x + 0,26)(0,2x − 4) = 0; c) 2x(x + 3) − 5(x + 3) = 0; d) x$^2$ − 4 + (x + 2)(2x − 1) = 0. \\textit{(SGK Cánh Diều 9 tập 1, Chương I §1, Bài 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr012-1"
+          ],
+          "gian_giao": "",
+          "stt": 34
+        },
+        {
+          "dang": "\\textbf{Bài 35 (BTVN).} TL PT tích dạng sẵn, chứa căn thức — đáp số: x = -2; x = $\\surd$2. Đề: Giải các phương trình sau: a) (2x + 4)(x − $\\surd$2) = 0 \\textit{(học kỳ I THCS Ngô Sĩ Liên (Hoàn Kiếm, Hà Nội) 2024-2025, Bài 2a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ngo-si-lien-2024-2a"
+          ],
+          "gian_giao": "",
+          "stt": 35
+        },
+        {
+          "dang": "\\textbf{Bài 36 (BTVN).} TL PT tích dạng sẵn gồm ba nhân tử — đáp số: x = 1; x = 3/2; x = -7/3. Đề (ý d): Giải các phương trình sau: a) (3x − 6)(15 − 5x) = 0; b) (x − 3)(2x − 5) = 0; c) (3x − 2)(6 − 2x) = 0; d) (x − 1)(3 − 2x)(3x + 7) = 0. \\textit{(Chủ đề 1. Phương trình và hệ hai phương trình bậc nhất, Bài tập tự luyện - B. Bài tập tự luận, Bài 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr008-1"
+          ],
+          "gian_giao": "",
+          "stt": 36
+        },
+        {
+          "dang": "\\textbf{Bài 37 (BTVN).} Phân tích thành nhân tử: $x^3 + 4x$ — đáp số: $x(x^2 + 4)$ \\textit{(nguyên văn SGK CTST 8 tập 1 tr.25 Bài 1a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 37
+        },
+        {
+          "dang": "\\textbf{Bài 38 (BTVN).} Phân tích thành nhân tử: $4x^2 - 1$ — đáp số: $(2x - 1)(2x + 1)$ \\textit{(nguyên văn SGK CTST 8 tập 1 tr.25 Bài 2a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 38
+        },
+        {
+          "dang": "\\textbf{Bài 39 (BTVN).} tìm ĐKXĐ, hai mẫu nhị thức — đáp số: x $\\ne$ 3; x $\\ne$ −1. Đề: Tìm điều kiện xác định của phương trình: 1 + 2/(x − 3) = 3/(x + 1). \\textit{(Tài liệu Mathtech - Phương trình quy về phương trình bậc nhất một ẩn, I.2 - Ví dụ 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-ptqv-tr001-2"
+          ],
+          "gian_giao": "",
+          "stt": 39
+        },
+        {
+          "dang": "\\textbf{Bài 40 (BTVN).} TL tìm ĐKXĐ, mẫu đơn thức và nhị thức — đáp số: x $\\ne$ 0; x $\\ne$ 2. Đề: Cho phương trình: (x + 2)/x = (x − 3)/(x − 2) (1) Tìm điều kiện của x để cả hai mẫu thức có trong phương trình (1) là khác 0. \\textit{(SGK Cánh Diều 9 tập 1, Chương I §1, Hoạt động 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr008-3"
+          ],
+          "gian_giao": "",
+          "stt": 40
+        },
+        {
+          "dang": "\\textbf{Bài 41 (BTVN).} TL tìm ĐKXĐ, hai mẫu nhị thức đổi dấu — đáp số: x $\\ne$ 7; x $\\ne$ 1. Đề: Tìm điều kiện xác định của phương trình sau: (x − 8)/(x − 7) = 8 + 1/(1 − x). \\textit{(SGK Cánh Diều 9 tập 1, Chương I §1, Luyện tập 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr009-2"
+          ],
+          "gian_giao": "",
+          "stt": 41
+        },
+        {
+          "dang": "\\textbf{Bài 42 (BTVN).} Viết điều kiện xác định của phân thức $\\frac{x+y}{x-y}$ — đáp số: $x \\ne y$ \\textit{(nguyên văn SGK CD 8 tập 1 tr.37 Bài 1c)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 42
+        },
+        {
+          "dang": "\\textbf{Bài 43 (BTVN).} TL kiểm tra giá trị có là nghiệm PT mẫu — đáp số: Có, thay vào hai vế đều bằng 2/3 (thỏa ĐKXĐ). Đề (ý c): Cho phương trình x/(x − 2) = 1/(x + 1) + 1. a) Tìm điều kiện xác định của phương trình đã cho. b) Xét các phép biến đổi như sau: x/(x − 2) = 1/(x + 1) + 1 x/(x − 2) = (x + 2)/(x + 1) x(x + 1)/((x − 2)(x + 1)) = ((x + 2)(x − 2))/((x + 1)(x − 2)) x$^2$ + x = x$^2$ − 4 x = −4 Hãy giải thích cách thực hiện mỗi phép biến đổi trên. c) x = … \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 1, Hoạt động khám phá 3 (tr.8, tr.PDF 10))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr010-3"
+          ],
+          "gian_giao": "",
+          "stt": 43
+        },
+        {
+          "dang": "\\textbf{Bài 44 (BTVN).} TN giải PT chứa ẩn ở mẫu cùng mẫu thức — đáp số: C (x = -4). Đề: Phương trình (x − 3)/(x − 1) = (2x + 1)/(x − 1) có nghiệm là: A. x = −4/3. B. x = −2. C. x = −4. D. x = 2. \\textit{(Chủ đề 1. Phương trình và hệ hai phương trình bậc nhất, Bài tập tự luyện - A. Câu hỏi trắc nghiệm, Câu 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr007-2"
+          ],
+          "gian_giao": "",
+          "stt": 44
+        },
+        {
+          "dang": "\\textbf{Bài 45 (BTVN).} Đưa về PT tích: đặt nhân tử chung cơ bản — đáp số: x = -1; x = 5/3. Đề: Giải phương trình, hệ phương trình và bất phương trình. a) 3x(x + 1) − 5(x + 1) = 0 \\textit{(Đề giữa kì I THCS Chuyên Mỹ 2025-2026, Bài 1a)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-chuyen-my-2025-1a"
+          ],
+          "gian_giao": "",
+          "stt": 45
+        },
+        {
+          "dang": "\\textbf{Bài 46 (BTVN).} Đưa về PT tích: đặt nhân tử chung nhị thức — đáp số: x = 1/3; x = 2. Đề: Giải phương trình: (3x − 1)$^2$ − (x + 3)(3x − 1) = 0 \\textit{(Đề giữa kì I THCS Giảng Võ 2025-2026, Bài I.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-giang-vo-2025-I2"
+          ],
+          "gian_giao": "",
+          "stt": 46
+        },
+        {
+          "dang": "\\textbf{Bài 47 (BTVN).} Đưa về PT tích: dùng HĐT rồi đặt nhân tử chung — đáp số: x = -4; x = 1. Đề (ý b): Giải các phương trình sau: a) (2x − 1)(x + 5) = 0 b) 3x(x + 4) + x$^2$ − 16 = 0 c) (x + 1)/(x − 1) − x/(x + 1) = (2x + 5)/(x$^2$ − 1) \\textit{(Đề giữa kì I THCS Đền Lừ 2025-2026, Bài I)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-den-lu-2025-I"
+          ],
+          "gian_giao": "",
+          "stt": 47
+        },
+        {
+          "dang": "\\textbf{Bài 48 (BTVN).} Đưa về PT tích: HĐT hiệu hai bình phương — đáp số: x = 7; x = -3/5. Đề: Giải phương trình: (3x − 2)$^2$ − (2x + 5)$^2$ = 0. \\textit{(Đề giữa kì I THCS Giảng Võ 2 2026-2027, Bài I.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-giang-vo-2-2026-I1"
+          ],
+          "gian_giao": "",
+          "stt": 48
+        },
+        {
+          "dang": "\\textbf{Bài 49 (BTVN).} Đưa về PT tích: khai triển HĐT hai vế rồi nhóm — đáp số: x = -1; x = 1/2. Đề (ý a): Giải các phương trình và bất phương trình sau: a) (3x − 2)(x + 1) = x$^2$ − 1; b) (2x − 5)/(x + 4) + x/(4 − x) = (−17x + 56)/(x$^2$ − 16); c) (3x + 5)/4 − (x − 4)/6 $\\le$ (3x + 7)/3 \\textit{(Đề giữa kì I THCS Chu Văn An (Hà Nội) 2024-2025, Bài 1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-chu-van-an-2024-1"
+          ],
+          "gian_giao": "",
+          "stt": 49
+        },
+        {
+          "dang": "\\textbf{Bài 50 (BTVN).} PT chứa ẩn ở mẫu: quy đồng hai phân thức — đáp số: x = 1/5. Đề: Giải phương trình: x/(2x - 1) = (x - 2)/(2x + 5) \\textit{(học kỳ I THCS Nguyễn Bỉnh Khiêm (Hà Nội) 2025-2026 (Mã đề 901), Câu 1.3)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-nguyen-binh-khiem-2025-1-3"
+          ],
+          "gian_giao": "",
+          "stt": 50
+        },
+        {
+          "dang": "\\textbf{Bài 51 (BTVN).} PT chứa ẩn ở mẫu: MTC dạng hiệu hai bình phương — đáp số: x = -5. Đề (ý b): Giải các phương trình, bất phương trình, hệ phương trình sau: a) (2x − 5)(x − 3) = 0 b) 2/(x + 2) − 5/(x − 2) = (x + 6)/(x$^2$ − 4) c) 5x − 8 < 2x + 1 d) \\{4x − 3y = 7; x − 2y = 3\\} \\textit{(Đề giữa kì I THCS Cổ Nhuế 2 2025-2026, Bài I)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-co-nhue-2-2025-I"
+          ],
+          "gian_giao": "",
+          "stt": 51
+        },
+        {
+          "dang": "\\textbf{Bài 52 (BTVN).} PT chứa ẩn ở mẫu: dùng HĐT, đổi dấu mẫu — đáp số: x = 4. Đề (ý b): Bài I: (1,5 điểm). Giải các phương trình sau: a) (1 - 2x)(x + 5) = 0. b) (x + 2)/(x - 2) - (x - 2)/(2 + x) = (x$^2$ + 16)/(x$^2$ - 4). \\textit{(Đề giữa kì I THCS Ái Mộ 2025-2026 - Đề số 1, Bài I)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ai-mo-2025-d1-I"
+          ],
+          "gian_giao": "",
+          "stt": 52
+        },
+        {
+          "dang": "\\textbf{Bài 53 (BTVN).} PT chứa ẩn ở mẫu: rút gọn bậc hai về bậc nhất — đáp số: x = -10/3. Đề (ý 1): Giải các phương trình và bất phương trình sau: 1) x/(x − 5) − 2/(x + 5) = x$^2$/(x$^2$ − 25) 2) (x + 1)(2x − 1) < 2x$^2$ − 4x + 1. \\textit{(Đề cuối kì I THCS Tân Triều (Hà Nội) 2025-2026, Câu 1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-tan-trieu-2025-1"
+          ],
+          "gian_giao": "",
+          "stt": 53
+        },
+        {
+          "dang": "\\textbf{Bài 54 (BTVN).} PT chứa ẩn ở mẫu: có sẵn ĐKXĐ và hệ số 1 — đáp số: x = 3. Đề: Giải phương trình: 1 + (2x − 5)/(x − 2) − (3x − 5)/(x − 1) = 0 (với x $\\ne$ 1; x $\\ne$ 2) \\textit{(Đề cuối kì I Phòng GD\\&ĐT Gia Lâm (Hà Nội) 2024-2025, Bài 2a)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-gia-lam-2024-2a"
+          ],
+          "gian_giao": "",
+          "stt": 54
+        },
+        {
+          "dang": "\\textbf{Bài 55 (BTVN).} Lập PT bậc nhất: bài toán năng suất làm thêm sản phẩm — đáp số: 720 sản phẩm. Đề: Một tổ sản xuất dự định hoàn thành một số sản phẩm trong một thời gian nhất định. Theo kế hoạch, mỗi ngày tổ phải sản xuất 40 sản phẩm. Khi thực hiện, nhờ cải tiến kĩ thuật, mỗi ngày tổ đã sản xuất được nhiều hơn kế hoạch 10 sản phẩm. Vì vậy, tổ đã hoàn thành công việc sớm hơn kế hoạch 3 ngày và sản xuất thêm được 30 sản phẩm … \\textit{(Đề giữa kì I THCS Giảng Võ 2 2026-2027, Bài II.2)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-giang-vo-2-2026-II2"
+          ],
+          "gian_giao": "",
+          "stt": 55
+        },
+        {
+          "dang": "\\textbf{Bài 56 (BTVN).} Lập PT ẩn ở mẫu: bài toán tăng giá xăng, tỉ lệ 0,8 — đáp số: 24 nghìn đồng/lít. Đề: Để chuẩn bị cho chuyến đi du lich xuyên Việt, anh Nam dự định dùng 1,8 triệu đồng để đổ xăng. Nhưng do giá xăng tăng thêm 6 nghìn đồng/lít nên với số tiền trên, anh Nam chỉ đổ được số lít xăng bằng 0,8 lần so với số lượng dự kiến. Tính giá tiền mỗi lít xăng trước khi tăng giá? \\textit{(học kì 2 Toán 9 THCS Trưng Vương 2025-2026, Bài III.2)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck2-trung-vuong-2025-III2"
+          ],
+          "gian_giao": "",
+          "stt": 56
         }
       ]
+    },
+    {
+      "code": "2",
+      "title": "Phiếu 2 — Bài 5: Bất đẳng thức và tính chất; chứng minh bất đẳng thức",
+      "so_ca": 1,
+      "rows": [
+        {
+          "dang": "\\textbf{Bài 1.} TN nhận biết bất đẳng thức và dạng bình phương không âm — đáp số: C. y$^2$ $\\ge$ 0. Đề: Hệ thức nào sau đây là bất đẳng thức? A. 1 − x = 0. B. x$^2$ − 5x + 6 = 0. C. y$^2$ $\\ge$ 0. D. x = y. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 2 - Câu 3 trắc nghiệm)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "ctst9-tr037-1"
+          ],
+          "gian_giao": "",
+          "stt": 1
+        },
+        {
+          "dang": "\\textbf{Bài 2.} TN đọc phát biểu bất đẳng thức $\\le$ — đáp số: D. n không lớn hơn 3. Đề: Bất đẳng thức n $\\le$ 3 có thể được phát biểu là A. n lớn hơn 3. B. n nhỏ hơn 3. C. n không nhỏ hơn 3. D. n không lớn hơn 3. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 2 - Câu 1 trắc nghiệm)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr036-7"
+          ],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} Đề thi TN viết BĐT với từ khóa tối thiểu — đáp số: A. x $\\ge$ 60. Đề: Viết bất đẳng thức biểu thị tình huống: “Các phương tiện lưu thông trên một tuyến đường cao tốc với vận tốc là x (km/h). Biết rằng tốc độ tối thiểu trên biển báo R.306 ở tuyến đường đó là 60 km/h.” A. x $\\ge$ 60 ; B. x $\\le$ 60 ; C. x < 60 ; D. x > 60 . \\textit{(Đề giữa kì I Trường THCS và THPT M.V. Lô-mô-nô-xốp (Hà Nội) 2024-2025, Đề 2, Phần I Câu 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-lomonoxop-2024-TN3"
+          ],
+          "gian_giao": "",
+          "stt": 3
+        },
+        {
+          "dang": "\\textbf{Bài 4.} Viết hệ thức số thực a lớn hơn b — đáp số: a > b. Đề: Viết hệ thức thể hiện số thực a lớn hơn số thực b. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Hoạt động 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr030-3"
+          ],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} Viết BĐT nhỏ hơn, không lớn hơn, không nhỏ hơn, 3 ý — đáp số: a) x < 5; b) a $\\le$ b; c) m $\\ge$ n. Đề: Hãy chỉ ra các bất đẳng thức diễn tả mỗi khẳng định sau: a) x nhỏ hơn 5; b) a không lớn hơn b; c) m không nhỏ hơn n. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Thực hành 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 3,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr028-2"
+          ],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} viết BĐT: lớn hơn, nhỏ hơn, $\\le$, $\\ge$, 4 ý — đáp số: m > 8; n < 21; x $\\le$ 4; y $\\ge$ 0. Đề: Hãy chỉ ra các bất đẳng thức diễn tả mỗi khẳng định sau: a) m lớn hơn 8; b) n nhỏ hơn 21; c) x nhỏ hơn hoặc bằng 4; d) y lớn hơn hoặc bằng 0. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Bài 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 4,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr031-1"
+          ],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7.} Viết hai cặp bất đẳng thức cùng chiều — đáp số: VD: 2 < 5 và 3 < 7; 4 > 1 và 6 > 2. Đề: Hãy viết hai cặp bất đẳng thức cùng chiều. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Luyện tập 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr031-1"
+          ],
+          "gian_giao": "",
+          "stt": 7
+        },
+        {
+          "dang": "\\textbf{Bài 8.} So sánh hiệu hai số với 0 từ BĐT cho trước — đáp số: 15 − 14 = 1 > 0. Đề: Cho bất đẳng thức 15 > 14. Hãy so sánh hiệu 15 − 14 và 0. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Hoạt động 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr031-2"
+          ],
+          "gian_giao": "",
+          "stt": 8
+        },
+        {
+          "dang": "\\textbf{Bài 9.} Xét dấu hiệu (a+c)−(b+c) dẫn tới tính chất cộng, 2 ý — đáp số: a) (a + c) − (b + c) = a − b > 0; b) a + c > b + c. Đề: Cho bất đẳng thức a > b và cho số thực c. a) Xác định dấu của hiệu: (a + c) − (b + c). b) Hãy so sánh: a + c và b + c. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Hoạt động 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr031-5"
+          ],
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10.} Xét dấu hiệu dẫn tới tính chất bắc cầu, 2 ý — đáp số: a) a − b > 0, b − c > 0, a − c > 0; b) a > c. Đề: Cho các bất đẳng thức a > b và b > c. a) Xác định dấu của hiệu: a − b, b − c, a − c. b) Hãy so sánh: a và c. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Hoạt động 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr033-4"
+          ],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11.} TN nhận biết suy luận đúng tính chất bắc cầu — đáp số: B. Nếu a < b, b < c thì a < c. Đề: Câu 1. Trong các suy luận sau, suy luận nào đúng? A. Nếu a < b, b > c thì a < c. B. Nếu a < b, b < c thì a < c. C. Nếu a > b, b < c thì a > c. D. Nếu a < b, b < c thì a > c. \\textit{(Tài liệu Chủ đề 1-2-3 (Hệ PT, BĐT-BPT, Căn thức), Chủ đề 2, II. Bài tập tự luyện, A. Câu 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr017-1"
+          ],
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12.} So sánh hai số theo tính chất bắc cầu qua $\\pi$ — đáp số: m $\\le$ n. Đề: So sánh hai số m và n, biết m $\\le$ $\\pi$ và n $\\ge$ $\\pi$. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Thực hành 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr028-5"
+          ],
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13.} TN chọn khẳng định sai về cộng và nhân BĐT — đáp số: B. xz < yz nếu z âm. Đề: Cho các số thực x, y, z biết x < y. Khẳng định nào sau đây sai? A. x + z < y + z. B. xz < yz nếu z âm. C. xz < yz nếu z dương. D. x − z < y − z. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 2 - Câu 2 trắc nghiệm)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr036-8"
+          ],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14.} Điền dấu khi cộng số dương và âm, 2 ý — đáp số: a) >; b) <. Đề: Thay mỗi ? sau bằng kí hiệu thích hợp (>, <): a) 4 > 1 4 + 15 ? 1 + 15 b) -10 < -5 -10 + (-15) ? -5 + (-15) \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Hoạt động khám phá 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "ctst9-tr028-6"
+          ],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15.} So sánh hai tổng bằng cộng cùng lũy thừa lớn — đáp số: −3 + 23\\^{}50 < −2 + 23\\^{}50. Đề: So sánh hai số -3 + 23\\^{}50 và -2 + 23\\^{}50. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Thực hành 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr029-3"
+          ],
+          "gian_giao": "",
+          "stt": 15
+        },
+        {
+          "dang": "\\textbf{Bài 16.} Điền dấu khi nhân hai vế số dương và âm, 4 ý — đáp số: a) >; b) <; c) <; d) >. Đề: Thay mỗi ? sau bằng kí hiệu thích hợp (>, <): a) 3 > 2 3 $\\cdot$ 17 ? 2 $\\cdot$ 17 b) -10 < -2 (-10) $\\cdot$ 5 ? (-2) $\\cdot$ 5 c) 5 > 3 5 $\\cdot$ (-2) ? 3 $\\cdot$ (-2) d) -10 < -2 (-10) $\\cdot$ (-7) ? (-2) $\\cdot$ (-7) \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Hoạt động khám phá 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 4,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr029-6"
+          ],
+          "gian_giao": "",
+          "stt": 16
+        },
+        {
+          "dang": "\\textbf{Bài 17.} Tìm BĐT mới sau một bước cộng hoặc nhân, 3 ý — đáp số: a) x > −1; b) x > 1/2; c) x $\\ge$ −2/3. Đề: Hãy cho biết bất đẳng thức nhận được khi thực hiện các phép biến đổi sau: a) Cộng hai vế của bất đẳng thức x + 1 > 0 với −1; b) Nhân hai vế của bất đẳng thức 2x > 1 với 1/2; c) Nhân hai vế của bất đẳng thức −(3/2)x $\\le$ 1 với −2/3. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Khám phá 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 3,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr034-1"
+          ],
+          "gian_giao": "",
+          "stt": 17
+        },
+        {
+          "dang": "\\textbf{Bài 18.} So sánh m và n từ −10m $\\le$ −10n (chia số âm) — đáp số: m $\\ge$ n. Đề: Cho biết -10m $\\le$ -10n, hãy so sánh m và n. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Vận dụng 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr030-6"
+          ],
+          "gian_giao": "",
+          "stt": 18
+        },
+        {
+          "dang": "\\textbf{Bài 19.} Đánh giá đúng sai −3x$^2$ $\\le$ 0 với mọi x — đáp số: Đúng, vì x$^2$ $\\ge$ 0 nên −3x$^2$ $\\le$ 0. Đề (ý a): Mỗi khẳng định sau đây đúng hay sai? Vì sao? a) −3x$^2$ $\\le$ 0 với mọi số thực x; b) Vì 5 > −3 nên 5/a > −3/a với mọi số thực a $\\ne$ 0. \\textit{(Tài liệu Mathtech - Bất đẳng thức, Dạng 2, Bài 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr004-8"
+          ],
+          "gian_giao": "",
+          "stt": 19
+        },
+        {
+          "dang": "\\textbf{Bài 20.} \\textit{(có ví dụ mẫu: }Ví dụ: kiểm tra suy luận BĐT kết hợp nhân cộng bắc cầu — đáp số: Đúng, vì 2a + 1 > 2b + 1 > 2b − 3 \\textit{(Tài liệu Chủ đề 1-2-3 (Hệ PT, BĐT-BPT, Căn thức), Chủ đề 2 - 1. Bất đẳng thức - Dạng 1 - Ví dụ 1)}; Ví dụ: chứng minh BĐT bằng cộng thêm biến vào hai vế — đáp số: a + b > 2a (đpcm) \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Ví dụ 3)}; Ví dụ: chứng minh BĐT từ điều kiện bình phương a$^2$ $\\le$ 1 — đáp số: (a + 1)$^2$ $\\le$ 2a + 2 (đpcm) \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Ví dụ 5)}\\textit{)} Đề thi: so sánh nhân dương rồi cộng hai vế — đáp số: 3a + 4 > 3b + 4. Đề (ý 3.1): 3.1) Cho a > b, hãy so sánh 3a + 4 và 3b + 4. 3.2) Một công ty cần vận chuyển 200 tấn hàng ủng hộ đồng bào vùng núi phía Bắc sau cơn bão Yagi, công ty đã điều x xe ô tô, mỗi xe chở được 2 tấn và y xe ô tô, mỗi xe chở được 2,5 tấn hàng. Hãy chỉ ra bất đẳng thức liên hệ khối lượng hàng cần chuyển của công ty sao cho tất cả số … \\textit{(Đề giữa kì I Trường Ban Mai School (Hà Nội) 2024-2025, Mã đề 001, Bài 3)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 3,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr011-1",
+            "cd9-tr031-3",
+            "cd9-tr032-2",
+            "gk1-ban-mai-2024-3"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 20
+        },
+        {
+          "dang": "\\textbf{Bài 21.} Đề thi: so sánh nhân âm rồi cộng hai vế — đáp số: −4a + 3 > −4b + 3. Đề: Cho a < b, hãy so sánh: −4a + 3 và −4b + 3 \\textit{(Đề giữa kì I THCS Nguyễn Bỉnh Khiêm 2025-2026 (Đề 901), Bài III.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-nguyen-binh-khiem-2025-III1"
+          ],
+          "gian_giao": "",
+          "stt": 21
+        },
+        {
+          "dang": "\\textbf{Bài 22.} Đề thi: chứng minh BĐT nhân âm rồi cộng hai vế — đáp số: 2 − 5a < 2 − 5b (đpcm). Đề: Chứng minh: 2 − 5a < 2 − 5b với a > b. \\textit{(Đề giữa kì I THCS Phúc Lợi (Hà Nội) 2024-2025, Mã đề 902, Bài 3.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-phuc-loi-2024-32"
+          ],
+          "gian_giao": "",
+          "stt": 22
+        },
+        {
+          "dang": "\\textbf{Bài 23.} Đề thi: chứng minh BĐT bằng cộng biến hai vế — đáp số: 2a + 7 $\\ge$ a + 2b + 7 (đpcm). Đề: Cho a, b là các số thực và a $\\ge$ 2b. Chứng minh: 2a + 7 $\\ge$ a + 2b + 7 \\textit{(Đề giữa kì I THCS Lý Nam Đế (Hà Nội) 2024-2025, Bài II.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ly-nam-de-2024-II2"
+          ],
+          "gian_giao": "",
+          "stt": 23
+        },
+        {
+          "dang": "\\textbf{Bài 24.} Chứng minh BĐT bằng cộng rồi bắc cầu — đáp số: m + 5 > n + 4 (đpcm). Đề: Cho hai số m và n thoả mãn m > n. Chứng tỏ m + 5 > n + 4. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Thực hành 4)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr029-4"
+          ],
+          "gian_giao": "",
+          "stt": 24
+        },
+        {
+          "dang": "\\textbf{Bài 25.} Chứng minh cộng hai BĐT cùng chiều — đáp số: a + c > b + d (đpcm). Đề: Cho a > b và c > d. Chứng minh a + c > b + d. \\textit{(Tài liệu Mathtech - Bất đẳng thức, Dạng 2, Bài 4)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr004-6"
+          ],
+          "gian_giao": "",
+          "stt": 25
+        },
+        {
+          "dang": "\\textbf{Bài 26.} Chứng minh BĐT bậc hai bằng xét hiệu từ a $\\le$ 1 — đáp số: (a − 1)$^2$ − (a$^2$ − 1) = 2(1 − a) $\\ge$ 0 (đpcm). Đề: Cho a $\\le$ 1. Chứng minh: (a − 1)$^2$ $\\ge$ a$^2$ − 1. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Luyện tập 6)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr033-3"
+          ],
+          "gian_giao": "",
+          "stt": 26
+        },
+        {
+          "dang": "\\textbf{Bài 27.} Chứng minh BĐT kép bằng nhân dương và cộng — đáp số: 13,8 < 3a + 1,2 < 14,1 (đpcm). Đề: Cho 4,2 < a < 4,3. Chứng minh: 13,8 < 3a + 1,2 < 14,1. \\textit{(SGK Cánh Diều 9 tập 1, Bài tập cuối chương II, Bài 4)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr043-4"
+          ],
+          "gian_giao": "",
+          "stt": 27
+        },
+        {
+          "dang": "\\textbf{Bài 28.} \\textit{(có ví dụ mẫu: }Ví dụ: ghép nhóm đưa về tổng hai bình phương — đáp số: (x − 1)$^2$ + (y − 2)$^2$ $\\ge$ 0 (đpcm) \\textit{(Tài liệu Chủ đề 1-2-3 (Hệ PT, BĐT-BPT, Căn thức), Chủ đề 2 - 1. Bất đẳng thức - Dạng 2 - Ví dụ 2)}; Ví dụ: xét hiệu nhân 2 đưa về tổng ba bình phương — đáp số: ((x−y)$^2$ + (y−z)$^2$ + (z−x)$^2$)/2 $\\ge$ 0 (đpcm) \\textit{(Tài liệu Mathtech - Bất đẳng thức, Mở rộng, Ví dụ 5)}\\textit{)} Chứng minh BĐT cơ bản bằng xét hiệu bình phương không âm — đáp số: x$^2$ + y$^2$ − 2xy = (x − y)$^2$ $\\ge$ 0 (đpcm). Đề: Chứng minh: x$^2$ + y$^2$ $\\ge$ 2xy với mọi số thực x, y. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Bài 4)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 2,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr011-2",
+            "tl-bdt-tr008-2",
+            "cd9-tr035-3"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 28
+        },
+        {
+          "dang": "\\textbf{Bài 29.} Xét hiệu ghép nhóm tổng ba bình phương không âm — đáp số: (x − 1)$^2$ + (y − 1)$^2$ + (z − 1)$^2$ $\\ge$ 0 (đpcm). Đề (ý c): Bài 13. Với mọi x, y, z, chứng minh: a) x$^2$ + y$^2$ + z$^2$ $\\ge$ xy + yz + zx; b) x$^2$ + y$^2$ + z$^2$ $\\ge$ xy − yz − zx; c) x$^2$ + y$^2$ + z$^2$ + 3 $\\ge$ 2(x + y + z). \\textit{(Tài liệu Chủ đề 1-2-3 (Hệ PT, BĐT-BPT, Căn thức), Chủ đề 2, II. Bài tập tự luyện, B. Bài 13)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr020-2"
+          ],
+          "gian_giao": "",
+          "stt": 29
+        },
+        {
+          "dang": "\\textbf{Bài 30 (BTVN).} TN viết BĐT tình huống ít nhất — đáp số: C. x $\\ge$ 16. Đề: Bất đẳng thức mô tả tình huống để điều khiển xe máy điện thì số tuổi x của một người phải ít nhất là 16 tuổi.: A. x < 16 B. x $\\le$ 16 C. x $\\ge$ 16 D. x > 16 . \\textit{(Tài liệu học tập Toán 9 – Nhóm Toán 9 THCS Nguyễn Trãi (HK1 2025-2026), Câu hỏi trắc nghiệm – Câu 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-hk1bt-tr003-3"
+          ],
+          "gian_giao": "",
+          "stt": 30
+        },
+        {
+          "dang": "\\textbf{Bài 31 (BTVN).} Viết BĐT không vượt quá — đáp số: m $\\le$ 12. Đề: Theo quy định của một hãng bay, khối lượng hành lí xách tay của khách hàng phổ thông không được vượt quá 12 kg. Gọi m là khối lượng hành lí xách tay của một khách hàng phổ thông. Hệ thức nào biểu diễn khối lượng hành lí đúng quy định của hãng bay? \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Khởi động)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr027-1"
+          ],
+          "gian_giao": "",
+          "stt": 31
+        },
+        {
+          "dang": "\\textbf{Bài 32 (BTVN).} viết BĐT không lớn hơn, không nhỏ hơn, 4 ý — đáp số: a $\\le$ 8; b $\\ge$ 7; t $\\le$ 5; …. Đề: Hãy chỉ ra các bất đẳng thức diễn tả mỗi khẳng định sau: 1) a là số không lớn hơn 8; 2) b là số không nhỏ hơn 7; 3) t nhỏ hơn hoặc bằng 5; 4) m nhỏ hơn hoặc bằng 11. \\textit{(Phiếu bài tập Toán 9 chương 2 (THCS.TOANMATH.com), Bài 14)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 4,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr035-13"
+          ],
+          "gian_giao": "",
+          "stt": 32
+        },
+        {
+          "dang": "\\textbf{Bài 33 (BTVN).} Viết BĐT số không âm, không dương, 4 ý — đáp số: 1) k $\\ge$ 0; 2) e $\\le$ 0; 3) x $\\le$ 19; 4) y $\\le$ 10. Đề: Hãy chỉ ra các bất đẳng thức diễn tả mỗi khẳng định sau: 1) k là số không âm; 2) e là số không dương; 3) x bé hơn hoặc bằng 19; 4) y không lớn hơn 10. \\textit{(Phiếu bài tập Toán 9 chương 2 (THCS.TOANMATH.com), Bài 13)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 4,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr035-12"
+          ],
+          "gian_giao": "",
+          "stt": 33
+        },
+        {
+          "dang": "\\textbf{Bài 34 (BTVN).} Viết BĐT biểu diễn quan hệ tuổi hiện tại và sau 3 năm — đáp số: Hiện tại: b > a; sau 3 năm: b + 3 > a + 3. Đề: Gọi a là số tuổi của bạn Na, b là số tuổi của bạn Toàn, biết rằng bạn Toàn lớn tuổi hơn bạn Na. Hãy dùng bất đẳng thức để biểu diễn mối quan hệ về tuổi của hai bạn đó ở hiện tại và sau ba năm nữa. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Vận dụng 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr029-5"
+          ],
+          "gian_giao": "",
+          "stt": 34
+        },
+        {
+          "dang": "\\textbf{Bài 35 (BTVN).} Xét dấu hiệu khi nhân số dương, 2 ý — đáp số: a) ac − bc > 0; b) ac > bc. Đề: Cho bất đẳng thức a > b và số thực c > 0. a) Xác định dấu của hiệu: ac − bc. b) Hãy so sánh: ac và bc. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Hoạt động 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr032-4"
+          ],
+          "gian_giao": "",
+          "stt": 35
+        },
+        {
+          "dang": "\\textbf{Bài 36 (BTVN).} Suy luận tính chất bắc cầu với a > b > c — đáp số: a > c (tính chất bắc cầu). Đề: Cho a, b, c là ba số thoả mãn a > b và b > c. Trong hai số a và c, số nào lớn hơn? Vì sao? \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Hoạt động khám phá 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr028-3"
+          ],
+          "gian_giao": "",
+          "stt": 36
+        },
+        {
+          "dang": "\\textbf{Bài 37 (BTVN).} TN nhận biết sai phép biến đổi từ a > b — đáp số: C. a − 3 < b − 3. Đề: Cho bất đẳng thức a > b. Kết luận nào sau đây là không đúng? A. 2a > 2b. B. − a < − b. C. a − 3 < b − 3. D. a − b > 0. \\textit{(SGK Cánh Diều 9 tập 1, Bài tập cuối chương II, Bài 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr043-1"
+          ],
+          "gian_giao": "",
+          "stt": 37
+        },
+        {
+          "dang": "\\textbf{Bài 38 (BTVN).} Cho biết 25a $\\ge$ 25b, so sánh a và b (chia hai vế cho số dương) — đáp số: a $\\ge$ b. Đề (ý b): a) Cho biết −42m $\\le$ −42n, hãy so sánh m và n. b) Cho biết 25a $\\ge$ 25b, hãy so sánh a và b. c) Cho biết −156x $\\ge$ −156y, hãy so sánh x và y. d) Cho biết −x < −y, hãy so sánh 13x và 13y. \\textit{(Phiếu bài tập Toán 9 chương 2 (THCS.TOANMATH.com), Bài 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr035-2"
+          ],
+          "gian_giao": "",
+          "stt": 38
+        },
+        {
+          "dang": "\\textbf{Bài 39 (BTVN).} cộng cùng một số vào hai vế — đáp số: 2023 > 2022 nên đúng. Đề: Chứng tỏ 2 023 + (-2\\^{}29) > 2 022 + (-2\\^{}29). \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Ví dụ 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr029-1"
+          ],
+          "gian_giao": "",
+          "stt": 39
+        },
+        {
+          "dang": "\\textbf{Bài 40 (BTVN).} Cộng cùng −$\\surd$3 vào hai vế có căn thức — đáp số: $\\surd$11 − $\\surd$3 > $\\surd$10 − $\\surd$3 (đpcm). Đề (ý a): Chứng minh: a) $\\surd$11 − $\\surd$3 > $\\surd$10 − $\\surd$3; b) (a − 1)$^2$ $\\ge$ 4 − 2a với a$^2$ $\\ge$ 3. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Luyện tập 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr032-3"
+          ],
+          "gian_giao": "",
+          "stt": 40
+        },
+        {
+          "dang": "\\textbf{Bài 41 (BTVN).} nhân hai vế với số dương — đáp số: 1962$\\cdot$12 < 1963$\\cdot$12. Đề: Không thực hiện phép tính, hãy so sánh: 1 962 $\\cdot$ 12 và 1 963 $\\cdot$ 12. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Ví dụ 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr030-1"
+          ],
+          "gian_giao": "",
+          "stt": 41
+        },
+        {
+          "dang": "\\textbf{Bài 42 (BTVN).} nhân hai vế với số âm — đáp số: 47$\\cdot$(−19) > 50$\\cdot$(−19). Đề: Không thực hiện phép tính, hãy so sánh: 47 $\\cdot$ (-19) và 50 $\\cdot$ (-19). \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Ví dụ 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr030-2"
+          ],
+          "gian_giao": "",
+          "stt": 42
+        },
+        {
+          "dang": "\\textbf{Bài 43 (BTVN).} Chứng minh a − 2 > b − 2 từ a > b — đáp số: a − 2 > b − 2 (đpcm). Đề (ý a): Cho a > b, chứng minh: a) a − 2 > b − 2; b) −5a < −5b; c) 2a + 3 > 2b + 3; d) 10 − 4a < 10 − 4b. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài tập cuối chương 2 - Bài 6 tự luận)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr037-4"
+          ],
+          "gian_giao": "",
+          "stt": 43
+        },
+        {
+          "dang": "\\textbf{Bài 44 (BTVN).} TN xét dấu bình phương số thực khác 0 — đáp số: A. a$^2$ + b$^2$ > 0. Đề: Câu 3. Cho a > 0, b < 0, bất đẳng thức nào sau đây là đúng? A. a$^2$ + b$^2$ > 0. B. a$^2$ − b$^2$ > 0. C. −a$^2$ + b$^2$ > 0. D. −a$^2$ − b$^2$ > 0. \\textit{(Tài liệu Chủ đề 1-2-3 (Hệ PT, BĐT-BPT, Căn thức), Chủ đề 2, II. Bài tập tự luyện, A. Câu 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr017-3"
+          ],
+          "gian_giao": "",
+          "stt": 44
+        },
+        {
+          "dang": "\\textbf{Bài 45 (BTVN).} Đề thi: so sánh nhân dương rồi cộng hai vế — đáp số: −2 + 3a < −2 + 3b. Đề: Cho hai số thực a, b thỏa mãn a < b. So sánh: −2 + 3a và −2 + 3b. \\textit{(Đề giữa kì I THCS \\& THPT M.V. Lô-mô-nô-xốp (Đề số 03) 2026-2027, Phần II Bài II.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-m-v-lomonoxop-2026-II1"
+          ],
+          "gian_giao": "",
+          "stt": 45
+        },
+        {
+          "dang": "\\textbf{Bài 46 (BTVN).} Đề thi: so sánh nhân âm rồi cộng hai vế — đáp số: −5a + 4 < −5b + 4. Đề (ý b): a) Giải bất phương trình sau: (x − 1)/2 + (2 − x)/3 $\\le$ (3x − 3)/4. b) Cho a > b , hãy so sánh: −5a + 4 và −5b + 4 \\textit{(Đề giữa kì I THCS Phan Đình Giót 2024-2025, Bài 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-phan-dinh-giot-2024-2"
+          ],
+          "gian_giao": "",
+          "stt": 46
+        },
+        {
+          "dang": "\\textbf{Bài 47 (BTVN).} Đề thi: chứng minh BĐT bằng nhân dương và cộng — đáp số: 3a + 2024 > 3b + 2024 (đpcm). Đề: Cho a > b, chứng minh: 3a + 2024 > 3b + 2024. \\textit{(Đề học kì I Phòng GD\\&ĐT Phúc Thọ (Hà Nội) 2024-2025, Bài 4 Câu 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-phuc-tho-2024-IV2"
+          ],
+          "gian_giao": "",
+          "stt": 47
+        },
+        {
+          "dang": "\\textbf{Bài 48 (BTVN).} Đề thi: chuyển vế chứng minh từ BĐT cho trước — đáp số: b − a $\\le$ 1 (đpcm). Đề: Cho bất đẳng thức: −2 + a $\\ge$ −3 + b. Chứng minh: b − a $\\le$ 1. \\textit{(Đề giữa kì I THCS \\& THPT M.V. Lô-mô-nô-xốp (Đề số 03) 2026-2027, Phần II Bài II.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-m-v-lomonoxop-2026-II2"
+          ],
+          "gian_giao": "",
+          "stt": 48
+        },
+        {
+          "dang": "\\textbf{Bài 49 (BTVN).} Chứng minh BĐT bậc hai với điều kiện a $\\ge$ 2, 2 ý — đáp số: a) a$^2$ − 2a = a(a − 2) $\\ge$ 0; b) (a + 1)$^2$ − (4a + 1) = a(a − 2) $\\ge$ 0. Đề: Cho a $\\ge$ 2. Chứng minh: a) a$^2$ $\\ge$ 2a; b) (a + 1)$^2$ $\\ge$ 4a + 1. \\textit{(SGK Cánh Diều 9 tập 1, Bài tập cuối chương II, Bài 5)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr043-5"
+          ],
+          "gian_giao": "",
+          "stt": 49
+        },
+        {
+          "dang": "\\textbf{Bài 50 (BTVN).} Bài toán thực tế chu vi hình chữ nhật — đáp số: Đúng, chu vi 6x > 30 (cm). Đề: Hình chữ nhật ABCD có chiều dài gấp đôi chiều rộng. Biết rằng chiều rộng của hình chữ nhật lớn hơn 5 cm. Bạn Mai kết luận là chu vi của hình chữ nhật lớn hơn 30 cm. Phát biểu của bạn Mai có đúng không? Vì sao? \\textit{(Tài liệu Mathtech - Bất đẳng thức, Dạng 2, Bài 10)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr005-4"
+          ],
+          "gian_giao": "",
+          "stt": 50
+        },
+        {
+          "dang": "\\textbf{Bài 51 (BTVN).} Xét hiệu đưa về tổng bình phương hai biến — đáp số: (a − b/2)$^2$ + 3b$^2$/4 $\\ge$ 0 (đpcm). Đề (ý a): Với mọi a, b, c chứng minh: a) a$^2$ + b$^2$ $\\ge$ ab b) 2a$^2$ + b$^2$ + c$^2$ $\\ge$ 2a(b + c) c) a\\^{}4 − 2a$^3$b + 2a$^2$b$^2$ − 2ab$^3$ + b\\^{}4 $\\ge$ 0 d) a\\^{}4 + b\\^{}4 + c$^2$ + 1 $\\ge$ 2a(ab$^2$ − a + c + 1) e) a$^2$ + b$^2$ + c$^2$ + 3/4 $\\ge$ a + b + c f) a$^2$ + b$^2$ + c$^2$ $\\ge$ a(b + c) \\textit{(Tài liệu Mathtech - Bất đẳng thức, Bài 5)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr009-5"
+          ],
+          "gian_giao": "",
+          "stt": 51
+        },
+        {
+          "dang": "\\textbf{Bài 52 (BTVN).} Xét hiệu đưa về tổng hai bình phương ba biến — đáp số: (a − b)$^2$ + (a − c)$^2$ $\\ge$ 0 (đpcm). Đề (ý 3): Cho a, b, c là các số thực. Chứng minh các bất đẳng thức sau luôn đúng 1) (a + b)$^2$ $\\ge$ 4ab 2) 2(a$^2$ + b$^2$) $\\ge$ (a + b)$^2$ 3) 2a$^2$ + b$^2$ + c$^2$ $\\ge$ 2a(b + c) \\textit{(Tài liệu học tập Toán 9 – Nhóm Toán 9 THCS Nguyễn Trãi (HK1 2025-2026), Bài tập tự luận – Bài 3)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-hk1bt-tr004-7"
+          ],
+          "gian_giao": "",
+          "stt": 52
+        }
+      ]
+    },
+    {
+      "code": "3",
+      "title": "Phiếu 3 — Bài 6: Bất phương trình bậc nhất một ẩn (có lập bất phương trình)",
+      "so_ca": 1,
+      "rows": [
+        {
+          "dang": "\\textbf{Bài 1.} Trắc nghiệm nhận biết BPT bậc nhất một ẩn — đáp số: D (−3x + 5 > 0). Đề: Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn? A. x − 4 < x + 1 B. 2x + 5y $\\ge$ 0 C. 6x$^2$ − 1 $\\le$ 0 D. −3x + 5 > 0 \\textit{(Tài liệu học tập Toán 9 – Nhóm Toán 9 THCS Nguyễn Trãi (HK1 2025-2026), Câu hỏi trắc nghiệm – Câu 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "tl-hk1bt-tr003-5"
+          ],
+          "gian_giao": "",
+          "stt": 1
+        },
+        {
+          "dang": "\\textbf{Bài 2.} Tự luận nhận biết BPT bậc nhất một ẩn, 6 ý — đáp số: Có: a, b, d, e; Không: c, f. Đề: Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn? a) 5x + 2 < 0. b) y $\\le$ 0. c) y$^2$ > 0. d) 3x − 7 $\\ge$ 5x. e) 6(x + 7) − x > 0. f) 1/x − 6 > 0. \\textit{(Đề giữa kì I THCS Phúc Lợi (Hà Nội) 2024-2025, Mã đề 902, Bài 3.1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 6,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-phuc-loi-2024-31"
+          ],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} Trắc nghiệm xác định hệ số a, b của BPT bậc nhất — đáp số: B (a = 1; b = −2024). Đề: Hãy xác định hệ số a, b của bất phương trình bậc nhất một ẩn sau x − 2024 > 0 A. a = 1; b = 2024 B. a = 1; b = −2024 C. a = x; b = −2024 D. a = −x; b = 2024 \\textit{(Phiếu bài tập Toán 9 - Chương 2 (THCS.TOANMATH.com), B. Trắc nghiệm - I. Nhận biết, Câu 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr002-3"
+          ],
+          "gian_giao": "",
+          "stt": 3
+        },
+        {
+          "dang": "\\textbf{Bài 4.} Trắc nghiệm tìm điều kiện tham số để a $\\ne$ 0 — đáp số: A (m $\\ne$ 1). Đề: Tìm m để bất phương trình (m − 1)x + m$^2$ − 1 $\\le$ 0 là bất phương trình bậc nhất một ẩn A. m $\\ne$ 1 B. m $\\ne$ −1 C. m $\\ne$ $\\pm$1 D. m = $\\pm$1 \\textit{(Phiếu bài tập Toán 9 - Chương 2 (THCS.TOANMATH.com), B. Trắc nghiệm - I. Nhận biết, Câu 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr002-4"
+          ],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} Kiểm tra x = −1 có là nghiệm của BPT không — đáp số: Có, vì 2.(−1) − 1 = −3 $\\ge$ −5. Đề (ý a): 1. a) Hỏi x = −1 có phải là một nghiệm của bất phương trình 2x − 1 $\\ge$ −5 không ? Vì sao ? b) Giải bất phương trình sau: (x − 1)/(−3) + 2 − x $\\le$ (x + 5)/4 . \\textit{(Đề giữa kì I THCS \\& THPT Lương Thế Vinh 2025-2026, Bài 2.1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-luong-the-vinh-2025-21"
+          ],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} Trắc nghiệm kiểm tra x = −1 là nghiệm BPT nào — đáp số: A (3x + 1 < 0). Đề: Giá trị x = −1 là nghiệm của bất phương trình nào sau đây? A. 3x + 1 < 0 B. x − 1 > 0 C. 3 − x < 0 D. 2x − 1 > 0 \\textit{(Tài liệu học tập Toán 9 – Nhóm Toán 9 THCS Nguyễn Trãi (HK1 2025-2026), Câu hỏi trắc nghiệm – Câu 8)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-hk1bt-tr004-2"
+          ],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7.} Trắc nghiệm x = −3 không là nghiệm của BPT nào — đáp số: A (2x + 1 > −5). Đề: Hãy chọn câu đúng, x = −3 không là nghiệm của bất phương trình nào dưới đây? A. 2x + 1 > −5 B. 7 − 2x $\\le$ 10 − x C. 3x − 2 $\\le$ 6 − 2x D. −3x > 4x + 3 \\textit{(Phiếu bài tập Toán 9 - Chương 2 (THCS.TOANMATH.com), B. Trắc nghiệm - II. Thông hiểu, Câu 9)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr002-7"
+          ],
+          "gian_giao": "",
+          "stt": 7
+        },
+        {
+          "dang": "\\textbf{Bài 8.} Tự tìm một nghiệm và một số không là nghiệm — đáp số: VD nghiệm: x = 0; không là nghiệm: x = −2. Đề: Tìm một số là nghiệm và một số không phải là nghiệm của bất phương trình 4x + 5 > 0. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Thực hành 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr033-5"
+          ],
+          "gian_giao": "",
+          "stt": 8
+        },
+        {
+          "dang": "\\textbf{Bài 9.} Trắc nghiệm giải BPT một bước quy tắc chuyển vế — đáp số: A (x > −7). Đề: Nghiệm của bất phương trình x + 2 > −5 là: A. x > −7. B. x > −3. C. x < −3. D. x < −7. \\textit{(Đề giữa kì I THCS \\& THPT M.V. Lô-mô-nô-xốp (Đề số 03) 2026-2027, Phần I Câu 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "gk1-m-v-lomonoxop-2026-3"
+          ],
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10.} Giải BPT một bước chuyển vế (ẩn ở vế phải) — đáp số: x > 9. Đề (ý a): Giải các bất phương trình sau: a) 6 < x − 3; b) (1/2)x > 5; c) −8x + 1 $\\ge$ 5; d) 7 < 2x + 1. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr036-3"
+          ],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11.} Giải BPT một bước nhân hai vế với 2 — đáp số: x > 10. Đề (ý 3): Bài 1. Giải các bất phương trình sau: 1) −2x − 6 > 0 2) 4x − 12 < 0 3) (1/2)x > 5 4) 6 < x − 3 5) 7 < 2x + 1 6) x − 7 < 2 − x 7) x + 2 $\\le$ 2 + 3x 8) (2/3)(2x + 3) < 7 − 4x 9) (1/4)(x − 3) $\\le$ 3 − 2x \\textit{(Bất phương trình bậc nhất một ẩn (MathTech), Dạng 2 - Bài 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bpt-tr003-2"
+          ],
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12.} Đúng/Sai quy tắc chia hai vế theo dấu của a, 4 ý — đáp số: a) Đúng; b) Sai; c) Đúng; d) Sai. Đề: Trong các phát biểu sau, phát biểu nào đúng, phát biểu nào sai? a) Bất phương trình ax + b < 0 với a > 0 có nghiệm là x < −b/a. b) Bất phương trình ax + b < 0 với a $\\ne$ 0 có nghiệm là x < −b/a. c) Bất phương trình ax + b < 0 với a < 0 có nghiệm là x > −b/a. d) Bất phương trình ax + b < 0 với a $\\ne$ 0 có nghiệm là x > −b/a. \\textit{(SGK Cánh Diều 9 tập 1, Bài tập cuối chương II, Bài 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 4,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr043-2"
+          ],
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13.} Giải BPT cơ bản hai bước (chia số âm đổi chiều) — đáp số: x $\\ge$ 3. Đề (ý a): Giải các bất phương trình sau. a) 9 − 3x $\\le$ 0 b) 3(2x − 3) $\\ge$ 4(2 − x) + 13 \\textit{(Đề giữa kì I THCS Lý Nam Đế (Hà Nội) 2024-2025, Bài II.1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ly-nam-de-2024-II1"
+          ],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14.} Tính $2x - y - (3x - 5y)$ (bỏ dấu ngoặc có dấu trừ đằng trước) — đáp số: $-x + 4y$ \\textit{(nguyên văn SGK CTST 8 tập 1 tr.17 Bài 1b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15.} Tính $\\frac{1}{2}x(6x - 4)$ (nhân đơn thức với đa thức) — đáp số: $3x^2 - 2x$ \\textit{(nguyên văn SGK CD 7 tập 2 tr.61 Luyện tập 2a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 15
+        },
+        {
+          "dang": "\\textbf{Bài 16.} Tìm BCNN$(10, 1, 12)$; BCNN$(5, 14)$ (mẫu số chung để khử mẫu) — đáp số: $60$; $70$ \\textit{(nguyên văn SGK CTST 6 tập 1 tr.43 Bài tập 1d, 1e)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 16
+        },
+        {
+          "dang": "\\textbf{Bài 17.} Dịch 'ít nhất' thành bất phương trình một ẩn — đáp số: 4000 + x $\\ge$ 6500. Đề: Ông Trí dự định chạy bộ tổng cộng ít nhất 6500 m vào buổi sáng và buổi chiều trong ngày. Buổi sáng ông Trí đã chạy được 4000 m. Gọi x là số mét ông Trí chạy bộ vào buổi chiều. Viết hệ thức chứa x biểu thị điều kiện để ông Trí chạy được như dự định. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 2, Hoạt động khám phá 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr032-2"
+          ],
+          "gian_giao": "",
+          "stt": 17
+        },
+        {
+          "dang": "\\textbf{Bài 18.} Một quyển sách có giá 48 000 đồng. Tìm giá mới của quyển sách sau khi: giảm giá 25\\%; tăng giá 10\\% — đáp số: 36 000 đồng; 52 800 đồng \\textit{(nguyên văn SGK CTST 6 tập 2 tr.48 Bài tập 1a, 1b)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 18
+        },
+        {
+          "dang": "\\textbf{Bài 19.} Cà phê Arabica chứa 1,5\\% chất cafein. Tính lượng cafein có trong 300 g cà phê Arabica — đáp số: 4,5 g \\textit{(nguyên văn SGK CTST 6 tập 2 tr.48 Bài tập 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 19
+        },
+        {
+          "dang": "\\textbf{Bài 20.} Bác Tám gửi tiết kiệm 50 triệu đồng ở ngân hàng theo hình thức có kì hạn 12 tháng với lãi suất 8\\% một năm. Hỏi sau một năm bác Tám nhận được bao nhiêu tiền lãi? — đáp số: 4 triệu đồng \\textit{(nguyên văn SGK CTST 6 tập 2 tr.48 Bài tập 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 20
+        },
+        {
+          "dang": "\\textbf{Bài 21.} Lãi suất kì hạn 1 năm là $r\\%$/năm: viết biểu thức tiền lãi khi hết kì hạn nếu gửi $A$ đồng (cho bài gửi tiết kiệm) — đáp số: $A \\cdot \\frac{r}{100}$ (đồng) \\textit{(nguyên văn SGK CD 7 tập 2 tr.46 Bài 6a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [],
+          "gian_giao": "",
+          "stt": 21
+        },
+        {
+          "dang": "\\textbf{Bài 22.} \\textit{(có ví dụ mẫu: }Ví dụ mẫu: giải BPT quy về bậc nhất (ngoặc, mẫu số), 2 ý — đáp số: a) x < 2; b) x $\\ge$ −1 \\textit{(Tài liệu Chủ đề 1-2-3 (Hệ PT, BĐT-BPT, Căn thức), Chủ đề 2 - 2. Bất phương trình bậc nhất một ẩn - Dạng 4 - Ví)}; Ví dụ mẫu: lập BPT bài toán diện tích hình học thực tế — đáp số: GTNN x = 13 m \\textit{(Bất phương trình bậc nhất một ẩn (MathTech), Dạng 3 - Ví dụ 5)}\\textit{)} Giải BPT bậc nhất có ẩn ở hai vế (hệ số dương) — đáp số: x > 2. Đề: Giải bất phương trình: 5x − 1 > 3x + 3 \\textit{(chất lượng học kỳ I Phòng GD\\&ĐT Hai Bà Trưng (Hà Nội) 2024-2025, Bài II.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 2,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr015-2",
+            "tl-bpt-tr005-2",
+            "ck1-hai-ba-trung-2024-II1"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 22
+        },
+        {
+          "dang": "\\textbf{Bài 23.} Giải BPT chứa phân thức mẫu số 5 và 3 — đáp số: x > 6. Đề: Giải các phương trình, bất phương trình sau: b) 1 + (x + 4)/5 < x − (x + 3)/3 \\textit{(Đề cuối kỳ I THCS Cầu Diễn 2025-2026, Bài 2b)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-cau-dien-2025-2b"
+          ],
+          "gian_giao": "",
+          "stt": 23
+        },
+        {
+          "dang": "\\textbf{Bài 24.} Giải BPT chứa bốn phân thức mẫu 2, 15, 3, 5 — đáp số: x $\\le$ −7. Đề: Giải bất phương trình: (x − 1)/2 − (7x + 3)/15 $\\ge$ (2x + 1)/3 + (3 − 2x)/5. \\textit{(học kỳ I THCS Chu Văn An (Tây Hồ, Hà Nội) 2024-2025, Bài II)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-chu-van-an-2024-II"
+          ],
+          "gian_giao": "",
+          "stt": 24
+        },
+        {
+          "dang": "\\textbf{Bài 25.} Giải BPT nhân đơn thức với đa thức triệt tiêu x$^2$ — đáp số: x $\\ge$ 5/2. Đề (ý b): Giải phương trình và bất phương trình sau: a) x$^2$ − 3x + (x − 3) = 0 ; b) x(x − 2) $\\le$ x$^2$ − 5 . \\textit{(học kỳ I Phường Ba Đình (Hà Nội) 2025-2026, Bài I.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-phuong-ba-dinh-2025-I1"
+          ],
+          "gian_giao": "",
+          "stt": 25
+        },
+        {
+          "dang": "\\textbf{Bài 26.} Tìm các nghiệm là số tự nhiên của BPT bậc nhất — đáp số: x $\\in$ \\{0; 1\\}. Đề (ý a): a) Tìm các nghiệm là số tự nhiên của bất phương trình: 3x + 1 $\\le$ 5. b) Giải bất phương trình sau: (1 − 3x)/6 − x + 2 > (x + 5)/(−8). \\textit{(Đề giữa kì I THCS \\& THPT Lương Thế Vinh 2026-2027, Bài 2.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-luong-the-vinh-2026-2_1"
+          ],
+          "gian_giao": "",
+          "stt": 26
+        },
+        {
+          "dang": "\\textbf{Bài 27.} Lập BPT bài toán tải trọng thang máy tối đa 800kg — đáp số: 21 thùng hàng. Đề: Một thang máy có tải trọng tối đa là 800kg. Một nhân viên giao hàng nặng 60kg cần vận chuyển các thùng hàng bằng thang máy, mỗi thùng nặng 35kg. Hỏi trong một lượt đi (bao gồm cả nhân viên giao hàng), thang máy có thể chở được nhiều nhất bao nhiêu thùng hàng? \\textit{(Đề cuối kì I THCS Giang Biên 2025-2026 (Đề 02), Bài 3b)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-giang-bien-2025-d2-3b"
+          ],
+          "gian_giao": "",
+          "stt": 27
+        },
+        {
+          "dang": "\\textbf{Bài 28.} Lập BPT bài toán gửi tiết kiệm lãi suất 4,5\\%/năm — đáp số: 40 triệu đồng. Đề: 2) Một ngân hàng đang áp dụng lãi suất gửi tiết kiệm kỳ hạn 12 tháng là 4,5\\%. Hỏi nếu bác Hoàng muốn nhận được số tiền lãi ít nhất 1,8 triệu đồng sau 12 tháng thì số tiền bác gửi tiết kiệm ít nhất là bao nhiêu? \\textit{(Đề giữa kì I THCS Bát Tràng 2025-2026 - Đề 1, Bài 3 (2,5 điểm) ý 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-bat-trang-2025-d1-3-2"
+          ],
+          "gian_giao": "",
+          "stt": 28
+        },
+        {
+          "dang": "\\textbf{Bài 29.} Lập BPT bài toán thi Olympic 20 câu (+5/−2 điểm) — đáp số: Ít nhất 10 câu. Đề: Trong một cuộc thi Olympic, ban tổ chức quy định mỗi thí sinh phải trả lời hết 20 câu hỏi, mỗi câu trả lời đúng được cộng 5 điểm, mỗi câu trả lời sai bị trừ 2 điểm. Thí sinh được ít nhất 30 điểm mới được vào vòng tiếp theo. Hỏi thí sinh cần trả lời đúng ít nhất bao nhiêu câu thì được vào vòng tiếp theo. \\textit{(học kỳ I Cụm chuyên môn số 14 (Hà Nội) 2025-2026, Bài 3.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-cum-chuyen-mon-so-14-2025-31"
+          ],
+          "gian_giao": "",
+          "stt": 29
+        },
+        {
+          "dang": "\\textbf{Bài 30.} \\textit{(có ví dụ mẫu: }Ví dụ mẫu: giải BPT phân thức bằng mẹo cộng thêm 1 — đáp số: x < −8 \\textit{(Bất phương trình bậc nhất một ẩn (MathTech), Dạng 4 - Ví dụ 6)}; Ví dụ mẫu: lập BPT bài toán lợi nhuận doanh nghiệp 1 năm — đáp số: Ít nhất 1500 chiếc áo \\textit{(SGK Cánh Diều 9 tập 1, Chương II, §2, Ví dụ 8)}\\textit{)} lập BPT diện tích xung quanh hộp giấy — đáp số: x nhỏ nhất 13. Đề: Bài 7. Một xí nghiệp đã sản xuất hai loại hộp giấy có dạng hình hộp chữ nhật để đựng đồ ăn. Hộp giấy loại I có chiều rộng là x (cm), chiều dài hơn chiều rộng là 9 (cm), chiều cao là 18 (cm) và hộp giấy loại II có chiều rộng là 10 (cm), chiều dài hơn chiều rộng là 5 (cm), chiều cao là x + 1 (cm) với x > 0 . Tổng diện tích xung … \\textit{(Bất phương trình bậc nhất một ẩn (MathTech), Dạng 3 - Bài 7)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 2,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bpt-tr007-1",
+            "cd9-tr041-1",
+            "tl-bpt-tr006-4"
+          ],
+          "gian_giao": "dien-khuyet",
+          "stt": 30
+        },
+        {
+          "dang": "\\textbf{Bài 31.} Lập BPT bài toán điểm trung bình tiếng Anh làm tròn 0,1 — đáp số: 8, 9 hoặc 10 điểm. Đề: Thanh tham dự một kì kiểm tra năng lực tiếng Anh gồm 4 bài kiểm tra nghe, nói, đọc và viết. Mỗi bài kiểm tra có điểm là số nguyên từ 0 đến 10. Điểm trung bình của ba bài kiểm tra nghe, nói, đọc của Thanh là 6,7. Hỏi bài kiểm tra viết của Thanh cần được bao nhiêu điểm để điểm trung bình cả 4 bài kiểm tra được từ 7,0 trở lên? … \\textit{(SGK Toán 9 tập 1 KNTT, Bài tập cuối chương II, Bài 2.31)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-2.31"
+          ],
+          "gian_giao": "",
+          "stt": 31
+        },
+        {
+          "dang": "\\textbf{Bài 32 (BTVN).} Nhận biết BPT bậc nhất và xác định hệ số a, b, 6 ý — đáp số: BPT bậc nhất: b (a=−5, b=5), d (a=−0,3, b=7,5); còn lại không phải. Đề: Bài 1. Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn? Xác định hệ số a, b. a) 0x + 16 $\\le$ 0 b) −5x + 5 > 0 c) x$^2$ − 4 > 0 d) −0,3x + 7,5 $\\le$ 0 e) 1/(x + 1) > 0 f) t$^2$ + t > 0 \\textit{(Bất phương trình bậc nhất một ẩn (MathTech), Dạng 1 - Bài 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 6,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bpt-tr002-3"
+          ],
+          "gian_giao": "",
+          "stt": 32
+        },
+        {
+          "dang": "\\textbf{Bài 33 (BTVN).} Xác định bậc đa thức vế trái BPT bậc nhất — đáp số: Bậc 1. Đề: Cho bất phương trình (ẩn x): 5x + 20 > 0. Đa thức ở vế trái của bất phương trình đó có bậc bằng bao nhiêu? \\textit{(SGK Cánh Diều 9 tập 1, Chương II, §2, Hoạt động 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr037-3"
+          ],
+          "gian_giao": "",
+          "stt": 33
+        },
+        {
+          "dang": "\\textbf{Bài 34 (BTVN).} Tự nêu hai ví dụ BPT bậc nhất ẩn x — đáp số: VD: 2x − 1 > 0; −x + 3 $\\le$ 0. Đề: Nêu hai ví dụ về bất phương trình bậc nhất ẩn x. \\textit{(SGK Cánh Diều 9 tập 1, Chương II, §2, Luyện tập 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr037-5"
+          ],
+          "gian_giao": "",
+          "stt": 34
+        },
+        {
+          "dang": "\\textbf{Bài 35 (BTVN).} Kiểm tra x = −2,5 có là nghiệm của ba BPT, 3 ý — đáp số: a) Có; b) Có; c) Có. Đề: Bài 3. x = −2,5 là nghiệm của bất phương trình nào? a) 3x − 5 > 2x − 8 b) x − 1 $\\le$ 5x + 9 c) 5x < 12 \\textit{(Bất phương trình bậc nhất một ẩn (MathTech), Dạng 1 - Bài 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 3,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bpt-tr002-5"
+          ],
+          "gian_giao": "",
+          "stt": 35
+        },
+        {
+          "dang": "\\textbf{Bài 36 (BTVN).} Trắc nghiệm kiểm tra x = −3 là nghiệm BPT nào — đáp số: D (−3x > 4x + 3). Đề: Hãy chọn câu đúng, x = −3 là một nghiệm của bất phương trình A. 2x + 1 > 5 B. 7 − 2x < 10 − x C. 2 + x < 2 + 2x D. −3x > 4x + 3 \\textit{(Phiếu bài tập Toán 9 - Chương 2 (THCS.TOANMATH.com), B. Trắc nghiệm - I. Nhận biết, Câu 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr001-2"
+          ],
+          "gian_giao": "",
+          "stt": 36
+        },
+        {
+          "dang": "\\textbf{Bài 37 (BTVN).} Trắc nghiệm tìm giá trị không là nghiệm BPT — đáp số: D (x = −1). Đề: Trong các giá trị sau, giá trị nào không là nghiệm của bất phương trình 2x + 1 > 0 : A. x = 6 B. x = 1 C. x = 2 D. x = −1 \\textit{(Tài liệu học tập Toán 9 – Nhóm Toán 9 THCS Nguyễn Trãi (HK1 2025-2026), Câu hỏi trắc nghiệm – Câu 6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-hk1bt-tr003-7"
+          ],
+          "gian_giao": "",
+          "stt": 37
+        },
+        {
+          "dang": "\\textbf{Bài 38 (BTVN).} Giải BPT một bước bằng quy tắc chuyển vế, 6 ý — đáp số: 1) x>3; 2) x<−4; 3) x<−2; 4) x>6; 5) x<2; 6) x>−9. Đề: Giải bất phương trình: 1) x − 3 > 0; 2) x − 4 < −8; 3) x + 2 < 0; 4) x − 2 > 4; 5) x + 5 < 7; 6) x + 3 > −6. \\textit{(Phiếu bài tập Toán 9 chương 2 (THCS.TOANMATH.com), Bài 16)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 6,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr036-1"
+          ],
+          "gian_giao": "",
+          "stt": 38
+        },
+        {
+          "dang": "\\textbf{Bài 39 (BTVN).} Giải BPT cơ bản hai bước (chia hệ số dương) — đáp số: x > −1/2. Đề (ý a): Giải các bất phương trình: a) 2x + 1 > 0 b) (2x + 1)/5 - x < 0 \\textit{(Đề giữa kì I THCS Ngô Gia Tự 2024-2025 (Đề 2), Bài 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngo-gia-tu-2024-2"
+          ],
+          "gian_giao": "",
+          "stt": 39
+        },
+        {
+          "dang": "\\textbf{Bài 40 (BTVN).} Giải BPT cơ bản hai bước (chia số âm đổi chiều) — đáp số: x $\\ge$ 3. Đề (ý b): Bài 1. Giải các bất phương trình sau: a) 3x − 6 > 0; b) 12 − 4x $\\le$ 0; c) 7 − (1/2)x < 1. \\textit{(Tài liệu Chủ đề 1-2-3 (Hệ PT, BĐT-BPT, Căn thức), Chủ đề 2, II. Bài tập tự luyện, B. Bài 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr018-7"
+          ],
+          "gian_giao": "",
+          "stt": 40
+        },
+        {
+          "dang": "\\textbf{Bài 41 (BTVN).} Trắc nghiệm dịch bài toán mua vở sang BPT (không quá) — đáp số: D (7x + 15 $\\le$ 100). Đề: Bạn Thanh có 100 nghin đồng. Bạn muốn mua một cái bút giá 15 nghìn đồng và một số quyển vở, mỗi quyển vở giá 7 ngìn đồng. Nếu kí hiệu số vở mà Thanh mua là x (x $\\in$ $\\mathbb{N}$*) thì x phải thỏa mãn bất phương trình nào sau đây? A. 7x + 15 < 100 B. 7x + 15 > 100 C. 7x + 15 $\\ge$ 100 D. 7x + 15 $\\le$ 100 \\textit{(Phiếu bài tập Toán 9 - Chương 2 (THCS.TOANMATH.com), B. Trắc nghiệm - I. Nhận biết, Câu 8)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr002-6"
+          ],
+          "gian_giao": "",
+          "stt": 41
+        },
+        {
+          "dang": "\\textbf{Bài 42 (BTVN).} Giải hai BPT bậc nhất hệ số dương và âm, 2 ý — đáp số: c) x $\\ge$ 3; d) x > −12. Đề: Giải bất phương trình: c) 2x + 4 $\\ge$ 10 d) −5x − 11 < 13 − 3x \\textit{(Đề giữa kì I THCS \\& THPT Lê Quý Đôn (Hà Nội) 2025-2026, Bài 2c, 2d)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-le-quy-don-2025-2cd"
+          ],
+          "gian_giao": "",
+          "stt": 42
+        },
+        {
+          "dang": "\\textbf{Bài 43 (BTVN).} Giải BPT chứa phân thức mẫu 4 và 8 — đáp số: x < 15. Đề: Giải bất phương trình sau: (1 − 2x)/4 − 2 < (1 − 5x)/8 \\textit{(Đề cuối kì I THCS Lý Sơn 2025-2026 (Mã đề 901), Bài I.2b)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ly-son-2025-I2b"
+          ],
+          "gian_giao": "",
+          "stt": 43
+        },
+        {
+          "dang": "\\textbf{Bài 44 (BTVN).} Giải BPT chứa phân thức mẫu 6, 2, 4 — đáp số: x $\\ge$ 13. Đề: Giải bất phương trình: (x - 1)/6 + (x + 1)/2 $\\le$ (3x - 5)/4 + 1/2 \\textit{(học kỳ I THCS Chu Văn An (Hà Nội) 2025-2026, Bài II.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-chu-van-an-2025-II2"
+          ],
+          "gian_giao": "",
+          "stt": 44
+        },
+        {
+          "dang": "\\textbf{Bài 45 (BTVN).} giải BPT chứa phân thức mẫu 3 và 6 — đáp số: x > 3/2. Đề: Giải bất phương trình: (x − 2)/3 + x > (2x − 1)/6 + 1 \\textit{(Đề giữa kì I THCS Văn Yên 2026-2027, Bài 1.d)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-van-yen-2026-1d"
+          ],
+          "gian_giao": "",
+          "stt": 45
+        },
+        {
+          "dang": "\\textbf{Bài 46 (BTVN).} Đếm số nguyên âm thỏa mãn BPT bậc nhất — đáp số: 1 (a = −1). Đề: Cho bất phương trình 2a − 3 > a − 5. Có bao nhiêu số nguyên âm a thỏa mãn bất phương trình đã cho? \\textit{(Đề giữa kì I THCS \\& THPT M.V. Lô-mô-nô-xốp (Đề số 03) 2026-2027, Phần I Câu 7)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-m-v-lomonoxop-2026-7"
+          ],
+          "gian_giao": "",
+          "stt": 46
+        },
+        {
+          "dang": "\\textbf{Bài 47 (BTVN).} Lập BPT bài toán mua vở tối đa với 180 nghìn đồng — đáp số: 12 quyển vở. Đề: Bạn Hoa cầm 180 nghìn đồng ra siêu thị để mua một tập giấy kiểm tra Campus loại 20 tờ đôi có giá 18 nghìn đồng và một số quyển vở Campus loại 80 trang có giá 13 nghìn đồng một quyển. Hỏi bạn Hóa có thể mua được nhiều nhất bao nhiêu quyển vở Campus loại 80 trang? \\textit{(Đề cuối kì I THCS Nhật Tân 2025-2026, Bài III.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-nhat-tan-2025-III2"
+          ],
+          "gian_giao": "",
+          "stt": 47
+        },
+        {
+          "dang": "\\textbf{Bài 48 (BTVN).} Lập BPT gửi tiết kiệm 6,2\\%/năm, vốn + lãi ít nhất 318 600 000 đồng — đáp số: ít nhất 300 000 000 đồng. Đề: Chị Nga gửi tiền tiết kiệm kì hạn 12 tháng ở một ngân hàng với lãi suất 6,2\\% một năm. Chị Nga dự định tổng số tiền nhận được sau kì hạn 12 tháng ít nhất là 318.600.000 đồng. Hỏi chị Nga phải gửi số tiền tiết kiệm ít nhất là bao nhiêu để đạt được dự định đó? \\textit{(Đề giữa kì II xã Đông Anh 2025-2026, Bài 3.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk2-xa-dong-anh-2025-32"
+          ],
+          "gian_giao": "",
+          "stt": 48
+        },
+        {
+          "dang": "\\textbf{Bài 49 (BTVN).} lập BPT thi tuyển dụng 25 câu (+2/−1, tặng 5) — đáp số: ít nhất 15 câu. Đề: Trong một cuộc thi tuyển dụng việc làm, ban tổ chức quy định mỗi người ứng tuyển phải trả lời 25 câu hỏi ở vòng sơ tuyển. Mỗi câu hỏi này có sẵn bốn đáp án, trong đó chỉ có một đáp án đúng. Người ứng tuyển chọn đáp án đúng sẽ được cộng thêm 2 điểm, chọn đáp án sai bị trừ đi 1 điểm. Ở vòng sơ tuyển, ban tổ chức tặng cho mỗi … \\textit{(SGK Toán 9 tập 1 KNTT, Bài 6, Vận dụng)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-b6-vdg1"
+          ],
+          "gian_giao": "",
+          "stt": 49
+        },
+        {
+          "dang": "\\textbf{Bài 50 (BTVN).} Lập BPT bài toán ném bóng rổ hai lớp quan hệ — đáp số: Ít nhất 10 quả. Đề: Để lập đội tuyển năng khiếu về bóng rổ của trường, thầy thể dục đưa ra quy định tuyển chọn như sau: mỗi bạn dự tuyển sẽ được ném 15 quả bóng vào rổ, quả bóng vào rổ được cộng 2 điểm; quả bóng ném ra ngoài bị trừ 1 điểm. Nếu bạn nào có số điểm từ 15 điểm trở lên thì sẽ được chọn vào đội tuyển. Hỏi một học sinh muốn được chọn vào … \\textit{(SGK Toán 9 tập 1 KNTT, Bài tập cuối chương II, Bài 2.32)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-2.32"
+          ],
+          "gian_giao": "",
+          "stt": 50
+        }
+      ]
+    },
+    {
+      "code": "4",
+      "title": "Phiếu 4 — Ôn tập chương II \\& kiểm tra chương (90 phút)",
+      "so_ca": 1,
+      "rows": [
+        {
+          "dang": "\\textbf{Bài 1.} C2-01 (II-01): giải PT tích sẵn từ đề thi. — đáp số: x = -5 hoặc x = 3. Đề: 1) Giải phương trình: (x + 5)(3x − 9) = 0 \\textit{(cuối học kì I THCS Hoàng Liệt 2025-2026, Bài 1.1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-hoang-liet-2025-1-1"
+          ],
+          "gian_giao": "",
+          "stt": 1
+        },
+        {
+          "dang": "\\textbf{Bài 2.} C2-01 (II-01): giải PT tích sẵn từ đề thi. — đáp số: x = 5 hoặc x = 1/5. Đề: Giải phương trình sau: (x − 5)(5x − 1) = 0 \\textit{(Đề cuối kì I THCS Lý Sơn 2025-2026 (Mã đề 901), Bài I.2a)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ly-son-2025-I2a"
+          ],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} C2-02 (II-03): tìm ĐKXĐ (kho chỉ có ví dụ mẫu). — đáp số: a) x $\\ne$ -3; b) x $\\ne$ -5/2 và x $\\ne$ 4. Đề: Tìm điều kiện xác định của mỗi phương trình sau: a) (2x − 1)/(x + 3) = 1; b) (−2x)/(2x + 5) = 1/(4 − x) − 1. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 1, Ví dụ 3 (tr.8, tr.PDF 10))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr010-1"
+          ],
+          "gian_giao": "",
+          "stt": 3
+        },
+        {
+          "dang": "\\textbf{Bài 4.} viết BĐT: số âm, số dương, $\\ge$, >, 4 ý — đáp số: a < 0; b > 0; t $\\ge$ 20; m > 50. Đề: Hãy chỉ ra các bất đẳng thức diễn tả mỗi khẳng định sau: 1) a là số âm; 2) b là số dương; 3) t lớn hơn hoặc bằng 20; 4) m lớn hơn 50. \\textit{(Phiếu bài tập Toán 9 chương 2 (THCS.TOANMATH.com), Bài 12)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 4,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr035-11"
+          ],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} C2-04 (II-07): dùng tính chất cộng hai vế BĐT. — đáp số: m − 4 > 1. Đề (ý a): Hãy cho biết các bất đẳng thức được tạo thành khi: a) Cộng hai vế của bất đẳng thức m > 5 với -4; b) Cộng hai vế của bất đẳng thức x$^2$ $\\le$ y + 1 với 9; c) Nhân hai vế của bất đẳng thức x > 1 với 3, rồi tiếp tục cộng với 2; d) Cộng vào hai vế của bất đẳng thức m $\\le$ -1 với -1, rồi tiếp tục cộng với -7. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Bài 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr031-2"
+          ],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} Cho a < b, so sánh −2a và −2b (nhân hai vế với số âm) — đáp số: −2a > −2b. Đề (ý c): Cho a < b. Hãy so sánh: a) a − 5 và b − 5 b) 3a + 2 và 3b + 2 c) −2a và −2b. \\textit{(Đề giữa kì I TH\\&THCS Lê Quý Đôn (Sóc Sơn, Hà Nội) 2026-2027, Câu I.3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ththcs-le-quy-don-2026-I3"
+          ],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7.} C2-08 (II-15): nhận biết BPT bậc nhất một ẩn. — đáp số: 3x < 0 và −x + 1 $\\le$ 0. Đề: Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn? 0x < 0; 3x < 0; x$^3$ + 1 $\\ge$ 0; −x + 1 $\\le$ 0. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Thực hành 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr033-2"
+          ],
+          "gian_giao": "",
+          "stt": 7
+        },
+        {
+          "dang": "\\textbf{Bài 8.} C2-08 (II-16): kiểm tra giá trị có phải nghiệm BPT. — đáp số: a) x = 3 là nghiệm; b) x = 3 không là nghiệm. Đề: Cho biết giá trị x = 3 là nghiệm của bất phương trình nào trong các bất phương trình sau: a) 5x + 4 > 4x − 12; b) x$^2$ − 3x + 5 $\\le$ 4. \\textit{(SGK Cánh Diều 9 tập 1, Chương II, §2, Luyện tập 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr037-2"
+          ],
+          "gian_giao": "",
+          "stt": 8
+        },
+        {
+          "dang": "\\textbf{Bài 9.} C2-08 (II-16): kiểm tra nghiệm BPT bậc nhất đơn giản. — đáp số: x = 0. Đề: Cho bất phương trình x + 3 > 0. (1) Trong hai giá trị x = 0 và x = −5, giá trị nào thoả mãn bất phương trình? \\textit{(SGK Chân trời sáng tạo 9 tập 1, Khám phá 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr033-3"
+          ],
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10.} giải BPT một bước chuyển vế: x − 4 < −8 — đáp số: x < −4. Đề (ý 2): Giải bất phương trình: 1) x - 3 > 0; 2) x - 4 < -8; 3) x + 2 < 0; 4) x - 2 > 4; 5) x + 5 < 7; 6) x + 3 > -6. \\textit{(Phiếu bài tập Toán 9 - Chương 2 (THCS.TOANMATH.com), Bài 16)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr045-7"
+          ],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11.} C2-01 (II-02): chuyển vế đặt nhân tử chung, đề thi. — đáp số: x = 1/2 hoặc x = 1. Đề: Giải phương trình: 10(2x - 1) = (3x + 7)(2x - 1) \\textit{(học kỳ I THCS Nguyễn Trường Tộ (Hà Nội) 2025-2026, Bài I.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-nguyen-truong-to-2025-I1"
+          ],
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12.} C2-02 (II-04): giải PT chứa ẩn ở mẫu, đề thi. — đáp số: x = 5/7. Đề (ý b): Bài I: (1,5 điểm). Giải các phương trình sau: a) (x + 5)(3x - 1) = 0 b) 3/(x + 2) - 4/(2 - x) = 7/(x$^2$ - 4) \\textit{(Đề giữa kì I THCS Ái Mộ 2025-2026 - Đề số 2, Bài I)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ai-mo-2025-d2-I"
+          ],
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13.} C2-09 (II-18): giải BPT quy đồng mẫu số, đề thi. — đáp số: x > -2/5. Đề: Giải các hệ phương trình và bất phương trình sau: 2. (8 − 3x)/2 − x < 5 \\textit{(cuối kỳ I THCS Ái Mộ 2025-2026 (Mã đề 902), Bài II.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ai-mo-2025-II2"
+          ],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14.} C2-10 (II-20): giải bài toán điểm trung bình lập BPT, đề thi. — đáp số: Ít nhất 7 điểm. Đề: Trong một kì thi gồm ba môn Toán, Ngữ văn và Tiếng Anh. Điểm môn Toán và môn Ngữ văn tính theo hệ số 2, điểm môn Tiếng Anh tính theo hệ số 1. Để trúng tuyển, điểm số trung bình của ba môn ít nhất phải bằng 8. Bạn Linh đã đạt 9,0 điểm môn Toán và 7,5 điểm môn Ngữ văn. Hãy tìm điểm số tối thiểu môn Tiếng Anh mà bạn Linh phải đạt … \\textit{(Đề học kì I Phòng GD\\&ĐT Phúc Thọ (Hà Nội) 2024-2025, Bài 3 Câu 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-phuc-tho-2024-III2"
+          ],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15.} C2-03 (II-05): giải bài toán chuyển động lập PT, đề thi. — đáp số: 90 km. Đề: 2. Một người đi xe máy từ A đến B với vận tốc 40km/h . Lúc về, cũng trên quãng đường đó xe máy đi với vận tốc 30km/h nên thời gian về nhiều hơn thời gian đi là 45 phút. Tính độ dài quãng đường AB. \\textit{(cuối kỳ I THCS Ái Mộ 2025-2026 (Mã đề 902), Bài III.2)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ai-mo-2025-III2"
+          ],
+          "gian_giao": "",
+          "stt": 15
+        },
+        {
+          "dang": "\\textbf{Bài 16 (BTVN).} C2-01 (II-01): giải PT tích sẵn. — đáp số: x = -5/4 hoặc x = 2/3. Đề: Giải phương trình: (4x + 5)(3x − 2) = 0. \\textit{(SGK Cánh Diều 9 tập 1, Chương I §1, Luyện tập 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr007-2"
+          ],
+          "gian_giao": "",
+          "stt": 16
+        },
+        {
+          "dang": "\\textbf{Bài 17 (BTVN).} C2-01 (II-01): giải PT tích từ đề thi. — đáp số: x = 2 hoặc x = -3. Đề (ý a): Bài I (1,5 điểm): Giải các phương trình sau: a) (x - 2)$\\cdot$(2x + 6) = 0 b) x/(5x - 1) = (x - 1)/(5x + 5) \\textit{(Đề giữa kì I THCS Ái Mộ 2025-2026 - Đề số 3, Bài I)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ai-mo-2025-d3-I"
+          ],
+          "gian_giao": "",
+          "stt": 17
+        },
+        {
+          "dang": "\\textbf{Bài 18 (BTVN).} C2-01 (II-01): giải PT tích từ đề thi. — đáp số: x = -1/2 hoặc x = 5. Đề (ý a): Bài 2 (2 điểm): Giải phương trình và bất phương trình sau: a) (2x + 1)(5 - x) = 0 b) (x - 1)/(x - 5) - x/(x + 5) = (10x - 12)/(x$^2$ - 25) c) 7x - 14 $\\ge$ 0 d) (x + 1)(2x - 1) < 2x$^2$ - 4x + 1 \\textit{(Đề giữa kì I THCS Bát Tràng 2025-2026 - Đề 1, Bài 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-bat-trang-2025-d1-2"
+          ],
+          "gian_giao": "",
+          "stt": 18
+        },
+        {
+          "dang": "\\textbf{Bài 19 (BTVN).} C2-01 (II-01): giải PT tích (x + 5)(x − 4) = 0 từ đề thi. — đáp số: x = −5 hoặc x = 4. Đề (ý a): Giải phương trình và hệ phương trình sau: a) (x + 5)(x − 4) = 0 b) 6/(x$^2$ − 1) + x/(x + 1) = 3/(x − 1) c) \\{2x + 3y = 5; 3x + 5y = 1\\} \\textit{(Đề giữa kì I THCS Sơn Đông (Hà Nội) 2024-2025, Đề 2, Bài 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-son-dong-2024-d2-1"
+          ],
+          "gian_giao": "",
+          "stt": 19
+        },
+        {
+          "dang": "\\textbf{Bài 20 (BTVN).} C2-01 (II-01): giải 2 PT tích có hệ số phân số. — đáp số: a) x = 7 hoặc x = -4/5; b) x = -9/2 hoặc x = 15/2. Đề: Giải các phương trình: a) (x − 7)(5x + 4) = 0; b) (2x + 9)((2/3)x − 5) = 0. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 1, Thực hành 1 (tr.7, tr.PDF 9))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr009-2"
+          ],
+          "gian_giao": "",
+          "stt": 20
+        },
+        {
+          "dang": "\\textbf{Bài 21 (BTVN).} C2-02 (II-03): tìm ĐKXĐ (kho chỉ có ví dụ mẫu cho mã này). — đáp số: a) x $\\ne$ 2; b) x $\\ne$ 3/5 và x $\\ne$ -2. Đề: Tìm điều kiện xác định của mỗi phương trình sau: a) (2x + 1)/(x − 2) = 5; b) 2/(5x − 3) = 1 + 1/(x + 2). \\textit{(SGK Cánh Diều 9 tập 1, Chương I §1, Ví dụ 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr009-1"
+          ],
+          "gian_giao": "",
+          "stt": 21
+        },
+        {
+          "dang": "\\textbf{Bài 22 (BTVN).} C2-04 (II-06): viết BĐT diễn tả biển báo giao thông. — đáp số: a) v $\\le$ 70; b) P $\\le$ 10. Đề: Dùng các dấu >, <, $\\ge$, $\\le$ để diễn tả: a) Tốc độ v đúng quy định với biển báo giao thông ở Hình a [biển báo tròn viền đỏ ghi 70]. b) Trọng tải P của toàn bộ xe khi đi qua cầu đúng quy định với biển báo giao thông ở Hình b [biển báo tròn viền đỏ ghi 10t]. \\textit{(Tài liệu Mathtech - Bất đẳng thức, Dạng 1, Bài 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr003-5"
+          ],
+          "gian_giao": "",
+          "stt": 22
+        },
+        {
+          "dang": "\\textbf{Bài 23 (BTVN).} C2-04 (II-07): nhận biết hai BĐT cùng chiều. — đáp số: a) và b) cùng chiều; c) không cùng chiều. Đề: Trong các cặp bất đẳng thức sau đây, cặp bất đẳng thức nào cùng chiều? a) 3 < 4 và 11 < 23 b) $\\surd$50 > 7 và 6 > $\\surd$34 c) $\\surd$17 > $\\surd$13 và $\\surd$82 < $\\surd$97 \\textit{(Tài liệu Mathtech - Bất đẳng thức, A.2 Ví dụ)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 3,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr001-1"
+          ],
+          "gian_giao": "",
+          "stt": 23
+        },
+        {
+          "dang": "\\textbf{Bài 24 (BTVN).} C2-04 (II-07): so sánh dùng tính chất cộng hai vế. — đáp số: 2 + 28,5$\\cdot$6 < 3 + 28,5$\\cdot$6. Đề (ý a): Không thực hiện phép tính, hãy so sánh: a) 2 + 28,5$\\cdot$6 và 3 + 28,5$\\cdot$6 b) 30$\\surd$2 − 2022 và 30$\\pi$ − 2022 c) 35 − 3$\\surd$3 và 36 − 3$\\surd$2 d) (−163)$\\cdot$(−75)\\^{}15 và (−162)$\\cdot$(−75)\\^{}15 e) m và n, biết −10m $\\le$ −10n \\textit{(Tài liệu Mathtech - Bất đẳng thức, Dạng 3, Bài 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr006-3"
+          ],
+          "gian_giao": "",
+          "stt": 24
+        },
+        {
+          "dang": "\\textbf{Bài 25 (BTVN).} C2-04 (II-07): so sánh khi cộng cùng một số âm. — đáp số: a − 3 < b − 3. Đề (ý a): Cho a < b, hãy so sánh: a) a − 3 và b − 3 b) −5a + 1 và −5b + 1 \\textit{(Tài liệu Mathtech - Bất đẳng thức, Dạng 3, Ví dụ 8)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr006-2"
+          ],
+          "gian_giao": "",
+          "stt": 25
+        },
+        {
+          "dang": "\\textbf{Bài 26 (BTVN).} C2-04 (II-07): suy ra quan hệ hai số từ BĐT. — đáp số: x > y. Đề (ý a): So sánh hai số x và y trong mỗi trường hợp sau: a) x + 5 > y + 5; b) -11x $\\le$ -11y; c) 3x - 5 < 3y - 5; d) -7x + 1 > -7y + 1. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Chương 2, Bài 1, Bài 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr031-3"
+          ],
+          "gian_giao": "",
+          "stt": 26
+        },
+        {
+          "dang": "\\textbf{Bài 27 (BTVN).} C2-08 (II-15): nhận biết BPT bậc nhất một ẩn (5 ý). — đáp số: a) 2x − 1 > 0 và e) $\\surd$2 x − 4 $\\le$ 1. Đề: Những bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn? a) 2x − 1 > 0. b) x$^2$ − 3x + 1 $\\le$ 0. c) 12 − 0x > 5. d) $\\surd$(x) + 1 $\\ge$ 0. e) $\\surd$(2)x − 4 $\\le$ 1. \\textit{(Tài liệu Chủ đề 1-2-3 (Hệ PT, BĐT-BPT, Căn thức), Chủ đề 2 - 2. Bất phương trình bậc nhất một ẩn - Dạng 1 - Ví)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 5,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-cd123-tr013-2"
+          ],
+          "gian_giao": "",
+          "stt": 27
+        },
+        {
+          "dang": "\\textbf{Bài 28 (BTVN).} C2-08 (II-15): trắc nghiệm nhận biết BPT bậc nhất một ẩn. — đáp số: C. 3/4 − y < 1. Đề: Bất phương trình nào sau đây là bất phương trình bậc nhất một ẩn? Hãy chọn câu đúng? A. x − 1/(2y$^2$) < 0 B. y < 10 − 2x C. 3/4 − y < 1 D. 0 + 0.y $\\ge$ 8 \\textit{(Phiếu bài tập Toán 9 - Chương 2 (THCS.TOANMATH.com), B. Trắc nghiệm - I. Nhận biết, Câu 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-pbt-tr002-1"
+          ],
+          "gian_giao": "",
+          "stt": 28
+        },
+        {
+          "dang": "\\textbf{Bài 29 (BTVN).} C2-08 (II-16): kiểm tra x = 3 là nghiệm của 3 BPT. — đáp số: a) là nghiệm; b) và c) không là nghiệm. Đề: Bài 2. Kiểm tra xem số x = 3 có phải là nghiệm của mỗi bất phương trình sau hay không: a) 2x − 7 < 0 b) −0,3x + 1,7 $\\le$ 0 c) −5x$^2$ + 2x > 0 \\textit{(Bất phương trình bậc nhất một ẩn (MathTech), Dạng 1 - Bài 2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 3,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bpt-tr002-4"
+          ],
+          "gian_giao": "",
+          "stt": 29
+        },
+        {
+          "dang": "\\textbf{Bài 30 (BTVN).} C2-08 (II-16): kiểm tra giá trị nghiệm của BPT. — đáp số: a) x = -3; b) x = 2/5. Đề: Bài 4. Kiểm tra xem số nào là nghiệm của mỗi bất phương trình tương ứng sau đây. a) x$^2$ − 3x + 2 > 0 với x = −3 ; x = 1,5 . b) 2 − 2x < 3x + 1 với x = 2/5 ; x = 1/5 . \\textit{(Bất phương trình bậc nhất một ẩn (MathTech), Dạng 1 - Bài 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bpt-tr002-6"
+          ],
+          "gian_giao": "",
+          "stt": 30
+        },
+        {
+          "dang": "\\textbf{Bài 31 (BTVN).} viết BĐT cho tốc độ v theo biển tối đa 50 km/h và biển tối thiểu 30 km/h — đáp số: v $\\le$ 50; v $\\ge$ 30. Đề: Dưới đây là hình ảnh của hai biển báo tốc độ giao thông (đơn vị: km/h) dành cho ô tô, máy kéo, mô tô. - Hình ảnh 1 (biển báo tròn viền đỏ ghi 50) — Ý nghĩa: Tốc độ tối đa cho phép là 50 km/h - Hình ảnh 2 (biển báo tròn nền xanh ghi 30) — Ý nghĩa: Tốc độ tối thiểu cho phép là 30 km/h Gọi v (km/h) là tốc độ lưu thông của các … \\textit{(Tài liệu Mathtech - Bất đẳng thức, Dạng 1, Bài 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr003-6"
+          ],
+          "gian_giao": "",
+          "stt": 31
+        },
+        {
+          "dang": "\\textbf{Bài 32 (BTVN).} C2-01 (II-02): đưa về PT tích (hằng đẳng thức), đề thi. — đáp số: x = -5. Đề (ý b): Giải các phương trình sau: a) 2x − (3 − 5x) = 4(x + 3). b) 2x(x + 5) − (x$^2$ − 25) = 0. c) (x − 1)/(x + 3) − x/(x − 3) = 3x/(x$^2$ − 9). \\textit{(Đề giữa kì I Trường Ban Mai School (Hà Nội) 2024-2025, Mã đề 001, Bài 1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ban-mai-2024-1"
+          ],
+          "gian_giao": "",
+          "stt": 32
+        },
+        {
+          "dang": "\\textbf{Bài 33 (BTVN).} C2-01 (II-02): biến đổi đưa về PT tích, đề thi. — đáp số: x = 3. Đề: Giải phương trình: (x − 3)(x + 2) − x$^2$ + 9 = 0 \\textit{(Đề giữa kì I (Đề 2) THCS Dịch Vọng Hậu 2025-2026, Câu I.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-dich-vong-hau-2025-I1"
+          ],
+          "gian_giao": "",
+          "stt": 33
+        },
+        {
+          "dang": "\\textbf{Bài 34 (BTVN).} C2-02 (II-04): giải PT chứa ẩn ở mẫu, đề thi. — đáp số: x = 0 hoặc x = -12. Đề: Giải phương trình: (2x - 2)/(x - 3) - (x - 5)/(x + 3) = -21/(x$^2$ - 9) \\textit{(học kỳ I THCS Nguyễn Trường Tộ (Hà Nội) 2025-2026, Bài I.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-nguyen-truong-to-2025-I2"
+          ],
+          "gian_giao": "",
+          "stt": 34
+        },
+        {
+          "dang": "\\textbf{Bài 35 (BTVN).} C2-03 (II-05): bài toán diện tích lập PT bậc nhất, đề thi. — đáp số: x = 7 (m). Đề (ý b): Một mảnh vườn hình vuông có kích thước một cạnh bằng x (x > 0, m). Người ta mở rộng mảnh vườn đó thành hình chữ nhật có chiều rộng là x (m) và chiều dài là x + 3 (m). a. Viết biểu thức thu gọn S biểu thị phần diện tích tăng thêm của mảnh vườn theo x. b. Tìm x biết rằng phần diện tích tăng thêm của mảnh vườn là 21 m$^2$. \\textit{(Đề giữa kì I THCS Nguyễn Công Trứ 2024-2025, Bài 2.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-nguyen-cong-tru-2024-21"
+          ],
+          "gian_giao": "",
+          "stt": 35
+        },
+        {
+          "dang": "\\textbf{Bài 36 (BTVN).} C2-04 (II-09): chứng minh BĐT bằng tính chất (kho thiếu đề thi). — đáp số: 5b − 2 $\\le$ 5a − 2 (nhân 5 > 0 rồi trừ 2). Đề: Cho a $\\ge$ b. Chứng minh: 5b − 2 $\\le$ 5a − 2. \\textit{(SGK Cánh Diều 9 tập 1, §1 Chương II - Luyện tập 5)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr032-6"
+          ],
+          "gian_giao": "",
+          "stt": 36
+        },
+        {
+          "dang": "\\textbf{Bài 37 (BTVN).} C2-09 (II-18): giải BPT rút gọn bậc hai về bậc nhất, đề thi. — đáp số: x $\\le$ 3/2. Đề: 3) Giải bất phương trình x$^2$ - 3x + 1 $\\ge$ 2(x - 1) - x(3 - x). \\textit{(Đề cuối kì I Phòng GD\\&ĐT Ba Đình 2024-2025, Bài I.3)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ba-dinh-2024-I3"
+          ],
+          "gian_giao": "",
+          "stt": 37
+        },
+        {
+          "dang": "\\textbf{Bài 38 (BTVN).} C2-10 (II-20): bài toán trắc nghiệm lập BPT, đề thi. — đáp số: Ít nhất 22 câu hỏi đúng. Đề: Bạn Mai làm một bài thi Toán gồm 30 câu hỏi trắc nghiệm, mỗi câu đúng được cộng 4 điểm, mỗi câu sai bị trừ 1 điểm, câu nào không làm thì không bị trừ cũng không được cộng điểm. Bạn Mai đã làm 25 câu và đạt hơn 82 điểm. Hãy cho biết bạn Mai cần trả lời ít nhất bao nhiêu câu hỏi đúng để đạt số điểm như trên? \\textit{(Đề học kì I THCS Phan Đình Giót (Hà Nội) 2024-2025, Bài III.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-phan-dinh-giot-2024-III2"
+          ],
+          "gian_giao": "",
+          "stt": 38
+        },
+        {
+          "dang": "\\textbf{Bài 39 (BTVN).} C2-03 (II-05): bài toán chuyển động lập PT, đề thi. — đáp số: 4 km. Đề: 2) Hằng ngày, Hải thường đạp xe với vận tốc 8km/h trên cung đường từ nhà đến trường để vừa kịp giờ vào lớp. Sáng nay, vì muốn tranh thủ ôn bài đầu giờ, Hải dự định đạp xe nhanh hơn 4 km/h so với mọi ngày để đến sớm 10 phút. Hỏi quãng đường từ nhà Hải đến trường dài bao nhiêu km? \\textit{(Đề cuối kì I THCS Ngô Sĩ Liên 2025-2026, Bài 2.2)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-ngo-si-lien-2025-22"
+          ],
+          "gian_giao": "",
+          "stt": 39
+        },
+        {
+          "dang": "\\textbf{Bài 40 (BTVN).} xét hiệu, nhân 2 đưa về tổng ba bình phương — đáp số: (a−b)$^2$ + (a−1)$^2$ + (b−1)$^2$ $\\ge$ 0. Đề (ý d): Với mọi a, b chứng minh: a) (a$^2$ + b$^2$)/2 $\\ge$ (a + b)$^2$/2 b) a$^2$ + b$^2$/4 $\\ge$ ab c) (a + b)$^2$/2 $\\ge$ 2ab d) a$^2$ + b$^2$ + 1 $\\ge$ ab + a + b e) a$^2$ + b$^2$ + c$^2$ $\\ge$ (a + b + c)$^2$/3 f) a$^2$/4 + b$^2$ + c$^2$ $\\ge$ ab − ac + 2bc \\textit{(Tài liệu Mathtech - Bất đẳng thức, Bài 2)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-bdt-tr009-2"
+          ],
+          "gian_giao": "",
+          "stt": 40
+        }
+      ],
+      "kiem_tra_phut": 90
     }
   ]
 }

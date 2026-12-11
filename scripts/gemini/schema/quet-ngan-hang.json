@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "required": ["ban_ghi", "log"],
+  "properties": {
+    "ban_ghi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nguon", "file", "uu", "bai", "de", "y", "dang", "tt", "fmt", "note"],
+        "properties": {
+          "id": {"type": "string"},
+          "nguon": {"type": "string"},
+          "file": {"type": "string"},
+          "anh": {"type": "string"},
+          "uu": {"type": "integer", "enum": [1, 2, 3]},
+          "bai": {"type": "string"},
+          "de": {"type": "string"},
+          "y": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["nhan", "muc"],
+              "properties": {
+                "nhan": {"type": "string"},
+                "muc": {"type": "string", "enum": ["NB", "TH", "VD", "VDC"]}
+              }
+            }
+          },
+          "dang": {"type": "string"},
+          "tt": {"type": "boolean"},
+          "fmt": {"type": "string", "enum": ["Tự luận", "Trắc nghiệm chọn đáp án", "Trắc nghiệm đúng sai", "Trả lời ngắn", "Điền khuyết"]},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "so_ban_ghi", "anh_da_xem", "ly_do"],
+        "properties": {
+          "file": {"type": "string"},
+          "so_ban_ghi": {"type": "integer"},
+          "anh_da_xem": {"type": "integer"},
+          "ly_do": {"type": "string"}
+        }
+      }
+    }
+  }
+}

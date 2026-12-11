@@ -132,7 +132,7 @@ THOILUONG = [
     "điền khuyết chỉ ở ví dụ; mỗi đề gốc một lần trong cả chương (máy kiểm).",
     "\\textbf{Câu NB (05/12/2026):} không lấy SGK KNTT, không tự soạn; nguồn là SGK Cánh Diều, Chân trời sáng tạo "
     "(lớp 6--9), tài liệu MathTech, đề thi. Câu ngoài ngân hàng ghi sách, trang, số bài (đã soi ảnh trang).",
-    "\\textbf{Tỉ lệ NB lệch mốc 40 (có chủ đích):} lớp P1 27\\%, P2 24\\%, P3 12\\%. Phần NB của bài lời văn chỉ là "
+    "\\textbf{Tỉ lệ NB lệch mốc 40 (có chủ đích):} lớp P1 27\\%, P2 24\\%, P3 14\\%. Phần NB của bài lời văn chỉ là "
     "công thức (phần trăm, $s=vt$, năng suất, đổi đơn vị); SGK chỉ có từng ấy câu đứng riêng, thêm nữa thì lặp ý "
     "hoặc phải tự soạn.",
 ]

@@ -40,25 +40,39 @@ PT = r"{\sffamily\bfseries\color{brand}Phân tích}"
 #          de = đề (không thẻ, không nguồn), nguon, dap = đáp số Claude đã tính (nhúng prompt Gemini),
 #          huong = cách đặt ẩn gợi cho Gemini (chỉ dùng trong lời giải GV), opt = câu NB trắc nghiệm.
 NB_LOP = [
+    # Thầy 10/12 (lượt 5): bổ sung NB cộng, trừ phân số (phần việc); trắc nghiệm đứng đầu nhóm NB.
+    dict(tm="moi5", dang="NB1",
+         de=r"Phép tính nào dưới đây là đúng?",
+         options=[r"$\dfrac23+\dfrac{-4}{6}=\dfrac{-2}{6}$", r"$\dfrac23\cdot\dfrac{-1}{5}=\dfrac{3-2}{5}$",
+                  r"$\dfrac23-\dfrac35=\dfrac1{15}$", r"$\dfrac35:\dfrac{3}{-5}=-\dfrac{9}{25}$"],
+         answer="C",
+         nguon=r"SGK Toán 6 tập hai (Chân trời sáng tạo), tr.~26, Bài tập cuối chương 5, Câu hỏi trắc nghiệm 1",
+         dap=r"C đúng: $\dfrac23-\dfrac35=\dfrac{10}{15}-\dfrac9{15}=\dfrac1{15}$. A sai vì $\dfrac23+\dfrac{-4}{6}=\dfrac46-\dfrac46=0$; "
+             r"B sai vì $\dfrac23\cdot\dfrac{-1}{5}=\dfrac{-2}{15}$; D sai vì $\dfrac35:\dfrac{3}{-5}=\dfrac35\cdot\dfrac{-5}{3}=-1$."),
     # Thầy 10/12 (lượt 3): bỏ NB "gọi x… viết theo x" (sơn tường CD 8 Bài 4, vòi nước CD 8 Bài 6); thay NB một bước.
-    dict(tm=1, dang="NB1", opt=True,
+    dict(tm=1, dang="NB2", opt=True,
          de=r"Người ta mở hai vòi nước cùng chảy vào một bể. Vòi thứ nhất mỗi giờ chảy được $\dfrac17$ bể, vòi thứ hai "
             r"mỗi giờ chảy được $\dfrac15$ bể. Nếu mở đồng thời cả hai vòi, mỗi giờ được mấy phần bể?",
          nguon=r"SGK Toán 6 tập hai (Chân trời sáng tạo), tr.~18, Bài tập 3",
          dap=r"$\dfrac17+\dfrac15=\dfrac{5}{35}+\dfrac{7}{35}=\dfrac{12}{35}$ (bể)"),
-    dict(tm="moi1", dang="NB2",
+    dict(tm="moi1", dang="NB3",
          de=r"Một bể nước có $2$ máy bơm để cấp và thoát nước. Nếu bể chưa có nước, máy bơm thứ nhất sẽ bơm đầy bể "
             r"trong $3$ giờ. Nếu bể đầy nước, máy bơm thứ hai sẽ hút hết nước trong bể sau $5$ giờ. Dùng phân số có tử "
             r"số là số âm hay số dương thích hợp để biểu thị lượng nước mỗi máy bơm bơm được sau $1$ giờ so với lượng "
             r"nước mà bể chứa được.",
          nguon=r"SGK Toán 6 tập hai (Chân trời sáng tạo), tr.~9, Bài tập 3",
          dap=r"máy bơm thứ nhất: $\dfrac13$ (bể); máy bơm thứ hai: $\dfrac{-1}{5}$ (bể)"),  # dan_dat_gate: câu trắc nghiệm (vòi, CTST tr.18) đứng trước câu tự trình bày
-    dict(tm=4, dang="NB3",
+    dict(tm="moi6", dang="NB4",
+         de=r"Một xí nghiệp trong tháng Giêng đạt $\dfrac38$ kế hoạch của Quý I, tháng Hai đạt $\dfrac27$ kế hoạch của "
+            r"Quý I. Tháng Ba xí nghiệp phải đạt được bao nhiêu phần kế hoạch của Quý I?",
+         nguon=r"SGK Toán 6 tập hai (Cánh Diều), tr.~38, Bài tập 7",
+         dap=r"$1-\dfrac38-\dfrac27=\dfrac{56}{56}-\dfrac{21}{56}-\dfrac{16}{56}=\dfrac{19}{56}$ (kế hoạch)"),
+    dict(tm=4, dang="NB5",
          de=r"Dùng phân số có mẫu số dương nhỏ nhất để biểu thị xem số phút sau đây chiếm bao nhiêu phần của một giờ."
             r"[[br]]a) [NB] $45$ phút;\qquad b) [NB] $50$ phút.",
          nguon=r"SGK Toán 6 tập hai (Chân trời sáng tạo), tr.~12, Bài tập 4c, 4d",
          dap=r"a) $\dfrac{45}{60}=\dfrac34$ (giờ); b) $\dfrac{50}{60}=\dfrac56$ (giờ)"),
-    dict(tm=5, dang="NB4",
+    dict(tm=5, dang="NB6",
          de=r"Bạn An dành mỗi ngày $x$ phút để chạy bộ. Viết biểu thức với biến $x$ biểu thị:"
             r"[[br]]a) [NB] Quãng đường (đơn vị: m) bạn An chạy được trong $x$ phút, nếu bạn An chạy với tốc độ là "
             r"$150$ m/phút;"
@@ -66,13 +80,13 @@ NB_LOP = [
             r"$1\,800$ m.",
          nguon=r"SGK Toán 8 tập hai (Cánh Diều), tr.~45, Luyện tập 1",
          dap=r"a) $150x$ (m); b) $\dfrac{1\,800}{x}$ (m/phút)"),
-    dict(tm="moi2", dang="NB5",
+    dict(tm="moi2", dang="NB7",
          de=r"Thời gian $t$ (giờ) của một vật chuyển động đều trên quãng đường $20$ km tỉ lệ nghịch với tốc độ $v$ "
             r"(km/h) của nó theo công thức $t=\dfrac{20}{v}$. Tính và lập bảng các giá trị tương ứng của $t$ khi $v$ "
             r"lần lượt nhận các giá trị $10$; $20$; $40$; $80$.",
          nguon=r"SGK Toán 8 tập hai (Chân trời sáng tạo), tr.~9, Bài tập 5",
          dap=r"$v=10$: $t=2$; $v=20$: $t=1$; $v=40$: $t=\dfrac12$; $v=80$: $t=\dfrac14$ (giờ)"),
-    dict(tm=6, dang="NB6",
+    dict(tm=6, dang="NB8",
          de=r"Một ca nô đi xuôi dòng trên một khúc sông từ A đến B dài $20$ km rồi lại đi ngược dòng từ B về A. Biết "
             r"tốc độ dòng nước là $3$ km/h. Gọi $x$ (km/h) là tốc độ của ca nô. Viết phân thức biểu thị theo $x$:"
             r"[[br]]a) [NB] Thời gian ca nô đi xuôi dòng từ A đến B;"
@@ -83,20 +97,13 @@ NB_LOP = [
 
 NB_BTVN = [
     # Thầy 10/12 (lượt 3): bỏ Bài 5a, 5b CD 8 (xí nghiệp $\frac{10\,000}{x}$, $\frac{10\,080}{x-1}$ — NB sai mức).
-    dict(tm="moi3", dang="NB7",
+    dict(tm="moi3", dang="NB9",
          de=r"Viết các số đo thời gian dưới dạng hỗn số với đơn vị là giờ:"
             r"[[br]]a) [NB] $2$ giờ $15$ phút;\qquad b) [NB] $10$ giờ $20$ phút.",
          nguon=r"SGK Toán 6 tập hai (Cánh Diều), tr.~33, Bài tập 4a",
          dap=r"a) $2$ giờ $15$ phút $=2\dfrac{15}{60}=2\dfrac14$ (giờ); b) $10$ giờ $20$ phút $=10\dfrac{20}{60}=10\dfrac13$ (giờ)"),
-    dict(tm=21, dang="NB8",
-         de=r"Một ô tô khởi hành từ thành phố A đến thành phố B với tốc độ $40$ km/h. Khi từ B quay về A xe chạy với "
-            r"tốc độ $50$ km/h. Gọi $x$ (km) là chiều dài quãng đường AB. Viết biểu thức biểu thị:"
-            r"[[br]]a) [NB] Thời gian ô tô đi từ A đến B;"
-            r"[[br]]b) [NB] Tổng thời gian ô tô đi từ A đến B và từ B về A.",
-         nguon=r"SGK Toán 8 tập hai (Chân trời sáng tạo), tr.~37, Ví dụ 1",
-         dap=r"a) $\dfrac{x}{40}$ (giờ); b) $\dfrac{x}{40}+\dfrac{x}{50}$ (giờ)"),
-    # Thầy 10/12 (lượt 4): bỏ Bài 7a, 7b CD 8 (trồng cây $\frac{120}{x}$, $\frac{120}{x+3}$ — "gọi x… viết theo x").
-    dict(tm="moi4", dang="NB9",
+    # Thầy 10/12 (lượt 5): bỏ CTST 8 tập 2 tr.37 Ví dụ 1 (ô tô $x$ km, $\frac{x}{40}$ — "gọi x… viết theo x"), không thay.
+    dict(tm="moi4", dang="NB10",
          de=r"Một đoàn tàu lửa chuyển động đều trên quãng đường $200$ km với vận tốc $v$ (km/h) trong thời gian $t$ (h). "
             r"Hãy chứng tỏ $v$, $t$ tỉ lệ nghịch với nhau và tính $t$ theo $v$.",
          nguon=r"SGK Toán 7 tập hai (Chân trời sáng tạo), tr.~20, Bài tập 9",
@@ -363,7 +370,9 @@ def bai(muc, x, tier, sua):
     b = {"type": "problem", "label": "", "level": {"NB": 1, "TH": 2, "VD": 3}[muc], "tier": tier,
          "dang_id": x["dang"], "statement": lam_tiep(f"{de} [[nguon:{x['nguon']}]]"),
          "solution": thut(s.get("solution", "")), "hints": []}
-    if s.get("options"):  # chỉ câu trắc nghiệm giữ `answer` (chữ cái); câu trả lời ngắn để lời giải nói đủ
+    if x.get("options"):  # trắc nghiệm nguyên văn SGK: phương án, đáp án lấy từ dữ liệu
+        b["options"], b["answer"] = x["options"], x["answer"]
+    elif s.get("options"):  # chỉ câu trắc nghiệm giữ `answer` (chữ cái); câu trả lời ngắn để lời giải nói đủ
         b["options"] = s["options"]
         b["answer"] = s["answer"]
     return b
@@ -373,7 +382,7 @@ def main():
     for i, x in enumerate(NB_LOP + NB_BTVN + TH_LOP + VD_LOP + TH_BTVN + VD_BTVN):
         x["key"] = f"TM{x['tm']}"  # tm="moi…": NB thay lượt 3, lời giải ở việc p3c1-nb2
     sua = {}
-    for id_ in ("p3c1-nb", "p3c1-lop", "p3c1-btvn", "p3c1-nb2", "p3c1-nb3"):
+    for id_ in ("p3c1-nb", "p3c1-lop", "p3c1-btvn", "p3c1-nb2", "p3c1-nb3", "p3c1-nb4"):
         g = gem(id_)
         if g:
             sua.update({x["label"]: x for x in g["sua"]})
@@ -446,9 +455,9 @@ def main():
                           "đặt $u=\\dfrac1x$, $v=\\dfrac1y$ như Bài 3 Ví dụ 2 SGK.")},
         {"kind": "practice1", "number": 3, "title": "Luyện tập 1 — Nhận biết",
          "blocks": [dich, heading("Nhận biết"), *nb_lop],
-         "teacher_note": (f"Khoảng 14 phút — {doan(nb_lop)} là câu nhận biết: HS trả lời nhanh, chữa nhanh. "
-                          f"{doan(nb_lop[:3])} ôn phần bể (công việc) làm được trong $1$ giờ và đổi phút ra giờ, dùng ở "
-                          f"{doan(vd_lop)}; {doan(nb_lop[3:])} ôn quãng đường, tốc độ, thời gian, xuôi dòng, "
+         "teacher_note": (f"Khoảng 17 phút — {doan(nb_lop)} là câu nhận biết: HS trả lời nhanh, chữa nhanh. "
+                          f"{doan(nb_lop[:5])} ôn cộng, trừ phân số, phần bể (công việc) làm được trong $1$ giờ và đổi phút ra giờ, dùng ở "
+                          f"{doan(vd_lop)}; {doan(nb_lop[5:])} ôn quãng đường, tốc độ, thời gian, xuôi dòng, "
                           f"ngược dòng, dùng ở {doan(cd)}.")},
         {"kind": "practice2", "number": 4, "title": "Luyện tập 2 — Thông hiểu và vận dụng",
          # Thầy 10/12: bài vòi nước (lượt 3 đổi sang VD, cần ẩn phụ) đứng NGAY SAU Ví dụ 2 (ví dụ ẩn phụ), là bài đầu HS làm sau ví dụ.

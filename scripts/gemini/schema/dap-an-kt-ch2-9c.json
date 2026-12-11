@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "required": ["cau", "bieu_diem", "tru_diem", "ghi_chu"],
+  "properties": {
+    "cau": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ma", "text"],
+        "properties": {"ma": {"type": "string"}, "text": {"type": "string"}}
+      }
+    },
+    "bieu_diem": {"type": "string"},
+    "tru_diem": {"type": "string"},
+    "ghi_chu": {"type": "string"}
+  }
+}

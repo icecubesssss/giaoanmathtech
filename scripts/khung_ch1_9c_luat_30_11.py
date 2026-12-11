@@ -163,8 +163,10 @@ PHIEU = [
         "dang": "C1-07 (VD, ẩn là thời gian, đặt ẩn phụ $\\frac1x$); TH ôn năng suất, chuyển động của C1-06",
         "quy": {"lop": 120, "btvn": 90},
         "lop": [
+            ("bai", "ngoai:SGK CTST 6 tập 2 tr.26 Câu hỏi trắc nghiệm 1", "NB", 1, "phép tính phân số nào đúng (cộng, trừ khác mẫu; nhân; chia)"),
             ("bai", "ngoai:SGK CTST 6 tập 2 tr.18 Bài 3", "NB", 1, "vòi I mỗi giờ chảy $\\frac17$ bể, vòi II $\\frac15$ bể: cả hai vòi mỗi giờ được mấy phần bể"),
             ("bai", "ngoai:SGK CTST 6 tập 2 tr.9 Bài 3", "NB", 1, "máy bơm I bơm đầy bể trong 3 giờ, máy bơm II hút hết nước trong 5 giờ: phân số biểu thị lượng nước mỗi máy bơm được sau 1 giờ"),
+            ("bai", "ngoai:SGK CD 6 tập 2 tr.38 Bài 7", "NB", 1, "tháng Giêng đạt $\\frac38$, tháng Hai $\\frac27$ kế hoạch Quý I: tháng Ba phải đạt mấy phần kế hoạch"),
             ("bai", "ngoai:SGK CTST 6 tập 2 tr.12 Bài 4c, 4d", "NB", 2, "45 phút, 50 phút chiếm bao nhiêu phần của một giờ"),
             ("bai", "ngoai:SGK CD 8 tập 2 tr.45 Luyện tập 1", "NB", 2, "chạy $x$ phút với 150 m/phút: quãng đường; chạy 1 800 m trong $x$ phút: tốc độ"),
             ("bai", "ngoai:SGK CTST 8 tập 2 tr.9 Bài 5", "NB", 1, "$t=\\frac{20}{v}$ (quãng đường 20 km): tính $t$ khi $v$ bằng 10; 20; 40; 80"),
@@ -187,7 +189,6 @@ PHIEU = [
         ],
         "btvn": [
             ("bai", "ngoai:SGK CD 6 tập 2 tr.33 Bài 4a", "NB", 2, "2 giờ 15 phút, 10 giờ 20 phút viết dưới dạng hỗn số với đơn vị là giờ"),
-            ("bai", "ngoai:SGK CTST 8 tập 2 tr.37 Ví dụ 1", "NB", 2, "quãng đường AB dài $x$ km, đi 40 km/h, về 50 km/h: thời gian đi; tổng thời gian đi và về"),
             ("bai", "ngoai:SGK CTST 7 tập 2 tr.20 Bài 9", "NB", 1, "tàu lửa đi 200 km với vận tốc $v$ trong thời gian $t$: chứng tỏ $v$, $t$ tỉ lệ nghịch, tính $t$ theo $v$"),
             ("bai", "tl-gbtlhpt-32-tr11", "TH", 1, "xe con và xe tải đi ngược chiều"),
             ("bai", "tl-gbtlhpt-42-tr12", "TH", 1, "đường sông và đường bộ"),
@@ -251,12 +252,12 @@ PHIEU = [
 # Đề kiểm tra chương 90′ (Thầy 10/12: dựng lại thay đề 45′ cũ tự soạn). Khuôn ch.VI: NB 4 · TH 4 · VD 2 điểm,
 # xếp dễ → khó, 100% câu ngân hàng, không trùng câu của 4 phiếu. (câu, mã, mức, điểm, phút, ghi chú)
 DE_KT = [
-    ("Câu 1", "gk1-lomonoxop-2024-C1", "NB", 0.5, 2, "trắc nghiệm: PT nào không là bậc nhất hai ẩn"),
+    ("Câu 1", "sgk-1.20", "NB", 0.5, 2, "trắc nghiệm: đường thẳng $4x-3y=-1$ đi qua hai điểm nào (thay câu trùng ý Câu 5, 10/12)"),
     ("Câu 2", "tl-pthpt2-18-tr4", "NB", 0.5, 2, "trắc nghiệm: tập nghiệm của $0x-4y=3$ biểu diễn bởi đường nào"),
-    ("Câu 3", "ctst-cc-tn5", "NB", 0.5, 2, "trắc nghiệm: đường thẳng biểu diễn nghiệm của $3x-y=2$"),
+    ("Câu 3", "ngoai:SGK CTST 8 tập 1 tr.27 Thực hành 2a, 2b", "NB", 0.5, 2, "trả lời ngắn: điều kiện xác định của phân thức (cho Câu 9 ẩn ở mẫu; thay câu cùng chủ đề Câu 2, 10/12)"),
     ("Câu 4", "cd-bt-c1-2", "NB", 0.5, 2, "trắc nghiệm: nghiệm của hệ"),
-    ("Câu 5", "ctst-2-vd1", "NB", 1.0, 5, "PT nào là bậc nhất hai ẩn, xác định hệ số (4 ý)"),
-    ("Câu 6a", "ctst-2-vd5", "NB", 0.5, 3, "cặp số nào là nghiệm của hệ"),
+    ("Câu 5", "gk1-phuc-loi-2024-1.1", "NB", 1.0, 5, "PT nào là bậc nhất hai ẩn $x$, $y$ (6 ý; thay Ví dụ SGK, 10/12)"),
+    ("Câu 6a", "tl-pthpt2-26-tr6", "NB", 0.5, 3, "cặp số nào là nghiệm của hệ $x+2y=1$, $3x-2y=3$ (thay Ví dụ SGK, 10/12)"),
     ("Câu 6b", "gk1-ngo-gia-tu-2024-1d", "TH", 0.5, 5, "giải hệ $x+y=2$, $x+3y=6$ (ý d)"),
     ("Câu 7a", "ck1-quoc-oai-2024-1.1a", "TH", 1.0, 8, "phá ngoặc khử $xy$"),
     ("Câu 7b", "gk1-nguyen-truong-to-2026-1.1a", "TH", 1.0, 8, "bỏ mẫu hằng"),
@@ -449,6 +450,14 @@ def main() -> int:
     diem = {"NB": 0.0, "TH": 0.0, "VD": 0.0}
     phut_kt = 0
     for cau, ma, muc, d, ph, ghi in DE_KT:
+        if ma.startswith("ngoai:"):          # 10/12: câu SGK ngoài ngân hàng (đã chép từ ảnh trang)
+            if ma in dung:
+                loi.append(f"KT {cau}: {ma} trùng câu đã dùng ở {dung[ma]}")
+            dung[ma] = "KT"
+            diem[muc] += d
+            phut_kt += ph
+            kt.append(f"| {cau} | {muc} | {d} | {ph} | {ma[6:]} | {ghi} |")
+            continue
         if base(ma) not in rows:
             loi.append(f"KT: mã {ma} không có trong ngân hàng")
             continue
