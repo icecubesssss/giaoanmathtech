@@ -44,8 +44,7 @@ DAP_SO = r'''
 - Câu 9: Từ $m^2<n^2$, nhân hai vế với $\dfrac{3}{2}>0$: $\dfrac{3}{2}m^2<\dfrac{3}{2}n^2$ (1). Vì $n^2>0$ nên từ $\dfrac{3}{2}<2$, nhân hai vế với $n^2$: $\dfrac{3}{2}n^2<2n^2$ (2). Từ (1) và (2), theo tính chất bắc cầu: $\dfrac{3}{2}m^2<2n^2$.
 - Câu 10: nhân hai vế với $12>0$: $4(4x-2)+12x\le 3(1+5x)$; $16x-8+12x\le 3+15x$; $28x-8\le 3+15x$; $28x-15x\le 3+8$; $13x\le 11$; $x\le\dfrac{11}{13}$. Vậy nghiệm của bất phương trình là $x\le\dfrac{11}{13}$.
 - Câu 11: gọi $x$ là số tuần công ty cần duy trì kể từ tuần thứ hai ($x\in\mathbb{N}^*$). Số lượt tương tác kể từ tuần thứ hai: $4500x$; tổng: $12\,500+4500x$. Bất phương trình $12\,500+4500x\ge 50\,000$; $4500x\ge 37\,500$; $x\ge\dfrac{25}{3}$ (khoảng $8{,}33$). Vì $x$ là số tự nhiên nên $x\ge 9$. Vậy công ty cần duy trì ít nhất $9$ tuần nữa.
-- Câu 12: vận tốc riêng của ca nô: $30-3=27$ (km/h); vận tốc ngược dòng: $27-3=24$ (km/h). Gọi chiều dài khúc sông $AB$ là $x$ (km), $x>0$. Thời gian xuôi $\dfrac{x}{30}$ (giờ), thời gian ngược $\dfrac{x}{24}$ (giờ); $30$ phút $=\dfrac{1}{2}$ giờ. Phương trình $\dfrac{x}{24}-\dfrac{x}{30}=\dfrac{1}{2}$; nhân hai vế với $120$: $5x-4x=60$; $x=60$ (thoả mãn). Vậy khúc sông $AB$ dài $60$ km.
-- Câu 13: xét hiệu $\dfrac{a^2+b^2+c^2}{3}-\left(\dfrac{a+b+c}{3}\right)^2=\dfrac{3(a^2+b^2+c^2)-(a+b+c)^2}{9}=\dfrac{2a^2+2b^2+2c^2-2ab-2bc-2ca}{9}=\dfrac{(a-b)^2+(b-c)^2+(c-a)^2}{9}$. Vì $(a-b)^2\ge 0$, $(b-c)^2\ge 0$, $(c-a)^2\ge 0$ với mọi $a$, $b$, $c$ nên hiệu $\ge 0$. Vậy bất đẳng thức được chứng minh; dấu "=" xảy ra khi $a=b=c$.
+- Câu 12: gọi quãng đường $AB$ là $x$ (km), $x>0$. Thời gian đi $\dfrac{x}{15}$ (giờ), thời gian về $\dfrac{x}{12}$ (giờ); $45$ phút $=\dfrac{3}{4}$ giờ. Thời gian về nhiều hơn thời gian đi $45$ phút nên ta có phương trình $\dfrac{x}{12}-\dfrac{x}{15}=\dfrac{3}{4}$; nhân hai vế với $60$: $5x-4x=45$; $x=45$ (thoả mãn). Vậy quãng đường $AB$ dài $45$ km.
 '''
 
 BAREM = r'''
@@ -61,8 +60,7 @@ BAREM = r'''
 - Câu 9 (0,5): bất đẳng thức (1) $0{,}25$; bất đẳng thức (2) + bắc cầu + Vậy $0{,}25$.
 - Câu 10 (0,75): nhân hai vế với $12$ khử mẫu $0{,}25$; thu gọn về $13x\le 11$ $0{,}25$; $x\le\dfrac{11}{13}$ + Vậy $0{,}25$.
 - Câu 11 (1,0): gọi ẩn + điều kiện $0{,}25$; lập bất phương trình $0{,}25$; giải ra $x\ge\dfrac{25}{3}$ $0{,}25$; chọn $x=9$ nhỏ nhất + Vậy $0{,}25$.
-- Câu 12 (1,0): gọi ẩn + điều kiện + vận tốc riêng, vận tốc ngược $0{,}25$; biểu diễn hai thời gian + lập phương trình $0{,}25$; giải ra $x=60$ $0{,}25$; đối chiếu điều kiện + Vậy $0{,}25$.
-- Câu 13 (1,0): xét hiệu, quy đồng $0{,}25$; biến đổi tử thành $(a-b)^2+(b-c)^2+(c-a)^2$ $0{,}5$; lập luận không âm + Vậy $0{,}25$.
+- Câu 12 (2,0): gọi ẩn + đơn vị $0{,}25$; điều kiện $x>0$ $0{,}25$; thời gian đi $\dfrac{x}{15}$ (giờ) $0{,}25$; thời gian về $\dfrac{x}{12}$ (giờ) $0{,}25$; đổi $45$ phút $=\dfrac{3}{4}$ giờ + lập phương trình $0{,}25$; nhân hai vế với $60$ khử mẫu $0{,}25$; giải ra $x=45$ $0{,}25$; đối chiếu điều kiện + Vậy $0{,}25$.
 '''
 
 LUAT = r'''
@@ -79,7 +77,7 @@ LUAT = r'''
 
 VIEC = r'''
 ## Việc của bạn — trả về JSON đúng schema
-- "cau": 13 phần tử theo thứ tự, "ma" là "Câu 1", "Câu 2", …, "Câu 13"; "text" bắt đầu "\\textbf{Câu 1 (0,5 điểm).}[[br]]…" (điểm đúng như đề: Câu 7, Câu 10 là "0,75 điểm"; Câu 3, 4, 8, 11, 12, 13 là "1,0 điểm"). Câu có ý: mỗi ý một dòng bắt đầu "1) ", "2) " (Câu 3) hoặc "a) ", "b) " (Câu 4). Câu 6: "\\textbf{Câu 6 (0,5 điểm).} Chọn \\textbf{D}. (lí do một dòng) \\hfill \\textit{(0,5đ)}".
+- "cau": 12 phần tử theo thứ tự, "ma" là "Câu 1", "Câu 2", …, "Câu 12"; "text" bắt đầu "\\textbf{Câu 1 (0,5 điểm).}[[br]]…" (điểm đúng như đề: Câu 7, Câu 10 là "0,75 điểm"; Câu 3, 4, 8, 11 là "1,0 điểm"; Câu 12 là "2,0 điểm"). Câu có ý: mỗi ý một dòng bắt đầu "1) ", "2) " (Câu 3) hoặc "a) ", "b) " (Câu 4). Câu 6: "\\textbf{Câu 6 (0,5 điểm).} Chọn \\textbf{D}. (lí do một dòng) \\hfill \\textit{(0,5đ)}".
 - "bieu_diem": tóm tắt điểm từng câu, dạng "\\textbf{Phần I (4,0đ):} Câu 1 $0{,}5$đ $-$ Câu 2 $0{,}5$đ $-$ Câu 3 $1{,}0$đ (mỗi ý $0{,}25$đ) …[[br]]\\textbf{Phần II (6,0đ):} …".
 - "tru_diem": "\\textbf{Tổng: 10,0 điểm.} Học sinh giải cách khác đúng vẫn cho điểm tối đa từng phần." + lỗi trừ điểm đặc thù: Câu 8 không ghi điều kiện xác định hoặc không loại $x=-1$ trừ $0{,}25$đ; Câu 10 nhân với số mà quên/sai chiều bất đẳng thức thì không cho điểm từ bước đó; Câu 11 kết luận $8$ tuần hoặc $8{,}33$ tuần không cho điểm bước cuối; bài lập phương trình/bất phương trình thiếu điều kiện của ẩn trừ $0{,}25$đ; thiếu câu "Vậy" trừ $0{,}25$đ mỗi bài; Câu 9 thiếu căn cứ $n^2>0$ khi nhân trừ $0{,}25$đ.
 - "ghi_chu": chỗ nghi ngờ hoặc chuỗi rỗng.
@@ -91,7 +89,7 @@ PROMPT = (r'''Bạn là thợ soạn ĐÁP ÁN – HƯỚNG DẪN CHẤM đề k
 
 KHÔNG chạy lệnh, KHÔNG mở file: mọi dữ liệu nằm trong prompt.
 
-## ĐỀ (LaTeX, đúng như in cho học sinh). Phần I: Câu 1–6 (4,0 điểm); Phần II: Câu 7–13 (6,0 điểm).
+## ĐỀ (LaTeX, đúng như in cho học sinh). Phần I: Câu 1–6 (4,0 điểm); Phần II: Câu 7–12 (6,0 điểm).
 ''' + DE_TXT + "\n" + DAP_SO + BAREM + LUAT + VIEC)
 
 

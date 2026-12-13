@@ -5,7 +5,8 @@ Khung: scripts/khung_ch2_9c_luat_30_11.py (PHIEU, phiếu 3, bản 11/12 lượt
 thuyết minh chương II (phiếu "3": 31 dòng lớp + 19 dòng BTVN).
 Đề NGUYÊN VĂN (chỉ đổi sang LaTeX): ngân hàng inputs/refs/ngan-hang-sheet/lop-9/dai-so/chuong-02.json; NB ngoài
 ngân hàng chép từ ảnh trang SGK (đã mở ảnh): CTST 8 t1 tr.17 BT 1b; CD 7 t2 tr.61 LT 2a; CTST 6 t1 tr.43 BT 1d, 1e;
-CTST 6 t2 tr.48 BT 1a, 1b, 2, 4; CD 7 t2 tr.46 Bài 6a.
+CTST 6 t2 tr.48 BT 1a, 1b, 2, 3; CD 7 t2 tr.46 Bài 6a.
+Khung lượt 3 (12/12): tm="m…" là câu thay; lời giải ở việc Gemini p3ch2-1112-sua.
 Chữ (lời giải, ví dụ điền khuyết, mở màn, thẻ lý thuyết, sơ đồ) do Gemini viết:
 scripts/gemini/viec_1112_p3_ch2_9c.py → storage/gemini/xong/p3ch2-1112-<việc>.json. Đáp số Claude tính (--kiem, SymPy).
 
@@ -71,12 +72,11 @@ NB_LOP = [
     dict(tm=6, ma="tl-hk1bt-tr004-2", de=r"Giá trị $x=-1$ là nghiệm của bất phương trình nào sau đây?",
          options=[r"$3x+1<0$", r"$x-1>0$", r"$3-x<0$", r"$2x-1>0$"], answer="A", nguon=TLNT + r", Câu 8",
          dap=r"A: $3\cdot(-1)+1=-2<0$ đúng. B: $-2>0$ sai; C: $4<0$ sai; D: $-3>0$ sai."),
-    dict(tm=7, ma="tl-pbt-tr002-7",
-         de=r"Hãy chọn câu đúng, $x=-3$ không là nghiệm của bất phương trình nào dưới đây?",
-         options=[r"$2x+1>-5$", r"$7-2x\le 10-x$", r"$3x-2\le 6-2x$", r"$-3x>4x+3$"], answer="A",
-         nguon=PBT + r", Trắc nghiệm, Câu 9",
-         dap=r"A: $2\cdot(-3)+1=-5$, mà $-5>-5$ sai nên $x=-3$ không là nghiệm. B: $13\le13$ đúng; C: $-11\le12$ đúng; "
-             r"D: $9>-9$ đúng."),
+    # 12/12 khung lượt 3: tl-pbt-tr002-7 (band TH, thay 4 phương án) → ctst9-tr033-4
+    dict(tm="m7", ma="ctst9-tr033-4",
+         de=r"Trong hai giá trị $x=1$ và $x=2$, giá trị nào là nghiệm của bất phương trình $3x-4\le 0$?",
+         nguon=r"SGK Toán 9 tập một (Chân trời sáng tạo), Bài 2, Ví dụ 2",
+         dap=r"$x=1$: $3\cdot1-4=-1\le0$ đúng nên $x=1$ là nghiệm; $x=2$: $3\cdot2-4=2\le0$ sai nên $x=2$ không là nghiệm."),
     dict(tm=8, ma="ctst9-tr033-5",
          de=r"Tìm một số là nghiệm và một số không phải là nghiệm của bất phương trình $4x+5>0$.",
          nguon=r"SGK Toán 9 tập một (Chân trời sáng tạo), Bài 2, Thực hành 2",
@@ -112,26 +112,20 @@ NB_LOP = [
          de=r"Tìm:[[br]]a) [NB] BCNN$(10, 1, 12)$;" + QD + r"b) [NB] BCNN$(5, 14)$.",
          nguon=r"SGK Toán 6 tập một (Chân trời sáng tạo), tr.~43, Bài tập 1d, 1e",
          dap=r"a) $10=2\cdot5$, $12=2^2\cdot3$ nên BCNN$(10,1,12)=2^2\cdot3\cdot5=60$; b) $5$ và $14$ nguyên tố cùng nhau nên BCNN$(5,14)=70$."),
-    dict(tm=17, ma="ctst9-tr032-2",
-         de=r"Ông Trí dự định chạy bộ tổng cộng ít nhất $6\,500$ m vào buổi sáng và buổi chiều trong ngày. Buổi sáng ông Trí "
-            r"đã chạy được $4\,000$ m. Gọi $x$ là số mét ông Trí chạy bộ vào buổi chiều. Viết hệ thức chứa $x$ biểu thị "
-            r"điều kiện để ông Trí chạy được như dự định.",
-         nguon=r"SGK Toán 9 tập một (Chân trời sáng tạo), Bài 2, Hoạt động khám phá 1",
-         dap=r"Tổng quãng đường là $4\,000+x$ (m); ``ít nhất'' là $\ge$: $4\,000+x\ge 6\,500$."),
+    # 12/12 khung lượt 3: ông Trí ctst9-tr032-2 ("gọi x… viết hệ thức" gắn tình huống) → tl-pbt-tr035-10
+    dict(tm="m17", ma="tl-pbt-tr035-10",
+         # print_gate/soi ảnh 12/12: đề cuối tr.3, 4 ý rơi sang tr.4 ⇒ xuống dòng không ngắt trang (\\*) để cả bài liền khối
+         de=r"Hãy chỉ ra các bất đẳng thức diễn tả mỗi khẳng định sau:"
+            r" \\*[3pt] 1) [NB] $x$ lớn hơn $10$;" + QD + r"2) [NB] $x$ không lớn hơn $y$;"
+            r" \\*[3pt] 3) [NB] $p$ không nhỏ hơn $q$;" + QD + r"4) [NB] $x$ nhỏ hơn hoặc bằng $-7$.",
+         nguon=PBT + r", Bài 11",
+         dap=r"1) $x>10$; 2) ``không lớn hơn'' là $\le$: $x\le y$; 3) ``không nhỏ hơn'' là $\ge$: $p\ge q$; 4) $x\le-7$."),
     dict(tm=18, ma="ngoai:SGK CTST 6 tập 2 tr.48 Bài tập 1a, 1b",
          de=r"Một quyển sách có giá $48\,000$ đồng. Tìm giá mới của quyển sách sau khi:"
             r"[[br]]a) [NB] giảm giá $25\%$;" + QD + r"b) [NB] tăng giá $10\%$.",
          nguon=r"SGK Toán 6 tập hai (Chân trời sáng tạo), tr.~48, Bài tập 1",
          dap=r"a) $48\,000\cdot(100\%-25\%)=48\,000\cdot75\%=36\,000$ (đồng); b) $48\,000\cdot110\%=52\,800$ (đồng)."),
-    dict(tm=19, ma="ngoai:SGK CTST 6 tập 2 tr.48 Bài tập 2",
-         de=r"Cà phê Arabica chứa $1{,}5\%$ chất cafein. Tính lượng cafein có trong $300$ g cà phê Arabica.",
-         nguon=r"SGK Toán 6 tập hai (Chân trời sáng tạo), tr.~48, Bài tập 2",
-         dap=r"$300\cdot1{,}5\%=4{,}5$ (g)."),
-    dict(tm=20, ma="ngoai:SGK CTST 6 tập 2 tr.48 Bài tập 4",
-         de=r"Bác Tám gửi $50$ triệu đồng vào ngân hàng theo hình thức có kì hạn $12$ tháng với lãi suất $8\%$ một năm. "
-            r"Hỏi sau một năm bác Tám nhận được bao nhiêu tiền lãi?",
-         nguon=r"SGK Toán 6 tập hai (Chân trời sáng tạo), tr.~48, Bài tập 4",
-         dap=r"$50\cdot8\%=4$ (triệu đồng)."),
+    # 12/12 khung lượt 3: bỏ CTST 6 t2 tr.48 BT 2 (cafein) và BT 4 (Bác Tám, lặp ý tiền lãi với CD 7 Bài 6a)
     dict(tm=21, ma="ngoai:SGK CD 7 tập 2 tr.46 Bài 6a",
          de=r"Lãi suất ngân hàng quy định cho kì hạn $1$ năm là $r\%$/năm. Viết biểu thức đại số biểu thị số tiền lãi "
             r"khi hết kì hạn $1$ năm nếu gửi ngân hàng $A$ đồng.",
@@ -175,16 +169,15 @@ NB_BTVN = [
     dict(tm=39, ma="gk1-ngo-gia-tu-2024-2/a", de=r"Giải bất phương trình: $2x+1>0$.",
          nguon=r"GK1 THCS Ngô Gia Tự, 2024--2025, Bài 2a",
          dap=r"$2x>-1$; chia hai vế cho $2>0$: $x>-\dfrac12$."),
-    dict(tm=40, ma="tl-cd123-tr018-7/b", de=r"Giải bất phương trình sau: $12-4x\le 0$.",
-         nguon=r"tài liệu Chủ đề 2, Bất phương trình bậc nhất một ẩn, Bài tập tự luyện, Bài 1b",
-         dap=r"$-4x\le-12$; chia hai vế cho $-4<0$, đổi chiều: $x\ge3$."),
-    dict(tm=41, ma="tl-pbt-tr002-6",
-         de=r"Bạn Thanh có $100$ nghìn đồng. Bạn muốn mua một cái bút giá $15$ nghìn đồng và một số quyển vở, mỗi quyển vở "
-            r"giá $7$ nghìn đồng. Nếu kí hiệu số vở mà Thanh mua là $x$ ($x\in\mathbb N^*$) thì $x$ phải thỏa mãn bất "
-            r"phương trình nào sau đây?",
-         options=[r"$7x+15<100$", r"$7x+15>100$", r"$7x+15\ge 100$", r"$7x+15\le 100$"], answer="D",
-         nguon=PBT + r", Trắc nghiệm, Câu 8",
-         dap=r"D. Số tiền phải trả $7x+15$ (nghìn đồng) không vượt quá $100$: $7x+15\le100$."),
+    # 12/12 khung lượt 3: ý b (12 − 4x ≤ 0, trùng đáp số Bài 13) → ý a
+    dict(tm="m40", ma="tl-cd123-tr018-7/a", de=r"Giải bất phương trình sau: $3x-6>0$.",
+         nguon=r"tài liệu Chủ đề 2, Bất phương trình bậc nhất một ẩn, Bài tập tự luyện, Bài 1a",
+         dap=r"$3x>6$; chia hai vế cho $3>0$: $x>2$. Vậy nghiệm của bất phương trình là $x>2$."),
+    # 12/12 khung lượt 3: mua vở tl-pbt-tr002-6 (gắn tình huống) → CTST 6 t2 tr.48 BT 3 (đã mở ảnh trang)
+    dict(tm="m41", ma="ngoai:SGK CTST 6 tập 2 tr.48 Bài tập 3",
+         de=r"Một loại bột nêm có chứa $60\%$ bột ngọt. Tính khối lượng bột ngọt có trong gói $20$ g bột nêm loại đó.",
+         nguon=r"SGK Toán 6 tập hai (Chân trời sáng tạo), tr.~48, Bài tập 3",
+         dap=r"$20\cdot60\%=12$ (g)."),
 ]
 
 VIDU1 = dict(ma="tl-cd123-tr015-2",
@@ -339,7 +332,7 @@ THEORY_BPT = (
     r"chiều bất phương trình nếu số đó dương; đổi chiều bất phương trình nếu số đó âm. \textit{(SGK Toán 9 tập một, Bài 6)}")
 
 TIKZ_VIDU2 = (
-    r"\begin{tikzpicture}[scale=0.17]"
+    r"\begin{tikzpicture}[scale=0.22]"
     r"\draw[thick] (0,0) rectangle (21,21);"
     r"\fill[gray!25] (0,14) rectangle (13,21);\draw[thick] (0,14) rectangle (13,21);"
     r"\node at (6.5,17.5) {\small Vườn rau};"
@@ -387,7 +380,7 @@ def kiem():
         ("TM38-1", x - 3 > 0, I.open(3, oo)), ("TM38-2", x - 4 < -8, I.open(-oo, -4)),
         ("TM38-3", x + 2 < 0, I.open(-oo, -2)), ("TM38-4", x - 2 > 4, I.open(6, oo)),
         ("TM38-5", x + 5 < 7, I.open(-oo, 2)), ("TM38-6", x + 3 > -6, I.open(-9, oo)),
-        ("TM39", 2 * x + 1 > 0, I.open(R(-1, 2), oo)), ("TM40", 12 - 4 * x <= 0, I(3, oo)),
+        ("TM39", 2 * x + 1 > 0, I.open(R(-1, 2), oo)), ("TMm40", 3 * x - 6 > 0, I.open(2, oo)),
         ("TM42a", 2 * x + 4 >= 10, I(3, oo)), ("TM42b", -5 * x - 11 < 13 - 3 * x, I.open(-12, oo)),
         ("TM43", (1 - 2 * x) / 4 - 2 < (1 - 5 * x) / 8, I.open(-oo, 15)),
         ("TM44", (x - 1) / 6 + (x + 1) / 2 <= (3 * x - 5) / 4 + R(1, 2), I(13, oo)),
@@ -403,8 +396,8 @@ def kiem():
         loi += not ok
         print(f"{'OK ' if ok else 'SAI'} {ten:7} {kq}")
     # kiểm thay số (NB)
-    tv = [("TM5", 2 * -1 - 1 >= -5, True), ("TM6A", 3 * -1 + 1 < 0, True), ("TM7A", 2 * -3 + 1 > -5, False),
-          ("TM7B", 7 + 6 <= 10 + 3, True), ("TM7C", -9 - 2 <= 6 + 6, True), ("TM7D", 9 > -12 + 3, True),
+    tv = [("TM5", 2 * -1 - 1 >= -5, True), ("TM6A", 3 * -1 + 1 < 0, True), ("TMm7-1", 3 * 1 - 4 <= 0, True),
+          ("TMm7-2", 3 * 2 - 4 <= 0, False),
           ("TM35a", 3 * -2.5 - 5 > 2 * -2.5 - 8, True), ("TM35b", -2.5 - 1 <= 5 * -2.5 + 9, True),
           ("TM35c", 5 * -2.5 < 12, True), ("TM36A", 2 * -3 + 1 > 5, False), ("TM36B", 7 + 6 < 10 + 3, False),
           ("TM36C", 2 - 3 < 2 - 6, False), ("TM36D", 9 > -12 + 3, True), ("TM37D", 2 * -1 + 1 > 0, False),
@@ -417,7 +410,7 @@ def kiem():
           ("TM15", sp.expand(R(1, 2) * xx * (6 * xx - 4)), 3 * xx**2 - 2 * xx),
           ("TM16a", sp.ilcm(10, 1, 12), 60), ("TM16b", sp.ilcm(5, 14), 70),
           ("TM18a", 48000 * R(75, 100), 36000), ("TM18b", 48000 * R(110, 100), 52800),
-          ("TM19", 300 * R(15, 1000), R(9, 2)), ("TM20", 50 * R(8, 100), 4),
+          ("TMm41", 20 * R(60, 100), 12),
           ("TM30-Sxq", sp.expand(25 * 2 * (2 * xx + 9) * 18 - 20 * 2 * 25 * (xx + 1)), 800 * xx + 7100)]
     for ten, v, mong in so:
         ok = sp.simplify(v - mong) == 0
@@ -530,7 +523,9 @@ def main():
         rf"\textbf{{Đích của buổi học:}} {doan(vd_lop)} — giải bài toán bằng cách lập bất phương trình: chọn ẩn, đặt "
         r"điều kiện, dịch ``ít nhất'', ``không quá'', ``không dưới'' thành dấu $\ge$, $\le$, giải và đối chiếu điều kiện.")}
     heading = lambda t: {"type": "para", "variant": "heading", "text": t}  # noqa: E731
-    hinh2 = {"type": "figure", "width": "0.32\\linewidth", "caption": "Khu đất hình vuông và mảnh vườn (Ví dụ 2)",
+    # hình Ví dụ 2 (Claude tự vẽ, nguồn ghi "như hình bên"): khối riêng ngay sau ví dụ — gắn vào noted thì cả hộp
+    # ví dụ không ngắt trang được (print_gate trang trắng 13,5 cm)
+    hinh2 = {"type": "figure", "width": "0.24\\linewidth", "caption": "Khu đất hình vuông và mảnh vườn (Ví dụ 2)",
              "tikz": TIKZ_VIDU2}
 
     review_blocks = []
@@ -562,10 +557,10 @@ def main():
         {"kind": "practice1", "number": 3, "title": "Luyện tập 1 — Nhận biết",
          "blocks": [dich, heading("Nhận biết"), *nb_lop],
          "teacher_note": (f"Khoảng 47 phút --- {doan(nb_lop)} là câu nhận biết, HS trả lời nhanh, chữa nhanh. "
-                          f"{doan(nb_lop[:7])}: câu chọn (trắc nghiệm, Đúng/Sai) về khái niệm, nghiệm, hai quy tắc; {doan(nb_lop[7:10])}: "
+                          f"{doan(nb_lop[:6])}: câu chọn (trắc nghiệm, Đúng/Sai) về khái niệm, nghiệm, hai quy tắc; {doan(nb_lop[6:10])}: "
                           f"nhận biết bất phương trình bậc nhất, kiểm tra nghiệm; {doan(nb_lop[10:13])}: giải một, hai bước "
                           f"(dùng ở {doan(giai)}); {doan(nb_lop[13:16])}: bỏ ngoặc, nhân đơn thức với đa thức, BCNN để "
-                          f"khử mẫu; {doan(nb_lop[16:])}: dịch ``ít nhất'' thành dấu, phần trăm và tiền lãi (dùng ở "
+                          f"khử mẫu; {doan(nb_lop[16:])}: viết bất đẳng thức từ câu nói (``không lớn hơn'' là $\\le$), phần trăm và tiền lãi (dùng ở "
                           f"{doan(lap)} và {doan(vd_lop)}).")},
         {"kind": "practice2", "number": 4, "title": "Luyện tập 2 — Thông hiểu và vận dụng",
          "blocks": [heading("Thông hiểu"), vidu(1, VIDU1, "Ví dụ 1"), *giai,
@@ -590,6 +585,18 @@ def main():
               f'{b["statement"][:70]}')
     print("Thiếu lời giải:", [b["label"] for b in probs if not b["solution"]] or "không")
     assert not any(len(set(re.findall(r"\[(NB|TH|VD)\]", b["statement"]))) > 1 for b in probs), "bài lẫn mức"
+    from gop_bai_ch2_9c import gop_bai_cung_lenh
+    gop_bai_cung_lenh(out, [
+        # Trên lớp — Nhận biết
+        {"labels": ["Bài 11.", "Bài 12.", "Bài 13."], "lenh": "Giải các bất phương trình sau:", "per_line": 2},
+        {"labels": ["Bài 14.", "Bài 15."], "lenh": "Tính:", "per_line": 2},
+        # Trên lớp — Thông hiểu
+        {"labels": ["Bài 20.", "Bài 21.", "Bài 22.", "Bài 23."], "lenh": "Giải các bất phương trình sau:", "per_line": 2},
+        # BTVN — Nhận biết
+        {"labels": ["Bài 36.", "Bài 37.", "Bài 38."], "lenh": "Giải các bất phương trình sau:", "per_line": 2},
+        # BTVN — Thông hiểu
+        {"labels": ["Bài 40.", "Bài 41.", "Bài 42.", "Bài 43."], "lenh": "Giải các bất phương trình sau:", "per_line": 2},
+    ])
     if "--ghi" in sys.argv:
         OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print("Đã ghi", OUT.relative_to(REPO))

@@ -42,9 +42,12 @@ _dem = {"NB": 0, "TH": 0, "VD": 0}
 
 
 def bai(nhan, muc, kieu, ma, nguon, de, dap, tier="onclass", options=None, yc=""):
+    """`nhan` = nhãn lượt 2 (11/12, khoá lời giải Gemini p1ch2-1112-b/c); câu mới lượt 3 ghi "" ⇒ lời giải ở việc sửa.
+    Nhãn in được đánh lại tự động theo thứ tự."""
     _dem[muc] += 1
-    K.append(dict(nhan=nhan, muc=muc, kieu=kieu, ma=ma, nguon=nguon, de=de, options=options or [],
-                  dap=dap, dang=f"{muc}{_dem[muc]}", tier=tier, yc=yc))
+    so = sum(1 for k in K if k["kieu"] in ("tn", "tl")) + 1
+    K.append(dict(nhan=f"Bài {so}.", nhan_cu=nhan, muc=muc, kieu=kieu, ma=ma, nguon=nguon, de=de,
+                  options=options or [], dap=dap, dang=f"{muc}{_dem[muc]}", tier=tier, yc=yc))
 
 
 def vidu(nhan, muc, ma, nguon, de, dap, yc=""):
@@ -81,14 +84,19 @@ bai("Bài 5.", "NB", "tl", "ctst9-tr011-4", f"{CTST9}, Bài 1, Bài tập 1",
 bai("Bài 6.", "NB", "tl", "ck1-cum-chuyen-mon-so-14-2025-11/b", "CK1 Cụm chuyên môn số 14 (Hà Nội) 2025--2026, Bài 1.1b",
     r"[NB] Giải phương trình $(x-\sqrt{3})(2x-4)=0$.", r"$x=\sqrt{3}$; $x=2$")
 
+# Khung lượt 3 (12/12, NB = một bước tư duy): thay Phan Đình Phùng (x^2 - 2x = 0) bằng 3 PT tích dạng sẵn
+bai("", "NB", "tl", "tl-cd123-tr001-1/a", "Tài liệu ôn theo chủ đề, Chủ đề 1, Dạng 1, Ví dụ 1a",
+    r"[NB] Giải phương trình $3x(x-1)=0$.", r"$x=0$; $x=1$")
+bai("", "NB", "tl", "gk1-kim-son-2024-1ab/a", "GK1 THCS Kim Sơn (Sơn Tây, Hà Nội) 2024--2025, Bài 1a",
+    r"[NB] Giải phương trình $(x+3)(x-8)=0$.", r"$x=-3$; $x=8$")
+bai("", "NB", "tl", "gk1-ththcs-le-quy-don-2026-I1ab/a", r"GK1 TH\&THCS Lê Quý Đôn (Sóc Sơn, Hà Nội) 2026--2027, Câu I.1a",
+    r"[NB] Giải phương trình $(x-2)(2x+6)=0$.", r"$x=2$; $x=-3$")
+
 heading("Nhận biết — phân tích đa thức thành nhân tử")
-bai("Bài 7.", "NB", "tn", "ck2-phan-dinh-phung-2025-I2", "CK2 THCS Phan Đình Phùng (Đà Nẵng) 2025--2026, Phần I Câu 2",
-    r"[NB] Phương trình $x^2-2x=0$ có các nghiệm là:", "C",
-    options=[rf"$x_1=0$, $x_2=-{d(1, 2)}$", r"$x_1=0$, $x_2=-2$", r"$x_1=0$, $x_2=2$", rf"$x_1=0$, $x_2={d(1, 2)}$"],
-    yc="Đặt nhân tử chung: $x(x-2)=0$ nên $x=0$ hoặc $x=2$.")
-bai("Bài 8.", "NB", "tl", "ngoai:CTST8-1-tr24-TH1ab", f"{CTST81}, tr.24, Thực hành 1a, 1b",
-    r"Phân tích các đa thức sau thành nhân tử:[[br]]a) [NB] $P=6x-2x^3$;\qquad b) [NB] $Q=5x^3-15x^2y$.",
-    r"a) $P=2x(3-x^2)$ · b) $Q=5x^2(x-3y)$")
+bai("", "NB", "tl", "ngoai:CTST8-1-tr24-TH1abc", f"{CTST81}, tr.24, Thực hành 1a, 1b, 1c",
+    r"Phân tích các đa thức sau thành nhân tử:[[br]]a) [NB] $P=6x-2x^3$;\qquad b) [NB] $Q=5x^3-15x^2y$;\qquad "
+    r"c) [NB] $R=3x^3y^3-6xy^3z+xy$.",
+    r"a) $P=2x(3-x^2)$ · b) $Q=5x^2(x-3y)$ · c) $R=xy(3x^2y^2-6y^2z+1)$")
 bai("Bài 9.", "NB", "tl", "ngoai:CTST8-1-tr25-1b", f"{CTST81}, tr.25, Bài tập 1b",
     r"[NB] Phân tích đa thức sau thành nhân tử: $6ab-9ab^2$.", r"$3ab(2-3b)$")
 bai("Bài 10.", "NB", "tl", "ngoai:CD8-1-tr28-5c", f"{CD81}, tr.28, Bài tập cuối chương I, Bài 5c",
@@ -106,11 +114,9 @@ bai("Bài 14.", "NB", "tn", "ctst9-tr024-2", f"{CTST9}, Bài tập cuối chươ
     r"[NB] Điều kiện xác định của phương trình $" + d("2x+3", "x-4") + "+2=" + d(1, "x-3") + "$ là", "C",
     options=[r"$x\ne 4$", r"$x\ne 3$", r"$x\ne 4$ và $x\ne 3$", r"$x=4$ và $x=3$"],
     yc="Hai mẫu $x-4\\ne0$ và $x-3\\ne0$.")
-bai("Bài 15.", "NB", "tl", "ngoai:CD8-1-tr37-1ab", f"{CD81}, tr.37, Bài tập 1a, 1b",
-    r"Viết điều kiện xác định của mỗi phân thức sau:[[br]]a) [NB] $" + d("y", "3y+3") + r"$;\qquad b) [NB] $"
-    + d("4x", "x^2+16") + "$.",
-    r"a) $y\ne -1$ · b) xác định với mọi $x$ (vì $x^2+16>0$ với mọi $x$)",
-    yc="b) $x^2\\ge0$ nên $x^2+16\\ge16>0$, mẫu luôn khác 0.")
+bai("", "NB", "tl", "ngoai:CD8-1-tr34-HD8", f"{CD81}, tr.34, Hoạt động 8",
+    r"Cho phân thức $" + d("2x^2-x+1", "x-2") + r"$.[[br]][NB] Tìm giá trị của $x$ sao cho mẫu $x-2\ne 0$.",
+    r"$x\ne 2$")
 bai("Bài 16.", "NB", "tl", "ctst9-tr010-2", f"{CTST9}, Bài 1, Thực hành 3",
     r"Tìm điều kiện xác định của mỗi phương trình sau:[[br]]a) [NB] $" + d(5, "x+7") + "=" + d(-14, "x-5")
     + r"$;\qquad b) [NB] $" + d(3, "3x-2") + "=" + d("x", "x+2") + "-1$.",
@@ -123,17 +129,6 @@ bai("Bài 17.", "NB", "tl", "ctst9-tr009-5/c", f"{CTST9}, Bài 1, Hoạt động
 bai("Bài 18.", "NB", "tl", "ngoai:CD8-1-tr33-HD6", f"{CD81}, tr.33, Hoạt động 6",
     r"[NB] Tìm MTC của hai phân thức $" + d(5, "2x+6") + "$ và $" + d(3, "x^2-9") + "$.", r"$2(x-3)(x+3)$",
     yc="Phân tích mẫu: $2x+6=2(x+3)$; $x^2-9=(x-3)(x+3)$.")
-
-heading("Nhận biết — giải phương trình chứa ẩn ở mẫu")
-bai("Bài 19.", "NB", "tn", "cd9-tr027-1", f"{CD9}, Bài tập cuối chương I, Câu 1",
-    r"[NB] Nghiệm của phương trình $" + d(1, "x") + "-" + d(3, "2x") + "=" + d(1, 6) + "$ là:", "B",
-    options=[r"$x=3$", r"$x=-3$", r"$x=6$", r"$x=-6$"],
-    yc="Cách nhanh: thay từng phương án (đều khác 0) vào vế trái; chỉ $x=-3$ cho $-\\dfrac13+\\dfrac12=\\dfrac16$.")
-bai("Bài 20.", "NB", "tn", "ctst9-tr024-3", f"{CTST9}, Bài tập cuối chương 1, Câu 3",
-    r"[NB] Nghiệm của phương trình $" + d("x+2", "x-4") + "-1=" + d(30, "(x+3)(x-4)") + "$ là", "A",
-    options=[r"$x=2$", r"$x=-3$", r"$x=4$", r"$x=-2$"],
-    yc="ĐKXĐ $x\\ne-3$, $x\\ne4$ nên loại B, C; thay $x=2$: vế trái $-2-1=-3$, vế phải $\\dfrac{30}{5\\cdot(-2)}=-3$, đúng; "
-       "$x=-2$: vế trái $0-1=-1$, vế phải $\\dfrac{30}{1\\cdot(-6)}=-5$, sai.")
 
 # ═════════════════════ LUYỆN TẬP 2 — THÔNG HIỂU, VẬN DỤNG ═════════════════════
 heading("Thông hiểu — đưa về phương trình tích")
@@ -232,18 +227,14 @@ bai("Bài 40.", "NB", "tl", "cd9-tr008-3", f"{CD9}, §1, Hoạt động 2",
 bai("Bài 41.", "NB", "tl", "cd9-tr009-2", f"{CD9}, §1, Luyện tập 3",
     r"[NB] Tìm điều kiện xác định của phương trình sau: $" + d("x-8", "x-7") + "=8+" + d(1, "1-x") + "$.",
     r"$x\ne 7$ và $x\ne 1$", B)
-bai("Bài 42.", "NB", "tl", "ngoai:CD8-1-tr37-1c", f"{CD81}, tr.37, Bài tập 1c",
-    r"[NB] Viết điều kiện xác định của phân thức $" + d("x+y", "x-y") + "$.", r"$x\ne y$", B)
 bai("Bài 43.", "NB", "tl", "ctst9-tr010-3/c", f"{CTST9}, Bài 1, Hoạt động khám phá 3c",
     r"Cho phương trình $" + d("x", "x-2") + "=" + d(1, "x+1") + r"+1$.[[br]][NB] $x=-4$ có là nghiệm của phương trình "
     r"đã cho không?",
     rf"Có: $x=-4$ thoả mãn ĐKXĐ ($x\ne2$, $x\ne-1$), hai vế đều bằng ${d(2, 3)}$", B,
     yc="Nêu ĐKXĐ, $x=-4$ thoả mãn; vế trái $\\dfrac{-4}{-6}=\\dfrac23$; vế phải $\\dfrac{1}{-3}+1=\\dfrac23$.")
-heading("Nhận biết — giải phương trình chứa ẩn ở mẫu", B)
-bai("Bài 44.", "NB", "tn", "tl-cd123-tr007-2", f"{CD1}, Trắc nghiệm Câu 3",
-    r"[NB] Phương trình $" + d("x-3", "x-1") + "=" + d("2x+1", "x-1") + "$ có nghiệm là:", "C", B,
-    [rf"$x=-{d(4, 3)}$", r"$x=-2$", r"$x=-4$", r"$x=2$"],
-    yc="ĐKXĐ $x\\ne1$; hai vế cùng mẫu nên $x-3=2x+1$, $x=-4$ (thoả mãn).")
+heading("Nhận biết — phương trình tích", B)
+bai("", "NB", "tl", "tl-ptqv-tr002-1/a", f"{TLQV}, Dạng 1, Ví dụ 1a",
+    r"[NB] Giải phương trình $(2x+1)(3x-1)=0$.", rf"$x=-{d(1, 2)}$; $x={d(1, 3)}$", B)
 heading("Thông hiểu — đưa về phương trình tích", B)
 bai("Bài 45.", "TH", "tl", "gk1-chuyen-my-2025-1a", "GK1 THCS Chuyên Mỹ 2025--2026, Bài 1a",
     r"[TH] Giải phương trình $3x(x+1)-5(x+1)=0$.", rf"$x=-1$; $x={d(5, 3)}$", B)
@@ -313,9 +304,9 @@ def kiem() -> int:
         "Bài 5c": ((R(2, 3) * x - 1) * (x / 2 + 3), 0, x, {R(3, 2), -6}),
         "Bài 5d": ((R(5, 2) * t - R(15, 2)) * (t / 5 + 5), 0, t, {3, -25}),
         "Bài 6": ((x - S(3)) * (2 * x - 4), 0, x, {S(3), 2}),
-        "Bài 7": (x**2 - 2 * x, 0, x, {0, 2}),
-        "Bài 19": (1 / x - 3 / (2 * x), R(1, 6), x, {-3}),
-        "Bài 20": ((x + 2) / (x - 4) - 1, 30 / ((x + 3) * (x - 4)), x, {2}),
+        "PT 3x(x-1)": (3 * x * (x - 1), 0, x, {0, 1}), "PT (x+3)(x-8)": ((x + 3) * (x - 8), 0, x, {-3, 8}),
+        "PT (x-2)(2x+6)": ((x - 2) * (2 * x + 6), 0, x, {2, -3}),
+        "PT (2x+1)(3x-1)": ((2 * x + 1) * (3 * x - 1), 0, x, {R(-1, 2), R(1, 3)}),
         "Ví dụ 1a": ((2 * x - 3)**2, (x + 7)**2, x, {10, R(-4, 3)}), "Ví dụ 1b": (x**2 - 9, 3 * (x + 3), x, {-3, 6}),
         "Bài 21": (x * (x - 6) + 2 * (x - 6), 0, x, {6, -2}),
         "Bài 22": (x**2 - 4 + (x - 2) * (2 * x + 1), 0, x, {2, -1}),
@@ -335,7 +326,6 @@ def kiem() -> int:
         "Bài 34": ((R(13, 10) * x + R(26, 100)) * (R(2, 10) * x - 4), 0, x, {R(-1, 5), 20}),
         "Bài 35": ((2 * x + 4) * (x - S(2)), 0, x, {-2, S(2)}),
         "Bài 36": ((x - 1) * (3 - 2 * x) * (3 * x + 7), 0, x, {1, R(3, 2), R(-7, 3)}),
-        "Bài 44": ((x - 3) / (x - 1), (2 * x + 1) / (x - 1), x, {-4}),
         "Bài 45": (3 * x * (x + 1) - 5 * (x + 1), 0, x, {-1, R(5, 3)}),
         "Bài 46": ((3 * x - 1)**2 - (x + 3) * (3 * x - 1), 0, x, {R(1, 3), 2}),
         "Bài 47": (3 * x * (x + 4) + x**2 - 16, 0, x, {-4, 1}),
@@ -364,6 +354,8 @@ def kiem() -> int:
 
     bang("Bài 8a", 6 * x - 2 * x**3, 2 * x * (3 - x**2))
     bang("Bài 8b", 5 * x**3 - 15 * x**2 * y, 5 * x**2 * (x - 3 * y))
+    z = sp.Symbol("z")
+    bang("TH1c R", 3 * x**3 * y**3 - 6 * x * y**3 * z + x * y, x * y * (3 * x**2 * y**2 - 6 * y**2 * z + 1))
     bang("Bài 9", 6 * a * b - 9 * a * b**2, 3 * a * b * (2 - 3 * b))
     bang("Bài 10", (2 * y - 3) * x + 4 * y * (2 * y - 3), (2 * y - 3) * (x + 4 * y))
     bang("Bài 11a", 9 * x**2 - 16, (3 * x - 4) * (3 * x + 4))
@@ -378,7 +370,6 @@ def kiem() -> int:
         "Bài 2": all(((x + 3) * (2 * x - 5)).subs(x, v) == 0 for v in (-3, R(5, 2))),
         "Bài 15b": sp.solveset(x**2 + 16, x, sp.S.Reals) == sp.S.EmptySet,
         "Bài 43": (x / (x - 2)).subs(x, -4) == (1 / (x + 1) + 1).subs(x, -4) == R(2, 3),
-        "Bài 20 (x=-2 sai)": ((x + 2) / (x - 4) - 1).subs(x, -2) != (30 / ((x + 3) * (x - 4))).subs(x, -2),
         "Bài 30 thời gian": R(120, 40) == 3,
     }
     for nhan, ok in chk.items():
@@ -406,14 +397,20 @@ SUA_VD: dict[str, list[tuple[str, str]]] = {
                 ("Rút gọn và chuyển vế, ta được $[[fill:3x]]=6$ nên $x=",
                  "Khai triển, ta được $3x+3+2x-4=2x+5$.[[br]]Rút gọn và chuyển vế, ta được $[[fill:3x]]=6$[[br]]$x="),
                 ("$x=2$ [[fill:không thoả mãn]]", "$x=[[fill:2]]$ [[fill:không thoả mãn]]")],
-    "Ví dụ 4": [("$12+2=[[fill:14]]$", "$[[fill:12]]+2=[[fill:14]]$")],
+    "Ví dụ 4": [("$12+2=[[fill:14]]$", "$[[fill:12]]+2=[[fill:14]]$"),
+                ("Thời gian bạn Phong đi là $[[fill:\\dfrac{6}{x}]]$ (giờ).[[br]]Thời gian bạn Khang đi là $[[fill:\\dfrac{7}{x+2}]]$ (giờ).",
+                 "Thời gian bạn Phong đi là $[[fill:\\dfrac{6}{x}]]$ (giờ); thời gian bạn Khang đi là $[[fill:\\dfrac{7}{x+2}]]$ (giờ).")],
 }
 SUA_LG: dict[str, list[tuple[str, str]]] = {
-    "Bài 7.": [("$x=0$ hoặc $x-2=0$ nên $x=2$.", "$x=0$ hoặc $x-2=0$.[[br]]$x-2=0$ nên $x=2$.")],
     "Bài 43.": [("Hai vế có giá trị bằng nhau nên $x=-4$ là nghiệm",
                  "Hai vế có giá trị bằng nhau.[[br]]Vậy $x=-4$ là nghiệm")],
 }
-SUA_GV = [("không dùng dấu tương đương", "mỗi phép biến đổi viết một dòng")]
+SUA_GV = [("concept", "không dùng dấu tương đương", "mỗi phép biến đổi viết một dòng"),
+          # khung lượt 3 (12/12) đổi số bài
+          ("practice1", "Bài 7–13 ôn phân tích nhân tử phục vụ Bài 21–24; Bài 14–18 ôn ĐKXĐ",
+           "Bài 1, 2, 5–9 ôn phương trình tích dạng sẵn; Bài 10–15 ôn phân tích nhân tử phục vụ Bài 21–24; Bài 16–20 ôn ĐKXĐ"),
+          ("reflection", "Bài 31–56 in phiếu riêng (khoảng 91 phút); buổi sau chữa Bài 52, 54, 56",
+           "Bài 31–55 in phiếu riêng (khoảng 90 phút); buổi sau chữa Bài 51, 53, 55")]
 
 
 def sua_gem(s: str) -> str:
@@ -443,8 +440,13 @@ def sach(s: str) -> str:
 
 def build_seed():
     ga, gb, gc = (doc_gem(f"p1ch2-1112-{c}") for c in "abc")
-    LG = {x["label"].strip(): x["solution"] for x in gb["bai"] + gc["bai"]}
-    for f in sorted(GEM.glob("p1ch2-1112-sua*.json")):   # việc sửa (nếu có) đè lời giải cũ
+    LG_CU = {x["label"].strip(): x["solution"] for x in gb["bai"] + gc["bai"]}   # nhãn lượt 2
+    for nhan, cap in SUA_LG.items():
+        for a_, b_ in cap:
+            assert a_ in LG_CU[nhan], (nhan, a_)
+            LG_CU[nhan] = LG_CU[nhan].replace(a_, b_)
+    LG = {k["nhan"]: LG_CU[k["nhan_cu"]] for k in BAI if k["nhan_cu"]}
+    for f in sorted(GEM.glob("p1ch2-1212-sua*.json")):   # câu mới lượt 3, khoá theo nhãn mới
         g = doc_gem(f.stem)
         LG.update({x["label"].strip(): x["solution"] for x in g.get("bai", [])})
     VG = {x["label"].strip(): x["solution"] for x in ga["vi_du"]}
@@ -457,10 +459,6 @@ def build_seed():
         for a_, b_ in cap:
             assert a_ in VG[nhan_vd], (nhan_vd, a_)
             VG[nhan_vd] = VG[nhan_vd].replace(a_, b_)
-    for nhan, cap in SUA_LG.items():
-        for a_, b_ in cap:
-            assert a_ in LG[nhan], (nhan, a_)
-            LG[nhan] = LG[nhan].replace(a_, b_)
     thieu = [k["nhan"] for k in BAI if k["nhan"] not in LG] + [v["nhan"] for v in VIDU if v["nhan"] not in VG]
     assert not thieu, f"Gemini thiếu: {thieu}"
 
@@ -511,9 +509,9 @@ def build_seed():
     ga["the"][0]["text"] = ga["the"][0]["text"].replace(
         a_, "Dạng $(ax+b)(cx+d)=0$ ($a\\ne0$, $c\\ne0$): tích bằng $0$ khi có một nhân tử bằng $0$.")
     gv = ga["gv"]
-    for a_, b_ in SUA_GV:
-        assert a_ in gv["concept"], a_
-        gv["concept"] = gv["concept"].replace(a_, b_)
+    for ch, a_, b_ in SUA_GV:
+        assert a_ in gv[ch], a_
+        gv[ch] = gv[ch].replace(a_, b_)
     opener = {"type": "opener", "title": "MỞ MÀN THỰC TẾ (3--5 phút)", "text": sach(ga["mo_man"]).replace(H, "[[br]]")}
     review = {"kind": "review", "number": 1, "title": "Khám phá", "teacher_note": gv["review"], "blocks": [
         opener, {"type": "para", "text": r"\textbf{Nhắc lại kiến thức đã học.}"},
@@ -546,7 +544,24 @@ def build_seed():
         "stages": [review, concept, st1, st2, refl],
     }
     nhan = [b_["label"] for s in seed["stages"] for b_ in s["blocks"] if b_.get("type") == "problem"]
-    assert nhan == [f"Bài {i}." for i in range(1, 57)], nhan
+    assert nhan == [f"Bài {i}." for i in range(1, 56)], nhan
+    from gop_bai_ch2_9c import gop_bai_cung_lenh
+    gop_bai_cung_lenh(seed, [
+        # Trên lớp — Nhận biết
+        {"labels": ["Bài 3.", "Bài 4."], "lenh": "Giải các phương trình:", "per_line": 2},
+        {"labels": ["Bài 5.", "Bài 6.", "Bài 7.", "Bài 8.", "Bài 9."], "lenh": "Giải các phương trình:", "per_line": 2},
+        {"labels": ["Bài 10.", "Bài 11.", "Bài 12.", "Bài 13.", "Bài 14.", "Bài 15."],
+         "lenh": "Phân tích các đa thức sau thành nhân tử:", "per_line": 2},
+        # Trên lớp — Thông hiểu
+        {"labels": ["Bài 21.", "Bài 22.", "Bài 23.", "Bài 24."], "lenh": "Giải các phương trình:", "per_line": 2},
+        {"labels": ["Bài 25.", "Bài 26.", "Bài 27.", "Bài 28."], "lenh": "Giải các phương trình:", "per_line": 2},
+        # BTVN — Nhận biết
+        {"labels": ["Bài 32.", "Bài 33.", "Bài 34.", "Bài 35.", "Bài 36."], "lenh": "Giải các phương trình:", "per_line": 2},
+        {"labels": ["Bài 37.", "Bài 38."], "lenh": "Phân tích các đa thức sau thành nhân tử:", "per_line": 2},
+        # BTVN — Thông hiểu
+        {"labels": ["Bài 44.", "Bài 45.", "Bài 46.", "Bài 47.", "Bài 48."], "lenh": "Giải các phương trình:", "per_line": 2},
+        {"labels": ["Bài 49.", "Bài 50.", "Bài 51.", "Bài 52.", "Bài 53."], "lenh": "Giải các phương trình:", "per_line": 2},
+    ])
     return seed
 
 

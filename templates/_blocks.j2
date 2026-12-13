@@ -23,7 +23,7 @@
 ((* elif b.variant == "trap" *))\begin{callouttrap}((( _noi )))\end{callouttrap}
 ((* elif b.variant == "target" *))\begin{callouttarget}((( _noi )))\end{callouttarget}
 ((* elif b.variant == "tip" *))\begin{callouttip}((( _noi )))\end{callouttip}
-((* elif b.variant == "example" *))((* set _vd, _vl = tach_vi_du(b.text) if not b.figure and not b.so_do_nguoc else ("", "") *))((* if _vl *))((= Thầy 18/11/2026: hộp ví dụ không vừa trang thì tách — HAI hộp nối khít (đề: đáy mở · lời giải: đỉnh mở), chỗ nối là điểm ngắt trang hợp lệ của hộp chặng. =))\begin{calloutexampledau}((( _vd | tex )))\end{calloutexampledau}((* set _ms = manh_loi_giai(_vl) *))((* for _m in _ms *))\penalty0\nointerlineskip((* if loop.last *))\begin{calloutexampletiep}((( _m | tex )))\end{calloutexampletiep}((* else *))\begin{calloutexamplegiua}((( _m | tex )))\end{calloutexamplegiua}((* endif *))((* endfor *))((* else *))\begin{calloutexample}((( _noi )))\end{calloutexample}((* endif *))
+((* elif b.variant == "example" *))((* if not (show_solution is defined and show_solution) *))((= Thầy 12/12/2026: Phiếu HS bỏ phần Lời giải/Phân tích trong Ví dụ để GV tự giải trên bảng; Sổ tay GV vẫn in đủ lời giải. =))((* set _de_hs = b.text | strip_example_solution *))\begin{calloutexample}((( _de_hs | tex )))((* if b.figure *))\figbelow[3cm]{0.40}{((* if b.figure.image *))\includegraphics[width=\linewidth]{((( b.figure.image )))}((* else *))((( b.figure.tikz )))((* endif *))}{((( b.figure.caption | tex )))}((* endif *))\end{calloutexample}((* else *))((* set _vd, _vl = tach_vi_du(b.text) if not b.figure and not b.so_do_nguoc else ("", "") *))((* if _vl *))((= Thầy 18/11/2026: hộp ví dụ không vừa trang thì tách — HAI hộp nối khít (đề: đáy mở · lời giải: đỉnh mở), chỗ nối là điểm ngắt trang hợp lệ của hộp chặng. =))\begin{calloutexampledau}((( _vd | tex )))\end{calloutexampledau}((* set _ms = manh_loi_giai(_vl) *))((* for _m in _ms *))\penalty0\nointerlineskip((* if loop.last *))\begin{calloutexampletiep}((( _m | tex )))\end{calloutexampletiep}((* else *))\begin{calloutexamplegiua}((( _m | tex )))\end{calloutexamplegiua}((* endif *))((* endfor *))((* else *))\begin{calloutexample}((( _noi )))\end{calloutexample}((* endif *))((* endif *))
 ((* else *))\begin{noted}((( _noi )))\end{noted}((* endif *))
 
 ((* elif b.type == "opener" *))
@@ -46,7 +46,7 @@
     canh tay nào ở đây: bề rộng ô phương án tính từ số cột, chỗ né hình do TeX
     tính từ chiều cao hộp hình thật. ══ =))
 ((* set _pos = fig_side(b) *))
-((* set _nhan *))\textbf{((( b.label | tex )))}((* if b.level *))~\diffstars{((( b.level )))}((* elif b.tier == "onclass" *))~\diffstars{2}((* elif b.tier == "btvn" *))~\diffstars{1}((* elif b.tier == "extend" *))~\diffstars{3}((* endif *))((* endset *))
+((* set _nhan *))\textbf{((( b.label | tex )))}((* if co_sao_y(b) *))((* elif b.level *))~\diffstars{((( b.level )))}((* elif b.tier == "onclass" *))~\diffstars{2}((* elif b.tier == "btvn" *))~\diffstars{1}((* elif b.tier == "extend" *))~\diffstars{3}((* endif *))((* endset *))
 ((= THỨ TỰ CỐ ĐỊNH (Thầy chốt 22/09/2026): ĐỀ BÀI → HÌNH (to, trọn bề ngang) →
     phương án trắc nghiệm / các ý điền khuyết. Các ý a) b) c) vốn nằm chung trong
     `statement` nên phải tách ra, nếu không HS đọc ý trước khi thấy hình. =))
@@ -97,7 +97,7 @@
     [[br]] là MỘT đoạn dài chục dòng, cấm cắt thì cả cụm nhảy trang, để lại 10-11cm
     trắng (phiếu A trang 4, phiếu B trang 7 & 13). =))
 {\clubpenalty=10000 \widowpenalty=10000 \relax
-((* set _w = "[[/wrap]]" in b.statement *))((* if _w *))\begin{wrapclump}\leavevmode\hangafter=-5\hangindent=-0.38\linewidth\relax((( b.statement.split("[[/wrap]]")[0] | replace("[[wrap]]","") )))((* endif *))\textbf{((( b.label | tex )))}((* if b.level *))~\diffstars{((( b.level )))}((* elif b.tier == "onclass" *))~\diffstars{2}((* elif b.tier == "btvn" *))~\diffstars{1}((* elif b.tier == "extend" *))~\diffstars{3}((* endif *)) ((( (b.statement.split("[[/wrap]]")[1] if _w else b.statement) | tex )))((* if _w *))\end{wrapclump}((* endif *))
+((* set _w = "[[/wrap]]" in b.statement *))((* if _w *))\begin{wrapclump}\leavevmode\hangafter=-5\hangindent=-0.38\linewidth\relax((( b.statement.split("[[/wrap]]")[0] | replace("[[wrap]]","") )))((* endif *))\textbf{((( b.label | tex )))}((* if co_sao_y(b) *))((* elif b.level *))~\diffstars{((( b.level )))}((* elif b.tier == "onclass" *))~\diffstars{2}((* elif b.tier == "btvn" *))~\diffstars{1}((* elif b.tier == "extend" *))~\diffstars{3}((* endif *)) ((( (b.statement.split("[[/wrap]]")[1] if _w else b.statement) | tex )))((* if _w *))\end{wrapclump}((* endif *))
 \par}
 ((* endif *))
 ((= Từ đây trở xuống DÙNG CHUNG cho cả hai đường. =))

@@ -32,7 +32,7 @@ BANK = ROOT / "inputs/refs/ngan-hang-sheet/lop-9/dai-so/chuong-02.json"
 XONG = ROOT / "storage/gemini/xong"
 ID_LOP, ID_NB, ID_TH = "p4ch2-1112-lop", "p4ch2-1112-btvn-nb", "p4ch2-1112-btvn-th"
 ID_SUA = "p4ch2-1112-sua"   # Thầy chốt 11/12: lời giải 3 câu NB thay (nhãn = mã ngân hàng)
-MOI = ("gk1-ththcs-le-quy-don-2026-I3/c", "tl-pbt-tr045-7/2", "tl-bdt-tr003-6")
+MOI = ("gk1-ththcs-le-quy-don-2026-I3/c", "tl-bdt-tr003-6")
 
 NGUON = {r["ma"]: r["nguon"] for r in json.loads(BANK.read_text(encoding="utf-8"))["rows"]}
 
@@ -85,9 +85,10 @@ bai("cd9-tr037-2", "NB", "onclass",
 bai("ctst9-tr033-3", "NB", "onclass",
     r"[NB] Cho bất phương trình $x+3>0$. (1) Trong hai giá trị $x=0$ và $x=-5$, giá trị nào thoả mãn bất phương "
     r"trình? " + ng("ctst9-tr033-3"))
-# Thầy chốt 11/12: ck1-thanh-tri-2024-I/2 (ngân hàng band TH) → câu dưới.
-bai("tl-pbt-tr045-7/2", "NB", "onclass",
-    r"[NB] Giải bất phương trình: $x-4<-8$. " + ng("tl-pbt-tr045-7", ", ý 2"))
+# Khung lượt 3 (12/12): trở lại ck1-thanh-tri-2024-I/2 — tl-pbt-tr045-7/2 trùng nguyên văn tl-pbt-tr036-1 (P3 BTVN);
+# Thầy chốt giải ax + b dạng chuẩn là NB. Lời giải dùng lại bản Gemini lượt đầu (việc p4ch2-1112-lop, đã soát).
+bai("ck1-thanh-tri-2024-I/2", "NB", "onclass",
+    r"[NB] Giải bất phương trình sau: $-2x+6\ge0$. " + ng("ck1-thanh-tri-2024-I", ", ý 2"))
 
 # ───────────────────────────── TRÊN LỚP — THÔNG HIỂU, VẬN DỤNG ─────────────────────────────
 bai("ck1-nguyen-truong-to-2025-I1", "TH", "onclass",
@@ -201,8 +202,14 @@ bai("ck1-ngo-si-lien-2025-22", "VD", "btvn",
     r"[VD] Hằng ngày, Hải thường đạp xe với vận tốc $8$ km/h trên cung đường từ nhà đến trường để vừa kịp giờ vào "
     r"lớp. Sáng nay, vì muốn tranh thủ ôn bài đầu giờ, Hải dự định đạp xe nhanh hơn $4$ km/h so với mọi ngày để "
     r"đến sớm $10$ phút. Hỏi quãng đường từ nhà Hải đến trường dài bao nhiêu km? " + ng("ck1-ngo-si-lien-2025-22"))
-bai("tl-bdt-tr009-2/d", "VD", "btvn",
-    r"[VD] Với mọi $a$, $b$ chứng minh: $a^2+b^2+1\ge ab+a+b$. " + ng("tl-bdt-tr009-2", ", ý d"))
+bai("cd9-tr034-1", "VD", "btvn",
+    r"[VD] Chỉ số khối cơ thể, thường được biết đến với tên viết tắt BMI (tiếng Anh là Body Mass Index) cho phép "
+    r"đánh giá thể trạng của một người là gầy, bình thường hay béo. Chỉ số khối cơ thể của một người được tính theo "
+    r"công thức sau: $\mathrm{BMI}=\dfrac{m}{h^2}$, trong đó $m$ là khối lượng cơ thể tính theo kilôgam, $h$ là chiều "
+    r"cao tính theo mét. Căn cứ vào bảng đánh giá thể trạng ở người lớn theo BMI đối với khu vực châu Á -- Thái Bình "
+    r"Dương, một người đàn ông có $\mathrm{BMI}\ge 30$ sẽ bị béo phì độ II (trung bình) hoặc độ III (nặng). Bác Dũng "
+    r"có chiều cao $1{,}65$ m và cân nặng ít nhất $82$ kg. Hỏi bác Dũng có bị béo phì độ II hoặc độ III hay không? "
+    + ng("cd9-tr034-1"))
 
 # Số thẻ (= số [NB]/[TH]/[VD] trong đề) phải khớp khung.
 for _b in BAI:
@@ -272,8 +279,8 @@ def dap_so() -> dict[str, str]:
                            r"Vậy $x=3$ là nghiệm của bất phương trình a).")
     assert 0 + 3 > 0 and not (-5 + 3 > 0)
     D[L["ctst9-tr033-3"]] = r"$x=0$ thoả mãn ($3>0$ đúng); $x=-5$ không thoả mãn ($-2>0$ sai)."
-    assert bpt(x - 4 < -8) == Interval.open(-oo, -4)
-    D[L["tl-pbt-tr045-7/2"]] = r"$x<-8+4$, $x<-4$."
+    assert bpt(-2 * x + 6 >= 0) == Interval(-oo, 3)
+    D[L["ck1-thanh-tri-2024-I/2"]] = r"$x\le3$."
     assert nghiem(10 * (2 * x - 1), (3 * x + 7) * (2 * x - 1)) == {R(1, 2), 1}
     D[L["ck1-nguyen-truong-to-2025-I1"]] = r"$(2x-1)(3-3x)=0$; $x=\dfrac12$ hoặc $x=1$."
     s = nghiem(3 / (x + 2) - 4 / (2 - x), 7 / (x ** 2 - 4))
@@ -342,9 +349,10 @@ def dap_so() -> dict[str, str]:
     D[L["ck1-ngo-si-lien-2025-22"]] = (r"Gọi quãng đường là $x$ (km, $x>0$). Vận tốc sáng nay $8+4=12$ (km/h); "
                                        r"đổi $10$ phút $=\dfrac16$ giờ. $\dfrac{x}{8}-\dfrac{x}{12}=\dfrac16$, "
                                        r"$\dfrac{x}{24}=\dfrac16$, $x=4$. Quãng đường dài $4$ km.")
-    assert expand(2 * (a ** 2 + b ** 2 + 1 - a * b - a - b) - ((a - b) ** 2 + (a - 1) ** 2 + (b - 1) ** 2)) == 0
-    D[L["tl-bdt-tr009-2/d"]] = (r"Xét hiệu $H=a^2+b^2+1-ab-a-b$; $2H=(a-b)^2+(a-1)^2+(b-1)^2\ge0$ nên $H\ge0$, "
-                                r"tức là $a^2+b^2+1\ge ab+a+b$; dấu bằng khi $a=b=1$.")
+    assert R(82, 1) / (R(165, 100) ** 2) > 30
+    D[L["cd9-tr034-1"]] = (r"$h=1{,}65$ m nên $h^2=2{,}7225>0$; $m\ge 82$ nên "
+                           r"$\mathrm{BMI}=\dfrac{m}{h^2}\ge\dfrac{82}{2{,}7225}\approx 30{,}12>30$. "
+                           r"Bác Dũng bị béo phì độ II hoặc độ III.")
     assert set(D) == set(NHAN.values()), set(NHAN.values()) - set(D)
     return D
 
@@ -369,7 +377,7 @@ def so(ds):
 MACH_NB = {  # mạch của câu NB trên lớp (tiêu đề nhỏ)
     "pt": ("ck1-hoang-liet-2025-1-1", "ck1-ly-son-2025-I2a", "ctst9-tr010-1"),
     "bdt": ("tl-pbt-tr035-11", "ctst9-tr031-2/a", "gk1-ththcs-le-quy-don-2026-I3/c"),
-    "bpt": ("ctst9-tr033-2", "cd9-tr037-2", "ctst9-tr033-3", "tl-pbt-tr045-7/2"),
+    "bpt": ("ctst9-tr033-2", "cd9-tr037-2", "ctst9-tr033-3", "ck1-thanh-tri-2024-I/2"),
 }
 
 
@@ -487,7 +495,17 @@ SUA_CHU: dict[str, list[tuple[str, str]]] = {
     "Bài 37.": [("[[br]]$x^2-3x+1\\ge2x-2-3x+x^2$", "[[br]]Phá ngoặc ở vế phải, ta có $x^2-3x+1\\ge2x-2-3x+x^2$")],
     "Bài 12.": [("[[br]]$2-x\\ne0$ nên", "[[br]]\\hspace*{1.4em}$2-x\\ne0$ nên")],
 }
-SUA_TAY: dict[str, str] = {}
+SUA_TAY: dict[str, str] = {
+    "Bài 40.": (
+        r"Gọi $m$ (kg) là cân nặng của bác Dũng. Theo đề bài, ta có $m\ge 82$.[[br]]"
+        r"Với chiều cao $h=1{,}65$ m, ta tính $h^2=1{,}65^2=2{,}7225>0$.[[br]]"
+        r"Chia hai vế của bất đẳng thức $m\ge 82$ cho $2{,}7225>0$ (giữ chiều bất đẳng thức), ta có[[br]]"
+        r"$\mathrm{BMI}=\dfrac{m}{h^2}\ge\dfrac{82}{2{,}7225}$.[[br]]"
+        r"Ta có $\dfrac{82}{2{,}7225}\approx 30{,}12>30$.[[br]]"
+        r"Theo tính chất bắc cầu, ta có $\mathrm{BMI}>30$.[[br]]"
+        r"Vậy bác Dũng bị béo phì độ II hoặc độ III."
+    ),
+}
 
 
 def sua_chu(lg: dict) -> dict:
@@ -514,15 +532,26 @@ def main() -> int:
     lg = {m["label"]: nhip(m["solution"]) for g in gs for m in g["loi_giai"]}
     # Gemini nhận nhãn theo thứ tự khung (trước khi đổi chỗ _DOI) ⇒ đổi sang nhãn in.
     cu = {f"Bài {i}.": b["ma"] for i, b in enumerate(BAI, 1)}
-    lg = {NHAN[cu[k]]: v for k, v in lg.items() if cu[k] not in MOI}   # vị trí đã thay câu: bỏ lời giải cũ
+    lg = {NHAN[cu[k]]: v for k, v in lg.items() if cu[k] not in MOI and NHAN[cu[k]] not in SUA_TAY}   # vị trí đã thay câu: bỏ lời giải cũ
     g4 = gem(ID_SUA)
     assert g4, "chưa có kết quả Gemini việc sửa"
-    lg.update({NHAN[m["label"]]: nhip(m["solution"]) for m in g4["loi_giai"]})
+    lg.update({NHAN[m["label"]]: nhip(m["solution"]) for m in g4["loi_giai"] if m["label"] in MOI})
     lg = sua_chu(lg)
     lg.update(SUA_TAY)
     thieu = set(NHAN.values()) - set(lg)
     assert not thieu, thieu
     out = lap_seed(lg, gs[0])
+    from gop_bai_ch2_9c import gop_bai_cung_lenh
+    gop_bai_cung_lenh(out, [
+        # Trên lớp — Nhận biết
+        {"labels": ["Bài 1.", "Bài 2."], "lenh": "Giải các phương trình:", "per_line": 2},
+        # Trên lớp — Thông hiểu
+        {"labels": ["Bài 11.", "Bài 12."], "lenh": "Giải các phương trình:", "per_line": 2},
+        # BTVN — Nhận biết
+        {"labels": ["Bài 16.", "Bài 17.", "Bài 18.", "Bài 19.", "Bài 20."], "lenh": "Giải các phương trình:", "per_line": 2},
+        # BTVN — Thông hiểu
+        {"labels": ["Bài 32.", "Bài 33.", "Bài 34."], "lenh": "Giải các phương trình:", "per_line": 2},
+    ])
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("Đã ghi", OUT.relative_to(ROOT))
     return 0

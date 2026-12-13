@@ -68,13 +68,12 @@ DE = {
                          r"tuần thứ hai trở đi, trung bình mỗi tuần công ty dự kiến sẽ thu hút được $4500$ lượt tương tác. "
                          r"Hỏi công ty cần phải duy trì ít nhất bao nhiêu tuần nữa (kể từ tuần thứ hai) để đạt mục tiêu "
                          r"đề ra?"), None, None),
-    "Câu 12": ("ck1-duc-giang-2025-III2", 3, "VD1",
-               de("1,0", r"Một ca nô đi xuôi $1$ khúc sông $AB$ với vận tốc $30$ km/h sau đó đi ngược lại khúc sông đó. "
-                         r"Tính chiều dài khúc sông $AB$ biết thời gian đi xuôi ít hơn thời gian đi ngược là $30$ phút; "
-                         r"vận tốc của dòng nước là $3$ km/h và vận tốc riêng của ca nô không đổi."), None, None),
-    "Câu 13": ("tl-bdt-tr008-3", 3, "VD2",
-               de("1,0", r"Với mọi $a$, $b$, $c$ chứng minh $\dfrac{a^2+b^2+c^2}{3}\ge\left(\dfrac{a+b+c}{3}\right)^2$."),
-               None, None),
+    # 12/12: thay ck1-duc-giang-2025-III2 (ca nô, trùng P3 chương I) — điều phối sửa SUA_KT của khung
+    "Câu 12": ("ck1-phuc-dong-2025-d901-III1", 3, "VD1",
+               de("2,0", r"Một người đi xe đạp từ $A$ đến $B$ với tốc độ trung bình $15$ km/h. Lúc về người đó chỉ đi "
+                         r"với tốc độ $12$ km/h, nên thời gian về nhiều hơn thời gian đi là $45$ phút. Tính quãng đường "
+                         r"$AB$?"), None, None),
+    # "Câu 13" tl-bdt-tr008-3: 12/12 Thầy chốt BỎ (không có trong đề thi), Câu 12 nâng 2 điểm
 }
 
 # Chỗ đổi chữ so với nguyên văn ngân hàng (báo Thầy).
@@ -83,6 +82,8 @@ SUA_CHU = [
     "\"Giải phương trình\" (chỉ lấy ý 1).",
     "Câu 2 (cd9-tr009-3/a, SGK CD Hoạt động 3): chỉ lấy ý a; bỏ nhãn \"(2)\" và lệnh \"Hãy giải phương trình (2) theo "
     "các bước sau\".",
+    "Câu 12 (ck1-phuc-dong-2025-d901-III1): lệnh gốc \"Giải các bài toán sau bằng cách lập phương trình hoặc hệ "
+    "phương trình 1.\" bỏ (chỉ lấy ý 1); \"15km/h\", \"12km/h\" viết tách số và đơn vị.",
     "Câu 7 (ck1-phuc-tho-2024-II2/a), Câu 8 (ck1-nhat-tan-2025-I/a), Câu 10 (ck1-dong-anh-2024-I1b): lệnh gốc "
     "\"Giải các phương trình (và bất phương trình) sau\" đổi thành lệnh cho một ý.",
 ]
@@ -104,9 +105,8 @@ MA_TRAN = {
               r"$\dfrac{3}{2}m^2<\dfrac{3}{2}n^2<2n^2$"),
     "Câu 10": ("Giải bất phương trình có mẫu số, đưa về bậc nhất (C2-09)", "tự luận", r"$x\le\dfrac{11}{13}$"),
     "Câu 11": ("Giải bài toán thực tế bằng cách lập bất phương trình (C2-10)", "tự luận", "ít nhất $9$ tuần"),
-    "Câu 12": ("Giải bài toán bằng cách lập phương trình: chuyển động trên dòng nước (C2-03)", "tự luận", "$60$ km"),
-    "Câu 13": ("Chứng minh bất đẳng thức bằng xét hiệu, tổng bình phương không âm (C2-05)", "tự luận",
-               r"hiệu $=\dfrac{(a-b)^2+(b-c)^2+(c-a)^2}{9}\ge 0$"),
+    "Câu 12": ("Giải bài toán bằng cách lập phương trình: chuyển động đi và về, thời gian chênh lệch (C2-03)", "tự luận",
+               "$45$ km"),
 }
 
 
@@ -143,8 +143,8 @@ def kiem_dap_so() -> list[str]:
     can("Câu 11 BPT", solve_univariate_inequality(12500 + 4500 * x >= 50000, x, relational=False),
         Interval(R(25, 3), oo))
     can("Câu 11", ceiling(R(25, 3)), 9)
-    can("Câu 12 v ngược", 30 - 2 * 3, 24)
-    can("Câu 12", solve(x / 24 - x / 30 - R(1, 2), x), [60])
+    can("Câu 12 khử mẫu", expand(60 * (x / 12 - x / 15)), x)
+    can("Câu 12", solve(x / 12 - x / 15 - R(3, 4), x), [45])
     hieu = (a ** 2 + b ** 2 + c ** 2) / 3 - ((a + b + c) / 3) ** 2
     can("Câu 13", expand(9 * hieu - ((a - b) ** 2 + (b - c) ** 2 + (c - a) ** 2)), 0)
     can("Câu 13 tử", expand(3 * (a ** 2 + b ** 2 + c ** 2) - (a + b + c) ** 2),
@@ -212,7 +212,8 @@ def de_spec(rows: dict) -> dict:
             "Kiểm tra chương II 9C làm trong $90$ phút ở buổi Phiếu 4 (ôn tập chương), như chương I.",
             "100\\% câu lấy NGUYÊN VĂN từ ngân hàng phân dạng chương II (đề thi Hà Nội, SGK Cánh Diều, Chân trời "
             "sáng tạo, tài liệu tham khảo), không trùng câu nào của Phiếu 1--4 (khung KHUNG-CHUONG-II-LUAT-30-11).",
-            "Tầng C: NB $4$ điểm, TH $4$ điểm, VD $2$ điểm, không VDC; xếp câu từ dễ đến khó.",
+            "Tầng C: NB $4$ điểm, TH $4$ điểm, VD $2$ điểm (một bài lập phương trình $2$ điểm), không VDC; xếp câu từ dễ đến khó. "
+            "Thầy chốt 12/12/2026: bỏ câu chứng minh bất đẳng thức xét hiệu (không có trong đề thi), không thay.",
             "KHÔNG dùng dấu $\\Leftrightarrow$ trong lời giải; bất phương trình biến đổi từng dòng, nhân hoặc chia "
             "với số âm thì nêu rõ đổi chiều; phương trình chứa ẩn ở mẫu có điều kiện xác định và đối chiếu điều kiện.",
             "Tờ đề học sinh không in đáp số, không in nguồn; ma trận và đáp án chi tiết ở thư mục \\texttt{kiem-tra-chuong/}.",
@@ -242,7 +243,7 @@ def to_de() -> dict:
         {"kind": "concept", "number": 2, "title": "",
          "blocks": [para("\\textbf{PHẦN II (6,0 điểm).}")] + [bai(f"Câu {i}") for i in (7, 8, 9)]},
         {"kind": "practice1", "number": 3, "title": "", "blocks": [bai("Câu 10"), bai("Câu 11")]},
-        {"kind": "practice2", "number": 4, "title": "", "blocks": [bai("Câu 12"), bai("Câu 13")]},
+        {"kind": "practice2", "number": 4, "title": "", "blocks": [bai("Câu 12")]},
         {"kind": "reflection", "number": 5, "title": "",
          "blocks": [para("\\begin{center}\\textit{$-$ HẾT $-$}\\end{center}")]},
     ]
@@ -269,8 +270,7 @@ THEN_CHOT = {
     "Câu 9": [r"\dfrac{3}{2}m^2<\dfrac{3}{2}n^2", r"\dfrac{3}{2}n^2<2n^2"],
     "Câu 10": [r"13x\le11", r"x\le\dfrac{11}{13}"],
     "Câu 11": ["12500+4500x", "50000", r"\dfrac{25}{3}", "9"],
-    "Câu 12": ["27", "24", r"\dfrac{x}{24}", r"\dfrac{x}{30}", r"\dfrac{1}{2}", "x=60"],
-    "Câu 13": ["(a-b)^2", "(b-c)^2", "(c-a)^2", "9"],
+    "Câu 12": [r"\dfrac{x}{15}", r"\dfrac{x}{12}", r"\dfrac{3}{4}", "x=45", "45"],
 }
 
 
@@ -345,7 +345,7 @@ def ma_tran_dap_an(rows: dict, kq: dict) -> dict:
     stages = [head,
               {"kind": "concept", "number": 2, "title": "Đáp án Phần I (Câu 1 -- Câu 6)", "blocks": nhom(1, 2, 3, 4, 5, 6)},
               {"kind": "practice1", "number": 3, "title": "Đáp án Câu 7 -- Câu 10", "blocks": nhom(7, 8, 9, 10)},
-              {"kind": "practice2", "number": 4, "title": "Đáp án Câu 11 -- Câu 13", "blocks": nhom(11, 12, 13)},
+              {"kind": "practice2", "number": 4, "title": "Đáp án Câu 11 và Câu 12", "blocks": nhom(11, 12)},
               {"kind": "reflection", "number": 5, "title": "Biểu điểm tổng hợp",
                "blocks": [para(kq["bieu_diem"]), para(kq["tru_diem"]),
                           para("{\\small\\textbf{Nguồn đề} (ngân hàng \\texttt{inputs/refs/ngan-hang-sheet/lop-9/dai-so/chuong-02.json}).[[br]]" + nguon + "}")]}]
@@ -375,7 +375,7 @@ def main() -> int:
             loi.append(f"{c}: mã tờ đề {DE[c][0]} lệch DE_KT {ma}")
         if DE[c][1] != muc_lv[muc]:
             loi.append(f"{c}: level {DE[c][1]} lệch mức {muc}")
-        in_de = {0.5: "0,5", 0.75: "0,75", 1.0: "1,0"}[float(d)]
+        in_de = {0.5: "0,5", 0.75: "0,75", 1.0: "1,0", 2.0: "2,0"}[float(d)]
         if not DE[c][3].startswith(rf"\textbf{{({in_de} điểm)}}"):
             loi.append(f"{c}: điểm in trên đề lệch {d}")
     if abs(sum(r[3] for r in DE_KT) - 10) > 1e-9 or sum(r[4] for r in DE_KT) > PHUT:
@@ -403,7 +403,12 @@ def main() -> int:
             for k in ("bieu_diem", "tru_diem"):
                 if s.get(k):
                     kq[k] = s[k]
-        l2 = sua_gemini(kq) + soat_gemini(kq)
+        # 12/12 bỏ Câu 13, Câu 12 lên 2 điểm: sửa dòng biểu điểm tổng hợp (khớp đúng 1 lần)
+        kq["cau"] = [c for c in kq["cau"] if c["ma"] != "Câu 13"]
+        cu_bd = r"Câu 12 $1{,}0$đ $-$ Câu 13 $1{,}0$đ."
+        l2 = [] if kq["bieu_diem"].count(cu_bd) == 1 else ["biểu điểm: không thấy dòng Câu 12, 13 cũ"]
+        kq["bieu_diem"] = kq["bieu_diem"].replace(cu_bd, r"Câu 12 $2{,}0$đ (mỗi bước $0{,}25$đ).")
+        l2 += sua_gemini(kq) + soat_gemini(kq)
         for x in l2:
             print("✗", x)
         if l2:

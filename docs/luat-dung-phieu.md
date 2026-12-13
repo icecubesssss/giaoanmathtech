@@ -1,4 +1,4 @@
-# Luật dựng phiếu (Thầy chốt 30/11/2026, mở rộng 01/12/2026)
+# Luật dựng phiếu (Thầy chốt 30/11/2026, mở rộng 01/12/2026, cập nhật 12/12/2026)
 
 **Phạm vi (Thầy 01/12/2026: "Tất cả các phiếu luôn"):** **mọi phiếu mới** — mọi lớp (tiểu học, THCS),
 mọi tầng A/B/C/X, đại số lẫn hình, cả phiếu ôn tập. Khai `luat_30_11: true` ở thuyết minh và ở từng phiếu
@@ -27,6 +27,11 @@ Các luật khác (nguồn đề, đáp án, ẩn nguồn, trình bày, vẽ hì
   giả thiết ("Cho … biết tứ giác $BFEC$ nội tiếp. Chứng minh …") hoặc giữ nguyên ý đó nếu nó cũng là VD.
 - BTVN xếp theo cùng thứ tự.
 
+## 1b. Gộp bài cùng lệnh, sao đầu bài và căn 2 cột (Thầy chốt 12/12/2026)
+- **Sao ở đầu bài:** bài có các ý nhỏ mang sao riêng (`a) [NB]…`) thì nhãn `Bài N.` **KHÔNG in sao** — sao chỉ ghi ở từng ý (mẫu in `templates/_blocks.j2` tự xử lí qua `co_sao_y`, áp cho mọi phiếu).
+- **Gộp các bài cùng lệnh** (cả trên lớp lẫn BTVN): các bài tự luận liên tiếp **cùng lệnh, cùng mức, cùng mạch** (và cùng dạng nhỏ, vd tách riêng PT bậc nhất với PT tích) được gộp thành một bài có các ý `a), b), c)…`. **Không** gộp bài khác mức, khác mạch, trắc nghiệm với tự luận, bài lời văn hay ví dụ. Mã `dang_id` nối bằng `+` cùng mức (`NB3+NB4`, `TH1+TH2+…`) — `spec_gate` tự chia định mức theo hợp đồng thuyết minh; cập nhật lại toàn bộ tham chiếu `Bài X--Y` trong `Đích của buổi học` và `teacher_note`.
+- **Định dạng 2 cột thẳng hàng + dãn nhẹ dòng phân số:** mọi bài gộp và **ví dụ có nhiều ý** (`a), b)…`) trình bày **2 ý/dòng** bằng hai cột cố định `\parbox[t]{0.48\linewidth}` (`a, c, e…` thẳng cột trái; `b, d, f…` thẳng cột phải). Dòng có phân số (`\dfrac`/`\frac`) thêm đệm nhẹ trên–dưới (`\rule{0pt}{14pt}` + `\vspace{3pt}`, bỏ đệm dưới ở dòng cuối) để thoáng mắt, dễ đọc. Mẫu cài đặt tham chiếu: `scripts/gop_bai_ch2_9c.py`.
+
 ## 2. Nhận biết (NB): ôn kiến thức
 - Nhắc lại hoặc ôn **kiến thức quan trọng vừa học ở lý thuyết**, hoặc kiến thức bài trước / năm trước
   mà phiếu sẽ dùng: định nghĩa, định lí, công thức, điều kiện, đọc hình, phân biệt trường hợp.
@@ -53,12 +58,13 @@ Các luật khác (nguồn đề, đáp án, ẩn nguồn, trình bày, vẽ hì
 - Các **bước** bên trong một ý là việc của HS, không tách thành ý. Ví dụ bài Viète tính giá trị biểu thức:
   HS phải tự tìm m để phương trình có hai nghiệm phân biệt rồi mới dùng Viète và tính.
 - Thẻ trong đề: chỉ `[VD]` / `[VDC]`.
+- **Bám đề thi thật, đúng tầm tầng (Thầy 12/12/2026):** không đưa dạng HS tầng đó không thi vào mục VD (vd lớp 9C chương II bỏ chứng minh BĐT bình phương 2–3 biến — không thi vào 10 CT 2018, ở trường chỉ là câu 0,5đ VDC). Với phiếu kiến thức nền (như Bài 5 BĐT), chọn bài **đánh giá thực tế chiều xuôi** (dùng trực tiếp tính chất để đánh giá, chưa cần giải BPT) để dễ hơn và làm bước đệm trước phiếu sau (Bài 6 BPT) mà không trùng dạng.
 
-## 5. Ví dụ mẫu: nơi duy nhất có giàn giáo
-- Khác bài (khác cấu hình hoặc chiều hỏi, không chỉ đổi số), đứng cùng nhóm bài của nó.
-- Là **bài giải mẫu trình bày như đi thi**, có ≥ 2 ô `[[fill:…]]`, câu "Vậy …" có ô.
-- Điền khuyết, khung bài giải, sơ đồ ngược **chỉ có trong ví dụ** (và thẻ Dạng ở lý thuyết).
-  Bài tập và BTVN không có ô điền.
+## 5. Ví dụ mẫu (cập nhật 12/12/2026)
+- Khác bài (khác cấu hình hoặc chiều hỏi, không chỉ đổi số), đứng cùng nhóm bài của nó. Nếu ví dụ có nhiều ý `a), b)…` thì cũng căn **2 cột thẳng hàng** và dãn nhẹ dòng phân số như mục 1b.
+- **Bản Phiếu HS (`Phieu-HS.pdf`) và Slide:** **bỏ phần `Phân tích` và `Lời giải`** trong hộp `VÍ DỤ MẪU`, chỉ in đề bài (và hình nếu có) để GV tự giải trực tiếp trên bảng hướng dẫn HS (`templates/_blocks.j2` tự ẩn qua `strip_example_solution`).
+- **Bản Đáp án GV (`Dap-an-GV.pdf`):** vẫn giữ đầy đủ `Phân tích` + `Lời giải` chuẩn bài thi (có `[[fill:…]]` hiện đáp án) để GV tham khảo khi giảng.
+- Điền khuyết, khung bài giải, sơ đồ ngược **chỉ có trong phần GV của ví dụ** (và thẻ Dạng ở lý thuyết). Bài tập và BTVN không có ô điền.
 
 ## 6. Phiếu hình
 - Luật vẽ hình ở [luat-phieu-hinh.md](luat-phieu-hinh.md) vẫn giữ: HS vẽ vào vở (`ve_vao_vo`), hình to,
@@ -87,7 +93,7 @@ Các luật khác (nguồn đề, đáp án, ẩn nguồn, trình bày, vẽ hì
 ## 9. Cổng máy gác luật này
 | Luật | Cổng |
 |---|---|
-| Thứ tự NB→TH→VD; một bài một mức; thẻ khớp `level`; `dang_id` không gộp mức | `dan_dat_gate.check_nb_th_vd_30_11` (chặn) |
+| Thứ tự NB→TH→VD; một bài một mức; thẻ khớp `level`; `dang_id` không gộp khác mức (được gộp cùng mức `NB3+NB4` khi gộp bài cùng lệnh) | `dan_dat_gate.check_nb_th_vd_30_11` (chặn), `spec_gate._dem_theo_ma` |
 | Bài TH và VD chỉ đề: không `hints`, sơ đồ ngược, lời gợi ý | `dan_dat_gate.check_vd_chi_de` (chặn) |
 | Điền khuyết chỉ ở ví dụ, ẩn nguồn đề | `dan_dat_gate` (chặn) |
 | Bài TH tách từ đề VD (ý TH hoặc từng bước) được chung đề gốc nếu khác yêu cầu; cùng yêu cầu vẫn là trùng | `dan_dat_gate.check_khong_trung_de` |

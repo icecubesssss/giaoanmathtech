@@ -61,3 +61,16 @@ def test_dang_da_chot_ma_phieu_khong_co_bai_nao(tmp_path):
     (tmp_path / "thuyet-minh.json").write_text(json.dumps(spec), encoding="utf-8")
     warns = check_spec_conformance(_lesson(8), tmp_path / "phieu-a-test.json")
     assert any("NB2" in w and "KHÔNG có bài nào" in w for w in warns)
+
+
+def test_gop_bai_cung_muc_chia_theo_hop_dong(tmp_path):
+    """Gộp nhiều bài cùng mức (dang_id='NB1+NB2') vẫn khớp hợp đồng khi đủ ý, và vẫn bắt lỗi khi thiếu."""
+    spec = json.loads(json.dumps(_SPEC))
+    spec["phieu"][0]["rows"] = [
+        {"dang": "Giải PT bậc nhất 1", "band": "NB", "onclass": 3},
+        {"dang": "Giải PT bậc nhất 2", "band": "NB", "onclass": 2},
+    ]
+    (tmp_path / "thuyet-minh.json").write_text(json.dumps(spec), encoding="utf-8")
+    assert check_spec_conformance(_lesson(5, dang_id="NB1+NB2"), tmp_path / "phieu-a-test.json") == []
+    warns = check_spec_conformance(_lesson(3, dang_id="NB1+NB2"), tmp_path / "phieu-a-test.json")
+    assert any("NB2" in w and "KHÔNG có bài nào" in w for w in warns)

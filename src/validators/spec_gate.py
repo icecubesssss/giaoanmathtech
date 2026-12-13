@@ -136,19 +136,56 @@ def _ma_dang(p) -> list[str]:
     return [m.strip() for m in re.split(r"[+,]", p.dang_id or "") if m.strip()]
 
 
-def _dem_theo_ma(p) -> dict[str, int]:
-    """{mã dạng: số câu} của một bài — chia thẻ mức theo band của từng mã."""
+def _dem_theo_ma(p, hop_dong: dict[str, object] | None = None, seg: str = "") -> dict[str, int]:
+    """{mã dạng: số câu} của một bài — chia thẻ mức theo band của từng mã.
+
+    Nếu bài gộp nhiều mã CÙNG MỨC (vd `NB3+NB4`, `TH1+TH2+TH3+TH4` khi gộp bài
+    cùng lệnh) và có `hop_dong` + `seg`, phân bổ số thẻ cùng mức lần lượt theo
+    định mức của từng mã trong hợp đồng (phần dư dồn về mã cuối cùng mức) để
+    vẫn phát hiện thiếu/thừa ý mà không báo lệch giả.
+    """
     ma = _ma_dang(p)
     if len(ma) <= 1:
         return {ma[0]: _so_cau(p)} if ma else {}
     text = " ".join([p.statement or ""] + [h or "" for h in (p.hints or [])])
     tags = _TAG_RE.findall(text)
     out = {m: 0 for m in ma}
-    for t in tags:
-        dich = next((m for m in ma if re.match(rf"{t}\d", m)), ma[0])
-        out[dich] += 1
     if not tags:
-        out[ma[0]] = _so_cau(p)
+        total = _so_cau(p)
+        if hop_dong is None or not seg:
+            out[ma[0]] = total
+            return out
+        rem = total
+        for idx, m in enumerate(ma):
+            if idx == len(ma) - 1:
+                out[m] += rem
+            else:
+                cap = getattr(hop_dong.get(m), seg, 0) if m in hop_dong else 1
+                take = min(rem, max(0, int(cap)))
+                out[m] += take
+                rem -= take
+        return out
+    # Đếm số thẻ theo từng band trước
+    by_band: dict[str, int] = {}
+    for t in tags:
+        by_band[t] = by_band.get(t, 0) + 1
+    for t, total in by_band.items():
+        cung_band = [m for m in ma if re.match(rf"{t}\d", m)]
+        if not cung_band:
+            out[ma[0]] += total
+        elif len(cung_band) == 1 or hop_dong is None or not seg:
+            out[cung_band[0]] += total
+        else:
+            rem = total
+            for idx, m in enumerate(cung_band):
+                if idx == len(cung_band) - 1:
+                    out[m] += rem
+                    rem = 0
+                else:
+                    cap = getattr(hop_dong.get(m), seg, 0) if m in hop_dong else 1
+                    take = min(rem, max(0, int(cap)))
+                    out[m] += take
+                    rem -= take
     return out
 
 
@@ -196,7 +233,7 @@ def check_dang_mapping(lesson: LessonPackage, phieu, tol: int) -> list[str]:
         dem: dict[str, int] = {}
         for p in probs:
             if p.tier == seg:
-                for ma, n in _dem_theo_ma(p).items():
+                for ma, n in _dem_theo_ma(p, hop_dong, seg).items():
                     dem[ma] = dem.get(ma, 0) + n
         for ma, r in hop_dong.items():
             want, got = getattr(r, seg), dem.get(ma, 0)

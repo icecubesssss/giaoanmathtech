@@ -122,13 +122,21 @@ def nhan_y(y):
 
 
 def dong_y(ys):
-    """Các ý a) b)… (điền / tự luận): 2 cột nếu ngắn, không thì mỗi ý một dòng."""
-    if all(chu_tran(y["de"]) <= 34 for y in ys) and len(ys) >= 2:
-        cells = [nhan_y(y) + y["de"] for y in ys]
-        rows = [" & ".join(cells[i:i + 2]) for i in range(0, len(cells), 2)]
-        return ("\\par\\nopagebreak\\noindent\\begin{tabular}{@{}p{0.48\\linewidth}p{0.48\\linewidth}@{}}"
-                + " \\tabularnewline[6pt] ".join(rows) + "\\end{tabular}")
-    return "".join(f"\\par\\nopagebreak\\vspace{{3pt}}\\noindent {nhan_y(y)}{y['de']}" for y in ys)
+    """Các ý a) b)… (điền / tự luận): ghép cặp 2 cột cho các ý ngắn đứng cạnh nhau, ý dài xuống dòng riêng."""
+    out = []
+    i = 0
+    while i < len(ys):
+        if i + 1 < len(ys) and chu_tran(ys[i]["de"]) <= 42 and chu_tran(ys[i + 1]["de"]) <= 42:
+            rows = []
+            while i + 1 < len(ys) and chu_tran(ys[i]["de"]) <= 42 and chu_tran(ys[i + 1]["de"]) <= 42:
+                rows.append(f"{nhan_y(ys[i])}{ys[i]['de']} & {nhan_y(ys[i + 1])}{ys[i + 1]['de']}")
+                i += 2
+            out.append("\\par\\nopagebreak\\vspace{3pt}\\noindent\\begin{tabular}{@{}p{0.48\\linewidth}p{0.48\\linewidth}@{}}"
+                       + " \\tabularnewline[8pt] ".join(rows) + "\\end{tabular}")
+        else:
+            out.append(f"\\par\\nopagebreak\\vspace{{4pt}}\\noindent {nhan_y(ys[i])}{ys[i]['de']}")
+            i += 1
+    return "".join(out)
 
 
 def dung_sai(ys):

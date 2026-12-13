@@ -105,10 +105,11 @@ _HEAD_BTVN = re.compile(r"về\s*nhà|btvn", re.IGNORECASE)
 _HEAD_EXT = re.compile(r"mở\s*rộng|nhịp\s*cầu", re.IGNORECASE)
 _STRIP_TEX = re.compile(r"\\[a-zA-Z]+|\[\[[^\]]*\]\]|[{}$]")
 
-# Mẫu nhận diện bắt đầu phần Lời giải trong Ví dụ mẫu để ẩn trên Slide
+# Mẫu nhận diện bắt đầu phần Phân tích / Lời giải trong Ví dụ mẫu để ẩn trên Phiếu HS và Slide
+# (Thầy chốt 09/09/2026 trên Slide và 12/12/2026 trên Phiếu HS: GV tự giải trên bảng cho HS).
 _LOI_GIAI_PAT = (
-    r"(?:(?:\s*\[\[br\]\])*\s*(?:\{\s*(?:\\[a-zA-Z]+(?:\{[^{}]*\})?\s*)*Lời\s*giải[.:\-]?\s*\}"
-    r"|\\(?:textbf|textit|textsf|text)\{\s*Lời\s*giải[.:\-]?\s*\}|Lời\s*giải\s*[.:\-]?)).*?(?=(\\end\{minipage\}|$))"
+    r"(?:(?:\s*\[\[br\]\])*\s*(?:\{\s*(?:\\[a-zA-Z]+(?:\{[^{}]*\})?\s*)*(?:Phân\s*tích|Lời\s*giải)[.:\-]?\s*\}"
+    r"|\\(?:textbf|textit|textsf|text)\{\s*(?:Phân\s*tích|Lời\s*giải)[.:\-]?\s*\}|(?:Phân\s*tích|Lời\s*giải)\s*[.:\-]?)).*?(?=(\\end\{minipage\}|$))"
 )
 _LOI_GIAI_RE = re.compile(_LOI_GIAI_PAT, re.DOTALL)
 
@@ -512,6 +513,8 @@ def _env(show_solution: bool = False) -> Environment:
     # Filter đóng gói cờ bản in: chỉ Sổ tay GV mới thay [[fill:…]] bằng đáp án.
     env.filters["tex"] = lambda t: _texify(t, show_solution)
     env.filters["strip_example_solution"] = strip_example_solution
+    # Thầy 12/12/2026 (P1 ch.II 9C): bài có ý nhỏ mang sao riêng `a) [NB]` thì nhãn "Bài N." KHÔNG in sao.
+    env.globals["co_sao_y"] = lambda b: bool(_THE_SAU_Y.search(getattr(b, "statement", "") or ""))
     env.globals["split_reflection"] = split_reflection
     env.globals["group_slide_segments"] = group_slide_segments
     env.globals["mcq_cols"] = mcq_cols

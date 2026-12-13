@@ -38,6 +38,7 @@ Y_LAY = {
     "tl-cd123-tr011-2/b": "Chứng minh bất đẳng thức sau: x² − 2x + y² − 4y + 5 ≥ 0.",
     "tl-cd123-tr020-2/c": "Với mọi x, y, z, chứng minh: x² + y² + z² + 3 ≥ 2(x + y + z).",
     "tl-pbt-tr035-2/b": "Cho biết 25a ≥ 25b, hãy so sánh a và b.",
+    "tl-bdt-tr006-1/b": "Không thực hiện phép tính, hãy so sánh: −3 + 2^50 và −2 + 2^50",
     "cd9-tr032-3/a": "Chứng minh: √11 − √3 > √10 − √3.",
     "ctst9-tr037-4/a": "Cho a > b, chứng minh: a − 2 > b − 2.",
     "gk1-phan-dinh-giot-2024-2/b": "Cho a > b , hãy so sánh: −5a + 4 và −5b + 4",
@@ -60,8 +61,9 @@ BAI = [
     (8, "NB", "onclass", "NB8", "cd9-tr031-2", "tl", 1, r"$15-14=1>0$"),
     (9, "NB", "onclass", "NB9", "cd9-tr031-5", "tl", 2,
      r"a) $(a+c)-(b+c)=a-b>0$, hiệu dương; b) $a+c>b+c$"),
-    (10, "NB", "onclass", "NB10", "cd9-tr033-4", "tl", 2,
-     r"a) $a-b>0$, $b-c>0$, $a-c=(a-b)+(b-c)>0$; b) $a>c$"),
+    # Khung lượt 3 (12/12): cd9-tr033-4 (phát hiện tách a − c) → cd9-tr030-4 (cặp BĐT cùng chiều, 3 ý).
+    (10, "NB", "onclass", "NB10", "cd9-tr030-4", "tl", 3,
+     r"a) cùng chiều (cùng dấu $<$); b) cùng chiều (cùng dấu $>$); c) không cùng chiều"),
     (11, "NB", "onclass", "NB11", "tl-cd123-tr017-1", "tn_goc", 1, r"B. Nếu $a<b$, $b<c$ thì $a<c$"),
     (12, "NB", "onclass", "NB12", "ctst9-tr028-5", "tl", 1, r"$m\le\pi$ và $\pi\le n$ nên $m\le n$"),
     (13, "NB", "onclass", "NB13", "ctst9-tr036-8", "tn_goc", 1, r"B. $xz<yz$ nếu $z$ âm (sai, vì $z<0$ thì $xz>yz$)"),
@@ -71,8 +73,7 @@ BAI = [
     (17, "NB", "onclass", "NB17", "ctst9-tr034-1", "tl", 3,
      r"a) $x>-1$; b) $x>\dfrac12$; c) $x\ge-\dfrac23$ (nhân với số âm, đổi chiều)"),
     (18, "NB", "onclass", "NB18", "ctst9-tr030-6", "tl", 1, r"chia hai vế cho $-10<0$, đổi chiều: $m\ge n$"),
-    (19, "NB", "onclass", "NB19", "tl-bdt-tr004-8/a", "tl", 1,
-     r"Đúng, vì $x^2\ge 0$ với mọi $x$, nhân hai vế với $-3<0$ được $-3x^2\le 0$"),
+    # Khung lượt 3: bỏ tl-bdt-tr004-8/a (ngân hàng band TH, nối hai kiến thức).
     (20, "TH", "onclass", "TH1", "gk1-ban-mai-2024-3/3.1", "tl", 1, r"$3a+4>3b+4$"),
     (21, "TH", "onclass", "TH2", "gk1-nguyen-binh-khiem-2025-III1", "tl", 1, r"$-4a+3>-4b+3$"),
     (22, "TH", "onclass", "TH3", "gk1-phuc-loi-2024-32", "tl", 1, r"$2-5a<2-5b$ (đpcm)"),
@@ -83,9 +84,10 @@ BAI = [
     (26, "TH", "onclass", "TH7", "cd9-tr033-3", "tl", 1, r"$(a-1)^2-(a^2-1)=2-2a=2(1-a)\ge 0$ (đpcm)"),
     (27, "TH", "onclass", "TH8", "cd9-tr043-4", "tl", 1,
      r"$12{,}6<3a<12{,}9$ nên $13{,}8<3a+1{,}2<14{,}1$ (đpcm)"),
-    (28, "VD", "onclass", "VD1", "cd9-tr035-3", "tl", 1, r"$x^2+y^2-2xy=(x-y)^2\ge 0$ (đpcm)"),
-    (29, "VD", "onclass", "VD2", "tl-cd123-tr020-2/c", "tl", 1,
-     r"$x^2+y^2+z^2+3-2(x+y+z)=(x-1)^2+(y-1)^2+(z-1)^2\ge 0$ (đpcm)"),
+    (28, "VD", "onclass", "VD1", "gk1-tung-thien-2026-3-1", "tl", 1,
+     r"$1{,}5(v-3)\le 1{,}5\cdot 18=27$ km (tối đa $27$ km)"),
+    (29, "VD", "onclass", "VD2", "tl-pbt-tr037-1", "tl", 1,
+     r"Chu vi $4x-20>100>90$ m nên tấm lưới $90$ m không đủ dài"),
     # BTVN
     (30, "NB", "btvn", "NB20", "tl-hk1bt-tr003-3", "tn_goc", 1, r"C. $x\ge 16$"),
     (31, "NB", "btvn", "NB21", "ctst9-tr027-1", "tl", 1, r"$m\le 12$"),
@@ -93,16 +95,16 @@ BAI = [
     (33, "NB", "btvn", "NB23", "tl-pbt-tr035-12", "tl", 4, r"1) $k\ge 0$; 2) $e\le 0$; 3) $x\le 19$; 4) $y\le 10$"),
     (34, "NB", "btvn", "NB24", "ctst9-tr029-5", "tl", 1, r"hiện tại $b>a$; sau ba năm $b+3>a+3$"),
     (35, "NB", "btvn", "NB25", "cd9-tr032-4", "tl", 2, r"a) $ac-bc=(a-b)c>0$, hiệu dương; b) $ac>bc$"),
-    (36, "NB", "btvn", "NB26", "ctst9-tr028-3", "tl", 1, r"$a>c$ (tính chất bắc cầu)"),
+    (36, "NB", "btvn", "NB26", "ctst9-tr028-4", "tl", 1, r"$y<3{,}4<x$ nên $x>y$ (tính chất bắc cầu)"),
     (37, "NB", "btvn", "NB27", "cd9-tr043-1", "tn_goc", 1, r"C. $a-3<b-3$"),
     (38, "NB", "btvn", "NB28", "tl-pbt-tr035-2/b", "tl", 1, r"chia hai vế cho $25>0$, giữ chiều: $a\ge b$"),
     (39, "NB", "btvn", "NB29", "ctst9-tr029-1", "tl", 1,
      r"$2\,023>2\,022$, cộng $-2^{29}$ vào hai vế được điều phải chứng tỏ"),
-    (40, "NB", "btvn", "NB30", "cd9-tr032-3/a", "tl", 1, r"$\sqrt{11}>\sqrt{10}$, cộng $-\sqrt3$ vào hai vế (đpcm)"),
+    # 12/12 khung bỏ tl-bdt-tr006-1/b (trùng kiểu Bài 15 ctst9-tr029-3), không thay.
     (41, "NB", "btvn", "NB31", "ctst9-tr030-1", "tl", 1, r"$1\,962<1\,963$, nhân với $12>0$: $1\,962\cdot12<1\,963\cdot12$"),
     (42, "NB", "btvn", "NB32", "ctst9-tr030-2", "tl", 1, r"$47<50$, nhân với $-19<0$: $47\cdot(-19)>50\cdot(-19)$"),
     (43, "NB", "btvn", "NB33", "ctst9-tr037-4/a", "tl", 1, r"cộng $-2$ vào hai vế của $a>b$: $a-2>b-2$"),
-    (44, "NB", "btvn", "NB34", "tl-cd123-tr017-3", "tn_goc", 1, r"A. $a^2+b^2>0$"),
+    # Khung lượt 3: bỏ tl-cd123-tr017-3 (nối a² > 0, b² > 0 rồi tổng hai số dương).
     (45, "TH", "btvn", "TH9", "gk1-m-v-lomonoxop-2026-II1", "tl", 1, r"$-2+3a<-2+3b$"),
     (46, "TH", "btvn", "TH10", "gk1-phan-dinh-giot-2024-2/b", "tl", 1, r"$-5a+4<-5b+4$"),
     (47, "TH", "btvn", "TH11", "ck1-phuc-tho-2024-IV2", "tl", 1, r"$3a+2024>3b+2024$ (đpcm)"),
@@ -111,20 +113,29 @@ BAI = [
      r"a) $a^2-2a=a(a-2)\ge 0$; b) $(a+1)^2-(4a+1)=a^2-2a=a(a-2)\ge 0$"),
     (50, "TH", "btvn", "TH14", "tl-bdt-tr005-4", "tl", 1,
      r"Đúng: chiều rộng $x>5$ (cm), chiều dài $2x$, chu vi $2(x+2x)=6x>30$ (cm)"),
-    (51, "VD", "btvn", "VD3", "tl-bdt-tr009-5/a", "tl", 1,
-     r"$2(a^2+b^2-ab)=(a-b)^2+a^2+b^2\ge 0$ nên $a^2+b^2\ge ab$ (đpcm)"),
-    (52, "VD", "btvn", "VD4", "tl-hk1bt-tr004-7/3", "tl", 1,
-     r"$2a^2+b^2+c^2-2a(b+c)=(a-b)^2+(a-c)^2\ge 0$ (đpcm)"),
+    (51, "VD", "btvn", "VD3", "tl-pbt-tr036-7", "tl", 1,
+     r"$3(v+5)\le 3\cdot 35=105$ km (đpcm)"),
+    (52, "VD", "btvn", "VD4", "cd9-tr043-6", "tl", 1,
+     r"$a+b>c$ nên $a+b+c>2c$, tức $\dfrac{a+b+c}{2}>c$ (tương tự với $a$, $b$)"),
 ]
+
+def _dang_lai():
+    """dang_id = mức + thứ tự trong nhóm mức theo TM (khung lượt 3 bỏ câu ⇒ đánh lại)."""
+    dem = {}
+    for k, (so, muc, *r) in enumerate(BAI):
+        dem[muc] = dem.get(muc, 0) + 1
+        BAI[k] = (so, muc, r[0], f"{muc}{dem[muc]}", *r[2:])
+
+
+_dang_lai()
 
 VIDU = [  # (tên, đặt trước bài số, mã, đáp số)
     ("Ví dụ 1", 20, "tl-cd123-tr011-1/e", r"Đúng: $2a>2b$ nên $2a+1>2b+1$; $1>-3$ nên $2b+1>2b-3$; bắc cầu $2a+1>2b-3$"),
     ("Ví dụ 2", 22, "cd9-tr031-3/a", r"cộng $a$ vào hai vế của $a<b$: $2a<a+b$, tức $a+b>2a$ (đpcm)"),
     ("Ví dụ 3", 26, "cd9-tr032-2",
      r"$(a+1)^2-(2a+2)=a^2+2a+1-2a-2=a^2-1\le 0$ (vì $a^2\le 1$) nên $(a+1)^2\le 2a+2$ (đpcm)"),
-    ("Ví dụ 4", 28, "tl-cd123-tr011-2/b", r"$x^2-2x+y^2-4y+5=(x-1)^2+(y-2)^2\ge 0$ (đpcm)"),
-    ("Ví dụ 5", 28, "tl-bdt-tr008-2",
-     r"$2(x^2+y^2+z^2-xy-yz-zx)=(x-y)^2+(y-z)^2+(z-x)^2\ge 0$ nên $x^2+y^2+z^2\ge xy+yz+zx$ (đpcm)"),
+    ("Ví dụ 4", 28, "cd9-tr033-7",
+     r"Đổi $2$ giờ $30$ phút $=2{,}5$ giờ; $v\le 40$ nên $v+6\le 46$, nhân $2{,}5>0$ được $2{,}5(v+6)\le 115$ km"),
 ]
 KHAM_PHA_MA = "cd9-tr030-1"  # mở màn: SGK Cánh Diều 9 tập một, §1 Chương II, Ví dụ 1 (so sánh hai số)
 
@@ -142,13 +153,10 @@ def kiem() -> None:
     # Khai triển xét hiệu
     assert expand((a - 1) ** 2 - (a ** 2 - 1)) == expand(2 * (1 - a))                       # Bài 26
     assert expand((a + 1) ** 2 - (2 * a + 2)) == a ** 2 - 1                                  # Ví dụ 3
-    assert expand(x ** 2 + y ** 2 - 2 * x * y - (x - y) ** 2) == 0                           # Bài 28
-    assert expand(x**2 + y**2 + z**2 + 3 - 2*(x + y + z) - ((x-1)**2 + (y-1)**2 + (z-1)**2)) == 0  # Bài 29
-    assert expand(x**2 - 2*x + y**2 - 4*y + 5 - ((x-1)**2 + (y-2)**2)) == 0               # Ví dụ 4
-    assert expand(2*(x**2+y**2+z**2-x*y-y*z-z*x) - ((x-y)**2+(y-z)**2+(z-x)**2)) == 0     # Ví dụ 5
-    assert expand(2*(a**2 + b**2 - a*b) - ((a-b)**2 + a**2 + b**2)) == 0                  # Bài 51
-    assert expand(a**2 + b**2 - a*b - ((a - b/2)**2 + R(3, 4)*b**2)) == 0                 # Bài 51 (cách khung)
-    assert expand(2*a**2 + b**2 + c**2 - 2*a*(b + c) - ((a-b)**2 + (a-c)**2)) == 0        # Bài 52
+    assert R(3, 2) * (21 - 3) == 27                                                           # Bài 28 (ca nô ngược dòng)
+    assert 4 * 30 - 20 == 100 and 100 > 90                                                    # Bài 29 (bác An rào vườn)
+    assert R(5, 2) * (40 + 6) == 115                                                          # Ví dụ 4 (ca nô xuôi dòng)
+    assert 3 * (30 + 5) == 105                                                                # Bài 51 (ca nô xuôi dòng 3h)
     assert expand(a**2 - 2*a - a*(a - 2)) == 0 and expand((a+1)**2 - (4*a+1) - a*(a-2)) == 0  # Bài 49
     assert expand((a + c) - (b + c) - (a - b)) == 0                                         # Bài 9
     assert expand(a*c - b*c - (a - b)*c) == 0                                               # Bài 35
@@ -183,6 +191,8 @@ def kiem() -> None:
     assert all(sai.values())
     # Bài 50: chu vi 6x > 30 khi x > 5
     assert all(2 * (xv + 2 * xv) > 30 for xv in (R(51, 10), 6, 10))
+    assert sqrt(50) > 7 and 6 > sqrt(34) and sqrt(17) > sqrt(13) and sqrt(82) < sqrt(97)   # Bài 10 mới
+
     print("kiem: 12 khai triển xét hiệu + 12 câu số + 2 trắc nghiệm khớp SymPy")
 
 
@@ -226,8 +236,6 @@ SUA: dict = {
                               "Vì $a\\ge 2b$ nên cộng $a+7$ vào hai vế của bất đẳng thức $a\\ge 2b$, ta được")],
     ("Bài 48.", "solution"): [("Cộng $2-b$ vào hai vế của bất đẳng thức $-2+a\\ge -3+b$ ta được",
                               "Vì $-2+a\\ge -3+b$ nên cộng $2-b$ vào hai vế của bất đẳng thức này, ta được")],
-    ("Bài 44.", "solution"): [("Cộng theo vế hai bất đẳng thức cùng chiều ta được $a^2+b^2>0$.",
-                              "Tổng của hai số dương là một số dương nên $a^2+b^2>0$.")],
     ("Bài 5.", "solution"): [("b) Vì $a$ không lớn hơn $b$ nghĩa là", "b) $a$ không lớn hơn $b$ nghĩa là"),
                              ("c) Vì $m$ không nhỏ hơn $n$ nghĩa là", "c) $m$ không nhỏ hơn $n$ nghĩa là")],
 }
@@ -276,12 +284,12 @@ def dung_seed(G: dict) -> dict:
 
     L = lambda *ks: [bai[i] for i in ks]  # noqa: E731
     # Trong mỗi mạch (tiêu đề) đi trắc nghiệm → tự trình bày (dan_dat_gate.check_de_den_kho).
-    nb_khai_niem = L(1, 2, 3, 4, 5, 6, 7, 8)
-    nb_cong_nhan = L(13, 9, 14, 15, 16, 17, 18, 19)
-    nb_bac_cau = L(11, 10, 12)
+    nb_khai_niem = L(1, 2, 3, 4, 5, 6, 7, 10, 8)
+    nb_cong_nhan = L(13, 9, 14, 15, 16, 17, 18)
+    nb_bac_cau = L(11, 12)
     th_lop = L(20, 21, 22, 24, 23, 25, 26, 27)
     vd_lop = L(28, 29)
-    nb_nha = L(30, 37, 44, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43)
+    nb_nha = L(30, 37, 31, 32, 33, 34, 35, 36, 38, 39, 41, 42, 43)
     th_nha = L(45, 46, 47, 48, 49, 50)
     vd_nha = L(51, 52)
     thu_tu = nb_khai_niem + nb_cong_nhan + nb_bac_cau + th_lop + vd_lop + nb_nha + th_nha + vd_nha
@@ -304,12 +312,12 @@ def dung_seed(G: dict) -> dict:
         {"type": "noted", "variant": "theory", "title": "Chứng minh bất đẳng thức bằng cách xét hiệu",
          "text": va(G["LT3"]["solution"])}],
         "teacher_note": ("10 phút — đọc thẻ 1 và thẻ 2 cùng HS, nhấn mạnh nhân (chia) hai vế với số âm thì ĐỔI chiều; "
-                         "thẻ 3 nêu cách xét hiệu, để dành chi tiết cho Ví dụ 3--5.")}
+                         "thẻ 3 nêu cách xét hiệu, dùng ở Ví dụ 3.")}
     p1 = [{"type": "para", "text": (
-              f"\\textbf{{Đích của buổi học:}} Bài {n[29]} — chứng minh bất đẳng thức bằng cách xét hiệu, đưa hiệu về tổng "
-              f"các bình phương không âm.[[br]]"
+              f"\\textbf{{Đích của buổi học:}} Bài {n[29]} — vận dụng tính chất bất đẳng thức để đánh giá đại lượng "
+              f"trong bài toán thực tế (quãng đường, chu vi).[[br]]"
               f"Bài 1--{n[12]} ôn khái niệm và tính chất của bất đẳng thức; Bài {n[20]}--{n[27]} so sánh và chứng minh "
-              f"bất đẳng thức bằng tính chất, xét hiệu có điều kiện; Bài {n[28]}--{n[29]} vận dụng.")},
+              f"bất đẳng thức bằng tính chất, xét hiệu có điều kiện; Bài {n[28]}--{n[29]} vận dụng thực tế.")},
           H("Nhận biết — Bất đẳng thức"), *nb_khai_niem,
           H("Nhận biết — Liên hệ giữa thứ tự và phép cộng, phép nhân"), *nb_cong_nhan,
           H("Nhận biết — Tính chất bắc cầu"), *nb_bac_cau]
@@ -320,7 +328,7 @@ def dung_seed(G: dict) -> dict:
           vidu["Ví dụ 1"], bai[22], bai[24],
           vidu["Ví dụ 2"], bai[23], bai[25],
           vidu["Ví dụ 3"], bai[26], bai[27],
-          H("Vận dụng"), vidu["Ví dụ 5"], bai[28], vidu["Ví dụ 4"], bai[29]]
+          H("Vận dụng"), vidu["Ví dụ 4"], bai[28], bai[29]]
     mind = {"type": "mindmap", "caption": "Điền các ô trống để tự tóm tắt buổi học",
             "root": "Bất đẳng thức",
             "branches": [
@@ -330,25 +338,25 @@ def dung_seed(G: dict) -> dict:
                     {"label": "Nhân với số âm: [[blank:1.8cm]] chiều"}]},
                 {"label": "Chứng minh $A\\ge B$", "children": [
                     {"label": "Xét hiệu [[blank:1.8cm]]"},
-                    {"label": "Đưa về tổng các [[blank:1.8cm]] không âm"}]}]}
+                    {"label": "So sánh hiệu đó với [[blank:1.2cm]]"}]}]}
     refl = {"kind": "reflection", "number": 5, "title": "Tổng kết", "blocks": [
         mind, {"type": "para", "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."},
         *nb_nha, *th_nha, *vd_nha],
-        "solution": "Đáp án sơ đồ tư duy: $<$ · giữ nguyên · đổi · $A-B$ · bình phương.",
+        "solution": "Đáp án sơ đồ tư duy: $<$ · giữ nguyên · đổi · $A-B$ · $0$.",
         "teacher_note": (f"Sơ đồ tư duy 3 phút cuối buổi. Bài tập về nhà Bài {n[30]}--{n[52]} in thành phiếu riêng, "
                          f"khoảng 86 phút.")}
     st1 = {"kind": "practice1", "number": 3, "title": "Luyện tập 1 — Nhận biết", "blocks": p1, "teacher_note": (
         f"Khoảng 48 phút — Bài 1--{n[12]} là câu nhận biết, mỗi câu một bước: HS khoanh hoặc viết nhanh, GV chữa miệng. "
-        f"Bài 1--{n[8]} đọc, viết bất đẳng thức từ lời (lớn hơn, không lớn hơn, tối thiểu); Bài {n[13]}--{n[19]} cộng "
-        f"một số vào hai vế, nhân (chia) hai vế với số dương, số âm (dùng ở Bài {n[20]}--{n[27]}); Bài {n[19]} "
-        f"$-3x^2\\le 0$ chuẩn bị cho bình phương không âm ở phần vận dụng; Bài {n[11]}--{n[12]} tính chất bắc cầu.")}
+        f"Bài 1--{n[8]} đọc, viết bất đẳng thức từ lời (lớn hơn, không lớn hơn, tối thiểu); Bài {n[13]}--{n[18]} cộng "
+        f"một số vào hai vế, nhân (chia) hai vế với số dương, số âm (dùng ở Bài {n[20]}--{n[27]}); "
+        f"Bài {n[11]}--{n[12]} tính chất bắc cầu.")}
     st2 = {"kind": "practice2", "number": 4, "title": "Luyện tập 2 — Thông hiểu và vận dụng", "blocks": p2,
            "teacher_note": (
                f"Khoảng 72 phút — GV làm ví dụ cùng lớp (HS điền ô), rồi HS TỰ làm các bài ngay sau, không gợi ý: "
                f"Bài {n[20]}--{n[21]} (so sánh, nhân rồi cộng) HS làm ngay sau phần nhận biết; Ví dụ 1 cho Bài {n[22]}--{n[24]} "
                f"(nhân, cộng rồi bắc cầu); Ví dụ 2 cho Bài {n[23]}--{n[25]} (cộng biểu thức vào hai vế, xét hiệu); Ví dụ 3 cho Bài {n[26]}--{n[27]} (xét hiệu có điều kiện, bất đẳng thức kép). Vận dụng: "
-               f"Ví dụ 5 (xét hiệu, nhân 2) rồi Bài {n[28]}; Ví dụ 4 (ghép nhóm thành tổng bình phương) rồi Bài {n[29]} — cá nhân, gọi lên bảng. "
-               f"Lời giải chứng minh viết theo lối xét hiệu $A-B$ rồi kết luận.")}
+               f"Ví dụ 4 (đánh giá quãng đường ca nô xuôi dòng) rồi Bài {n[28]}--{n[29]} (ca nô ngược dòng, "
+               f"đánh giá chu vi mảnh vườn) — cá nhân, gọi lên bảng.")}
     return {
         "slug": OUT.stem,
         "title": "Bài 5. Bất đẳng thức và tính chất",
@@ -401,8 +409,89 @@ if __name__ == "__main__":
         kiem()
         sys.exit()
     G = {}
-    for k in ("nb1", "nb2", "th", "bt", "vd", "sua1", "sua2"):
+    for k in ("nb1", "nb2", "th", "bt", "vd", "sua1", "sua2"):  # sua1 (12/12): Bài 10, 36, 40 mới
         G.update(gem(k))
+    # Thầy chốt 12/12/2026: thay mục Vận dụng P2 (BĐT bình phương 2–3 biến, 9C không thi) bằng
+    # bài toán đánh giá thực tế chiều xuôi từ ngân hàng chương II (bước đệm trước P3).
+    G.update({
+        "Ví dụ 4": {
+            "statement": (
+                r"Một ca nô đi xuôi dòng trong $2$ giờ $30$ phút. Biết rằng tốc độ của ca nô khi nước yên lặng "
+                r"không quá $40$ km/h và tốc độ của dòng nước là $6$ km/h. Chứng minh quãng đường ca nô đi được "
+                r"trong thời gian trên không vượt quá $115$ km."
+            ),
+            "phan_tich": (
+                r"Đổi $2$ giờ $30$ phút $= [[fill:2{,}5]]$ giờ.[[br]]"
+                r"Gọi tốc độ ca nô khi nước yên lặng là $v$ (km/h, $v>0$), ta có $v \le [[fill:40]]$.[[br]]"
+                r"Tốc độ khi xuôi dòng là $v + [[fill:6]]$ (km/h); quãng đường là $2{,}5(v+6)$ (km)."
+            ),
+            "solution": (
+                r"Đổi $2$ giờ $30$ phút $= [[fill:2{,}5]]$ giờ.[[br]]"
+                r"Gọi $v$ (km/h, $v>0$) là tốc độ của ca nô khi nước yên lặng.[[br]]"
+                r"Theo đề bài, ta có $v \le [[fill:40]]$.[[br]]"
+                r"Cộng $6$ vào hai vế, ta được $v + 6 \le [[fill:46]]$.[[br]]"
+                r"Nhân hai vế với $[[fill:2{,}5]] > 0$ (giữ chiều bất đẳng thức), ta được $2{,}5(v + 6) \le [[fill:115]]$.[[br]]"
+                r"Vậy quãng đường ca nô đi được không vượt quá $[[fill:115]]$ km."
+            ),
+        },
+        "Bài 28.": {
+            "statement": (
+                r"[VD] Một chiếc ca nô chạy ngược dòng một khúc sông trong thời gian $1$ giờ $30$ phút. "
+                r"Biết vận tốc dòng nước là $3$ km/h và vận tốc thực của ca nô không vượt quá $21$ km/h. "
+                r"Hỏi quãng đường ca nô đi được trong khoảng thời gian đó tối đa là bao nhiêu ki-lô-mét?"
+            ),
+            "solution": (
+                r"Đổi $1$ giờ $30$ phút $= 1{,}5$ giờ.[[br]]"
+                r"Gọi $v$ (km/h, $v > 3$) là vận tốc thực của ca nô. Theo đề bài, ta có $v \le 21$.[[br]]"
+                r"Vận tốc ca nô khi chạy ngược dòng là $v - 3$ (km/h).[[br]]"
+                r"Cộng $-3$ vào hai vế của bất đẳng thức $v \le 21$, ta được $v - 3 \le 18$.[[br]]"
+                r"Nhân hai vế với $1{,}5 > 0$ (giữ chiều bất đẳng thức), ta được $1{,}5(v - 3) \le 1{,}5 \cdot 18 = 27$.[[br]]"
+                r"Vậy quãng đường ca nô đi được trong khoảng thời gian đó tối đa là $27$ km."
+            ),
+        },
+        "Bài 29.": {
+            "statement": (
+                r"[VD] Bác An muốn rào xung quanh mảnh vườn hình chữ nhật có số đo chiều dài là $x$ (m). "
+                r"Chiều rộng ngắn hơn chiều dài $10$ m. Bác An ước lượng là $x > 30$. Bác có tấm lưới dài khoảng $90$ m. "
+                r"Tấm lưới này có đủ dài để bác An rào vườn không? Giải thích vì sao."
+            ),
+            "solution": (
+                r"Chiều rộng của mảnh vườn hình chữ nhật là $x - 10$ (m).[[br]]"
+                r"Chu vi của mảnh vườn hình chữ nhật là $2(x + x - 10) = 4x - 20$ (m).[[br]]"
+                r"Vì $x > 30$ nên nhân hai vế với $4 > 0$ (giữ chiều bất đẳng thức), ta được $4x > 120$.[[br]]"
+                r"Cộng $-20$ vào hai vế của bất đẳng thức $4x > 120$, ta được $4x - 20 > 100$.[[br]]"
+                r"Vì $4x - 20 > 100$ và $100 > 90$ nên theo tính chất bắc cầu, ta có $4x - 20 > 90$.[[br]]"
+                r"Vậy tấm lưới dài khoảng $90$ m không đủ dài để bác An rào xung quanh mảnh vườn."
+            ),
+        },
+        "Bài 51.": {
+            "statement": (
+                r"[VD] Một ca nô đi xuôi dòng trong $3$ giờ. Biết rằng tốc độ của ca nô khi nước yên lặng "
+                r"không quá $30$ km/h và tốc độ của dòng nước là $5$ km/h. Chứng minh quãng đường ca nô đi được "
+                r"trong thời gian trên không vượt quá $105$ km."
+            ),
+            "solution": (
+                r"Gọi $v$ (km/h, $v > 0$) là tốc độ của ca nô khi nước yên lặng. Theo đề bài, ta có $v \le 30$.[[br]]"
+                r"Tốc độ của ca nô khi đi xuôi dòng là $v + 5$ (km/h).[[br]]"
+                r"Cộng $5$ vào hai vế của bất đẳng thức $v \le 30$, ta được $v + 5 \le 35$.[[br]]"
+                r"Nhân hai vế với $3 > 0$ (giữ chiều bất đẳng thức), ta được $3(v + 5) \le 3 \cdot 35 = 105$.[[br]]"
+                r"Vậy quãng đường ca nô đi được trong thời gian trên không vượt quá $105$ km."
+            ),
+        },
+        "Bài 52.": {
+            "statement": (
+                r"[VD] Chứng minh nửa chu vi của một tam giác lớn hơn độ dài mỗi cạnh của tam giác đó."
+            ),
+            "solution": (
+                r"Gọi độ dài ba cạnh của tam giác là $a$, $b$, $c$ ($a, b, c > 0$). Nửa chu vi của tam giác là $\dfrac{a+b+c}{2}$.[[br]]"
+                r"Theo bất đẳng thức tam giác, tổng độ dài hai cạnh lớn hơn độ dài cạnh còn lại nên $a + b > c$.[[br]]"
+                r"Cộng $c$ vào hai vế của bất đẳng thức $a + b > c$, ta được $a + b + c > 2c$.[[br]]"
+                r"Chia hai vế cho $2 > 0$ (giữ chiều bất đẳng thức), ta được $\dfrac{a+b+c}{2} > c$.[[br]]"
+                r"Chứng minh tương tự, ta cũng có $\dfrac{a+b+c}{2} > a$ và $\dfrac{a+b+c}{2} > b$.[[br]]"
+                r"Vậy nửa chu vi của một tam giác lớn hơn độ dài mỗi cạnh của tam giác đó."
+            ),
+        },
+    })
     seed = dung_seed(G)
     for s in seed["stages"]:
         print("--", s["kind"], s["title"])
@@ -414,6 +503,15 @@ if __name__ == "__main__":
                 print("   ", re.search(r"Ví dụ \d", b["text"]).group(0), "ô:", b["text"].count("[[fill:"))
     for x in soat(seed):
         print("SOÁT:", x)
+    from gop_bai_ch2_9c import gop_bai_cung_lenh
+    gop_bai_cung_lenh(seed, [
+        {"labels": ["Bài 5.", "Bài 6."],
+         "lenh": "Hãy chỉ ra các bất đẳng thức diễn tả mỗi khẳng định sau:", "per_line": 2},
+        {"labels": ["Bài 32.", "Bài 33."],
+         "lenh": "Hãy chỉ ra các bất đẳng thức diễn tả mỗi khẳng định sau:", "per_line": 2},
+        {"labels": ["Bài 39.", "Bài 40."],
+         "lenh": "Không thực hiện phép tính, hãy so sánh:", "per_line": 2},
+    ])
     if "--ghi" in sys.argv:
         OUT.write_text(json.dumps(seed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print("Đã ghi", OUT)

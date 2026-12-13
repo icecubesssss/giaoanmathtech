@@ -5,6 +5,7 @@
   p3ch2-1112-nb    : lời giải 31 câu NB (21 lớp + 10 BTVN).
   p3ch2-1112-th    : lời giải 15 bài TH (8 lớp + 7 BTVN) + Ví dụ 1, Ví dụ 2 điền khuyết.
   p3ch2-1112-vd    : lời giải 4 bài VD (2 lớp + 2 BTVN) + Ví dụ 3 điền khuyết.
+  p3ch2-1112-sua   : (12/12 khung lượt 3) lời giải 4 câu NB thay.
   p3ch2-1112-khung : kiểm tra bài cũ, nhắc lại kiến thức, thẻ "Giải bài toán bằng cách lập BPT", mẹo, sơ đồ tư duy.
 
   .venv/bin/python scripts/gemini/viec_1112_p3_ch2_9c.py [id…]
@@ -87,6 +88,24 @@ def nb_viec():
 ''' + CHUNG + "\n\n## Câu trắc nghiệm\n" + tn_khoi() + "\n## Câu trả lời ngắn\n" + khoi(tl) + '''
 ## Đầu ra JSON
 {"sua": [{"label": "TM1", "statement": "", "options": [], "answer": "D", "solution": "..."}, ... đủ 31 câu theo đúng nhãn ''' + nhan + r'''], "ghi_chu": "tự kiểm từng đáp án; nghi ngờ nếu có"}'''
+
+
+def sua_viec():
+    """12/12 khung lượt 3: lời giải 4 câu NB thay (tm="m…")."""
+    moi = [x for x in D.NB_LOP + D.NB_BTVN if str(x["tm"]).startswith("m")]
+    nhan = ", ".join(x["key"] for x in moi)
+    return r'''Bạn viết lời giải 4 câu Nhận biết (NB) cho phiếu Đại số lớp 9 (lớp học sinh yếu), Bài 6 "Bất phương trình bậc nhất một ẩn". Đề lấy nguyên văn, KHÔNG được sửa đề.
+
+- "solution": câu không có ý thì 1–3 dòng nối [[br]]; câu có ý 1), 2), … thì mỗi ý một dòng bắt đầu bằng nhãn ý. Mỗi dòng một câu căn cứ ngắn rồi kết quả, có đơn vị trong ngoặc nếu có.
+- Câu kiểm tra nghiệm: mỗi giá trị một dòng "Thay $x=1$ vào vế trái: $3\cdot1-4=-1$, vì $-1\le0$ là khẳng định đúng nên $x=1$ là nghiệm của bất phương trình." Dòng cuối "Vậy …".
+- Câu viết bất đẳng thức từ câu nói: mỗi ý một dòng, nêu dấu: "2) ``Không lớn hơn'' nghĩa là nhỏ hơn hoặc bằng: $x\le y$."
+- Câu giải bất phương trình: mỗi phép biến đổi một dòng, chia số dương ghi "Chia hai vế cho $3>0$:", kết luận "Vậy nghiệm của bất phương trình là $x>2$."
+- Câu phần trăm: một dòng "Khối lượng bột ngọt có trong gói $20$ g bột nêm là $20\cdot60\%=12$ (g)."
+- "answer": đáp án ngắn gọn; "options": []; "statement": "".
+
+''' + CHUNG + "\n\n## Câu trả lời ngắn\n" + khoi(moi) + '''
+## Đầu ra JSON
+{"sua": [{"label": "...", "statement": "", "options": [], "answer": "...", "solution": "..."}, … đủ 4 câu theo đúng nhãn ''' + nhan + r'''], "ghi_chu": "tự kiểm từng đáp án; nghi ngờ nếu có"}'''
 
 
 def th_viec():
@@ -180,7 +199,8 @@ def main():
     hd = REPO / "storage/gemini/hang-doi"
     hd.mkdir(parents=True, exist_ok=True)
     viec = (("nb", "p3-ch2-9c-sua.json", nb_viec()), ("th", "p3-ch2-9c-sua.json", th_viec()),
-            ("vd", "p3-ch2-9c-sua.json", vd_viec()), ("khung", "p3-ch2-9c-khung.json", khung_viec()))
+            ("vd", "p3-ch2-9c-sua.json", vd_viec()), ("khung", "p3-ch2-9c-khung.json", khung_viec()),
+            ("sua", "p3-ch2-9c-sua.json", sua_viec()))
     chon = sys.argv[1:]
     for ten, schema, prompt in viec:
         id_ = D.TIEN_TO + ten

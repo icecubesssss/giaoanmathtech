@@ -80,6 +80,15 @@ NB_LUU_Y = {
 }
 
 
+def nb_viec_luu_y(so, luu_y):
+    global NB_LUU_Y
+    cu, NB_LUU_Y = NB_LUU_Y, luu_y
+    try:
+        return nb_viec(so)
+    finally:
+        NB_LUU_Y = cu
+
+
 def nb_viec(so):
     return (r'''Bạn viết câu Nhận biết (NB) cho phiếu Toán 9 lớp học sinh yếu, buổi "Bất đẳng thức và tính chất". Câu NB ôn khái niệm bất đẳng thức, tính chất bắc cầu, liên hệ giữa thứ tự với phép cộng và phép nhân, lấy NGUYÊN VĂN từ SGK, đề thi, tài liệu.
 
@@ -186,6 +195,18 @@ def vd_viec():
 {"sua": [{"label": "Ví dụ 1", "statement": "...", "phan_tich": "...", "solution": "..."}, ... "Ví dụ 5", {"label": "KTBC", "statement": "...", "solution": "..."}, {"label": "LT1", "solution": "..."}, {"label": "LT2", "solution": "..."}, {"label": "LT3", "solution": "..."}], "ghi_chu": "số ô từng ví dụ; nghi ngờ nếu có"}''')
 
 
+# 12/12 khung lượt 3: ba câu NB thay (Bài 10, 36, 40 theo số dòng script) — việc nhỏ p2ch2-1112-sua1.
+SUA1_SO = [10, 36, 40]
+SUA1_LUU_Y = {
+    10: "Ba ý: câu dẫn nguyên văn rồi 'a) [NB] $3<4$ và $11<23$.', 'b) [NB] $\\sqrt{50}>7$ và $6>\\sqrt{34}$.', "
+        "'c) [NB] $\\sqrt{17}>\\sqrt{13}$ và $\\sqrt{82}<\\sqrt{97}$.' trên ba dòng. Lời giải mỗi ý chỉ nhìn dấu của hai bất đẳng "
+        "thức (cùng dấu $<$ hoặc cùng dấu $>$ thì cùng chiều), KHÔNG tính căn. Mỗi ý một câu \"Vậy …\".",
+    36: "Một ý. Lời giải: vì $y<3{,}4$ nên $3{,}4>y$; theo tính chất bắc cầu, $x>3{,}4$ và $3{,}4>y$ nên $x>y$. Vậy $x>y$.",
+    40: "Một ý, giữ câu dẫn \"Không thực hiện phép tính, hãy so sánh:\" rồi $-3+2^{50}$ và $-2+2^{50}$. Lời giải: vì $-3<-2$ nên "
+        "cộng $2^{50}$ vào hai vế ta được $-3+2^{50}<-2+2^{50}$. Vậy …",
+}
+
+
 def main():
     hd = REPO / "storage/gemini/hang-doi"
     hd.mkdir(parents=True, exist_ok=True)
@@ -196,6 +217,8 @@ def main():
     viec = [(f"{P.TIEN_TO}nb1", nb_viec(nb_lop)), (f"{P.TIEN_TO}nb2", nb_viec(nb_nha)),
             (f"{P.TIEN_TO}th", lg_viec(th_so, MO_TH)), (f"{P.TIEN_TO}bt", lg_viec(bt_so, MO_BT)),
             (f"{P.TIEN_TO}vd", vd_viec())]
+    if "--sua" in sys.argv:
+        viec = [(f"{P.TIEN_TO}sua1", nb_viec_luu_y(SUA1_SO, SUA1_LUU_Y))]
     chon = [a for a in sys.argv[1:] if not a.startswith("-")]
     for id_, prompt in viec:
         if chon and id_.rsplit("-", 1)[-1] not in chon:

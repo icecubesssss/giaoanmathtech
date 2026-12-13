@@ -44,17 +44,20 @@ SUA: dict = {
     1: {"lop": {"ck1-dong-anh-2024-I1a": [], "ck1-duc-giang-2025-I1": [], "ck1-hoai-duc-2024-1/b": [],
                 # 11/12 lượt 2: bớt thêm Nhật Tân (MTC hiệu hai bình phương, trùng kiểu Chu Văn An / Ba Đình) nhường giờ NB
                 "ck1-nhat-tan-2024-Ia": [],
-                # 11/12 lượt 3 (chuẩn một bước): x² − 2x = 0 phải đặt nhân tử chung rồi giải ⇒ thay PT tích dạng sẵn;
-                # TN giải PT chứa ẩn ở mẫu (giải đủ là TH) ⇒ bỏ; bớt thêm TH Hát Môn (HĐT, trùng kiểu Hai Bà Trưng)
+                # 11/12 lượt 3 (chuẩn tư duy): x² − 2x = 0 là kỹ thuật đưa về PT tích (dạng TH) ⇒ thay PT tích dạng sẵn;
+                # TN giải PT chứa ẩn ở mẫu (giải đủ là kỹ thuật dạng TH) ⇒ bỏ
                 "ck2-phan-dinh-phung-2025-I2": [
                     ("bai", "tl-cd123-tr001-1/a", "NB", 1, "giải PT tích dạng sẵn 3x(x − 1) = 0 — đáp số: x = 0 hoặc x = 1"),
                     ("bai", "gk1-kim-son-2024-1ab/a", "NB", 1, "giải PT tích dạng sẵn (x + 3)(x − 8) = 0 (đề thi) — đáp số: x = −3 hoặc x = 8"),
                     ("bai", "gk1-ththcs-le-quy-don-2026-I1ab/a", "NB", 1, "giải PT tích dạng sẵn (x − 2)(2x + 6) = 0 (đề thi) — đáp số: x = 2 hoặc x = −3")],
-                "cd9-tr027-1": [], "ctst9-tr024-3": [], "ck1-hat-mon-2025-III1a": []},
+                "cd9-tr027-1": [], "ctst9-tr024-3": []},
         "btvn": {"tl-bptsgk-tr003-2": [("bai", "tl-ptqv-tr001-2", "NB", 1, "tìm ĐKXĐ, hai mẫu nhị thức — đáp số: x ≠ 3; x ≠ −1")],
                  # 11/12 lượt 3: TN giải PT chứa ẩn ở mẫu là TH ⇒ PT tích dạng sẵn
                  "tl-cd123-tr007-2": [("bai", "tl-ptqv-tr002-1/a", "NB", 1, "giải PT tích dạng sẵn (2x + 1)(3x − 1) = 0 — đáp số: x = −1/2 hoặc x = 1/3")]}},
-    2: {"lop": {"tl-bdtsgk-tr003-6": [("bai", "ctst9-tr031-1", "NB", 4, "viết BĐT: lớn hơn, nhỏ hơn, ≤, ≥, 4 ý — đáp số: m > 8; n < 21; x ≤ 4; y ≥ 0")]},
+    2: {"lop": {"tl-bdtsgk-tr003-6": [("bai", "ctst9-tr031-1", "NB", 4, "viết BĐT: lớn hơn, nhỏ hơn, ≤, ≥, 4 ý — đáp số: m > 8; n < 21; x ≤ 4; y ≥ 0")],
+                # 11/12 lượt 3 (chuẩn tư duy): cd9-tr033-4 ý a phải phát hiện tách (a − b) + (b − c); tl-bdt-tr004-8/a band TH, nối x² ≥ 0 với nhân số âm
+                "cd9-tr033-4": [("bai", "cd9-tr030-4", "NB", 3, "cặp BĐT nào cùng chiều: 3 < 4 và 11 < 23; √50 > 7 và 6 > √34; √17 > √13 và √82 < √97 — đáp số: a) cùng chiều; b) cùng chiều; c) không cùng chiều")],
+                "tl-bdt-tr004-8/a": []},
         "btvn": {"tl-bdtsgk-tr003-7": [("bai", "tl-pbt-tr035-13", "NB", 4, "viết BĐT không lớn hơn, không nhỏ hơn, 4 ý — đáp số: a ≤ 8; b ≥ 7; t ≤ 5; …")],
                  # 11/12 lượt 2: tl-pbt-tr033-2 (cộng hai BĐT cùng chiều rồi chuyển vế) là hai bước ⇒ thay câu một bước
                  "tl-bptsgk-tr003-5": [("bai", "tl-pbt-tr035-2/b", "NB", 1, "Cho biết 25a ≥ 25b, so sánh a và b (chia hai vế cho số dương) — đáp số: a ≥ b")],
@@ -62,31 +65,37 @@ SUA: dict = {
                  "tl-bdtsgk-tr002-7": [("bai", "ctst9-tr029-1", "NB", 1, "cộng cùng một số vào hai vế — đáp số: 2023 > 2022 nên đúng")],
                  "tl-bdtsgk-tr003-4": [("bai", "ctst9-tr030-1", "NB", 1, "nhân hai vế với số dương — đáp số: 1962·12 < 1963·12"),
                                        ("bai", "ctst9-tr030-2", "NB", 1, "nhân hai vế với số âm — đáp số: 47·(−19) > 50·(−19)")],
-                 "tl-bdtsgk-tr003-10": []}},
+                 "tl-bdtsgk-tr003-10": [],
+                 # 11/12 lượt 3 (chuẩn tư duy): ctst9-tr028-3 band TH; cd9-tr032-3/a và tl-cd123-tr017-3 nối hai kiến thức
+                 "ctst9-tr028-3": [("bai", "ctst9-tr028-4", "NB", 1, "so sánh x và y biết x > 3,4 và y < 3,4 (bắc cầu) — đáp số: x > y")],
+                 "cd9-tr032-3/a": [],   # tl-bdt-tr006-1/b gần y hệt ctst9-tr029-3 (lớp) ⇒ bỏ, không còn NB chung hợp lệ để thay
+                 "tl-cd123-tr017-3": []}},
     # 11/12 sau duyệt: lớp bớt TH Chuyên Mỹ 1c (x < 3/2, trùng kiểu Hai Bà Trưng / Hoàng Liệt) nhường giờ cho NB;
     # BTVN thay Bát Tràng đề 2 (cùng bài đề 1 ở lớp, khác số) bằng xã Đông Anh GK2 (vốn + lãi ≥ 318,6 triệu)
     # 11/12 lượt 2: bớt Hoàng Liệt (trùng kiểu Hai Bà Trưng, ẩn hai vế)
     3: {"lop": {"gk1-chuyen-my-2025-1c": [], "ck1-hoang-liet-2025-1-3": [], "tl-bpt-tr007-1": [],
-                # 11/12 lượt 3 (chuẩn một bước): Bài 7 band TH; 9 − 3x ≤ 0 chuyển vế rồi chia = hai bước; ông Trí gắn tình huống đề
+                # 11/12 lượt 3: Bài 7 ngân hàng band TH (không hạ xuống NB); ông Trí gắn tình huống đề (luật 05/12)
                 "tl-pbt-tr002-7": [("bai", "ctst9-tr033-4", "NB", 1, "trong x = 1 và x = 2, giá trị nào là nghiệm của 3x − 4 ≤ 0 — đáp số: x = 1")],
-                "gk1-ly-nam-de-2024-II1/a": [("bai", "tl-pbt-tr002-5", "NB", 1, "TN: nhân hai vế của −3x > 30 với −1/3 được BPT nào — đáp số: C (x < −10)")],
+                # chuẩn tư duy 12/12: giải ax + b ? c dạng chuẩn là một kiến thức ⇒ giữ NB (sửa ghi chú "hai bước")
+                "gk1-ly-nam-de-2024-II1/a": [("bai", "gk1-ly-nam-de-2024-II1/a", "NB", 1, "giải BPT bậc nhất dạng chuẩn 9 − 3x ≤ 0 (chia số âm đổi chiều) — đáp số: x ≥ 3")],
                 "ctst9-tr032-2": [("bai", "tl-pbt-tr035-10", "NB", 4, "chỉ ra BĐT diễn tả khẳng định (lớn hơn, không lớn hơn, không nhỏ hơn, nhỏ hơn hoặc bằng), 4 ý — đáp số: x > 10; x ≤ y; p ≥ q; x ≤ −7")],
                 "tl-bpt-tr008-2/b": [("bai", "tl-bpt-tr006-4", "VD", 1, "lập BPT diện tích xung quanh hộp giấy — đáp số: x nhỏ nhất 13")]},
-        "btvn": {# 11/12 lượt 3: 2x + 1 > 0 và 12 − 4x ≤ 0 là hai bước; mua vở gắn tình huống đề
-                 "gk1-ngo-gia-tu-2024-2/a": [("bai", "tl-pbt-tr016-2", "NB", 1, "kiểm tra x = −5 có là nghiệm của 2x + 7 < 1 − 3x — đáp số: có (−3 < 16)")],
-                 "tl-cd123-tr018-7/b": [("bai", "cd9-tr038-1", "NB", 3, "kiểm tra x = 5 có là nghiệm của 6x − 29 > 0; 11x − 52 > 0; x − 2 ≤ 0 — đáp số: có; có; không")],
+        "btvn": {# 11/12 lượt 3: 12 − 4x ≤ 0 (x ≥ 3) trùng đáp số Bài 13 lớp ⇒ ý a cùng bài (3x − 6 > 0); mua vở gắn tình huống đề
+                 "gk1-ngo-gia-tu-2024-2/a": [("bai", "gk1-ngo-gia-tu-2024-2/a", "NB", 1, "giải BPT bậc nhất dạng chuẩn 2x + 1 > 0 — đáp số: x > −1/2")],
+                 "tl-cd123-tr018-7/b": [("bai", "tl-cd123-tr018-7/a", "NB", 1, "giải BPT bậc nhất dạng chuẩn 3x − 6 > 0 — đáp số: x > 2")],
                  "tl-pbt-tr002-6": [("bai", "ngoai:SGK CTST 6 tập 2 tr.48 Bài tập 3", "NB", 1, "Một loại bột nêm có chứa 60% bột ngọt. Tính khối lượng bột ngọt có trong gói 20 g bột nêm loại đó — đáp số: 12 g")],
                  "ck1-tan-trieu-2025-1/2": [("bai", "gk1-van-yen-2026-1d", "TH", 1, "giải BPT chứa phân thức mẫu 3 và 6 — đáp số: x > 3/2")],
                  "tl-cd123-tr019-2/a": [("bai", "sgk-b6-vdg1", "VD", 1, "lập BPT thi tuyển dụng 25 câu (+2/−1, tặng 5) — đáp số: ít nhất 15 câu")],
                  "gk1-bat-trang-2025-d2-3-2": [("bai", "gk2-xa-dong-anh-2025-32", "TH", 1, "Lập BPT gửi tiết kiệm 6,2%/năm, vốn + lãi ít nhất 318 600 000 đồng — đáp số: ít nhất 300 000 000 đồng")]}},
     4: {"lop": {"tl-bdt-tr003-4": [("bai", "tl-pbt-tr035-11", "NB", 4, "viết BĐT: số âm, số dương, ≥, >, 4 ý — đáp số: a < 0; b > 0; t ≥ 20; m > 50")],
                 # 11/12 lượt 2 (subagent P4 báo): Thanh Trì −2x + 6 ≥ 0 là hai bước (ngân hàng band TH) ⇒ BPT một bước chuyển vế
-                # 11/12 lượt 3: tl-pbt-tr045-7 trùng nguyên văn tl-pbt-tr036-1 (BTVN P3) ⇒ ý khác của chính bài cũ
-                "tl-pbt-tr005-7/a": [("bai", "tl-pbt-tr005-7/b", "NB", 1, "giải BPT một bước chuyển vế: x + 5 ≤ 0 — đáp số: x ≤ −5")],
+                # 11/12 lượt 3: tl-pbt-tr045-7 trùng nguyên văn tl-pbt-tr036-1 (BTVN P3); tl-pbt-tr005-7 là bản chép KNTT 2.16 ⇒
+                # trả lại Thanh Trì ý 2 (−2x + 6 ≥ 0: giải BPT bậc nhất dạng chuẩn = một kiến thức theo chuẩn tư duy 12/12; ý này mức NB)
+                "tl-pbt-tr005-7/a": [("bai", "ck1-thanh-tri-2024-I/2", "NB", 1, "giải BPT bậc nhất dạng chuẩn −2x + 6 ≥ 0 (đề thi) — đáp số: x ≤ 3")],
                 # Lương Thế Vinh 2.2 (tính cước rồi so sánh) nhiều bước ⇒ so sánh một bước khi nhân số âm
                 "gk1-luong-the-vinh-2026-2_2": [("bai", "gk1-ththcs-le-quy-don-2026-I3/c", "NB", 1, "Cho a < b, so sánh −2a và −2b (nhân hai vế với số âm) — đáp số: −2a > −2b")],
                 "tl-pbt-tr009-5": []},   # trùng nguyên đề tl-pbt-tr002-6 (mua vở) ở BTVN P3
-        "btvn": {"tl-bdt-tr005-1/c": [("bai", "tl-bdt-tr009-2/d", "VD", 1, "xét hiệu, nhân 2 đưa về tổng ba bình phương — đáp số: (a−b)² + (a−1)² + (b−1)² ≥ 0")],
+        "btvn": {"tl-bdt-tr005-1/c": [("bai", "cd9-tr034-1", "VD", 1, "đánh giá chỉ số BMI của bác Dũng bằng tính chất chia BĐT cho số dương — đáp số: BMI ≥ 30,12 > 30 (bị béo phì độ II hoặc độ III)")],
                  # 11/12: Bát Tràng đề 2 cùng bài đề 1 (Bài 18) khác số ⇒ thay PT tích khác trong ngân hàng
                  # 11/12 lượt 2: trồng cây (lập BPT rồi giải) nhiều bước ⇒ viết BĐT từ biển báo tối đa / tối thiểu, một bước mỗi ý
                  "tl-pbt-tr026-2": [("bai", "tl-bdt-tr003-6", "NB", 2, "viết BĐT cho tốc độ v theo biển tối đa 50 km/h và biển tối thiểu 30 km/h — đáp số: v ≤ 50; v ≥ 30")],
@@ -96,10 +105,12 @@ SUA: dict = {
 # từ ảnh trang (đã soi ảnh; số trang là trang in). {phiếu: {đoạn: {mã đứng trước: [dòng chèn ngay sau mã đó]}}}
 CHEN: dict = {
     1: {"lop": {
-        # 11/12 lượt 3: "tìm x" một phép tính (cộng/trừ hoặc nhân/chia) — nền giải từng nhân tử; bỏ ax + b = 0 lớp 8 (hai bước)
+        # 11/12 lượt 2: giải PT bậc nhất ax + b = 0 dạng chuẩn (một kiến thức; chuẩn tư duy Thầy 12/12 giữ NB)
         "ctst9-tr008-2/a": [
-            ("bai", "ngoai:SGK CD 7 tập 1 tr.16 Bài 4a, 4b, 4c", "NB", 3,
-             "Tìm $x$, biết: $x + \\left(-\\frac{1}{5}\\right) = \\frac{-4}{15}$; $3{,}7 - x = \\frac{7}{10}$; $x \\cdot \\frac{3}{2} = 2{,}4$ — đáp số: $x = -\\frac{1}{15}$; $x = 3$; $x = 1{,}6$")],
+            ("bai", "ngoai:SGK CD 8 tập 2 tr.44 Bài 3a, 3b, 3c", "NB", 3,
+             "Giải các phương trình: $6x + 4 = 0$; $-14x - 28 = 0$; $\\frac{1}{3}x - 5 = 0$ — đáp số: $x = -\\frac{2}{3}$; $x = -2$; $x = 15$"),
+            ("bai", "ngoai:SGK CTST 8 tập 2 tr.36 Bài 3a, 3b", "NB", 2,
+             "Giải các phương trình sau: $5x - 30 = 0$; $4 - 3x = 11$ — đáp số: $x = 6$; $x = -\\frac{7}{3}$")],
         "ck2-phan-dinh-phung-2025-I2": [
             ("bai", "ngoai:SGK CTST 8 tập 1 tr.24 Thực hành 1a, 1b, 1c", "NB", 3,
              "Phân tích các đa thức sau thành nhân tử: $P = 6x - 2x^3$; $Q = 5x^3 - 15x^2y$; $R = 3x^3y^3 - 6xy^3z + xy$ (đặt nhân tử chung) — đáp số: $2x(3 - x^2)$; $5x^2(x - 3y)$; $xy(3x^2y^2 - 6y^2z + 1)$"),
@@ -133,10 +144,8 @@ CHEN: dict = {
              "Tìm BCNN$(10, 1, 12)$; BCNN$(5, 14)$ (mẫu số chung để khử mẫu) — đáp số: $60$; $70$"),
             ],
         "ctst9-tr032-2": [
-            ("bai", "ngoai:SGK CTST 6 tập 2 tr.48 Bài tập 2", "NB", 1,
-             "Cà phê Arabica chứa 1,5% chất cafein. Tính lượng cafein có trong 300 g cà phê Arabica — đáp số: 4,5 g"),
-            ("bai", "ngoai:SGK CTST 6 tập 2 tr.48 Bài tập 6", "NB", 1,
-             "Trong một loại đậu nành nấu chín, chất đạm chiếm 32%. Hỏi phải nấu chín bao nhiêu ki-lô-gam đậu nành để có thể thu được 6,4 kg chất đạm? — đáp số: 20 kg"),
+            ("bai", "ngoai:SGK CTST 6 tập 2 tr.48 Bài tập 1a, 1b", "NB", 2,
+             "Một quyển sách có giá 48 000 đồng. Tìm giá mới của quyển sách sau khi: giảm giá 25%; tăng giá 10% — đáp số: 36 000 đồng; 52 800 đồng"),
             ("bai", "ngoai:SGK CD 7 tập 2 tr.46 Bài 6a", "NB", 1,
              "Lãi suất kì hạn 1 năm là $r\\%$/năm: viết biểu thức tiền lãi khi hết kì hạn nếu gửi $A$ đồng (cho bài gửi tiết kiệm) — đáp số: $A \\cdot \\frac{r}{100}$ (đồng)")]}},
 }
@@ -146,29 +155,41 @@ SUA_KT: dict = {
     "Câu 3": ("Câu 3", "tl-pbt-tr035-14", "NB", 1.0, 6, "viết BĐT diễn tả khẳng định, 4 ý (0,25đ/ý) — đáp số: n < 36; x ≤ 3; y ≥ 0; a ≤ 13"),
     "Câu 6": ("Câu 6", "tl-hk1bt-tr003-2", "NB", 0.5, 3, "trắc nghiệm: phát biểu sai khi a < b — đáp số: D"),
     "Câu 11": ("Câu 11", "ck1-tan-trieu-2025-3_2", "TH", 1.0, 9, "lập BPT: chiến dịch quảng cáo ít nhất 50 000 lượt — đáp số: ít nhất 9 tuần"),
+    # 12/12: ck1-duc-giang-2025-III2 (ca nô) đã dùng ở P3 chương I ⇒ thay bài lập PT chuyển động cùng dạng, mẫu hằng
+    # 12/12 Thầy chốt: bỏ Câu 13 (không có trong đề thi) ⇒ dồn 1 điểm vào Câu 12 (bài lập PT 2 điểm như đề thi HN), giữ VD 2
+    "Câu 12": ("Câu 12", "ck1-phuc-dong-2025-d901-III1", "VD", 2.0, 15,
+               "C2-03 (II-05) | Đề thi | Lập PT chuyển động đi – về, thời gian chênh 45 phút (x/12 − x/15 = 3/4), bậc nhất — đáp số: 45 km"),
+    "Câu 13": None,   # 12/12 Thầy: bỏ tl-bdt-tr008-3 (mục Mở rộng của tài liệu, không có trong đề thi), không thay
 }
 SOI: list[str] = [   # 11/12: Thầy "Oke làm nốt chương II" = duyệt khung; năm câu soi chốt theo tiền lệ chương I
     "**NB P1, P3 dưới mốc 40% ⇒ ĐÃ BÙ** bằng câu SGK Cánh Diều / Chân trời sáng tạo lớp 6–8, chép nguyên văn từ ảnh trang "
-    "(ghi sách, tập, trang in, số bài; không KNTT); mỗi câu NB một bước. P1 lớp +13 thẻ: giải PT bậc nhất (CD 8 tập 2 tr.44 Bài 3a, 3b, 3c; "
-    "CTST 8 tập 2 tr.36 Bài 3a, 3b), đặt nhân tử chung (CTST 8 tập 1 tr.24 Thực hành 1a, 1b; tr.25 Bài 1b; CD 8 tập 1 tr.28 Bài 5c), "
-    "hằng đẳng thức (CTST 8 tập 1 tr.24 Thực hành 2a, 2b; tr.25 Bài 2b, 3a), điều kiện xác định (CD 8 tập 1 tr.37 Bài 1a, 1b), "
-    "MTC (CD 8 tập 1 tr.33 Hoạt động 6); BTVN +3 thẻ (CTST 8 tập 1 tr.25 Bài 1a, 2a; CD 8 tập 1 tr.37 Bài 1c). "
+    "(ghi sách, tập, trang in, số bài; không KNTT; không trùng chương I). P1 lớp: giải PT bậc nhất (CD 8 tập 2 tr.44 Bài 3a, 3b, 3c; CTST 8 tập 2 tr.36 Bài 3a, 3b), "
+    "đặt nhân tử chung (CTST 8 tập 1 tr.24 Thực hành 1a, 1b, 1c; tr.25 Bài 1b; CD 8 tập 1 tr.28 Bài 5c), hằng đẳng thức (CTST 8 tập 1 tr.24 Thực hành 2a, 2b; tr.25 Bài 2b, 3a), "
+    "điều kiện xác định (CD 8 tập 1 tr.34 Hoạt động 8), MTC (CD 8 tập 1 tr.33 Hoạt động 6); BTVN: CTST 8 tập 1 tr.25 Bài 1a, 2a. "
     "P1 lớp bớt 4 TH trùng kiểu: `ck1-dong-anh-2024-I1a`, `ck1-duc-giang-2025-I1`, `ck1-hoai-duc-2024-1/b`, `ck1-nhat-tan-2024-Ia`. "
-    "P3 lớp +9 thẻ: bỏ dấu ngoặc (CTST 8 tập 1 tr.17 Bài 1b), nhân đơn thức với đa thức (CD 7 tập 2 tr.61 Luyện tập 2a), "
-    "BCNN (CTST 6 tập 1 tr.43 Bài tập 1d, 1e), tỉ số phần trăm (CTST 6 tập 2 tr.48 Bài tập 1a, 1b, 2, 4), biểu thức tiền lãi (CD 7 tập 2 tr.46 Bài 6a); "
-    "bớt 2 TH trùng kiểu `gk1-chuyen-my-2025-1c`, `ck1-hoang-liet-2025-1-3`. Biểu diễn tập nghiệm trên trục số: SGK lớp 9 CD/CTST/KNTT không dạy ⇒ không đưa.",
-    "**Soi lại mức NB (lượt 2)** ⇒ bỏ các câu NB hai bước đã thêm ở lượt 1: CTST 8 tập 1 tr.25 Bài 1c (đổi dấu rồi đặt nhân tử chung), "
-    "CD 8 tập 1 tr.28 Bài 5a (hiệu hai bình phương rồi thu gọn trong ngoặc), CD 8 tập 1 tr.37 Bài 4b và tr.33 Hoạt động 7 (quy đồng trọn vẹn), "
-    "CTST 6 tập 1 tr.43 Bài tập 3b (quy đồng ba phân số); BTVN P2 `tl-pbt-tr033-2` (cộng hai BĐT rồi chuyển vế) → `tl-pbt-tr035-2/b` (25a ≥ 25b ⇒ a ≥ b). "
-    "P4 lớp: `gk1-luong-the-vinh-2026-2_2` (tính cước rồi so sánh) → `gk1-ththcs-le-quy-don-2026-I3/c` (−2a và −2b); "
-    "`ck1-thanh-tri-2024-I/2` (−2x + 6 ≥ 0, hai bước) → `tl-pbt-tr045-7/2` (x − 4 < −8); P4 BTVN: `tl-pbt-tr026-2` (trồng cây, lập rồi giải) → `tl-bdt-tr003-6` (biển báo tối đa, tối thiểu).",
+    "P3 lớp: bỏ dấu ngoặc (CTST 8 tập 1 tr.17 Bài 1b), nhân đơn thức với đa thức (CD 7 tập 2 tr.61 Luyện tập 2a), BCNN (CTST 6 tập 1 tr.43 Bài tập 1d, 1e), "
+    "tỉ số phần trăm (CTST 6 tập 2 tr.48 Bài tập 1a, 1b), biểu thức tiền lãi (CD 7 tập 2 tr.46 Bài 6a); BTVN: CTST 6 tập 2 tr.48 Bài tập 3. "
+    "P3 lớp bớt 2 TH trùng kiểu `gk1-chuyen-my-2025-1c`, `ck1-hoang-liet-2025-1-3`. Biểu diễn tập nghiệm trên trục số: SGK lớp 9 CD/CTST/KNTT không dạy ⇒ không đưa.",
+    "**Soi lại mức NB (lượt 2)** ⇒ bỏ các câu NB nhiều bước đã thêm ở lượt 1: CTST 8 tập 1 tr.25 Bài 1c, CD 8 tập 1 tr.28 Bài 5a, "
+    "CD 8 tập 1 tr.37 Bài 4b và tr.33 Hoạt động 7 (quy đồng trọn vẹn), CTST 6 tập 1 tr.43 Bài tập 3b; BTVN P2 `tl-pbt-tr033-2` → `tl-pbt-tr035-2/b`.",
+    "**Soi lại mức NB (lượt 3, chuẩn tư duy Thầy 12/12)**: NB = nhớ/áp MỘT kiến thức, phép tính theo sau làm theo thói quen; không NB nếu nối hai kiến thức, "
+    "phải phát hiện cách biến đổi, hoặc chính là kỹ thuật của dạng TH (đưa về PT tích, giải PT chứa ẩn ở mẫu, giải BPT quy về bậc nhất); "
+    "câu ngân hàng band TH (cả câu) không hạ xuống NB; nguồn đã dùng ở chương I cũng tính là trùng. "
+    "P1: bỏ `ck2-phan-dinh-phung-2025-I2` (x² − 2x = 0), `cd9-tr027-1`, `ctst9-tr024-3`, BTVN `tl-cd123-tr007-2` (giải PT chứa ẩn ở mẫu), "
+    "CD 8 tập 1 tr.37 Bài 1a, 1b, 1c (trùng P1 chương I; 1b phải nhận ra x² + 16 > 0) ⇒ thêm PT tích dạng sẵn `tl-cd123-tr001-1/a`, `gk1-kim-son-2024-1ab/a`, "
+    "`gk1-ththcs-le-quy-don-2026-I1ab/a`, BTVN `tl-ptqv-tr002-1/a`, CD 8 tập 1 tr.34 Hoạt động 8 (ĐKXĐ), CTST 8 tập 1 tr.24 Thực hành 1c. "
+    "P2: bỏ `cd9-tr033-4` (phải tách (a − b) + (b − c)), `tl-bdt-tr004-8/a`, BTVN `ctst9-tr028-3` (band TH), `cd9-tr032-3/a`, `tl-cd123-tr017-3` "
+    "⇒ thêm `cd9-tr030-4` (cặp BĐT cùng chiều), BTVN `ctst9-tr028-4`. "
+    "P3: bỏ `tl-pbt-tr002-7` (band TH), `ctst9-tr032-2` (ông Trí) và BTVN `tl-pbt-tr002-6` (mua vở) gắn tình huống đề, CTST 6 tập 2 tr.48 Bài tập 4 (lặp ý tiền lãi với CD 7 Bài 6a) "
+    "⇒ thêm `ctst9-tr033-4`, `tl-pbt-tr035-10`, BTVN CTST 6 tập 2 tr.48 Bài tập 3; BTVN `tl-cd123-tr018-7/b` (x ≥ 3 trùng đáp số Bài 13) → ý a. "
+    "P4: `tl-pbt-tr045-7/2` trùng nguyên văn `tl-pbt-tr036-1` (BTVN P3) → trả lại `ck1-thanh-tri-2024-I/2` (−2x + 6 ≥ 0, dạng chuẩn giữ NB). Sửa lỗi SUA P3 `tl-bpt-tr007-1` nằm sau dấu # (ví dụ BPT mẹo cộng 1 nay đã bỏ thật).",
     "**Ví dụ P3 ⇒ GIỮ** (không thêm): dạng VD lập BPT (C2-10) đã có ví dụ mẫu `cd9-tr041-1` (lợi nhuận, đủ đặt ẩn – điều kiện – lập – giải – đối chiếu – kết luận) "
     "cùng ví dụ TH `tl-bpt-tr005-2`; thêm ví dụ nữa đẩy phần ví dụ quá 18′.",
     "**Bài KNTT ở mức VD ⇒ GIỮ** `sgk-2.31` (lớp P3), `sgk-2.32`, `sgk-b6-vdg1` (BTVN P3): luật chỉ cấm KNTT ở NB; kho thiếu bài lập BPT mức VD.",
     "**Bát Tràng đề 1 / đề 2 cùng bài khác số ⇒ ĐÃ THAY bản ở BTVN** (luật trùng thì thay): BTVN P3 `gk1-bat-trang-2025-d2-3-2` → "
     "`gk2-xa-dong-anh-2025-32` (gửi tiết kiệm 6,2%, vốn + lãi ≥ 318,6 triệu ⇒ ít nhất 300 triệu); BTVN P4 `gk1-bat-trang-2025-d2-2/a` → "
     "`gk1-son-dong-2024-d2-1/a` ((x + 5)(x − 4) = 0).",
-    "**KT Câu 13** `tl-bdt-tr008-3` (mục *Mở rộng* của tài liệu) ⇒ GIỮ.",
+    "**KT Câu 13** `tl-bdt-tr008-3` (mục *Mở rộng* của tài liệu) ⇒ 12/12 Thầy chốt BỎ (không có trong đề thi, đề cho lớp C), không thay; Câu 12 nâng lên 2 điểm.",
     "**Ví dụ mẫu P1** (CD Phong – Khang, tài liệu năng suất; `cd9-tr007-3`, `ctst9-tr011-1`) ⇒ GIỮ.",
     "**Soát thêm khi dựng thuyết minh:** BTVN P2 bỏ `tl-hk1bt-tr004-3` (đề hỏi \"bất đẳng thức tương đương\", SGV tr.48 không dùng khái niệm tương đương).",
 ]
@@ -197,7 +218,8 @@ def _nap():
         ph.append(p)
         for c in g.get("de_kt", []):
             if c["cau"] in SUA_KT:
-                kt.append(SUA_KT[c["cau"]])
+                if SUA_KT[c["cau"]] is not None:   # None = bỏ câu
+                    kt.append(SUA_KT[c["cau"]])
                 continue
             kt.append((c["cau"], c["ma"], c["muc"], c["diem"], c["phut"], c["ghi_chu"] + f" — đáp số: {c['dap_so']}"))
     return ph, kt
