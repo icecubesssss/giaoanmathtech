@@ -1,0 +1,99 @@
+{
+ "type": "object",
+ "required": [
+  "lop",
+  "btvn",
+  "ghi_chu"
+ ],
+ "properties": {
+  "lop": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "loai",
+     "ma",
+     "muc",
+     "n_the",
+     "ghi_chu",
+     "dap_so"
+    ],
+    "properties": {
+     "loai": {
+      "type": "string",
+      "enum": [
+       "bai",
+       "vd"
+      ]
+     },
+     "ma": {
+      "type": "string"
+     },
+     "muc": {
+      "type": "string",
+      "enum": [
+       "NB",
+       "TH",
+       "VD"
+      ]
+     },
+     "n_the": {
+      "type": "integer"
+     },
+     "ghi_chu": {
+      "type": "string"
+     },
+     "dap_so": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "btvn": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "loai",
+     "ma",
+     "muc",
+     "n_the",
+     "ghi_chu",
+     "dap_so"
+    ],
+    "properties": {
+     "loai": {
+      "type": "string",
+      "enum": [
+       "bai",
+       "vd"
+      ]
+     },
+     "ma": {
+      "type": "string"
+     },
+     "muc": {
+      "type": "string",
+      "enum": [
+       "NB",
+       "TH",
+       "VD"
+      ]
+     },
+     "n_the": {
+      "type": "integer"
+     },
+     "ghi_chu": {
+      "type": "string"
+     },
+     "dap_so": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}
