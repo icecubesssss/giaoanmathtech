@@ -157,7 +157,7 @@ def sinh_viec() -> None:
         data = [{"ma": r["id"], "de": r["de"], "nguon": r["nguon"], "bai_sgk": r["bai"], "ghi_chu": r.get("note", ""),
                  "y": [n for n, _ in r["y"]], "dang_cu": r["dang"], "muc_y_cu": [m for _, m in r["y"]]} for r in chunk]
         vid = f"{TIEN_TO}{k // CO_LO + 1:02d}"
-        viec = {"id": vid, "model": "gemini-4-hydrogen-medium",
+        viec = {"id": vid, "model": "gemini-4-neon-medium",
                 "prompt": tom.replace("{SO}", str(len(data))) + json.dumps(data, ensure_ascii=False, indent=1) + "\n",
                 "files": [], "schema": str(SCHEMA.relative_to(ROOT)), "timeout": "1200s",
                 "meta": {"ma": [r["id"] for r in chunk]}}

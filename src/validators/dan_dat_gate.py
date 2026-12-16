@@ -198,6 +198,8 @@ def check_de_den_kho(lesson: LessonPackage) -> list[str]:
 
 # ── 3. Khuôn bốn điểm ─────────────────────────────────────────────────────────
 def check_khuon_bon_diem(lesson: LessonPackage) -> list[str]:
+    if getattr(lesson, "theme", "") == "de_thi":
+        return []
     out: list[str] = []
     for st, _i, b, nhan in _problems_and_examples(lesson):
         if st.kind in ("review", "concept"):

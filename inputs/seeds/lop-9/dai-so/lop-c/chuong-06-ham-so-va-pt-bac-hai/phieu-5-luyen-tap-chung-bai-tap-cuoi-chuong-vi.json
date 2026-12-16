@@ -80,11 +80,11 @@
    "kind": "practice1",
    "number": 3,
    "title": "Luyện tập 1 — Nhận biết",
-   "teacher_note": "Khoảng 15 phút — Bài 1--8 là câu nhận biết, hỏi riêng từng kiến thức: HS trả lời miệng hoặc viết nhanh, chữa nhanh. Bài 1--5 ôn số nghiệm theo $\\Delta$, định lí Viète, nhẩm nghiệm và trường hợp $ac<0$ (dùng ở Bài 9--12 và Bài 13); Bài 6--8 ôn khai triển $(x_1+x_2)^2$ (dùng ở Bài 9), tiền lãi (dùng ở Bài 12) và công thức nghiệm.",
+   "teacher_note": "Khoảng 15 phút — Bài 1--8 là câu nhận biết, hỏi riêng từng kiến thức: HS trả lời miệng hoặc viết nhanh, chữa nhanh. Bài 1--5 ôn số nghiệm theo $\\Delta$, định lí Viète, nhẩm nghiệm và lập phương trình khi biết hai nghiệm (dùng ở Bài 9--12 và Bài 13); Bài 6--8 ôn khai triển $(x_1+x_2)^2$ (dùng ở Bài 9), tiền lãi (dùng ở Bài 12) và công thức nghiệm.",
    "blocks": [
     {
      "type": "para",
-     "text": "\\textbf{Đích của buổi học:} Bài 13 — chứng tỏ phương trình luôn có hai nghiệm phân biệt rồi tìm $m$ để hai nghiệm thỏa mãn hệ thức cho trước.[[br]]Bài 1--8 ôn số nghiệm, định lí Viète, nhẩm nghiệm, khai triển, tiền lãi và công thức nghiệm; Bài 9--12 tính giá trị biểu thức, tìm $m$ theo hệ thức, bài toán lãi suất; Bài 13 vận dụng."
+     "text": "\\textbf{Đích của buổi học:} Bài 13 — vận dụng định lí Viète và hạ bậc để tìm $m$ thỏa mãn hệ thức không đối xứng của hai nghiệm.[[br]]Bài 1--8 ôn số nghiệm, định lí Viète, nhẩm nghiệm, lập phương trình, khai triển, tiền lãi và công thức nghiệm; Bài 9--12 tính giá trị biểu thức, tìm $m$ theo hệ thức, bài toán lãi suất; Bài 13 vận dụng."
     },
     {
      "type": "para",
@@ -164,8 +164,15 @@
      "level": 1,
      "tier": "onclass",
      "dang_id": "NB7",
-     "statement": "[NB] Giải thích vì sao nếu $ac<0$ thì phương trình $ax^2+bx+c=0$ ($a\\ne 0$) có hai nghiệm là hai số trái dấu nhau. [[nguon:SGK Toán 9 Cánh Diều tập hai, tr.~64, Bài tập 3]]",
-     "solution": "Ta có $\\Delta=b^2-4ac$. Vì $b^2\\ge 0$ và $ac<0$ nên $-4ac>0$, do đó $\\Delta>0$.[[br]]\\hspace*{1.4em}Vì $\\Delta>0$ nên phương trình có hai nghiệm phân biệt $x_1$, $x_2$.[[br]]\\hspace*{1.4em}Theo định lí Viète, $x_1x_2=\\dfrac{c}{a}=\\dfrac{ac}{a^2}<0$ (vì $ac<0$ và $a^2>0$).[[br]]\\hspace*{1.4em}Vậy nếu $ac<0$ thì phương trình có hai nghiệm là hai số trái dấu nhau.",
+     "statement": "[NB] Phương trình bậc hai có hai nghiệm $x_1=13$ và $x_2=25$ là [[nguon:SGK Toán 9 tập hai, Bài tập 6{.}42]]",
+     "options": [
+      "$x^2-13x+25=0$.",
+      "$x^2-25x+13=0$.",
+      "$x^2-38x+325=0$.",
+      "$x^2+38x+325=0$."
+     ],
+     "answer": "C",
+     "solution": "Tổng hai nghiệm là $S=x_1+x_2=13+25=38$ và tích hai nghiệm là $P=x_1x_2=13\\cdot 25=325$.[[br]]\\hspace*{1.4em}Phương trình bậc hai nhận $x_1$, $x_2$ làm nghiệm là $x^2-Sx+P=0$, tức là $x^2-38x+325=0$.[[br]]\\hspace*{1.4em}Vậy chọn C.",
      "hints": []
     },
     {
@@ -301,8 +308,8 @@
      "tier": "onclass",
      "level": 3,
      "dang_id": "VD1",
-     "statement": "[VD] Cho phương trình $x^2+(m+1)x-3=0$. Chứng tỏ rằng phương trình luôn có $2$ nghiệm phân biệt với mọi giá trị của $m$. Gọi $x_1$, $x_2$ là nghiệm của phương trình trên. Tìm giá trị của $m$ để $\\dfrac{1}{x_1}+\\dfrac{1}{x_2}=2$. [[nguon:HK2 Phòng GD\\&ĐT Hà Đông, 2024--2025]]",
-     "solution": "Ta có $ac=1\\cdot(-3)=-3<0$ nên phương trình luôn có hai nghiệm phân biệt với mọi giá trị của $m$.[[br]]\\hspace*{1.4em}Theo định lí Viète, ta có $x_1+x_2=-(m+1)$, $x_1x_2=-3$.[[br]]\\hspace*{1.4em}$x_1x_2=-3\\ne 0$ nên $\\dfrac{1}{x_1}+\\dfrac{1}{x_2}=\\dfrac{x_1+x_2}{x_1x_2}=\\dfrac{-(m+1)}{-3}=\\dfrac{m+1}{3}$.[[br]]\\hspace*{1.4em}Theo đề bài, ta có $\\dfrac{m+1}{3}=2$, nên $m+1=6$, nên $m=5$.[[br]]\\hspace*{1.4em}Vậy $m=5$.",
+     "statement": "[VD] Cho phương trình $x^2-3x+1=0$ (*) có hai nghiệm phân biệt $x_1$, $x_2$. Tính giá trị của $m$ thỏa mãn $\\dfrac{m(x_1-1)(x_2-1)}{x_1^2+3x_2}=m+1$. [[nguon:đề luyện thi vào 10 số 19, Mathtech, 2025--2026]]",
+     "solution": "Xét phương trình $x^2-3x+1=0$ có $a=1$, $b=-3$, $c=1$, $\\Delta=(-3)^2-4\\cdot 1\\cdot 1=5>0$ nên phương trình (*) có hai nghiệm phân biệt $x_1$, $x_2$.[[br]]\\hspace*{1.4em}Theo định lí Viète, ta có $x_1+x_2=3$ và $x_1x_2=1$.[[br]]\\hspace*{1.4em}Ta có $(x_1-1)(x_2-1)=x_1x_2-(x_1+x_2)+1=1-3+1=-1$.[[br]]\\hspace*{1.4em}Vì $x_1$ là nghiệm của phương trình (*) nên $x_1^2-3x_1+1=0$, do đó $x_1^2=3x_1-1$.[[br]]\\hspace*{1.4em}Khi đó $x_1^2+3x_2=3x_1-1+3x_2=3(x_1+x_2)-1=3\\cdot 3-1=8\\ne 0$.[[br]]\\hspace*{1.4em}Thay vào hệ thức đã cho, ta được $\\dfrac{-m}{8}=m+1$, hay $-m=8m+8$, tức là $9m=-8$, nên $m=-\\dfrac{8}{9}$.[[br]]\\hspace*{1.4em}Vậy $m=-\\dfrac{8}{9}$.",
      "hints": []
     }
    ]

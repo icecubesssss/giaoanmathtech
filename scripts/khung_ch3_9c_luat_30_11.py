@@ -40,16 +40,42 @@ DANG = {
 }
 
 SUA: dict = {
+    1: {
+        "btvn": {
+            # Căn lồng 3 tầng là VDC (quá tầm 9C) → thay bằng bài thực tế hình vuông CTST mức VD chuẩn
+            "tl-1-can-bac--tr006-2/9": [("bai", "ctst9-tr053-8", "VD", 1, "Thực tế: cắt hai mảnh hình vuông diện tích 24 cm² và 40 cm² từ tấm thép")],
+        },
+    },
     2: {
         "lop": {
             "ck1-ban-mai-2024-5a/b": [("bai", "ck1-quoc-oai-2024-2-1/a", "NB", 1, "rút gọn biểu thức căn đồng dạng 2√8 − 3√18 + 4√50")],
             "cd9-tr061-1/c": [("bai", "ctst9-tr050-5/a", "NB", 1, "đưa thừa số vào trong dấu căn 4√3")],
+            # 3 câu NB cũ là khử mẫu/trục căn/giải PT 2–3 bước (band TH) → thay bằng NB 1 bước đúng chuẩn
+            "tl-3-bien-oi--tr006-3/a": [("bai", "cd9-tr060-1/a", "NB", 1, "đưa thừa số vào căn rút gọn 1 bước 3√(1/3)")],
+            "ctst9-tr056-2/a": [("bai", "cd9-tr057-1", "NB", 1, "so sánh √(4·25) và √4·√25 (quy tắc khai căn tích)")],
+            "ck1-phan-dinh-giot-2024-I/a": [("bai", "cd9-tr058-1", "NB", 1, "so sánh √(16/25) và √16/√25 (quy tắc khai căn thương)")],
             "ck1-ban-mai-2024-5b/b": [("bai", "ck1-ngo-si-lien-2024-1/b", "TH", 1, "rút gọn biểu thức số phối hợp trục căn thức 2/(√3+1) + √((1−√3)²)")],
             "ck1-giang-bien-2025-d1-1-1/b": [("bai", "ck1-ta-quang-buu-2025-I1/a", "TH", 1, "rút gọn biểu thức số (√10 − √20)/(√4 − √8)")],
+            # Bỏ ví dụ PT đặt ẩn phụ nghiệm vô tỉ 1 ± √5 (VDC, chưa học Δ); đổi bài VD sang PT tích theo √x nghiệm nguyên đẹp
+            "tl-4a-giai-ph-tr001-1": [],
+            "tl-4a-giai-ph-tr001-2/24": [("bai", "tl-4a-giai-ph-tr001-2/6", "VD", 1, "giải phương trình x − 5√x + 4 = 0 bằng phân tích thành nhân tử — đáp số: x ∈ {1; 16}")],
         },
         "btvn": {
             "ctst9-tr053-4/a": [("bai", "cd9-tr059-2", "NB", 1, "đưa thừa số ra ngoài rút gọn √20 − √5")],
             "gk1-newton-pascal-2026-I/b": [("bai", "ctst9-tr057-1/a", "NB", 1, "rút gọn biểu thức căn đồng dạng √24 − 4√6")],
+            # 4 câu NB cũ là trục căn/giải PT 2–3 bước (band TH) → thay bằng NB 1 bước đúng chuẩn
+            "ctst9-tr058-3/a": [("bai", "cd9-tr050-3/a", "NB", 1, "tính căn bậc hai số học √(4/25)")],
+            "tl-3-bien-oi--tr006-4/1": [("bai", "cd9-tr051-2/a", "NB", 1, "so sánh √3 và √5")],
+            "tl-2-lien-he--tr007-1/1": [("bai", "cd9-tr050-2/a", "NB", 1, "kiểm tra đúng/sai √49 = 7")],
+            "tl-4a-giai-ph-tr004-2/1": [("bai", "cd9-tr063-1/a", "NB", 1, "nhận biết căn thức bậc hai √(x+1)")],
+        },
+    },
+    4: {
+        "btvn": {
+            # Trục căn 2 bước (TH) → NB 1 bước; BPT mở rộng nghiệm vô tỉ (VDC) → BPT đề thi CK1 Tân Triều; Đ/S NTT → tự luận CK2 HBT
+            "ctst9-tr055-1/a": [("bai", "cd9-tr053-1/a", "NB", 1, "dùng máy tính cầm tay tính gần đúng √0,35")],
+            "tl-2-lien-he--tr007-3/c": [("bai", "ck1-tan-trieu-2025-2/3", "VD", 1, "câu phụ BPT chứa căn (đề CK1 Tân Triều 2025)")],
+            "de-thi-thu-ha-noi-nguyen-tat-thanh-2025-1/d": [("bai", "ck2-hai-ba-trung-2024-II/3", "VD", 1, "tìm x nguyên để biểu thức nhận giá trị nguyên (đề CK2 Hai Bà Trưng 2024)")],
         },
     },
     3: {

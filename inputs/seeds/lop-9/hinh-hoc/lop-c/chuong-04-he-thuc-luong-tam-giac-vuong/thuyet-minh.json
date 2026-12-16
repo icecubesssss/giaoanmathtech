@@ -1,890 +1,980 @@
 {
   "slug": "thuyet-minh-lop-9c-chuong-04-he-thuc-luong-tam-giac-vuong",
-  "title": "Chương IV. Hệ thức lượng trong tam giác vuông (Bài 11 $-$ Bài 12 SGK $+$ hệ thức đường cao)",
+  "title": "Chương IV. Hệ thức lượng trong tam giác vuông (Bài 11 – Bài 12 SGK \\& hệ thức đường cao) — bản luật 30/11",
   "grade": "lop-9",
   "subject": "hinh-hoc",
   "tier": "C",
   "tuan": "04-07",
+  "chuong": "chuong-04",
+  "luat_16_11": true,
+  "luat_30_11": true,
   "thoiluong": [
-    "Buổi 1: 90 phút (Bài 11 Tỉ số lượng giác của góc nhọn: 1 ca, SGK 4 tiết)",
-    "Buổi 2: 90 phút (Bài 12 Một số hệ thức giữa cạnh và góc trong tam giác vuông: 1 ca, SGK 3 tiết)",
-    "Buổi 3: 90 phút (Hệ thức lượng liên quan đến đường cao trong tam giác vuông: 1 ca, SGK bổ trợ 3 tiết)",
-    "Buổi 4: 90 phút (Luyện tập chung và Kiểm tra cuối chương IV: 45 phút luyện tập $+$ 45 phút kiểm tra chương, 1 ca, SGK 4 tiết)",
-    "\\textbf{Tổng 4 ca = 360 phút $\\approx$ 8 tiết} (SGK chương IV: 14 tiết)"
+    "Buổi 1: 90 phút — Bài 11 Tỉ số lượng giác của góc nhọn (1 ca; SGK 4 tiết)",
+    "Buổi 2: 90 phút — Bài 12 Một số hệ thức giữa cạnh, góc trong tam giác vuông \\& ứng dụng thực tế 1 tam giác vuông (1 ca; SGK 3 tiết)",
+    "Buổi 3: 90 phút — Hệ thức về cạnh và đường cao trong tam giác vuông: chứng minh qua đồng dạng, tính độ dài, chứng minh đẳng thức (1 ca; bổ trợ đề GK1/CK1)",
+    "Buổi 4: 90 phút — Ôn tập cuối chương IV (45 phút: ứng dụng thực tế ghép 2 tam giác vuông \\& hệ thức lượng giác) $+$ Kiểm tra chương IV (45 phút) (1 ca; SGK 4 tiết)",
+    "\\textbf{Tổng 4 ca = 360 phút $\\approx$ 8 tiết} (SGK KNTT chương IV: 11 tiết + bổ trợ hệ thức đường cao). Dạy 7/9 dạng đã chốt trên tab Dạng Ch.IV lớp 9C (bỏ C4-04 giải tam giác thường và C4-09 cực trị VDC)."
   ],
   "kien_thuc_nen": [
-    "Định lí Pythagore và tam giác vuông (Toán 8)",
-    "Các trường hợp đồng dạng của tam giác vuông: góc - góc, hai cạnh góc vuông tỉ lệ, cạnh huyền - cạnh góc vuông (Toán 8)",
-    "Định nghĩa cạnh huyền, cạnh góc vuông và tính chất hai góc nhọn phụ nhau trong tam giác vuông (Toán 7, Toán 8)"
+    "Định lí Pythagore thuận và đảo trong tam giác vuông (Toán 8).",
+    "Các trường hợp đồng dạng của tam giác vuông: góc – góc, hai cạnh góc vuông tỉ lệ (Toán 8) — nền tảng để tự chứng minh hệ thức đường cao.",
+    "Nhận diện cạnh huyền, cạnh góc vuông và tính chất hai góc nhọn phụ nhau trong tam giác vuông (Toán 7–8)."
   ],
   "lythuyet": [
-    "Xác định đúng cạnh huyền, cạnh đối, cạnh kề ứng với từng góc nhọn (kể cả khi hình bị xoay hướng).",
-    "Viết đúng bốn tỉ số lượng giác: $\\sin\\alpha = \\frac{\\text{đối}}{\\text{huyền}}$, $\\cos\\alpha = \\frac{\\text{kề}}{\\text{huyền}}$, $\\tan\\alpha = \\frac{\\text{đối}}{\\text{kề}}$, $\\cot\\alpha = \\frac{\\text{kề}}{\\text{đối}}$.",
-    "Nhớ giá trị lượng giác các góc đặc biệt $30^\\circ$, $45^\\circ$, $60^\\circ$; bấm máy tính cầm tay thành thạo cả hai chiều (tính tỉ số và tìm góc).",
-    "Áp dụng chính xác hệ thức giữa cạnh và góc để giải tam giác vuông: cạnh góc vuông $=$ cạnh huyền $\\cdot \\sin$ góc đối $=$ cạnh huyền $\\cdot \\cos$ góc kề.",
-    "Ứng dụng giải tam giác vuông vào các bài toán thực tế: đo chiều cao cây, tháp, khoảng cách hai điểm không tới được, góc nâng và góc hạ.",
-    "Nắm vững các hệ thức lượng đường cao $AH$: $b^2 = a \\cdot b'$, $c^2 = a \\cdot c'$, $h^2 = b' \\cdot c'$, $a \\cdot h = b \\cdot c$ và $\\frac{1}{h^2} = \\frac{1}{b^2} + \\frac{1}{c^2}$.",
-    "Trình bày bài tự luận chuẩn mực: luôn mở đầu bằng ``Xét tam giác $ABC$ vuông tại $A$'', ghi rõ hệ thức hoặc định lí áp dụng, thay số tính toán và có câu kết luận ``Vậy \\dots'' kèm đơn vị."
+    "Xác định chính xác cạnh huyền, cạnh đối, cạnh kề ứng với từng góc nhọn (kể cả khi hình xoay hướng) và viết đúng 4 tỉ số $\\sin, \\cos, \\tan, \\cot$.",
+    "Ghi nhớ tỉ số lượng giác hai góc phụ nhau, bảng giá trị các góc đặc biệt $30^\\circ, 45^\\circ, 60^\\circ$, và sử dụng thành thạo máy tính cầm tay cả hai chiều (tính tỉ số và tìm góc).",
+    "Vận dụng hệ thức giữa cạnh và góc để giải tam giác vuông và mô hình hoá bài toán thực tế đo chiều cao, khoảng cách, góc nâng, góc hạ (mục tiêu làm trọn Câu IV.1 đề CK1/GK1 — xuất hiện 87\\% đề GK1, 65\\% đề CK1).",
+    "Tự chứng minh các hệ thức cạnh – đường cao ($AH^2 = BH \\cdot CH$, $AB^2 = BH \\cdot BC$, $AB \\cdot AC = AH \\cdot BC$) thông qua tam giác đồng dạng trước khi áp dụng tính độ dài hoặc chứng minh đẳng thức đoạn thẳng (không học thuộc dùng thẳng).",
+    "Trình bày bài hình đúng chuẩn bài thi: luôn mở đầu bằng ``Xét $\\triangle ABC$ vuông tại $A$'', nêu rõ định lí/hệ thức, giữ giá trị chính xác ở bước trung gian, làm tròn đúng một lần ở bước cuối kèm đơn vị và câu kết luận ``Vậy \\dots''."
   ],
   "vidu": [
-    "Ví dụ mồi: Cho tam giác vuông có hai cạnh góc vuông $3$ cm và $4$ cm, dùng Pythagore tính cạnh huyền trước rồi viết 4 tỉ số lượng giác của từng góc nhọn.",
-    "Ví dụ thực tế: Bài toán bóng tòa tháp hoặc thang dựa tường, hướng dẫn học sinh vẽ mô hình tam giác vuông trước khi đặt công thức tính.",
-    "Ví dụ đường cao: Tính đường cao $AH$ khi biết hai hình chiếu $BH = 4$ cm, $CH = 9$ cm bằng $AH = \\sqrt{BH \\cdot CH}$."
+    "Phiếu 1: Chứng minh tam giác vuông bằng Pythagore đảo rồi tính 4 TSLG; tính biểu thức lượng giác dùng góc phụ nhau và $\\sin^2\\alpha + \\cos^2\\alpha = 1$.",
+    "Phiếu 2: Giải tam giác vuông biết cạnh góc vuông và một góc nhọn; mô hình hoá thang tựa tường (1 tam giác vuông) và thang cứu hộ đa bước.",
+    "Phiếu 3: Chứng minh $\\triangle ABH \\backsim \\triangle CAH \\Rightarrow AH^2 = BH \\cdot HC$; tính $BC, HB, AH$ từ hai cạnh góc vuông; chứng minh $AM \\cdot AB = AN \\cdot AC$ qua hình chiếu.",
+    "Phiếu 4: Đổi góc phụ nhau và chứng minh đẳng thức lượng giác ($HN = AB \\cdot \\sin^2 B$, $BE = BC \\cdot \\cos^3 B$) bám nhóm hay thi nhất (IV-13) trước giờ kiểm tra chương 45 phút."
   ],
   "dang_vd": [
-    "Giải tam giác vuông kết hợp tính cạnh và góc nhọn trong các bài toán thực tế đa bước.",
-    "Vận dụng hệ thức lượng đường cao tính diện tích và độ dài các đoạn thẳng trong hình học phẳng.",
-    "Bài toán đo đạc thực tế có sử dụng giác kế (tính cả chiều cao người quan sát)."
+    "Tính giá trị biểu thức lượng giác phối hợp góc đặc biệt, cặp góc phụ nhau và $\\sin^2\\alpha + \\cos^2\\alpha = 1$ từ đề GK1 (C4-02).",
+    "Bài toán thực tế đa bước dùng tỉ số lượng giác trên 1 tam giác vuông (98 đề thi — IV-09) và 1 bài mở rộng ghép 2 tam giác vuông (IV-10).",
+    "Chứng minh đẳng thức đoạn thẳng, hình chiếu (86 đề — IV-12: $ME \\cdot MN = MF \\cdot MP$) và đẳng thức lượng giác (51 đề — IV-13: $\\sin^2\\widehat{ABM} = IM/BM$, $HN = AB \\cdot \\sin^2 B$, $BE = BC \\cdot \\cos^3 B$) trong tam giác vuông có đường cao."
   ],
   "loisai": [
-    "Trình bày thiếu: Quên ghi rõ tam giác vuông tại đỉnh nào trước khi dùng hệ thức lượng hoặc tỉ số lượng giác.",
-    "Lẫn lộn cạnh đối và cạnh kề khi đổi từ góc nhọn này sang góc nhọn kia.",
-    "Làm tròn sai: Đề yêu cầu làm tròn đến phút thì làm tròn đến độ, hoặc quên ghi đơn vị đo (mét, cm).",
-    "Quên bấm phím SHIFT khi cần tìm số đo góc từ giá trị tỉ số lượng giác trên máy tính cầm tay."
+    "Nhầm cạnh đối và cạnh kề khi đổi góc nhọn xét trong cùng một tam giác vuông hoặc khi tam giác vuông vẽ xoay ngược.",
+    "Dùng thẳng hệ thức lượng đường cao ($AH^2 = BH \\cdot CH$, $AB^2 = BH \\cdot BC$) mà không chứng minh qua tam giác đồng dạng — mất điểm trình bày theo chương trình GDPT 2018.",
+    "Làm tròn ở bước trung gian gây lệch kết quả cuối, hoặc nhầm giữa làm tròn đến độ và đến phút; quên bấm phím SHIFT khi tìm góc trên MTCT.",
+    "Quên xét tam giác vuông tại đỉnh nào, thiếu đơn vị đo (cm, m) hoặc thiếu câu kết luận ``Vậy \\dots'' trong bài toán thực tế."
   ],
   "kienthuc_nb": [
-    "Cạnh huyền đối diện góc vuông; cạnh đối diện góc nhọn là cạnh đối, cạnh còn lại kề góc nhọn là cạnh kề.",
-    "Công thức bốn tỉ số lượng giác: sin đi học, cos không hư, tan đoàn kết, cot kết đoàn.",
-    "Hai góc phụ nhau có sin góc này bằng cos góc kia, tan góc này bằng cot góc kia.",
-    "Công thức cạnh góc vuông qua cạnh huyền và tỉ số lượng giác góc đối, góc kề.",
-    "Các hệ thức về cạnh và đường cao trong tam giác vuông: $h^2 = b'c'$, $ah = bc$, $b^2 = ab'$."
+    "Định nghĩa 4 tỉ số lượng giác: $\\sin = \\text{đối}/\\text{huyền}$, $\\cos = \\text{kề}/\\text{huyền}$, $\\tan = \\text{đối}/\\text{kề}$, $\\cot = \\text{kề}/\\text{đối}$.",
+    "Hai góc phụ nhau ($\\alpha + \\beta = 90^\\circ$): $\\sin\\alpha = \\cos\\beta$, $\\tan\\alpha = \\cot\\beta$; hệ thức $\\sin^2\\alpha + \\cos^2\\alpha = 1$.",
+    "Hệ thức cạnh – góc: cạnh góc vuông $=$ cạnh huyền $\\cdot \\sin$ góc đối $=$ cạnh huyền $\\cdot \\cos$ góc kề $=$ cạnh góc vuông kia $\\cdot \\tan$ góc đối.",
+    "Hai cặp tam giác vuông đồng dạng cơ bản khi kẻ đường cao $AH$: $\\triangle ABH \\backsim \\triangle CBA$ và $\\triangle ABH \\backsim \\triangle CAH$."
   ],
   "phieu": [
     {
-      "code": "A",
-      "title": "Buổi 1 — Bài 11: Tỉ số lượng giác của góc nhọn",
+      "code": "1",
+      "title": "Phiếu 1 — Bài 11: Tỉ số lượng giác của góc nhọn",
+      "so_ca": 1,
       "rows": [
         {
-          "dang": "Định lí Pythagore tính cạnh còn lại của tam giác vuông (Toán 8)",
+          "dang": "\\textbf{Bài 1.} Nhận diện công thức sin, cos, tan, cot trong tam giác vuông. Đề: Cho tam giác DEF vuông tại D. Chọn khẳng định đúng. A. cos E = DF/EF; B. sin E = DF/EF; C. DE = DF $\\cdot$ tan E; D. DE = DF $\\cdot$ cot F. \\textit{(Đề giữa kì I THCS \\& THPT M.V. Lô-mô-nô-xốp (Hà Nội) 2024-2025, Đề 2, Phần I Câu 4)}",
           "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
           "lythuyet": 1,
+          "source_refs": [
+            "gk1-m-v-lomonoxop-2024-TN4"
+          ],
+          "gian_giao": "",
+          "stt": 1
+        },
+        {
+          "dang": "\\textbf{Bài 2.} Đọc trực tiếp tỉ số cos $\\alpha$ từ hình tam giác vuông vẽ sẵn. Đề: Trong Hình 4.32, cos $\\alpha$ bằng A. 5/3. B. 3/4. C. 3/5. D. 4/5. \\textit{(SGK Toán 9 tập 1 KNTT, Bài tập cuối chương IV, Bài 4.21)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.21"
+          ],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} Nhận biết liên hệ tỉ số lượng giác hai góc phụ nhau. Đề: Với mọi góc nhọn $\\alpha$, ta có A. sin (90$^\\circ$ − $\\alpha$) = cos $\\alpha$. B. tan (90$^\\circ$ − $\\alpha$) = cos $\\alpha$. C. cot (90$^\\circ$ − $\\alpha$) = 1 − tan $\\alpha$. D. cot (90$^\\circ$ − $\\alpha$) = sin $\\alpha$. \\textit{(SGK Toán 9 tập 1 KNTT, Bài tập cuối chương IV, Bài 4.24)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "sgk-4.24"
+          ],
+          "gian_giao": "",
+          "stt": 3
+        },
+        {
+          "dang": "\\textbf{Bài 4.} Nhận biết giá trị lượng giác góc đặc biệt 30$^\\circ$. Đề: Giá trị tan 30$^\\circ$ bằng A. $\\surd$3. B. $\\surd$3/2. C. 1/$\\surd$3. D. 1. \\textit{(SGK Toán 9 tập 1 KNTT, Bài tập cuối chương IV, Bài 4.25)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.25"
+          ],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} Giải thích sin 35$^\\circ$ = cos 55$^\\circ$, tan 35$^\\circ$ = cot 55$^\\circ$. Đề: Hãy giải thích tại sao sin 35$^\\circ$ = cos 55$^\\circ$, tan 35$^\\circ$ = cot 55$^\\circ$. \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Luyện tập 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-b11-lt3"
+          ],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} Dùng máy tính cầm tay tính tỉ số lượng giác (đề GK1). Đề (ý a): Sử dụng máy tính cầm tay để tính các tỉ số lượng giác sau (làm tròn kết quả đến hàng phần trăm): a) sin 43$^\\circ$45'; b) cos 60$^\\circ$45'46''. \\textit{(Đề giữa kì I THCS Phúc Lợi (Hà Nội) 2024-2025, Mã đề 902, Bài 4.2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-phuc-loi-2024-4-2"
+          ],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7.} Dùng máy tính cầm tay tìm số đo góc nhọn $\\alpha$. Đề: Dùng MTCT, tìm các góc $\\alpha$ (làm tròn đến phút), biết: a) sin $\\alpha$ = 0,3782; b) cos $\\alpha$ = 0,6251; c) tan $\\alpha$ = 2,154; d) cot $\\alpha$ = 3,253. \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Luyện tập 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
           "vidu": 0,
           "onclass": 2,
-          "btvn": 2,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "tl-tslg-pa-01"
+            "sgk-b11-lt5"
           ],
+          "gian_giao": "",
+          "stt": 7
+        },
+        {
+          "dang": "\\textbf{Bài 8.} \\textit{(có ví dụ mẫu: }Tính giá trị biểu thức lượng giác từ đề GK1 \\textit{(Đề giữa kì I THCS Ngọc Lâm 2024-2025 (Mã đề T901), Bài 4.2)}\\textit{)} Tính 4 tỉ số lượng giác của góc nhọn biết hai cạnh góc vuông. Đề (ý a): Cho tam giác DEF vuông tại D, DE = 5 cm, DF = 12 cm. a) Tính các tỉ số lượng giác của góc E; b) Chứng minh: DE $\\cdot$ sin F + DF $\\cdot$ sin E = EF. \\textit{(Đề giữa kì I THCS Phúc Lợi (Hà Nội) 2024-2025, Mã đề 902, Bài 4.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
           "decompose": "none",
-          "hinh_san": true,
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngoc-lam-2024-42",
+            "gk1-phuc-loi-2024-4-1"
+          ],
           "gian_giao": "dien-khuyet",
-          "loai": "NB kiến thức cũ"
+          "stt": 8
         },
         {
-          "dang": "Vẽ hình tam giác vuông và đánh dấu cạnh đối, cạnh kề",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tslg-pa-05"
-          ],
-          "decompose": "none",
-          "gian_giao": "ve-hinh",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Lập tỉ số $\\sin$ và $\\cos$ của góc nhọn từ độ dài các cạnh",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tslg-pa-09"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Lập tỉ số $\\tan$ và $\\cot$ của góc nhọn từ độ dài các cạnh",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tslg-pa-13"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Nhận biết công thức $\\sin\\alpha$ và $\\cos\\alpha$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tslg-pa-02"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết công thức $\\tan\\alpha$ và $\\cot\\alpha$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tslg-pa-04"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Tỉ số lượng giác của hai góc phụ nhau: $\\sin(90^\\circ - \\alpha) = \\cos\\alpha$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tslg-pa-07"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết bảng tỉ số lượng giác góc đặc biệt $30^\\circ, 45^\\circ, 60^\\circ$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-tslg-pa-08"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Sử dụng máy tính cầm tay tính tỉ số lượng giác và tìm góc nhọn",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "kntt-c4-b11-4.03"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Tính bốn tỉ số lượng giác khi biết độ dài hai cạnh của tam giác vuông",
+          "dang": "\\textbf{Bài 9.} \\textit{(có ví dụ mẫu: }Tính giá trị biểu thức lượng giác dùng cặp góc phụ nhau \\textit{(Đề giữa kì I THCS Hoàng Hoa Thám 2025-2026, Bài III.1)}\\textit{)} Tính giá trị biểu thức kết hợp góc phụ nhau và góc đặc biệt. Đề: Tính giá trị của biểu thức: N = sin 58$^\\circ$/cos 32$^\\circ$ − cos 60$^\\circ$ + tan 37$^\\circ$ $\\cdot$ tan 53$^\\circ$ + sin 30$^\\circ$. \\textit{(Đề giữa kì I THCS Phan Chu Trinh (Hà Nội) 2025-2026, Bài III.1)}",
           "band": "TH",
-          "lythuyet": 0,
+          "loai": "TH lẻ LT",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-tslg-pa-05",
-            "kntt-c4-b11-4.02"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH tách VD"
-        },
-        {
-          "dang": "Tính tỉ số lượng giác của hai góc phụ nhau không dùng máy tính",
-          "band": "TH",
+          "btvn": 0,
           "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
           "source_refs": [
-            "tl-tslg-pa-09",
-            "kntt-c4-b11-4.05"
+            "gk1-hoang-hoa-tham-2025-III1",
+            "gk1-phan-chu-trinh-2025-III1"
           ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
+          "gian_giao": "dien-khuyet",
+          "stt": 9
         },
         {
-          "dang": "Tính giá trị biểu thức lượng giác có chứa các góc đặc biệt",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-tslg-pa-13",
-            "tl-tslg-pa-40"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Tính các tỉ số lượng giác còn lại khi biết một tỉ số lượng giác",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "kntt-c4-b11-4.06"
-          ],
-          "decompose": "none",
-          "loai": "TH lẻ LT"
-        },
-        {
-          "dang": "Vận dụng tỉ số lượng giác tính cạnh và góc trong tam giác",
+          "dang": "\\textbf{Bài 10.} \\textit{(có ví dụ mẫu: }Tính tổng bình phương cos các góc phụ nhau bằng sin$^2$$\\alpha$ + cos$^2$$\\alpha$ = 1 \\textit{(Đề giữa kì I THCS Lê Quý Đôn 2024-2025 (Đề số 02), Bài IV.1)}\\textit{)} Tính giá trị biểu thức lượng giác phối hợp cặp góc phụ nhau (đề GK1). Đề: Tính giá trị biểu thức sau: A = sin$^2$ 25$^\\circ$ + tan 64$^\\circ$ + sin$^2$ 65$^\\circ$ − cot 26$^\\circ$ + 2025 \\textit{(Đề giữa kì I THCS Phú Châu (Hà Nội) 2025-2026, Bài III.1)}",
           "band": "VD",
-          "lythuyet": 0,
+          "loai": "VD lẻ",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "tl-tslg-lb-05",
-            "tl-tslg-lb-06"
+            "gk1-le-quy-don-2024-IV1",
+            "gk1-phu-chau-2025-III1"
           ],
-          "decompose": "vd",
-          "quy_trinh": [
-            "Bước 1: Vẽ hình hoặc đọc hình vẽ, xác định tam giác vuông và các dữ kiện cạnh, góc đã biết.",
-            "Bước 2: Lựa chọn công thức tỉ số lượng giác hoặc hệ thức lượng liên hệ giữa dữ kiện đã biết và ẩn cần tìm.",
-            "Bước 3: Thay số, thực hiện phép tính cẩn thận và viết câu kết luận kèm đơn vị đo."
-          ],
-          "loai": "VD lẻ"
+          "gian_giao": "dien-khuyet",
+          "stt": 10
         },
         {
-          "dang": "Chứng minh hệ thức lượng giác cơ bản: $\\sin^2\\alpha + \\cos^2\\alpha = 1$",
-          "band": "VD",
-          "lythuyet": 0,
+          "dang": "\\textbf{Bài 11 (BTVN).} Nhận biết hệ thức cơ bản sin$^2$$\\alpha$ + cos$^2$$\\alpha$ = 1. Đề: Cho $\\alpha$ là góc nhọn bất kì. Chọn khẳng định đúng. A. sin $\\alpha$ − cos $\\alpha$ = 1. B. sin $\\alpha$ + cos $\\alpha$ = 1. C. sin$^2$ $\\alpha$ + cos$^2$ $\\alpha$ = 1. D. sin$^2$ $\\alpha$ − cos$^2$ $\\alpha$ = 1. \\textit{(Sách HD thi vào 10 (Chủ đề 6), mục II.A, Câu 5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
           "vidu": 0,
           "onclass": 0,
           "btvn": 1,
+          "lythuyet": 0,
           "source_refs": [
-            "kntt-c4-b11-4.07"
+            "tl-scan-sach--tr011-1"
           ],
-          "decompose": "vd",
-          "quy_trinh": [
-            "Bước 1: Vẽ hình hoặc đọc hình vẽ, xác định tam giác vuông và các dữ kiện cạnh, góc đã biết.",
-            "Bước 2: Lựa chọn công thức tỉ số lượng giác hoặc hệ thức lượng liên hệ giữa dữ kiện đã biết và ẩn cần tìm.",
-            "Bước 3: Thay số, thực hiện phép tính cẩn thận và viết câu kết luận kèm đơn vị đo."
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12 (BTVN).} Đổi tỉ số lượng giác sang góc phụ nhau. Đề (ý a): Mỗi tỉ số lượng giác sau đây bằng tỉ số lượng giác nào của góc 63$^\\circ$? Vì sao? a) sin 27$^\\circ$. b) cos 27$^\\circ$. c) tan 27$^\\circ$. d) cot 27$^\\circ$. \\textit{(SGK Cánh Diều 9 tập 1, §1 Bài tập 4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr082-4"
           ],
-          "loai": "VD lẻ"
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13 (BTVN).} Đổi tỉ số lượng giác về góc nhỏ hơn 45$^\\circ$. Đề (ý a): a) Viết các tỉ số lượng giác sau thành tỉ số lượng giác của các góc nhỏ hơn 45$^\\circ$: sin 55$^\\circ$, cos 62$^\\circ$, tan 57$^\\circ$, cot 64$^\\circ$. b) Tính tan 25$^\\circ$/cot 65$^\\circ$, tan 34$^\\circ$ − cot 56$^\\circ$. \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Bài 4.5)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.5"
+          ],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14 (BTVN).} Bấm máy tính cầm tay tính tỉ số lượng giác. Đề (ý a): Dùng MTCT, tính (làm tròn đến chữ số thập phân thứ ba): a) sin 40$^\\circ$12'; b) cos 52$^\\circ$54'; c) tan 63$^\\circ$36'; d) cot 35$^\\circ$20'. \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Bài 4.6)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.6"
+          ],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15 (BTVN).} Bấm máy tính cầm tay tìm góc nhọn biết tan $\\alpha$. Đề (ý b): Tìm số đo góc nhọn $\\alpha$ (làm tròn kết quả đến hàng đơn vị của độ), biết: a) cos $\\alpha$ = 0,97; b) tan $\\alpha$ = 0,68; c) sin $\\alpha$ = 0,45. \\textit{(SGK Cánh Diều 9 tập 1, §1 Ví dụ 8)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr081-1"
+          ],
+          "gian_giao": "",
+          "stt": 15
+        },
+        {
+          "dang": "\\textbf{Bài 16 (BTVN).} Tính 4 tỉ số lượng giác của hai góc nhọn biết cạnh góc vuông và cạnh huyền. Đề (ý a): Cho tam giác ABC vuông tại A. Tính các tỉ số lượng giác sin, côsin, tang, côtang của các góc nhọn B và C khi biết: a) AB = 8 cm, BC = 17 cm; b) AC = 0,9 cm, AB = 1,2 cm. \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Bài 4.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.1"
+          ],
+          "gian_giao": "",
+          "stt": 16
+        },
+        {
+          "dang": "\\textbf{Bài 17 (BTVN).} Tính giá trị biểu thức chứa góc đặc biệt 30$^\\circ$, 45$^\\circ$, 60$^\\circ$. Đề (ý a): Tính giá trị của các biểu thức sau: a) A = (2 cos 45$^\\circ$)/$\\surd$2 + $\\surd$3 tan 30$^\\circ$; b) B = (2 sin 60$^\\circ$)/$\\surd$3 − cot 45$^\\circ$. \\textit{(SGK Chân trời sáng tạo 9 tập 1, Bài 1 - Thực hành 2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ctst9-tr064-3"
+          ],
+          "gian_giao": "",
+          "stt": 17
+        },
+        {
+          "dang": "\\textbf{Bài 18 (BTVN).} Tính giá trị biểu thức kết hợp góc đặc biệt và góc phụ nhau (đề GK1). Đề: Tính giá trị biểu thức: A = (2 sin 60$^\\circ$)/$\\surd$3 + sin 52$^\\circ$ + $\\surd$3 cos 30$^\\circ$ − cos 38$^\\circ$ \\textit{(Đề giữa kì I THCS Thành Công (Hà Nội) 2024-2025, Câu III.1)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-thanh-cong-2024-III1"
+          ],
+          "gian_giao": "",
+          "stt": 18
         }
       ]
     },
     {
-      "code": "B",
-      "title": "Buổi 2 — Bài 12: Hệ thức giữa cạnh và góc trong tam giác vuông",
+      "code": "2",
+      "title": "Phiếu 2 — Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông \\& ứng dụng",
+      "so_ca": 1,
       "rows": [
         {
-          "dang": "Tính chất tổng hai góc nhọn trong tam giác vuông bằng $90^\\circ$ (Toán 7)",
+          "dang": "\\textbf{Bài 1.} Tính cạnh đối từ cạnh kề và góc nhọn 60$^\\circ$. Đề: Cho tam giác vuông có một góc nhọn 60$^\\circ$ và cạnh kề với góc 60$^\\circ$ bằng 3 cm. Hãy tính cạnh đối của góc này. \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Bài 4.2)}",
           "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
           "lythuyet": 1,
+          "source_refs": [
+            "sgk-4.2"
+          ],
+          "gian_giao": "",
+          "stt": 1
+        },
+        {
+          "dang": "\\textbf{Bài 2.} Tính cạnh x, y trong tam giác vuông có hình vẽ sẵn. Đề: Tìm x, y trong Hình 14 (làm tròn kết quả đến hàng phần trăm của centimét). \\textit{(SGK Cánh Diều 9 tập 1, §2 - Ví dụ 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
           "vidu": 0,
           "onclass": 2,
-          "btvn": 2,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "tl-htcg-pb-01"
+            "cd9-tr084-1"
           ],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} Tính số đo góc nhọn và cạnh còn lại biết 2 cạnh (đề GK1). Đề (ý a): Cho tam giác ABC vuông tại A, có AB = 2 cm, BC = 4 cm. a) Tính góc B và cạnh AC; b) Trên cạnh AC lấy điểm H. Từ C kẻ đường thẳng vuông góc với đường thẳng BH tại K, đường thẳng này cắt tia BA tại D. Tia DH cắt cạnh BC tại E. Chứng minh rằng $\\triangle$DKH $\\backsim$ $\\triangle$BKC. Từ đó chứng minh DK = DH $\\cdot$ sin $\\angle$BCK; c) Cho … \\textit{(Đề giữa kì I THCS \\& THPT M.V. Lô-mô-nô-xốp (Hà Nội) 2024-2025, Đề 2, Bài IV.2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
           "decompose": "none",
-          "hinh_san": true,
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-m-v-lomonoxop-2024-IV2"
+          ],
+          "gian_giao": "",
+          "stt": 3
+        },
+        {
+          "dang": "\\textbf{Bài 4.} Tính độ sâu/quãng đường robot lặn trên 1 tam giác vuông (đề GK1). Đề (ý 2): Trong một buổi khảo sát đại dương, một robot lặn tự hành bắt đầu rời khỏi tàu mẹ tại điểm C trên mặt nước và di chuyển theo đường thẳng nghiêng góc 40$^\\circ$ so với mặt nước (như hình vẽ). Khi robot lặn đến độ sâu AB = 150 m so với mặt nước, nó dừng lại để thu thập dữ liệu tại điểm B. 1) Tính quãng đường … \\textit{(Đề giữa kì I THCS Giảng Võ 2025-2026, Bài III)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-giang-vo-2025-III"
+          ],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} Tính chiều rộng dòng sông trên hình vẽ sẵn. Đề: Tìm chiều rộng d của dòng sông trong Hình 4.27 (làm tròn đến m). \\textit{(SGK Toán 9 tập 1 KNTT, Luyện tập chung Chương IV, Bài 4.16)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 1,
+          "source_refs": [
+            "sgk-4.16"
+          ],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} \\textit{(có ví dụ mẫu: }Giải tam giác vuông biết cạnh góc vuông và một góc nhọn \\textit{(SGK Toán 9 tập 1 KNTT, Bài 12, Ví dụ 4)}\\textit{)} Giải tam giác vuông biết AB = 10 cm và góc C = 42$^\\circ$ (đề GK1). Đề: Giải tam giác ABC vuông tại A biết AB = 10 cm và $\\angle$C = 42$^\\circ$. (kết quả làm tròn đến hàng phần mười) \\textit{(Đề giữa kì I Ban Mai School (Hà Nội) 2024-2025, Mã đề 001, Bài 4.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-b12-vd4",
+            "gk1-ban-mai-school-2024-4-1"
+          ],
           "gian_giao": "dien-khuyet",
-          "loai": "NB kiến thức cũ"
+          "stt": 6
         },
         {
-          "dang": "Vẽ hình tam giác vuông biết cạnh và góc nhọn",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htcg-pb-10"
-          ],
-          "decompose": "none",
-          "gian_giao": "ve-hinh",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Tính cạnh kề qua cạnh huyền: $c = a \\cdot \\cos B$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htcg-pb-14"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Tính cạnh góc vuông qua cạnh góc vuông kia và $\\tan$: $b = c \\cdot \\tan B$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htcg-pb-18"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Tính cạnh đối qua cạnh huyền: $b = a \\cdot \\sin B$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htcg-pb-02"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Công thức tính cạnh góc vuông qua cạnh góc vuông kia và $\\cot$ góc kề",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htcg-pb-03"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết khái niệm giải tam giác vuông (tìm đủ cạnh và góc)",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htcg-pb-04"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận diện góc an toàn của thang leo tường tạo với mặt đất",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htcg-pb-06"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận diện góc nâng và góc hạ trong các bài toán thực tế",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htcg-pb-07"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Giải tam giác vuông khi biết cạnh huyền và một góc nhọn",
+          "dang": "\\textbf{Bài 7.} \\textit{(có ví dụ mẫu: }Bài toán thực tế thang dài 3 m tựa tường (1 tam giác vuông) \\textit{(SGK Toán 9 tập 1 KNTT, Bài 12, Luyện tập 1.1)}\\textit{)} Bài toán thực tế xe đạp lên dốc nghiêng 6$^\\circ$ (Câu IV.1 đề CK1). Đề: Một người đi xe đạp lên một đoạn đường dốc từ A đến B có độ nghiêng 6$^\\circ$ so với mặt đất. Biết đỉnh dốc cao khoảng 34 m so với phương nằm ngang. Hỏi đoạn đường dốc đó dài bao nhiêu mét? (Kết quả làm tròn đến hàng đơn vị) \\textit{(Đề cuối HK1 Phòng GDĐT Ba Đình 2024-2025, Bài IV.1)}",
           "band": "TH",
-          "lythuyet": 0,
+          "loai": "TH lẻ LT",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-htcg-pb-10",
-            "kntt-c4-b12-4.10"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH tách VD"
-        },
-        {
-          "dang": "Giải tam giác vuông khi biết độ dài hai cạnh góc vuông",
-          "band": "TH",
+          "btvn": 0,
           "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
           "source_refs": [
-            "tl-htcg-pb-14",
-            "kntt-c4-b12-4.09"
+            "sgk-b12-lt1-1",
+            "ck1-ba-dinh-2024-IV1"
           ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
+          "gian_giao": "dien-khuyet",
+          "stt": 7
         },
         {
-          "dang": "Giải tam giác vuông khi biết một cạnh góc vuông và một góc nhọn",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-htcg-pb-18"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Ứng dụng giải tam giác vuông vào bài toán bóng tháp và máy bay cất cánh",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "kntt-c4-b12-4.12",
-            "kntt-c4-b12-4.13"
-          ],
-          "decompose": "none",
-          "loai": "TH lẻ LT"
-        },
-        {
-          "dang": "Vận dụng hệ thức cạnh và góc tính chiều cao vật thể qua hai góc nâng",
+          "dang": "\\textbf{Bài 8.} \\textit{(có ví dụ mẫu: }Bài toán thực tế thang cứu hộ đa bước (kết hợp góc an toàn) \\textit{(Đề minh họa số 02 giữa kì I THCS Nghĩa Tân (Hà Nội) 2026-2027, Bài III.1)}\\textit{)} Bài toán thực tế tàu ngầm lặn kết hợp vận tốc và độ sâu. Đề (ý b): Trong một buổi luyện tập, một tàu ngầm ở trên mặt biển bắt đầu lặn xuống và di chuyển theo một đường thẳng tạo với mặt nước biển một góc 21$^\\circ$ a) Khi tàu chuyển động theo hướng đó và đi được 250 m thì tàu ở độ sâu bao nhiêu so với mặt nước (làm tròn đến hàng đơn vị) b) Giả sử tốc độ trung bình của … \\textit{(cuối học kì I THCS Hoàng Liệt 2025-2026, Bài 4.1)}",
           "band": "VD",
-          "lythuyet": 0,
+          "loai": "VD lẻ",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "tl-htcg-lb-09",
-            "v10-ha-noi-2022-tt"
+            "gk1-nghia-tan-2026-d2-III1",
+            "ck1-hoang-liet-2025-41"
           ],
-          "decompose": "vd",
-          "quy_trinh": [
-            "Bước 1: Vẽ hình hoặc đọc hình vẽ, xác định tam giác vuông và các dữ kiện cạnh, góc đã biết.",
-            "Bước 2: Lựa chọn công thức tỉ số lượng giác hoặc hệ thức lượng liên hệ giữa dữ kiện đã biết và ẩn cần tìm.",
-            "Bước 3: Thay số, thực hiện phép tính cẩn thận và viết câu kết luận kèm đơn vị đo."
-          ],
-          "loai": "VD lẻ"
+          "gian_giao": "dien-khuyet",
+          "stt": 8
         },
         {
-          "dang": "Vận dụng hệ thức lượng giải bài toán thực tế chiếc thang leo tường",
-          "band": "VD",
-          "lythuyet": 0,
+          "dang": "\\textbf{Bài 9 (BTVN).} Tính độ cao AC trên hình vẽ sẵn. Đề: Tính độ cao AC trong Hình 12b khi BC = 20 m (làm tròn kết quả đến hàng phần mười của mét). \\textit{(SGK Cánh Diều 9 tập 1, §2 - Luyện tập 1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
           "vidu": 0,
           "onclass": 0,
           "btvn": 1,
+          "lythuyet": 0,
           "source_refs": [
-            "kntt-c4-b12-4.11",
-            "v10-ha-noi-2021-tt"
+            "cd9-tr084-2"
           ],
-          "decompose": "vd",
-          "quy_trinh": [
-            "Bước 1: Vẽ hình hoặc đọc hình vẽ, xác định tam giác vuông và các dữ kiện cạnh, góc đã biết.",
-            "Bước 2: Lựa chọn công thức tỉ số lượng giác hoặc hệ thức lượng liên hệ giữa dữ kiện đã biết và ẩn cần tìm.",
-            "Bước 3: Thay số, thực hiện phép tính cẩn thận và viết câu kết luận kèm đơn vị đo."
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10 (BTVN).} Tính cạnh góc vuông AC và số đo góc C (đề GK1). Đề (ý a): Cho tam giác ABC vuông tại A, đường cao AH. a) Với AB = 6 cm, BC = 10 cm. Tính số đo cạnh AC và số đo $\\angle$ACB. (Số đo góc làm tròn đến độ) b) Chứng minh rằng các điểm A, B, C cùng thuộc một đường tròn. c) Gọi D là hình chiếu của H trên AB. Chứng minh AH = AB $\\cdot$ cos $\\angle$HAB. d) Tính giá trị của biểu thức M … \\textit{(Đề giữa kì I THCS Ngọc Lâm 2024-2025 (Mã đề T901), Bài 4.2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngoc-lam-2024-42"
           ],
-          "loai": "VD lẻ"
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11 (BTVN).} Kiểm tra điều kiện góc dốc lối xe lăn. Đề (ý b): Góc dốc $\\alpha$ được tạo bởi mặt nghiêng của dốc và phương ngang như hình. Trong các tòa chung cư, người ta thường thiết kế đoạn dốc cho người đi xe lăn với góc dốc tiêu chuẩn nhỏ hơn 6$^\\circ$. Ở một tòa chung cư có đoạn dốc vào sảnh tòa nhà dài 4 m, độ cao của đỉnh dốc là 0,4 m. a) Hãy tính góc dốc $\\alpha$. b) Hỏi … \\textit{(Đề giữa kì I THCS Lý Nam Đế (Hà Nội) 2024-2025, Bài IV.1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ly-nam-de-2024-IV1"
+          ],
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12 (BTVN).} Tính góc tạo bởi tia nắng mặt trời với mặt đất. Đề: Hình bên mô tả tia nắng mặt trời dọc theo AH tạo với phương nằm ngang trên mặt đất một góc $\\alpha$ = $\\angle$ABH ($\\triangle$ABH vuông tại H). Sử dụng máy tính cầm tay, tính số đo góc $\\alpha$ (làm tròn kết quả đến hàng đơn vị của độ), biết AH = 2 m, BH = 5 m. \\textit{(Tài liệu Tỉ số lượng giác của góc nhọn, Dạng 4 Bài 3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-1-ti-so-lu-tr006-4"
+          ],
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13 (BTVN).} Giải tam giác vuông ABC biết cạnh góc vuông và góc B. Đề (ý a): Cho tam giác ABC vuông tại A (AB < AC). a) Khi AB = 6 cm, $\\angle$ABC = 53$^\\circ$. Giải tam giác vuông ABC? (làm tròn kết quả độ dài đến chữ số thập phân thứ hai; số đo góc làm tròn đến độ). b) Kẻ đường cao AH (H $\\in$ BC) của tam giác ABC. Chứng minh: BC = AB $\\cdot$ cos $\\angle$ABC + AC $\\cdot$ cos $\\angle$ACB c) Kẻ phân giác BD của $\\angle$ABC … \\textit{(Đề giữa kì I THCS Bát Tràng 2025-2026 (Đề 1), Bài 3.2 (phần hình học, đánh số trùng Bài 3))}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-bat-trang-2025-3-2"
+          ],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14 (BTVN).} Bài toán thực tế máy bay cất cánh tạo góc 30$^\\circ$ (Câu IV.1 CK1). Đề: Một máy bay cất cánh từ vị trí A, đường bay lên tạo với phương nằm ngang một góc $\\alpha$ = 30$^\\circ$. Sau 30 giây kể từ khi cất cánh, máy bay đạt được độ cao 2,8 km. Tính tốc độ trung bình của máy bay (đơn vị: km/h). \\textit{(Đề học kì I THCS Chu Văn An 2024-2025, Bài IV.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "ck1-chu-van-an-2024-IV1"
+          ],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15 (BTVN).} Bài toán thực tế máy bay cất cánh đạt độ cao hành trình 10 600 m (IV-09 đa bước, đề GK1). Đề (ý b): Một chiếc máy bay cất cánh với vận tốc 320 km/h và bay lên theo một đường thẳng tạo với mặt đất một góc 28$^\\circ$. a) Khi máy bay bay được 3 km thì máy bay ở độ cao bao nhiêu km so với mặt đất? b) Khi thực hiện các chuyến bay quốc tế, để đảm bảo an toàn và tiết kiệm nhiên liệu, máy bay thường giữ độ cao … \\textit{(Đề giữa kì I THCS Văn Yên (Hà Nội) 2025-2026, Bài 3)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-van-yen-2025-3"
+          ],
+          "gian_giao": "",
+          "stt": 15
         }
       ]
     },
     {
-      "code": "C",
-      "title": "Buổi 3 — Hệ thức về cạnh và đường cao trong tam giác vuông (đường cao $AH$)",
+      "code": "3",
+      "title": "Phiếu 3 — Hệ thức về cạnh và đường cao trong tam giác vuông",
+      "so_ca": 1,
       "rows": [
         {
-          "dang": "Chứng minh hai tam giác vuông đồng dạng trường hợp góc - góc (Toán 8)",
+          "dang": "\\textbf{Bài 1.} Tính cạnh huyền bằng Pythagore trong tam giác vuông có đường cao. Đề (ý a): Cho tam giác ABC vuông tại A, đường cao AH. Biết AB = 3cm và AC = 2cm. a) Độ dài BC = $\\surd$13 cm. b) Độ dài AH = 3/$\\surd$13 cm. c) Tỉ số HB/HC = 2/3. d) sin $\\angle$ACB + tan $\\angle$HAC = (9$\\surd$13 + 26)/39. \\textit{(tham khảo vào lớp 10 THCS\\&THPT Nguyễn Tất Thành 2025-2026 (Mã đề 101), Phần I - Câu 2)}",
           "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
           "lythuyet": 1,
+          "source_refs": [
+            "de-thi-thu-ha-noi-nguyen-tat-thanh-2025-I2"
+          ],
+          "gian_giao": "",
+          "stt": 1
+        },
+        {
+          "dang": "\\textbf{Bài 2.} Nhận diện tỉ số sin góc nhọn trong tam giác vuông MNP. Đề: Trong tam giác MNP vuông tại M (H.4.33), sin $\\angle$MNP bằng A. PN/NM. B. MP/PN. C. MN/PN. D. MN/MP. \\textit{(SGK Toán 9 tập 1 KNTT, Bài tập cuối chương IV, Bài 4.22)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.22"
+          ],
+          "gian_giao": "",
+          "stt": 2
+        },
+        {
+          "dang": "\\textbf{Bài 3.} Nhận diện tỉ số tan B trong tam giác vuông ABC. Đề: Trong tam giác ABC vuông tại A (H.4.34), tan B bằng A. AB/AC. B. AC/AB. C. AB/BC. D. BC/AC. \\textit{(SGK Toán 9 tập 1 KNTT, Bài tập cuối chương IV, Bài 4.23)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.23"
+          ],
+          "gian_giao": "",
+          "stt": 3
+        },
+        {
+          "dang": "\\textbf{Bài 4.} Tính số liệu còn thiếu trên hình tam giác vuông vẽ sẵn. Đề: Tính các số liệu còn thiếu (dấu \"?\") ở Hình 4.28, với góc làm tròn đến độ, với độ dài làm tròn đến chữ số thập phân thứ nhất. \\textit{(SGK Toán 9 tập 1 KNTT, Luyện tập chung Chương IV, Bài 4.17)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.17"
+          ],
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5.} Tính cạnh huyền và tỉ số lượng giác trong tam giác vuông có đường cao. Đề (ý a): Cho tam giác ABC vuông tại A, đường cao AH. a) Biết AB = 4 cm, AC = 4$\\surd$3 cm. Tính BC, sin B, tan C b) Từ kết quả câu a, tính độ dài AH và số đo góc HAC. c) Kẻ HD, HE lần lượt vuông góc với AB và AC (D thuộc AB, E thuộc AC). Chứng minh: AB $\\cdot$ AD = AH$^2$. Từ đó suy ra AB $\\cdot$ AD = AE $\\cdot$ AC d) Lấy điểm M nằm … \\textit{(Đề giữa kì I THCS Thạch Bàn 2024-2025 (Mã đề 901), Bài IV.1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
           "vidu": 0,
           "onclass": 2,
-          "btvn": 2,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "tl-htdc-pc-01"
+            "gk1-thach-ban-2024-IV1"
           ],
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6.} Tính cạnh AC và góc B trong tam giác vuông có đường cao. Đề (ý a): Cho tam giác ABC vuông tại A có AB < AC, đường cao AH. a) Biết AB = 3cm; BC = 5cm. Tính độ dài cạnh AC và số đo $\\angle$B (làm tròn kết quả đến độ). b) Gọi AK là phân giác của $\\angle$HAC (K $\\in$ HC). Chứng minh: $\\triangle$BHA $\\backsim$ $\\triangle$BAC và KH = KC$\\cdot$sin$\\angle$BAH. c) Gọi I là trung điểm của AC. Kẻ AE $\\perp$ BI (E $\\in$ BI), đường thẳng CE cắt … \\textit{(Đề minh họa số 03 giữa kì I THCS Nghĩa Tân (Hà Nội) 2026-2027, Bài III.2)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
           "decompose": "none",
-          "hinh_san": true,
+          "vidu": 0,
+          "onclass": 2,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-nghia-tan-2026-d3-III2"
+          ],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7.} \\textit{(có ví dụ mẫu: }Chứng minh $\\triangle$ABH $\\backsim$ $\\triangle$CAH để suy ra AH$^2$ = BH$\\cdot$HC (không dùng thẳng công thức) \\textit{(Đề giữa kì I THCS Nghĩa Tân (Hà Nội) 2024-2025, Bài IV)}\\textit{)} Chứng minh $\\triangle$ABH $\\backsim$ $\\triangle$CBA và suy ra AB$^2$ = BH$\\cdot$BC. Đề (ý b): Cho $\\triangle$ABC vuông tại A. a) Giả sử AB = 4cm, AC = 5cm. Tính số đo $\\angle$ABC và độ dài cạnh BC (độ dài cạnh làm tròn đến hàng phần mười, số đo góc làm tròn đến độ). b) Kẻ đường cao AH. Chứng minh $\\triangle$ABH $\\backsim$ $\\triangle$CBA và AH$^2$ = HB$\\cdot$HC. c) Gọi D và E lần lượt là hình chiếu của H trên AB và AC. Chứng minh HE$^3$$\\cdot$BD = HD$^3$$\\cdot$CE. \\textit{(Đề giữa kì I THCS Ngọc Thụy (Hà Nội) 2025-2026, Đề 01, Bài IV.2)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-nghia-tan-2024-IV",
+            "gk1-ngoc-thuy-2025-IV2"
+          ],
           "gian_giao": "dien-khuyet",
-          "loai": "NB kiến thức cũ"
+          "stt": 7
         },
         {
-          "dang": "Vẽ đường cao $AH$ và xác định các đoạn thẳng hình chiếu",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htdc-pc-19"
-          ],
-          "decompose": "none",
-          "gian_giao": "ve-hinh",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Nhận biết hệ thức $h^2 = b' \\cdot c'$ (bình phương đường cao)",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htdc-pc-20"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Nhận biết hệ thức $a \\cdot h = b \\cdot c$ (tích cạnh huyền và đường cao)",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 3,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htdc-pc-21"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Nhận biết hệ thức $b^2 = a \\cdot b'$ và $c^2 = a \\cdot c'$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htdc-pc-02"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Chỉ ra cạnh huyền của từng tam giác vuông nhỏ $\\triangle HBA, \\triangle HAC$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htdc-pc-03"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết hai hình chiếu $BH$ và $CH$ của hai cạnh góc vuông trên cạnh huyền",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htdc-pc-04"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết hệ thức nghịch đảo $\\dfrac{1}{h^2} = \\dfrac{1}{b^2} + \\dfrac{1}{c^2}$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-htdc-pc-05"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Khẳng định Đúng / Sai về hệ thức lượng đường cao trong tam giác vuông",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-cmht-lb-01"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Tính cạnh góc vuông khi biết cạnh huyền và hình chiếu của nó",
+          "dang": "\\textbf{Bài 8.} \\textit{(có ví dụ mẫu: }Tính BC, HB, AH từ hai cạnh góc vuông sau khi chứng minh hệ thức \\textit{(Đề giữa kì I THCS Chu Văn An (Hà Nội) 2024-2025, Bài 4.2)}\\textit{)} Tính độ dài AB, AC, AH biết BC = 8 cm và BH = 2 cm. Đề (ý a): Cho tam giác $\\triangle$ABC vuông tại A, đường cao AH. Biết BC = 8cm, BH = 2cm. a) Tính độ dài các đoạn thẳng AB, AC, AH. b) Trên cạnh AC lấy điểm K (K $\\ne$ A, K $\\ne$ C), gọi D là hình chiếu của A trên BK. Chứng minh rằng: BD$\\cdot$BK = BH$\\cdot$BC. c) Chứng minh rằng: S\\_BHD = (1/4) S\\_BKC $\\cdot$ cos$^2$ $\\angle$ABD. \\textit{(Đề giữa kì I (Toán 9A5) THCS Ngô Sỹ Liên (Hà Nội) 2024-2025, Bài 3.2)}",
           "band": "TH",
-          "lythuyet": 0,
+          "loai": "TH lẻ LT",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-htdc-pc-19",
-            "kntt-c4-cuoi-4.14"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH tách VD"
-        },
-        {
-          "dang": "Tính đường cao $AH$ khi biết độ dài hai hình chiếu $BH, CH$",
-          "band": "TH",
+          "btvn": 0,
           "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
           "source_refs": [
-            "tl-htdc-pc-20",
-            "kntt-c4-cuoi-4.15"
+            "gk1-chu-van-an-2024-42",
+            "gk1-ngo-sy-lien-2024-d2-3-2"
           ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
+          "gian_giao": "dien-khuyet",
+          "stt": 8
         },
         {
-          "dang": "Tính đường cao $AH$ và cạnh huyền khi biết độ dài hai cạnh góc vuông",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-htdc-pc-21",
-            "kntt-c4-cuoi-4.16"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Chứng minh hệ thức lượng bằng cách lập tỉ số tam giác vuông đồng dạng",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-cmht-lb-03"
-          ],
-          "decompose": "none",
-          "loai": "TH lẻ LT"
-        },
-        {
-          "dang": "Vận dụng hệ thức lượng đường cao vào bài toán hình chiếu $ADHE$",
+          "dang": "\\textbf{Bài 9.} \\textit{(có ví dụ mẫu: }Kẻ hình chiếu M, N của H lên AB, AC; chứng minh AM$\\cdot$AB = AN$\\cdot$AC \\textit{(Đề giữa kì I THCS Phan Đình Giót 2024-2025, Bài 4)}\\textit{)} Chứng minh ME$\\cdot$MN = MF$\\cdot$MP và góc MEF bằng góc MPN. Đề (ý b): Cho tam giác MNP vuông tại M, đường cao MH. Gọi E, F theo thứ tự là hình chiếu của H trên MN và MP. a) Tính độ dài NP, MH và $\\angle$MNP (làm tròn đến độ) biết MN = 6cm, MP = 8cm. b) Chứng minh ME $\\cdot$ MN = MF $\\cdot$ MP và $\\angle$MEF = $\\angle$MPN c) Lấy điểm Q nằm giữa M và P, kẻ MI vuông góc với NQ tại I. Chứng minh sin … \\textit{(Đề giữa kì I THCS Cổ Nhuế 2 2025-2026, Bài III.2)}",
           "band": "VD",
-          "lythuyet": 0,
+          "loai": "VD lẻ",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "de-gk1-cg-htl-01",
-            "de-gk1-gv-htl-02"
+            "gk1-phan-dinh-giot-2024-4",
+            "gk1-co-nhue-2-2025-III2"
           ],
-          "decompose": "vd",
-          "quy_trinh": [
-            "Bước 1: Vẽ hình hoặc đọc hình vẽ, xác định tam giác vuông và các dữ kiện cạnh, góc đã biết.",
-            "Bước 2: Lựa chọn công thức tỉ số lượng giác hoặc hệ thức lượng liên hệ giữa dữ kiện đã biết và ẩn cần tìm.",
-            "Bước 3: Thay số, thực hiện phép tính cẩn thận và viết câu kết luận kèm đơn vị đo."
-          ],
-          "loai": "VD lẻ"
+          "gian_giao": "dien-khuyet",
+          "stt": 9
         },
         {
-          "dang": "Vận dụng hệ thức lượng chứng minh tích các đoạn thẳng không đổi",
-          "band": "VD",
+          "dang": "\\textbf{Bài 10 (BTVN).} Tính số đo góc B và cạnh AC trong tam giác vuông. Đề (ý a): Cho tam giác ABC vuông tại A (AB > AC). a) Giả sử AB = 10$\\surd$3 cm; BC = 20 cm. Tính số đo góc ABC và độ dài cạnh AC? b) Lấy điểm D bất kỳ trên cạnh AC. Qua điểm C kẻ đường thẳng CE vuông góc với đường thẳng BD tại điểm E. Các đường thẳng CE và AB cắt nhau tại điểm M. Các đường thẳng AE và BC cắt nhau … \\textit{(Đề giữa kì I THCS Giảng Võ (Hà Nội) 2024-2025, Bài IV)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
           "lythuyet": 0,
+          "source_refs": [
+            "gk1-giang-vo-2024-IV"
+          ],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11 (BTVN).} Nhận diện tỉ số HA/HC theo góc nhọn B trên hình có đường cao AH. Đề: Cho tam giác ABC vuông tại A có đường cao AH và $\\angle$B = $\\alpha$ (Hình 40). Tỉ số HA/HC bằng A. sin $\\alpha$. B. cos $\\alpha$. C. tan $\\alpha$. D. cot $\\alpha$. \\textit{(SGK Cánh Diều 9 tập 1, Bài tập cuối chương IV - Bài 1b tr.92)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
           "vidu": 0,
           "onclass": 0,
           "btvn": 1,
+          "lythuyet": 0,
           "source_refs": [
-            "tl-tuan-p5-08"
+            "cd9-tr093-2"
           ],
-          "decompose": "vd",
-          "quy_trinh": [
-            "Bước 1: Vẽ hình hoặc đọc hình vẽ, xác định tam giác vuông và các dữ kiện cạnh, góc đã biết.",
-            "Bước 2: Lựa chọn công thức tỉ số lượng giác hoặc hệ thức lượng liên hệ giữa dữ kiện đã biết và ẩn cần tìm.",
-            "Bước 3: Thay số, thực hiện phép tính cẩn thận và viết câu kết luận kèm đơn vị đo."
+          "gian_giao": "",
+          "stt": 11
+        },
+        {
+          "dang": "\\textbf{Bài 12 (BTVN).} Tính góc B và cạnh AC từ cạnh huyền và đường cao. Đề (ý a): Cho tam giác ABC vuông tại A (AB > AC) có AB = 5 cm và đường cao AH = 3 cm. a) Tính số đo góc B (làm tròn kết quả đến phút)) và độ dài cạnh BC (làm tròn đến hàng đơn vị) b) Gọi D là trung điểm của cạnh BC. Kẻ DE vuông góc với AB (E $\\in$ AB). Chứng minh 4 điểm A, E, D, H cùng nằm trên một đường tròn, … \\textit{(Đề giữa kì I THCS Ái Mộ 2025-2026 (Đề số 1), Bài IV.1)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 2,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ai-mo-2025-d1-IV1"
           ],
-          "loai": "VD lẻ"
+          "gian_giao": "",
+          "stt": 12
+        },
+        {
+          "dang": "\\textbf{Bài 13 (BTVN).} Tính BC, AH và số đo góc B khi AB = 6 cm, AC = 8 cm. Đề (ý a): Cho $\\triangle$ABC vuông tại A, đường cao AH. Gọi M là hình chiếu của H trên AB. a) Cho AB = 6cm, AC = 8cm; tính BC, AH và số đo góc B (làm tròn đến độ) b) Chứng minh: AB$\\cdot$cos B + AC$\\cdot$cos C = BC ; c) Gọi N là trung điểm BM, trên tia HC lấy K sao cho HK = BN; lấy S đối xứng với K qua A. Chứng minh SN vuông góc … \\textit{(Đề giữa kì I (Toán 9A1,2,3,4) THCS Ngô Sỹ Liên (Hà Nội) 2024-2025, Bài III.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngo-sy-lien-2024-d1-III1"
+          ],
+          "gian_giao": "",
+          "stt": 13
+        },
+        {
+          "dang": "\\textbf{Bài 14 (BTVN).} Chứng minh hệ thức BC = AB$\\cdot$cos B + AC$\\cdot$cos C. Đề (ý b): Cho tam giác ABC vuông tại A (AB < AC). a) Khi AB = 6 cm, $\\angle$ABC = 53$^\\circ$. Giải tam giác vuông ABC? (làm tròn kết quả độ dài đến chữ số thập phân thứ hai; số đo góc làm tròn đến độ). b) Kẻ đường cao AH (H $\\in$ BC) của tam giác ABC. Chứng minh: BC = AB $\\cdot$ cos $\\angle$ABC + AC $\\cdot$ cos $\\angle$ACB c) Kẻ phân giác BD của $\\angle$ABC … \\textit{(Đề giữa kì I THCS Bát Tràng 2025-2026 (Đề 1), Bài 3.2 (phần hình học, đánh số trùng Bài 3))}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-bat-trang-2025-3-2"
+          ],
+          "gian_giao": "",
+          "stt": 14
+        },
+        {
+          "dang": "\\textbf{Bài 15 (BTVN).} Chứng minh $\\triangle$AMB $\\backsim$ $\\triangle$IMA và suy ra sin$^2$ $\\angle$ABM = IM/BM (IV-13, đề GK1). Đề (ý b): Cho $\\triangle$ABC vuông tại A (AB < AC) a) Cho AB = 6 cm, AC = 8 cm. Tính độ dài BC và số đo $\\angle$B (Kết quả số đo góc làm tròn đến độ) b) Gọi M là trung điểm của AC, I là hình chiếu của A trên BM. Chứng minh $\\triangle$AMB đồng dạng $\\triangle$IMA. Từ đó suy ra sin$^2$$\\angle$ABM = IM/BM c) Gọi K là hình chiếu của M trên BC. Tia AI cắt … \\textit{(Đề giữa kì I THCS Nguyễn Công Trứ 2024-2025, Bài 3.2)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-nguyen-cong-tru-2024-32"
+          ],
+          "gian_giao": "",
+          "stt": 15
         }
       ]
     },
     {
-      "code": "D",
-      "title": "Buổi 4 — Luyện tập chung \\& Kiểm tra cuối chương IV (45 phút)",
-      "kiem_tra_phut": 45,
+      "code": "4",
+      "title": "Phiếu 4 — Luyện tập chung, ôn tập chương IV \\& kiểm tra chương (45 phút)",
+      "so_ca": 1,
       "rows": [
         {
-          "dang": "Ôn tập định lí Pythagore và tỉ số lượng giác trong tam giác vuông (Toán 8, 9)",
+          "dang": "\\textbf{Bài 1.} \\textit{(có ví dụ mẫu: }Ôn nhanh cách đổi tỉ số lượng giác về góc nhỏ hơn 45$^\\circ$ \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Ví dụ 3)}\\textit{)} Ôn nhanh tỉ số lượng giác hai góc phụ nhau. Đề (ý b): Tính: a) sin 61$^\\circ$ − cos 29$^\\circ$; b) cos 15$^\\circ$ − sin 75$^\\circ$; c) tan 28$^\\circ$ − cot 62$^\\circ$; d) cot 47$^\\circ$ − tan 43$^\\circ$. \\textit{(SGK Cánh Diều 9 tập 1, §1 Luyện tập 2)}",
           "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 1,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ltc-pd-01"
-          ],
+          "loai": "NB lẻ LT",
           "decompose": "none",
-          "hinh_san": true,
+          "vidu": 1,
+          "onclass": 1,
+          "btvn": 0,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-b11-vd3",
+            "cd9-tr078-3"
+          ],
           "gian_giao": "dien-khuyet",
-          "loai": "NB kiến thức cũ"
+          "stt": 1
         },
         {
-          "dang": "Vẽ hình mô hình bài toán thực tế đo bóng tháp và cột cờ",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ltc-pd-17"
-          ],
-          "decompose": "none",
-          "gian_giao": "ve-hinh",
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Nhận biết công thức tính cạnh trong giải tam giác vuông",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ltc-pd-16"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB tách TH"
-        },
-        {
-          "dang": "Nhận biết tỉ số lượng giác của hai góc nhọn phụ nhau",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ltc-pd-02"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết bảng giá trị lượng giác các góc đặc biệt $30^\\circ, 45^\\circ, 60^\\circ$",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ltc-pd-03"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Nhận biết hệ thức về cạnh và đường cao trong tam giác vuông",
-          "band": "NB",
-          "lythuyet": 0,
-          "vidu": 0,
-          "onclass": 2,
-          "btvn": 2,
-          "source_refs": [
-            "tl-ltc-pd-04"
-          ],
-          "decompose": "none",
-          "hinh_san": true,
-          "loai": "NB lẻ LT"
-        },
-        {
-          "dang": "Ứng dụng tổng hợp tỉ số lượng giác giải bài toán thực tế đo bóng nắng và cột cờ",
+          "dang": "\\textbf{Bài 2.} Ôn Câu IV.1 đề CK1: bài toán thực tế lối xe lăn (1 tam giác vuông). Đề: Bậc thềm của tòa nhà cao 0,5 m so với mặt đất. Để hỗ trợ người khuyết tật đi lại, người ta thiết kế lối đi dành cho xe lăn là một dốc nghiêng với khoảng cách từ chân dốc đến đỉnh dốc là 6 m. Hỏi đường lên dốc tạo với phương nằm ngang một góc bao nhiêu độ? (Số đo góc làm tròn đến độ). \\textit{(Đề cuối kì I Phòng GD\\&ĐT Cầu Giấy 2024-2025, Câu IV.1)}",
           "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
           "onclass": 1,
-          "btvn": 1,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "tl-ltc-pd-17",
-            "kntt-c4-cuoi-4.18"
+            "ck1-cau-giay-2024-IV1"
           ],
-          "decompose": "th2nb",
-          "loai": "TH tách VD"
+          "gian_giao": "",
+          "stt": 2
         },
         {
-          "dang": "Tổng hợp giải tam giác vuông và tính độ dài đường cao",
-          "band": "TH",
-          "lythuyet": 0,
-          "vidu": 1,
-          "onclass": 1,
-          "btvn": 1,
-          "source_refs": [
-            "tl-ltc-pd-16",
-            "kntt-c4-cuoi-4.19"
-          ],
-          "decompose": "th2nb",
-          "loai": "TH ghép bài"
-        },
-        {
-          "dang": "Vận dụng tổng hợp hệ thức lượng tính chiều cao vật thể qua hai vị trí quan sát",
+          "dang": "\\textbf{Bài 3.} \\textit{(có ví dụ mẫu: }Chứng minh đẳng thức lượng giác HN$\\cdot$AC = HA$\\cdot$HC và HN = AB$\\cdot$sin$^2$ B (IV-13, đề GK1) \\textit{(Đề giữa kì I THCS Văn Yên (Hà Nội) 2025-2026, Bài 4)}\\textit{)} Chứng minh đẳng thức lượng giác BE = BC$\\cdot$cos$^3$ B trong tam giác vuông có đường cao (IV-13, đề GK1). Đề (ý c): Cho tam giác ABC vuông tại A, đường cao AH. a) Cho biết AB = 6 cm; AC = 8 cm. Tính độ dài các đoạn thẳng BC, HB, AH (làm tròn kết quả đến hàng phần mười). b) Kẻ HE vuông góc với AB tại E, HF vuông góc với AC tại F. Chứng minh BH $\\cdot$ CH = EF$^2$. c) Chứng minh BE = BC $\\cdot$ cos$^3$ B. \\textit{(Đề giữa kì I THCS Chu Văn An (Hà Nội) 2024-2025, Bài 4.2)}",
           "band": "VD",
-          "lythuyet": 0,
+          "loai": "VD lẻ",
+          "decompose": "none",
           "vidu": 1,
           "onclass": 1,
-          "btvn": 1,
+          "btvn": 0,
+          "lythuyet": 0,
           "source_refs": [
-            "v10-toa-nha-2nang",
-            "v10-hai-dang-2tau"
+            "gk1-van-yen-2025-4",
+            "gk1-chu-van-an-2024-42"
           ],
-          "decompose": "vd",
-          "hinh_san": true,
-          "viet_quy_trinh": true,
-          "quy_trinh": [
-            "Bước 1: Vẽ hình hoặc đọc hình vẽ, xác định tam giác vuông và các dữ kiện cạnh, góc đã biết.",
-            "Bước 2: Lựa chọn công thức tỉ số lượng giác hoặc hệ thức lượng liên hệ giữa dữ kiện đã biết và ẩn cần tìm.",
-            "Bước 3: Thay số, thực hiện phép tính cẩn thận và viết câu kết luận kèm đơn vị đo."
-          ],
-          "loai": "VD lẻ"
+          "gian_giao": "dien-khuyet",
+          "stt": 3
         },
         {
-          "dang": "Vận dụng hệ thức lượng giải bài toán cây cau gãy và chiếc thang trượt",
-          "band": "VD",
-          "lythuyet": 0,
+          "dang": "\\textbf{Bài 4 (BTVN).} Ôn tính cạnh huyền từ góc 30$^\\circ$ và cạnh đối 5 cm. Đề: Cho tam giác vuông có một góc nhọn bằng 30$^\\circ$ và cạnh đối với góc này bằng 5 cm. Tính độ dài cạnh huyền của tam giác. \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Bài 4.3)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
           "vidu": 0,
           "onclass": 0,
           "btvn": 1,
+          "lythuyet": 0,
           "source_refs": [
-            "kntt-c4-cuoi-4.17",
-            "tl-udlg-lb-10"
+            "sgk-4.3"
           ],
-          "decompose": "vd",
-          "quy_trinh": [
-            "Bước 1: Vẽ hình hoặc đọc hình vẽ, xác định tam giác vuông và các dữ kiện cạnh, góc đã biết.",
-            "Bước 2: Lựa chọn công thức tỉ số lượng giác hoặc hệ thức lượng liên hệ giữa dữ kiện đã biết và ẩn cần tìm.",
-            "Bước 3: Thay số, thực hiện phép tính cẩn thận và viết câu kết luận kèm đơn vị đo."
+          "gian_giao": "",
+          "stt": 4
+        },
+        {
+          "dang": "\\textbf{Bài 5 (BTVN).} Ôn tính góc giữa đường chéo và cạnh hình chữ nhật. Đề: Cho hình chữ nhật có chiều dài và chiều rộng lần lượt là 3 và $\\surd$3. Tính góc giữa đường chéo và cạnh ngắn hơn của hình chữ nhật (sử dụng bảng giá trị lượng giác trang 69). \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Bài 4.4)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.4"
           ],
-          "loai": "VD lẻ"
+          "gian_giao": "",
+          "stt": 5
+        },
+        {
+          "dang": "\\textbf{Bài 6 (BTVN).} Ôn bấm máy tính cầm tay tìm góc nhọn x. Đề: Dùng MTCT, tìm số đo của góc nhọn x (làm tròn đến phút), biết rằng: a) sin x = 0,2368; b) cos x = 0,6224; c) tan x = 1,236; d) cot x = 2,154. \\textit{(SGK Toán 9 tập 1 (KNTT), Bài 11, Bài 4.7)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.7"
+          ],
+          "gian_giao": "",
+          "stt": 6
+        },
+        {
+          "dang": "\\textbf{Bài 7 (BTVN).} Ôn viết tỉ số lượng giác góc nhọn $\\alpha$ trên hình sẵn. Đề: Cho tam giác ABC vuông tại A, có $\\angle$B = $\\alpha$ (H.4.37). a) Hãy viết các tỉ số lượng giác sin $\\alpha$, cos $\\alpha$. b) Sử dụng định lí Pythagore, chứng minh rằng sin$^2$ $\\alpha$ + cos$^2$ $\\alpha$ = 1. \\textit{(SGK Toán 9 tập 1 KNTT, Bài 4.29 (tr.82, tr.PDF 83))}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "sgk-4.29"
+          ],
+          "gian_giao": "",
+          "stt": 7
+        },
+        {
+          "dang": "\\textbf{Bài 8 (BTVN).} Ôn nhận diện tỉ số HA/AC theo góc nhọn B. Đề: Cho tam giác ABC vuông tại A có đường cao AH và $\\angle$B = $\\alpha$ (Hình 40). Tỉ số HA/AC bằng A. sin $\\alpha$. B. cos $\\alpha$. C. tan $\\alpha$. D. cot $\\alpha$. \\textit{(SGK Cánh Diều 9 tập 1, Bài tập cuối chương IV - Bài 1c tr.92)}",
+          "band": "NB",
+          "loai": "NB lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "cd9-tr093-3"
+          ],
+          "gian_giao": "",
+          "stt": 8
+        },
+        {
+          "dang": "\\textbf{Bài 9 (BTVN).} Ôn chứng minh hệ thức lượng giác AB$\\cdot$cos B + AC$\\cdot$cos C = BC. Đề (ý b): Cho $\\triangle$ABC vuông tại A, đường cao AH. Gọi M là hình chiếu của H trên AB. a) Cho AB = 6cm, AC = 8cm; tính BC, AH và số đo góc B (làm tròn đến độ) b) Chứng minh: AB$\\cdot$cos B + AC$\\cdot$cos C = BC ; c) Gọi N là trung điểm BM, trên tia HC lấy K sao cho HK = BN; lấy S đối xứng với K qua A. Chứng minh SN vuông góc … \\textit{(Đề giữa kì I (Toán 9A1,2,3,4) THCS Ngô Sỹ Liên (Hà Nội) 2024-2025, Bài III.1)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-ngo-sy-lien-2024-d1-III1"
+          ],
+          "gian_giao": "",
+          "stt": 9
+        },
+        {
+          "dang": "\\textbf{Bài 10 (BTVN).} Ôn bài toán thực tế hải đăng quan sát thuyền hai lần (góc hạ 30$^\\circ$, 45$^\\circ$). Đề: Từ trên một ngọn hải đăng cao 75 m, người ta quan sát hai lần thấy một chiếc thuyền đang hướng về phía hải đăng với góc hạ lần lượt là 30$^\\circ$ và 45$^\\circ$. Hỏi thuyền đi được bao nhiêu mét giữa hai lần quan sát? \\textit{(Ứng dụng của tỉ số lượng giác của góc nhọn (Mathtech), Dạng 1 - Bài 11)}",
+          "band": "TH",
+          "loai": "TH lẻ LT",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "tl-3-ung-dung-tr002-8"
+          ],
+          "gian_giao": "",
+          "stt": 10
+        },
+        {
+          "dang": "\\textbf{Bài 11 (BTVN).} Ôn bài toán thực tế ghép 2 tam giác vuông: đo chiều cao ngọn núi (IV-10, đề GK1). Đề: Tính chiều cao của một ngọn núi (như hình vẽ bên) cho biết tại hai điểm cách nhau 1000m trên mặt đất người ta nhìn thấy đỉnh núi với góc nâng lần lượt là 40$^\\circ$ và 32$^\\circ$. (Kết quả làm tròn đến hàng đơn vị). \\textit{(Đề giữa kì I THCS Bát Tràng 2025-2026 (Đề 1), Bài 4)}",
+          "band": "VD",
+          "loai": "VD lẻ",
+          "decompose": "none",
+          "vidu": 0,
+          "onclass": 0,
+          "btvn": 1,
+          "lythuyet": 0,
+          "source_refs": [
+            "gk1-bat-trang-2025-4"
+          ],
+          "gian_giao": "",
+          "stt": 11
         }
-      ]
+      ],
+      "kiem_tra_phut": 45
     }
   ]
 }

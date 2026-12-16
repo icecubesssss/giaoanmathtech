@@ -1,0 +1,333 @@
+{
+  "slug": "phieu-3-he-thuc-duong-cao",
+  "title": "Hệ thức về cạnh và đường cao trong tam giác vuông",
+  "eyebrow": "HÌNH HỌC — CHƯƠNG IV · PHIẾU 3",
+  "grade_label": "Lớp 9 • Ôn vào 10",
+  "class_tier": "C",
+  "chuong": "chuong-04-he-thuc-luong-tam-giac-vuong",
+  "btvn_phieu_rieng": true,
+  "luat_16_11": true,
+  "luat_30_11": true,
+  "don_trang": true,
+  "ve_vao_vo": true,
+  "hinh_to": true,
+  "stages": [
+    {
+      "kind": "review",
+      "number": 1,
+      "title": "Khám phá",
+      "teacher_note": "Khoảng 5 phút kiểm tra bài cũ: gọi 2 HS lên bảng hoặc trả lời miệng tính nhanh hai cạnh góc vuông của $\\triangle ABC$ vuông tại $A$ khi biết cạnh huyền $BC = 10\\text{ cm}$ và $\\widehat{B} = 30^\\circ$. Sau đó nhắc lại kiến thức Lớp 8 về hai tam giác vuông đồng dạng (trường hợp góc--góc) để dẫn sang tự chứng minh các hệ thức cạnh và đường cao.",
+      "blocks": [
+        {
+          "type": "opener",
+          "title": "KIỂM TRA BÀI CŨ (3--5 phút)",
+          "text": "Cho tam giác $ABC$ vuông tại $A$, biết cạnh huyền $BC = 10\\text{ cm}$ và $\\widehat{B} = 30^\\circ$.[[br]]1) Tính số đo $\\widehat{C}$ và độ dài cạnh góc vuông $AC$.[[br]]2) Tính độ dài cạnh góc vuông $AB$ (giữ nguyên căn thức).[[br]]3) Khi kẻ thêm đường cao $AH$ ($H \\in BC$), trong hình xuất hiện tất cả mấy tam giác vuông?",
+          "tikz": "\\begin{tikzpicture}[scale=0.68]\\coordinate (A) at (0,0);\\coordinate (B) at (3.8,0);\\coordinate (C) at (0,2.2);\\fill[brand!8] (A) -- (B) -- (C) -- cycle;\\draw[thick, brand!85!black] (A) -- (B) -- (C) -- cycle;\\draw[thin] (0.26,0) -- (0.26,0.26) -- (0,0.26);\\draw[thick, red!75!black] (3.12,0) arc (180:150:0.68);\\node[font=\\scriptsize, red!75!black] at (2.75,0.22) {$30^\\circ$};\\node[font=\\footnotesize, below left] at (A) {$A$};\\node[font=\\footnotesize, below right] at (B) {$B$};\\node[font=\\footnotesize, above left] at (C) {$C$};\\node[font=\\scriptsize, above right, brand!85!black] at (1.98,1.18) {$10\\text{ cm}$};\\end{tikzpicture}"
+        },
+        {
+          "type": "noted",
+          "variant": "note",
+          "text": "\\textbf{Nhắc lại kiến thức đã học (Lớp 8 $\\to$ Lớp 9):} Cho $\\triangle ABC$ vuông tại $A$, đường cao $AH$:[[br]]$\\bullet$ \\textbf{Định lí Pythagore:} $BC^2 = AB^2 + AC^2$.[[br]]$\\bullet$ \\textbf{Hai góc nhọn phụ nhau:} $\\widehat{B} + \\widehat{C} = 90^\\circ$; $\\widehat{BAH} + \\widehat{CAH} = 90^\\circ$.[[br]]$\\bullet$ \\textbf{Tam giác vuông đồng dạng (g.g):} Hai tam giác vuông có thêm \\textbf{một góc nhọn bằng nhau} thì đồng dạng với nhau.",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.58]\\coordinate (B) at (0,0);\\coordinate (C) at (5,0);\\coordinate (H) at (1.8,0);\\coordinate (A) at (1.8,2.4);\\fill[brand!7] (B) -- (C) -- (A) -- cycle;\\draw[thick, brand!85!black] (B) -- (C) -- (A) -- cycle;\\draw[thick, orange!85!black] (A) -- (H);\\draw[thin] (1.8,0.26) -- (2.06,0.26) -- (2.06,0);\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (C) {$C$};\\node[font=\\footnotesize, above] at (A) {$A$};\\node[font=\\footnotesize, below] at (H) {$H$};\\end{tikzpicture}",
+            "caption": "Tam giác $ABC$ vuông tại $A$, đường cao $AH$",
+            "width": "0.30"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "number": 2,
+      "title": "Kiến thức cần nhớ",
+      "teacher_note": "Giảng khoảng 15--18 phút. NHẤN MẠNH LUẬT THI: theo chương trình GDPT 2018, học sinh KHÔNG được học thuộc để dùng thẳng các hệ thức $AH^2 = BH \\cdot CH$, $AB^2 = BH \\cdot BC$, $AB \\cdot AC = AH \\cdot BC$. Mỗi lần sử dụng trong bài thi phải chứng minh qua cặp tam giác vuông đồng dạng (hoặc công thức diện tích) rồi mới suy ra tỉ số cạnh và nhân chéo.",
+      "blocks": [
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "1. Ba cặp tam giác vuông đồng dạng khi kẻ đường cao $AH$",
+          "text": "Cho $\\triangle ABC$ vuông tại $A$, đường cao $AH$ ($H \\in BC$). Ta luôn có ba cặp tam giác vuông đồng dạng (g.g):[[br]]$\\bullet$ $\\triangle ABH \\backsim \\triangle CBA$ (vì $\\widehat{AHB} = \\widehat{CAB} = 90^\\circ$ và $\\widehat{B}$ chung).[[br]]$\\bullet$ $\\triangle CAH \\backsim \\triangle CBA$ (vì $\\widehat{AHC} = \\widehat{CAB} = 90^\\circ$ và $\\widehat{C}$ chung).[[br]]$\\bullet$ $\\triangle ABH \\backsim \\triangle CAH$ (vì $\\widehat{AHB} = \\widehat{CHA} = 90^\\circ$ và $\\widehat{ABH} = \\widehat{CAH}$ cùng phụ với $\\widehat{BAH}$).",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.72]\\coordinate (B) at (0,0);\\coordinate (C) at (5,0);\\coordinate (H) at (1.8,0);\\coordinate (A) at (1.8,2.4);\\fill[brand!6] (B) -- (H) -- (A) -- cycle;\\fill[orange!8] (H) -- (C) -- (A) -- cycle;\\draw[thick, brand!85!black] (B) -- (C) -- (A) -- cycle;\\draw[thick, red!75!black] (A) -- (H);\\draw[thin] (1.8,0.26) -- (2.06,0.26) -- (2.06,0);\\draw[thick, blue!75!black] (0.62,0) arc (0:53.13:0.62);\\draw[thick, blue!75!black] (1.8,1.76) arc (-90:-36.87:0.64);\\draw[thick, orange!85!black] (4.30,0) arc (180:143.13:0.70);\\draw[thick, orange!85!black] (1.8,1.82) arc (-90:-126.87:0.58);\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (C) {$C$};\\node[font=\\footnotesize, above] at (A) {$A$};\\node[font=\\footnotesize, below] at (H) {$H$};\\end{tikzpicture}",
+            "caption": "Các cặp góc nhọn bằng nhau khi kẻ đường cao $AH$"
+          }
+        },
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "2. Tự chứng minh các hệ thức cạnh và đường cao",
+          "text": "Từ ba cặp tam giác đồng dạng trên, lập tỉ số cạnh tương ứng rồi nhân chéo (\\textbf{phải chứng minh trước khi dùng}):[[br]]$\\bullet$ $\\triangle ABH \\backsim \\triangle CBA \\Rightarrow \\dfrac{AB}{CB} = \\dfrac{BH}{BA} \\Rightarrow AB^2 = BH \\cdot BC$ (tương tự $AC^2 = CH \\cdot BC$).[[br]]$\\bullet$ $\\triangle ABH \\backsim \\triangle CAH \\Rightarrow \\dfrac{AH}{CH} = \\dfrac{BH}{AH} \\Rightarrow AH^2 = BH \\cdot CH$.[[br]]$\\bullet$ $\\triangle ABH \\backsim \\triangle CBA \\Rightarrow \\dfrac{AH}{CA} = \\dfrac{AB}{CB} \\Rightarrow AB \\cdot AC = AH \\cdot BC$ (hoặc từ $2S_{\\triangle ABC} = AB \\cdot AC = AH \\cdot BC$).",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.72]\\coordinate (B) at (0,0);\\coordinate (C) at (5,0);\\coordinate (H) at (1.8,0);\\coordinate (A) at (1.8,2.4);\\fill[brand!6] (B) -- (C) -- (A) -- cycle;\\draw[thick, brand!85!black] (B) -- (C) -- (A) -- cycle;\\draw[thick, red!75!black] (A) -- (H);\\draw[thin] (1.8,0.26) -- (2.06,0.26) -- (2.06,0);\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (C) {$C$};\\node[font=\\footnotesize, above] at (A) {$A$};\\node[font=\\footnotesize, below] at (H) {$H$};\\node[font=\\scriptsize, right, red!75!black] at (1.84,1.15) {$h$};\\node[font=\\scriptsize, above left, brand!85!black] at (0.85,1.25) {$c$};\\node[font=\\scriptsize, above right, brand!85!black] at (3.45,1.25) {$b$};\\node[font=\\scriptsize, below, blue!75!black] at (0.9,-0.08) {$c'$};\\node[font=\\scriptsize, below, blue!75!black] at (3.4,-0.08) {$b'$};\\end{tikzpicture}",
+            "caption": "Cạnh góc vuông $b, c$, đường cao $h$ và hình chiếu $b', c'$"
+          }
+        },
+        {
+          "type": "noted",
+          "variant": "trap",
+          "title": "Bẫy mất điểm cần tránh",
+          "text": "$\\bullet$ \\textbf{Không dùng thẳng hệ thức} ($AH^2 = BH \\cdot CH$, $AB^2 = BH \\cdot BC$, ...) mà không chứng minh tam giác đồng dạng — sẽ bị trừ điểm trình bày.[[br]]$\\bullet$ Viết sai thứ tự đỉnh tương ứng khi chứng minh đồng dạng (luôn ghép đỉnh góc vuông với đỉnh góc vuông, góc bằng nhau với góc bằng nhau).[[br]]$\\bullet$ Làm tròn kết quả ở bước trung gian gây sai lệch số cuối; quên đơn vị đo và câu kết luận ``Vậy \\ldots''."
+        }
+      ]
+    },
+    {
+      "kind": "practice1",
+      "number": 3,
+      "title": "Luyện tập 1",
+      "teacher_note": "Khoảng 18--20 phút cho 6 bài Nhận biết (Bài 1--Bài 6). Bài 1--3 là trắc nghiệm/Đúng--Sai làm nhanh miệng; Bài 4 luyện đọc hình và chọn đúng tỉ số lượng giác trên 4 hình nhỏ; Bài 5--6 là ý a của đề giữa kì I chuẩn (Pythagore + TSLG), yêu cầu trình bày gọn và đủ căn cứ.",
+      "blocks": [
+        {
+          "type": "problem",
+          "label": "Bài 1.",
+          "tier": "onclass",
+          "level": 1,
+          "dang_id": "NB2",
+          "figure_given": true,
+          "statement": "[NB] Trong tam giác $MNP$ vuông tại $M$ (Hình 1), $\\sin\\widehat{MNP}$ bằng [[nguon:SGK Toán 9 tập 1 KNTT, Bài tập cuối chương IV, Bài 4.22]]",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.74]\\coordinate (M) at (0,0);\\coordinate (P) at (3.6,0);\\coordinate (N) at (0,2.0);\\draw[thick, ink] (M) -- (P) -- (N) -- cycle;\\draw[thin] (0.24,0) -- (0.24,0.24) -- (0,0.24);\\node[font=\\footnotesize, below left] at (M) {$M$};\\node[font=\\footnotesize, above left] at (N) {$N$};\\node[font=\\footnotesize, below right] at (P) {$P$};\\end{tikzpicture}",
+            "caption": "Hình 1",
+            "pos": "ben"
+          },
+          "options": [
+            "$\\dfrac{PN}{NM}$.",
+            "$\\dfrac{MP}{PN}$.",
+            "$\\dfrac{MN}{PN}$.",
+            "$\\dfrac{MN}{MP}$."
+          ],
+          "answer": "B. $\\dfrac{MP}{PN}$.",
+          "solution": "Xét $\\triangle MNP$ vuông tại $M$, ta có: $\\sin\\widehat{MNP} = \\dfrac{MP}{PN}$.[[br]]Vậy chọn đáp án \\textbf{B}."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 2.",
+          "tier": "onclass",
+          "level": 1,
+          "dang_id": "NB3",
+          "figure_given": true,
+          "statement": "[NB] Trong tam giác $ABC$ vuông tại $A$ (Hình 2), $\\tan B$ bằng [[nguon:SGK Toán 9 tập 1 KNTT, Bài tập cuối chương IV, Bài 4.23]]",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.74]\\coordinate (B) at (0,0);\\coordinate (A) at (3.6,0);\\coordinate (C) at (3.6,2.0);\\draw[thick, ink] (B) -- (A) -- (C) -- cycle;\\draw[thin] (3.36,0) -- (3.36,0.24) -- (3.6,0.24);\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (A) {$A$};\\node[font=\\footnotesize, above right] at (C) {$C$};\\end{tikzpicture}",
+            "caption": "Hình 2",
+            "pos": "ben"
+          },
+          "options": [
+            "$\\dfrac{AB}{AC}$.",
+            "$\\dfrac{AC}{AB}$.",
+            "$\\dfrac{AB}{BC}$.",
+            "$\\dfrac{BC}{AC}$."
+          ],
+          "answer": "B. $\\dfrac{AC}{AB}$.",
+          "solution": "Xét $\\triangle ABC$ vuông tại $A$, ta có: $\\tan B = \\dfrac{AC}{AB}$.[[br]]Vậy chọn đáp án \\textbf{B}."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 3.",
+          "tier": "onclass",
+          "level": 1,
+          "dang_id": "NB1",
+          "figure_given": true,
+          "statement": "[NB] Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$. Biết $AB = 3\\text{ cm}$ và $AC = 2\\text{ cm}$ (Hình 3). Khẳng định ``Độ dài $BC = \\sqrt{13}\\text{ cm}$'' là \\textbf{Đúng} hay \\textbf{Sai}? Giải thích. [[nguon:Đề thi tham khảo vào lớp 10 THCS\\&THPT Nguyễn Tất Thành 2025--2026 (Mã đề 101), Phần I - Câu 2a]]",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.78]\\coordinate (B) at (0,0);\\coordinate (C) at (3.606,0);\\coordinate (H) at (2.496,0);\\coordinate (A) at (2.496,1.664);\\draw[thick, ink] (B) -- (C) -- (A) -- cycle;\\draw[thick, ink] (A) -- (H);\\draw[thin] (2.496,0.22) -- (2.276,0.22) -- (2.276,0);\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (C) {$C$};\\node[font=\\footnotesize, above] at (A) {$A$};\\node[font=\\footnotesize, below] at (H) {$H$};\\node[font=\\scriptsize, above left] at (1.20,0.88) {$3\\text{ cm}$};\\node[font=\\scriptsize, above right] at (3.10,0.88) {$2\\text{ cm}$};\\end{tikzpicture}",
+            "caption": "Hình 3",
+            "pos": "ben"
+          },
+          "solution": "Xét $\\triangle ABC$ vuông tại $A$, theo định lí Pythagore:[[br]]$BC^2 = AB^2 + AC^2 = 3^2 + 2^2 = 13$[[br]]$\\Rightarrow BC = \\sqrt{13}\\text{ cm}$ (vì $BC > 0$).[[br]]Vậy khẳng định đã cho là \\textbf{Đúng}."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 4.",
+          "tier": "onclass",
+          "level": 1,
+          "dang_id": "NB4",
+          "figure_given": true,
+          "statement": "[NB] Tính các số liệu còn thiếu (dấu ``?'') ở Hình 4, với góc làm tròn đến độ, với độ dài làm tròn đến chữ số thập phân thứ nhất. [[nguon:SGK Toán 9 tập 1 KNTT, Luyện tập chung Chương IV, Bài 4.17]]",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.62]\\draw[thick, ink] (0,0) -- (2.5,0) -- (2.5,2.1) -- cycle;\\draw[thin] (2.26,0) -- (2.26,0.24) -- (2.5,0.24);\\draw[thick, brand!85!black] (0.60,0) arc (0:40:0.60);\\node[font=\\scriptsize] at (1.02,0.28) {$40^\\circ$};\\node[font=\\scriptsize] at (1.25,-0.32) {$3$};\\node[font=\\scriptsize, red!75!black] at (2.82,1.05) {\\textbf{?}};\\node[font=\\scriptsize\\itshape] at (1.25,-1.00) {a)};\\draw[thick, ink] (3.8,0) -- (5.9,0) -- (5.9,2.0) -- (3.8,2.0) -- cycle;\\draw[thick, ink] (3.8,2.0) -- (5.9,0);\\draw[thin] (4.02,0) -- (4.02,0.22) -- (3.8,0.22);\\draw[thin] (5.68,2.0) -- (5.68,1.78) -- (5.9,1.78);\\draw[thick, brand!85!black] (5.38,0) arc (180:136.4:0.52);\\node[font=\\scriptsize, red!75!black] at (5.14,0.28) {\\textbf{?}};\\node[font=\\scriptsize] at (5.16,1.28) {$10$};\\node[font=\\scriptsize] at (6.24,1.0) {$7$};\\node[font=\\scriptsize\\itshape] at (4.85,-1.00) {b)};\\coordinate (C1) at (7.2,0);\\coordinate (C2) at (10.8,0);\\coordinate (C3) at (8.416,1.703);\\draw[thick, ink] (C1) -- (C2) -- (C3) -- cycle;\\draw[thin] (8.288,1.524) -- (8.467,1.396) -- (8.595,1.575);\\draw[thick, brand!85!black] (7.78,0) arc (0:54.46:0.58);\\node[font=\\scriptsize, red!75!black] at (8.02,0.34) {\\textbf{?}};\\node[font=\\scriptsize] at (7.48,1.08) {$5$};\\node[font=\\scriptsize] at (9.95,1.08) {$7$};\\node[font=\\scriptsize\\itshape] at (9.0,-1.00) {c)};\\coordinate (D0) at (11.7,0);\\coordinate (D1) at (13.50,0);\\coordinate (D2) at (14.70,0);\\coordinate (E1) at (13.50,1.26);\\coordinate (E2) at (14.70,2.10);\\draw[thick, ink] (D0) -- (D2) -- (E2) -- cycle;\\draw[thick, ink] (D1) -- (E1);\\draw[thin] (13.28,0) -- (13.28,0.22) -- (13.50,0.22);\\draw[thin] (14.48,0) -- (14.48,0.22) -- (14.70,0.22);\\draw[thick, brand!85!black] (12.28,0) arc (0:35:0.58);\\node[font=\\scriptsize] at (12.74,0.22) {$35^\\circ$};\\node[font=\\scriptsize] at (12.35,0.92) {$3$};\\node[font=\\scriptsize] at (13.85,1.95) {$2$};\\node[font=\\scriptsize, red!75!black] at (13.78,0.58) {\\textbf{?}};\\node[font=\\scriptsize, red!75!black] at (15.02,1.05) {\\textbf{?}};\\node[font=\\scriptsize\\itshape] at (13.2,-1.00) {d)};\\end{tikzpicture}",
+            "caption": "Hình 4"
+          },
+          "solution": "a) Gọi độ dài cần tìm là $x$: $x = 3 \\cdot \\tan 40^\\circ \\approx 2{,}5$.[[br]]b) Gọi góc cần tìm là $\\alpha$: $\\sin\\alpha = \\dfrac{7}{10} = 0{,}7 \\Rightarrow \\alpha \\approx 44^\\circ$.[[br]]c) Gọi góc cần tìm là $\\beta$: $\\tan\\beta = \\dfrac{7}{5} = 1{,}4 \\Rightarrow \\beta \\approx 54^\\circ$.[[br]]d) Độ dài hai đoạn thẳng đứng lần lượt là: $y_1 = 3 \\cdot \\sin 35^\\circ \\approx 1{,}7$ và $y_2 = (3 + 2) \\cdot \\sin 35^\\circ = 5 \\cdot \\sin 35^\\circ \\approx 2{,}9$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 5.",
+          "tier": "onclass",
+          "level": 1,
+          "dang_id": "NB5",
+          "statement": "Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$, biết $AB = 4\\text{ cm}$, $AC = 4\\sqrt{3}\\text{ cm}$. [[nguon:Đề giữa kì I THCS Thạch Bàn (Hà Nội) 2024--2025 (Mã đề 901), Bài IV.1a]][[br]]\\parbox[t]{0.48\\linewidth}{a) [NB] Tính độ dài cạnh $BC$.}\\hfill\\parbox[t]{0.48\\linewidth}{b) [NB] Tính $\\sin B$ và $\\tan C$.}",
+          "solution": "a) Xét $\\triangle ABC$ vuông tại $A$, theo định lí Pythagore:[[br]]$BC^2 = AB^2 + AC^2 = 4^2 + (4\\sqrt{3})^2 = 16 + 48 = 64$[[br]]$\\Rightarrow BC = 8\\text{ cm}$ (vì $BC > 0$).[[br]]b) Xét $\\triangle ABC$ vuông tại $A$, ta có:[[br]]$\\sin B = \\dfrac{AC}{BC} = \\dfrac{4\\sqrt{3}}{8} = \\dfrac{\\sqrt{3}}{2}$ ; $\\tan C = \\dfrac{AB}{AC} = \\dfrac{4}{4\\sqrt{3}} = \\dfrac{\\sqrt{3}}{3}$.[[br]]Vậy $BC = 8\\text{ cm}$, $\\sin B = \\dfrac{\\sqrt{3}}{2}$ và $\\tan C = \\dfrac{\\sqrt{3}}{3}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 6.",
+          "tier": "onclass",
+          "level": 1,
+          "dang_id": "NB6",
+          "statement": "Cho tam giác $ABC$ vuông tại $A$ có $AB < AC$, đường cao $AH$, biết $AB = 3\\text{ cm}$, $BC = 5\\text{ cm}$. [[nguon:Đề minh họa số 03 giữa kì I THCS Nghĩa Tân (Hà Nội) 2026--2027, Bài III.2a]][[br]]\\parbox[t]{0.48\\linewidth}{a) [NB] Tính độ dài cạnh $AC$.}\\hfill\\parbox[t]{0.48\\linewidth}{b) [NB] Tính số đo $\\widehat{B}$ (làm tròn đến độ).}",
+          "solution": "a) Xét $\\triangle ABC$ vuông tại $A$, theo định lí Pythagore:[[br]]$AC^2 = BC^2 - AB^2 = 5^2 - 3^2 = 16$[[br]]$\\Rightarrow AC = 4\\text{ cm}$ (vì $AC > 0$).[[br]]b) Xét $\\triangle ABC$ vuông tại $A$, ta có: $\\cos B = \\dfrac{AB}{BC} = \\dfrac{3}{5} = 0{,}6$[[br]]$\\Rightarrow \\widehat{B} \\approx 53^\\circ$.[[br]]Vậy $AC = 4\\text{ cm}$ và $\\widehat{B} \\approx 53^\\circ$."
+        }
+      ]
+    },
+    {
+      "kind": "practice2",
+      "number": 4,
+      "title": "Luyện tập 2",
+      "teacher_note": "Khoảng 42--45 phút cho 3 Ví dụ mẫu (GV vẽ hình và giải mẫu trên bảng) và 3 bài tự luận tương ứng (Bài 7--Bài 9). HS tự vẽ hình vào vở ở Bài 7, 8, 9. Chấm chặt yêu cầu: PHẢI chứng minh tam giác đồng dạng trước khi viết các hệ thức $AB^2 = BH \\cdot BC$, $AH^2 = BH \\cdot CH$, $AM \\cdot AB = AH^2$.",
+      "blocks": [
+        {
+          "type": "noted",
+          "variant": "example",
+          "title": "Ví dụ 1",
+          "text": "\\textbf{Ví dụ 1.} Xét tam giác $ABC$ vuông tại $A$ ($AB < AC$) với đường cao $AH$ hạ từ đỉnh góc vuông xuống cạnh huyền $BC$. Hãy chứng tỏ hai tam giác vuông $ABH$ và $CAH$ đồng dạng, từ đó thiết lập đẳng thức $AH^2 = BH \\cdot HC$. [[nguon:Đề giữa kì I THCS Nghĩa Tân (Hà Nội) 2024--2025, Bài IV.1]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Ta có $\\widehat{ABH} + \\widehat{BAH} = 90^\\circ$ (vì $\\triangle ABH$ vuông tại $H$)[[br]]\\hspace*{1.4em}và $\\widehat{CAH} + \\widehat{BAH} = \\widehat{BAC} = 90^\\circ$[[br]]\\hspace*{1.4em}$\\Rightarrow \\widehat{ABH} = [[fill:\\widehat{CAH}]]$ (cùng phụ với $\\widehat{BAH}$).[[br]]\\hspace*{1.4em}Xét $\\triangle ABH$ và $\\triangle CAH$ có:[[br]]\\hspace*{1.4em}$\\widehat{AHB} = \\widehat{CHA} = [[fill:90^\\circ]]$ và $\\widehat{ABH} = \\widehat{CAH}$ (chứng minh trên)[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle ABH \\backsim [[fill:\\triangle CAH]]$ (g.g).[[br]]\\hspace*{1.4em}$\\Rightarrow \\dfrac{AH}{CH} = \\dfrac{[[fill:BH]]}{AH}$ (tỉ số các cạnh tương ứng)[[br]]\\hspace*{1.4em}$\\Rightarrow AH^2 = BH \\cdot HC$.[[br]]\\hspace*{1.4em}Vậy $\\triangle ABH \\backsim [[fill:\\triangle CAH]]$ và $[[fill:AH^2 = BH \\cdot HC]]$.",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=1.12]\\coordinate (B) at (0,0);\\coordinate (C) at (5,0);\\coordinate (H) at (1.8,0);\\coordinate (A) at (1.8,2.4);\\draw[thick, ink] (B) -- (C) -- (A) -- cycle;\\draw[thick, brand!85!black] (A) -- (H);\\draw[thin] (1.8,0.26) -- (2.06,0.26) -- (2.06,0);\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (C) {$C$};\\node[font=\\footnotesize, above] at (A) {$A$};\\node[font=\\footnotesize, below] at (H) {$H$};\\end{tikzpicture}",
+            "caption": "Hình 5",
+            "width": "0.52"
+          }
+        },
+        {
+          "type": "problem",
+          "label": "Bài 7.",
+          "tier": "onclass",
+          "level": 2,
+          "dang_id": "TH1",
+          "draw": true,
+          "statement": "[TH] Cho $\\triangle ABC$ vuông tại $A$, kẻ đường cao $AH$. Chứng minh $\\triangle ABH \\backsim \\triangle CBA$, từ đó suy ra $AB^2 = BH \\cdot BC$, và chứng minh $AH^2 = HB \\cdot HC$. [[nguon:Đề giữa kì I THCS Ngọc Thụy (Hà Nội) 2025--2026, Đề 01, Bài IV.2b]]",
+          "solution": "Xét $\\triangle ABH$ và $\\triangle CBA$ có:[[br]]$\\widehat{AHB} = \\widehat{CAB} = 90^\\circ$ và $\\widehat{B}$ là góc chung[[br]]$\\Rightarrow \\triangle ABH \\backsim \\triangle CBA$ (g.g).[[br]]$\\Rightarrow \\dfrac{AB}{CB} = \\dfrac{BH}{BA} \\Rightarrow AB^2 = BH \\cdot BC$.[[br]]Ta có $\\widehat{ABH} = \\widehat{CAH}$ (cùng phụ với $\\widehat{BAH}$).[[br]]Xét $\\triangle ABH$ và $\\triangle CAH$ có $\\widehat{AHB} = \\widehat{CHA} = 90^\\circ$ và $\\widehat{ABH} = \\widehat{CAH}$[[br]]$\\Rightarrow \\triangle ABH \\backsim \\triangle CAH$ (g.g).[[br]]$\\Rightarrow \\dfrac{AH}{CH} = \\dfrac{BH}{AH} \\Rightarrow AH^2 = HB \\cdot HC$.[[br]]Vậy $\\triangle ABH \\backsim \\triangle CBA$, $AB^2 = BH \\cdot BC$ và $AH^2 = HB \\cdot HC$."
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "title": "Ví dụ 2",
+          "text": "\\textbf{Ví dụ 2.} Xét tam giác $ABC$ vuông tại $A$ có hai cạnh góc vuông $AB = 6\\text{ cm}$, $AC = 8\\text{ cm}$ và đường cao $AH$ kẻ xuống cạnh huyền. Hãy tìm độ dài cạnh huyền $BC$, hình chiếu $HB$ và đường cao $AH$ (làm tròn kết quả đến hàng phần mười). [[nguon:Đề giữa kì I THCS Chu Văn An (Hà Nội) 2024--2025, Bài 4.2a]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Xét $\\triangle ABC$ vuông tại $A$, theo định lí Pythagore:[[br]]\\hspace*{1.4em}$BC^2 = AB^2 + AC^2 = 6^2 + 8^2 = 100 \\Rightarrow BC = [[fill:10]]\\text{ cm}$ (vì $BC > 0$).[[br]]\\hspace*{1.4em}Xét $\\triangle ABH$ và $\\triangle CBA$ có $\\widehat{AHB} = \\widehat{CAB} = 90^\\circ$ và $\\widehat{B}$ chung[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle ABH \\backsim \\triangle CBA$ (g.g) $\\Rightarrow \\dfrac{AB}{CB} = \\dfrac{BH}{BA} = \\dfrac{AH}{CA}$.[[br]]\\hspace*{1.4em}$\\Rightarrow BH = \\dfrac{AB^2}{BC} = \\dfrac{6^2}{10} = [[fill:3{,}6]]\\text{ cm}$ và $AH = \\dfrac{AB \\cdot AC}{BC} = \\dfrac{6 \\cdot 8}{10} = [[fill:4{,}8]]\\text{ cm}$.[[br]]\\hspace*{1.4em}Vậy $BC = [[fill:10\\text{ cm}]]$, $HB = [[fill:3{,}6\\text{ cm}]]$, $AH = [[fill:4{,}8\\text{ cm}]]$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 8.",
+          "tier": "onclass",
+          "level": 2,
+          "dang_id": "TH2",
+          "draw": false,
+          "statement": "[TH] Cho tam giác $ABC$ vuông tại $A$, đường cao $AH$, biết $BC = 8\\text{ cm}$, $BH = 2\\text{ cm}$. Tính độ dài các đoạn thẳng $AB$, $AC$, $AH$. [[nguon:Đề giữa kì I (Toán 9A5) THCS Ngô Sỹ Liên (Hà Nội) 2024--2025, Bài 3.2a]]",
+          "solution": "Xét $\\triangle ABH$ và $\\triangle CBA$ có $\\widehat{AHB} = \\widehat{CAB} = 90^\\circ$ và $\\widehat{B}$ chung[[br]]$\\Rightarrow \\triangle ABH \\backsim \\triangle CBA$ (g.g) $\\Rightarrow \\dfrac{AB}{CB} = \\dfrac{BH}{BA}$[[br]]$\\Rightarrow AB^2 = BH \\cdot BC = 2 \\cdot 8 = 16 \\Rightarrow AB = 4\\text{ cm}$ (vì $AB > 0$).[[br]]Xét $\\triangle ABC$ vuông tại $A$, theo định lí Pythagore:[[br]]$AC^2 = BC^2 - AB^2 = 8^2 - 4^2 = 48 \\Rightarrow AC = 4\\sqrt{3}\\text{ cm}$ (vì $AC > 0$).[[br]]Xét $\\triangle ABH$ vuông tại $H$, theo định lí Pythagore:[[br]]$AH^2 = AB^2 - BH^2 = 4^2 - 2^2 = 12 \\Rightarrow AH = 2\\sqrt{3}\\text{ cm}$ (vì $AH > 0$).[[br]]Vậy $AB = 4\\text{ cm}$, $AC = 4\\sqrt{3}\\text{ cm}$, $AH = 2\\sqrt{3}\\text{ cm}$.",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.72, line cap=round, line join=round]\\coordinate (B) at (0,0); \\coordinate (C) at (4,0); \\coordinate (A) at (1,1.732); \\coordinate (H) at (1,0);\\draw[thick, ink] (B) -- (A) -- (C) -- cycle;\\draw[thick, brand!85!black] (A) -- (H);\\draw[thin] (0.89,1.541) -- (1.081,1.431) -- (1.191,1.622);\\draw[thin] (1,0.22) -- (1.22,0.22) -- (1.22,0);\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (C) {$C$};\\node[font=\\footnotesize, above] at (A) {$A$};\\node[font=\\footnotesize, below] at (H) {$H$};\\node[font=\\scriptsize, below] at (0.5,-0.02) {$2\\text{ cm}$};\\draw[<->, gray] (0,-0.55) -- (4,-0.55) node[midway, below, font=\\scriptsize, black] {$8\\text{ cm}$};\\end{tikzpicture}",
+            "caption": "",
+            "pos": "ben"
+          }
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "title": "Ví dụ 3",
+          "text": "\\textbf{Ví dụ 3.} Cho $\\triangle ABC$ vuông tại $A$ ($AB < AC$), đường cao $AH$. Gọi $M$ và $N$ lần lượt là chân các đường vuông góc kẻ từ điểm $H$ đến các đường thẳng $AB$ và $AC$. Chứng minh $AM \\cdot AB = AN \\cdot AC$. [[nguon:Đề giữa kì I THCS Phan Đình Giót (Hà Nội) 2024--2025, Bài 4b]][[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Xét $\\triangle AMH$ và $\\triangle AHB$ có $\\widehat{AMH} = \\widehat{AHB} = 90^\\circ$ và $\\widehat{BAH}$ chung[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle AMH \\backsim [[fill:\\triangle AHB]]$ (g.g) $\\Rightarrow \\dfrac{AM}{AH} = \\dfrac{AH}{AB}$[[br]]\\hspace*{1.4em}$\\Rightarrow AM \\cdot AB = [[fill:AH^2]]$ \\quad (1).[[br]]\\hspace*{1.4em}Xét $\\triangle ANH$ và $\\triangle AHC$ có $\\widehat{ANH} = \\widehat{AHC} = 90^\\circ$ và $\\widehat{CAH}$ chung[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle ANH \\backsim [[fill:\\triangle AHC]]$ (g.g) $\\Rightarrow \\dfrac{AN}{AH} = \\dfrac{[[fill:AH]]}{AC}$[[br]]\\hspace*{1.4em}$\\Rightarrow AN \\cdot AC = [[fill:AH^2]]$ \\quad (2).[[br]]\\hspace*{1.4em}Từ (1) và (2) $\\Rightarrow [[fill:AM \\cdot AB = AN \\cdot AC]]$.[[br]]\\hspace*{1.4em}Vậy $[[fill:AM \\cdot AB = AN \\cdot AC]]$.",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.72]\\coordinate (B) at (0,0);\\coordinate (C) at (5,0);\\coordinate (H) at (1.8,0);\\coordinate (A) at (1.8,2.4);\\coordinate (M) at (0.648,0.864);\\coordinate (N) at (2.952,1.536);\\draw[thick, ink] (B) -- (C) -- (A) -- cycle;\\draw[thick, brand!85!black] (A) -- (H);\\draw[thick, orange!85!black] (H) -- (M);\\draw[thick, orange!85!black] (H) -- (N);\\draw[thin] (1.8,0.24) -- (2.04,0.24) -- (2.04,0);\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (C) {$C$};\\node[font=\\footnotesize, above] at (A) {$A$};\\node[font=\\footnotesize, below] at (H) {$H$};\\node[font=\\footnotesize, above left] at (M) {$M$};\\node[font=\\footnotesize, above right] at (N) {$N$};\\end{tikzpicture}",
+            "caption": "Hình 6",
+            "width": "0.48"
+          }
+        },
+        {
+          "type": "problem",
+          "label": "Bài 9.",
+          "tier": "onclass",
+          "level": 3,
+          "dang_id": "VD1",
+          "draw": true,
+          "statement": "[VD] Cho tam giác $MNP$ vuông tại $M$, đường cao $MH$. Gọi $E, F$ theo thứ tự là hình chiếu của $H$ trên $MN$ và $MP$. Chứng minh $ME \\cdot MN = MF \\cdot MP$ và $\\widehat{MEF} = \\widehat{MPN}$. [[nguon:Đề giữa kì I THCS Cổ Nhuế 2 (Hà Nội) 2025--2026, Bài III.2b]]",
+          "solution": "Xét $\\triangle MEH$ và $\\triangle MHN$ có $\\widehat{MEH} = \\widehat{MHN} = 90^\\circ$ và $\\widehat{HMN}$ chung[[br]]$\\Rightarrow \\triangle MEH \\backsim \\triangle MHN$ (g.g) $\\Rightarrow \\dfrac{ME}{MH} = \\dfrac{MH}{MN} \\Rightarrow ME \\cdot MN = MH^2$ \\quad (1).[[br]]Xét $\\triangle MFH$ và $\\triangle MHP$ có $\\widehat{MFH} = \\widehat{MHP} = 90^\\circ$ và $\\widehat{HMP}$ chung[[br]]$\\Rightarrow \\triangle MFH \\backsim \\triangle MHP$ (g.g) $\\Rightarrow \\dfrac{MF}{MH} = \\dfrac{MH}{MP} \\Rightarrow MF \\cdot MP = MH^2$ \\quad (2).[[br]]Từ (1) và (2) $\\Rightarrow ME \\cdot MN = MF \\cdot MP \\Rightarrow \\dfrac{ME}{MP} = \\dfrac{MF}{MN}$.[[br]]Xét $\\triangle MEF$ và $\\triangle MPN$ có $\\widehat{M}$ chung và $\\dfrac{ME}{MP} = \\dfrac{MF}{MN}$[[br]]$\\Rightarrow \\triangle MEF \\backsim \\triangle MPN$ (c.g.c) $\\Rightarrow \\widehat{MEF} = \\widehat{MPN}$ (hai góc tương ứng).[[br]]Vậy $ME \\cdot MN = MF \\cdot MP$ và $\\widehat{MEF} = \\widehat{MPN}$."
+        }
+      ]
+    },
+    {
+      "kind": "reflection",
+      "number": 5,
+      "title": "Tổng kết",
+      "teacher_note": "Nhắc HS nắm vững 3 cặp tam giác vuông đồng dạng khi kẻ đường cao $AH$ và thói quen luôn chứng minh đồng dạng trước khi viết hệ thức tích. Phần BTVN in tách thành Phiếu BTVN riêng (6 bài: 3 bài NB, 2 bài TH, 1 bài VD; các bài tự luận TH/VD HS tự vẽ hình vào vở).",
+      "blocks": [
+        {
+          "type": "noted",
+          "variant": "note",
+          "title": "Ghi nhớ cuối buổi",
+          "text": "$\\bullet$ \\textbf{Ba cặp tam giác vuông đồng dạng:} $\\triangle ABH \\backsim \\triangle CBA$, $\\triangle CAH \\backsim \\triangle CBA$, $\\triangle ABH \\backsim \\triangle CAH$.[[br]]$\\bullet$ \\textbf{Kỉ luật bài thi:} Luôn chứng minh tam giác đồng dạng (hoặc dùng diện tích) rồi mới suy ra $AB^2 = BH \\cdot BC$, $AH^2 = BH \\cdot CH$, $AB \\cdot AC = AH \\cdot BC$.[[br]]$\\bullet$ \\textbf{Kĩ thuật hình chiếu:} Từ $AE \\cdot AB = AH^2 = AF \\cdot AC$ suy ra cặp tam giác đồng dạng theo trường hợp c.g.c."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 10.",
+          "tier": "btvn",
+          "level": 1,
+          "dang_id": "NB8",
+          "figure_given": true,
+          "statement": "[NB] Cho tam giác $ABC$ vuông tại $A$ có đường cao $AH$ và $\\widehat{B} = \\alpha$ (Hình 1). Tỉ số $\\dfrac{HA}{HC}$ bằng [[nguon:SGK Cánh Diều 9 tập 1, Bài tập cuối chương IV, Bài 1b tr.92]]",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.68]\\coordinate (B) at (0,0);\\coordinate (C) at (5,0);\\coordinate (H) at (1.8,0);\\coordinate (A) at (1.8,2.4);\\draw[thick, ink] (B) -- (C) -- (A) -- cycle;\\draw[thick, ink] (A) -- (H);\\draw[thin] (1.8,0.26) -- (2.06,0.26) -- (2.06,0);\\draw[thick, red!75!black] (0.62,0) arc (0:53.13:0.62);\\node[font=\\footnotesize, red!75!black] at (0.86,0.34) {$\\alpha$};\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (C) {$C$};\\node[font=\\footnotesize, above] at (A) {$A$};\\node[font=\\footnotesize, below] at (H) {$H$};\\end{tikzpicture}",
+            "caption": "Hình 1",
+            "pos": "ben"
+          },
+          "options": [
+            "$\\sin\\alpha$.",
+            "$\\cos\\alpha$.",
+            "$\\tan\\alpha$.",
+            "$\\cot\\alpha$."
+          ],
+          "answer": "D. $\\cot\\alpha$.",
+          "solution": "Ta có $\\widehat{HAC} = \\widehat{B} = \\alpha$ (cùng phụ với $\\widehat{C}$).[[br]]Xét $\\triangle AHC$ vuông tại $H$, ta có: $\\dfrac{HA}{HC} = \\cot\\widehat{HAC} = \\cot\\alpha$.[[br]]Vậy chọn đáp án \\textbf{D}."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 11.",
+          "tier": "btvn",
+          "level": 1,
+          "dang_id": "NB7",
+          "statement": "Cho tam giác $ABC$ vuông tại $A$ ($AB > AC$), biết $AB = 10\\sqrt{3}\\text{ cm}$, $BC = 20\\text{ cm}$. [[nguon:Đề giữa kì I THCS Giảng Võ (Hà Nội) 2024--2025, Bài IVa]][[br]]\\parbox[t]{0.48\\linewidth}{a) [NB] Tính độ dài cạnh $AC$.}\\hfill\\parbox[t]{0.48\\linewidth}{b) [NB] Tính số đo góc $ABC$.}",
+          "solution": "a) Xét $\\triangle ABC$ vuông tại $A$, theo định lí Pythagore:[[br]]$AC^2 = BC^2 - AB^2 = 20^2 - (10\\sqrt{3})^2 = 400 - 300 = 100$[[br]]$\\Rightarrow AC = 10\\text{ cm}$ (vì $AC > 0$).[[br]]b) Xét $\\triangle ABC$ vuông tại $A$, ta có: $\\cos\\widehat{ABC} = \\dfrac{AB}{BC} = \\dfrac{10\\sqrt{3}}{20} = \\dfrac{\\sqrt{3}}{2}$[[br]]$\\Rightarrow \\widehat{ABC} = 30^\\circ$.[[br]]Vậy $AC = 10\\text{ cm}$ và $\\widehat{ABC} = 30^\\circ$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 12.",
+          "tier": "btvn",
+          "level": 1,
+          "dang_id": "NB9",
+          "statement": "Cho tam giác $ABC$ vuông tại $A$ ($AB > AC$) có $AB = 5\\text{ cm}$ và đường cao $AH = 3\\text{ cm}$. [[nguon:Đề giữa kì I THCS Ái Mộ (Hà Nội) 2025--2026 (Đề số 1), Bài IV.1a]][[br]]\\parbox[t]{0.48\\linewidth}{a) [NB] Tính số đo góc $B$ (làm tròn đến phút).}\\hfill\\parbox[t]{0.48\\linewidth}{b) [NB] Tính độ dài cạnh $BC$ (làm tròn đến hàng đơn vị).}",
+          "solution": "a) Xét $\\triangle ABH$ vuông tại $H$, ta có: $\\sin B = \\dfrac{AH}{AB} = \\dfrac{3}{5} = 0{,}6$[[br]]$\\Rightarrow \\widehat{B} \\approx 36^\\circ 52'$.[[br]]b) Xét $\\triangle ABH$ vuông tại $H$, theo định lí Pythagore:[[br]]$BH^2 = AB^2 - AH^2 = 5^2 - 3^2 = 16 \\Rightarrow BH = 4\\text{ cm}$ (vì $BH > 0$).[[br]]$\\Rightarrow \\cos B = \\dfrac{BH}{AB} = \\dfrac{4}{5}$.[[br]]Xét $\\triangle ABC$ vuông tại $A$, ta có: $BC = \\dfrac{AB}{\\cos B} = \\dfrac{5}{\\frac{4}{5}} = 6{,}25 \\approx 6\\text{ cm}$.[[br]]Vậy $\\widehat{B} \\approx 36^\\circ 52'$ và $BC \\approx 6\\text{ cm}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 13.",
+          "tier": "btvn",
+          "level": 2,
+          "dang_id": "TH3",
+          "draw": false,
+          "statement": "[TH] Cho $\\triangle ABC$ vuông tại $A$, đường cao $AH$, biết $AB = 6\\text{ cm}$, $AC = 8\\text{ cm}$. Tính $BC$, $AH$ và số đo góc $B$ (làm tròn kết quả đến độ). [[nguon:Đề giữa kì I (Toán 9A1,2,3,4) THCS Ngô Sỹ Liên (Hà Nội) 2024--2025, Bài III.1a]]",
+          "solution": "Xét $\\triangle ABC$ vuông tại $A$, theo định lí Pythagore:[[br]]$BC^2 = AB^2 + AC^2 = 6^2 + 8^2 = 100 \\Rightarrow BC = 10\\text{ cm}$ (vì $BC > 0$).[[br]]Ta có $2S_{\\triangle ABC} = AB \\cdot AC = AH \\cdot BC$[[br]]$\\Rightarrow AH = \\dfrac{AB \\cdot AC}{BC} = \\dfrac{6 \\cdot 8}{10} = 4{,}8\\text{ cm}$.[[br]]Xét $\\triangle ABC$ vuông tại $A$, ta có: $\\tan B = \\dfrac{AC}{AB} = \\dfrac{8}{6} = \\dfrac{4}{3}$[[br]]$\\Rightarrow \\widehat{B} \\approx 53^\\circ$.[[br]]Vậy $BC = 10\\text{ cm}$, $AH = 4{,}8\\text{ cm}$ và $\\widehat{B} \\approx 53^\\circ$.",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[scale=0.72, line cap=round, line join=round]\\coordinate (B) at (0,0); \\coordinate (C) at (4,0); \\coordinate (A) at (1.44,1.92); \\coordinate (H) at (1.44,0);\\draw[thick, ink] (B) -- (A) -- (C) -- cycle;\\draw[thick, brand!85!black] (A) -- (H);\\draw[thin] (1.308,1.744) -- (1.484,1.612) -- (1.616,1.788);\\draw[thin] (1.44,0.22) -- (1.66,0.22) -- (1.66,0);\\node[font=\\footnotesize, below left] at (B) {$B$};\\node[font=\\footnotesize, below right] at (C) {$C$};\\node[font=\\footnotesize, above] at (A) {$A$};\\node[font=\\footnotesize, below] at (H) {$H$};\\node[font=\\scriptsize, above left] at (0.72,0.96) {$6\\text{ cm}$};\\node[font=\\scriptsize, above right] at (2.72,0.96) {$8\\text{ cm}$};\\end{tikzpicture}",
+            "caption": "",
+            "pos": "ben"
+          }
+        },
+        {
+          "type": "problem",
+          "label": "Bài 14.",
+          "tier": "btvn",
+          "level": 2,
+          "dang_id": "TH4",
+          "draw": true,
+          "statement": "[TH] Cho tam giác $ABC$ vuông tại $A$ ($AB < AC$), kẻ đường cao $AH$ ($H \\in BC$). Chứng minh: $BC = AB \\cdot \\cos\\widehat{ABC} + AC \\cdot \\cos\\widehat{ACB}$. [[nguon:Đề giữa kì I THCS Bát Tràng (Hà Nội) 2025--2026 (Đề 1), Bài 3.2b]]",
+          "solution": "Xét $\\triangle ABH$ vuông tại $H$, ta có: $BH = AB \\cdot \\cos\\widehat{ABC}$.[[br]]Xét $\\triangle ACH$ vuông tại $H$, ta có: $CH = AC \\cdot \\cos\\widehat{ACB}$.[[br]]Vì $\\triangle ABC$ vuông tại $A$ nên $\\widehat{B}, \\widehat{C}$ nhọn, $H$ nằm giữa $B$ và $C$.[[br]]$\\Rightarrow BC = BH + CH = AB \\cdot \\cos\\widehat{ABC} + AC \\cdot \\cos\\widehat{ACB}$.[[br]]Vậy $BC = AB \\cdot \\cos\\widehat{ABC} + AC \\cdot \\cos\\widehat{ACB}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 15.",
+          "tier": "btvn",
+          "level": 3,
+          "dang_id": "VD2",
+          "draw": true,
+          "statement": "[VD] Cho $\\triangle ABC$ vuông tại $A$ ($AB < AC$). Gọi $M$ là trung điểm của $AC$, $I$ là hình chiếu của $A$ trên $BM$. Chứng minh $\\triangle AMB \\backsim \\triangle IMA$. Từ đó suy ra $\\sin^2\\widehat{ABM} = \\dfrac{IM}{BM}$. [[nguon:Đề giữa kì I THCS Nguyễn Công Trứ (Hà Nội) 2024--2025, Bài 3.2b]]",
+          "solution": "Xét $\\triangle AMB$ và $\\triangle IMA$ có:[[br]]$\\widehat{MAB} = \\widehat{MIA} = 90^\\circ$ (vì $\\triangle ABC$ vuông tại $A$ và $AI \\perp BM$ tại $I$) và $\\widehat{AMB}$ là góc chung[[br]]$\\Rightarrow \\triangle AMB \\backsim \\triangle IMA$ (g.g).[[br]]$\\Rightarrow \\dfrac{AM}{IM} = \\dfrac{BM}{AM}$ (tỉ số các cạnh tương ứng) $\\Rightarrow AM^2 = IM \\cdot BM$.[[br]]Xét $\\triangle ABM$ vuông tại $A$, ta có: $\\sin\\widehat{ABM} = \\dfrac{AM}{BM}$[[br]]$\\Rightarrow \\sin^2\\widehat{ABM} = \\dfrac{AM^2}{BM^2} = \\dfrac{IM \\cdot BM}{BM^2} = \\dfrac{IM}{BM}$.[[br]]Vậy $\\triangle AMB \\backsim \\triangle IMA$ và $\\sin^2\\widehat{ABM} = \\dfrac{IM}{BM}$."
+        }
+      ]
+    }
+  ]
+}
