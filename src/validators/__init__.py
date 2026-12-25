@@ -13,7 +13,7 @@ from .figure_gate import check_figures, check_image_paths, warn_figures, check_f
 from .visual_linter import wrap_long_math, scan_build_log, BuildLogReport, find_presentation_warnings, find_text_escape_issues
 from .answer_gate import check_answers
 from .duration_gate import check_duration, band_counts, check_vdc_cuoi_bai
-from .print_gate import check_print_layout
+from .print_gate import check_print_layout, check_overfull_log
 from .staleness_gate import check_stale, tom_tat as tom_tat_stale
 from .sgk_style_gate import check_sgk_style, check_vi_du_style, check_goi_ten_canh
 from .vi_du_gate import (check_vi_du, check_vi_du_trung_bai, check_vi_du_di_cung_bai,
@@ -25,6 +25,7 @@ from .loi_giai_thi_gate import check_loi_giai_thi, check_tuong_duong_phieu
 from .spec_gate import check_spec_conformance
 from .thuyetminh_gate import check_meta_wrap, check_thuyetminh
 from .de_gate import check_de
+from .de_thi_gate import check_de_thi
 from . import sympy_solver
 
 __all__ = [
@@ -58,8 +59,10 @@ __all__ = [
     "check_stale",
     "tom_tat_stale",
     "check_print_layout",
+    "check_overfull_log",
     "check_thuyetminh",
     "check_meta_wrap",
     "check_de",
+    "check_de_thi",
     "sympy_solver",
 ]

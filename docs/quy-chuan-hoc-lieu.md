@@ -211,6 +211,28 @@ sau khi HS đã làm trọn bài đó ít nhất một lần; (4) lớp C không
 6. **Bước 6 (Gác cổng & Soát PDF bằng mắt):** Chạy `loi_giai_thi_gate` và `de_gate`; build 8 file PDF (4 đề HS + 4 đáp án GV); soát PDF bằng mắt (không trang mồ côi, không tràn lề); Thầy gõ `approve`.
 7. **Bước 7 (Đóng gói & Lên Drive):** Đồng bộ trọn bộ 8 file PDF và hồ sơ học liệu lên đúng thư mục Google Drive của trung tâm (`sync-drive`).
 
+### 13.3. Cổng duyệt đề tự động & Checklist 5 điểm trước khi lên Drive (Thầy chốt 18/12/2026)
+
+Đúc rút từ đợt rà soát 30 nhận xét + lỗi tràn lề đề CK1 lớp 3–9: tách rõ **lỗi cơ học (máy chặn 100%)** và **lỗi sư phạm/ngữ nghĩa (checklist soi nhanh trên ảnh PNG)**.
+
+1. **Tầng 1 — Trước khi build (`src/validators/de_thi_gate.py`, gắn vào `validate` cho `theme: de_thi`):**
+   - **CHẶN cứng:**
+     - Trắc nghiệm (`options` hoặc `\begin{mcq}`) không đủ **4 phương án A–D** (trừ Đúng/Sai, Nối cột, Điền khuyết).
+     - Kí hiệu góc sai chuẩn dùng chữ thường tên đường thẳng (`\widehat{cBE}`, `\widehat{aBC}`…; giữ nguyên tia chuẩn `x, y, z, t, m, n` như `\widehat{xOy}`, `\widehat{xBE}`).
+     - Bảng `tabular` dùng độ rộng cứng `p{Ncm}` vượt khổ chữ (tổng cột kể cả đệm `> 16,7 cm`; khổ chữ A4 ≈ 17,2 cm) hoặc vượt `minipage` (`> 10 cm`); hoặc `\begin{tabular}` đặt dính ngay sau chữ thiếu `\par` / `[[br]]` / `\begin{center}`.
+     - Cặp `minipage` tổng rộng $\ge 0{,}90\linewidth$ đặt ngay đầu đề bài (cùng dòng nhãn `Bài N.`) thiếu `\par\noindent`.
+   - **Cảnh báo:**
+     - Bài toán lãi suất có `%` nhưng thiếu đơn vị thời gian (`/ năm`, `/ tháng`, `kỳ hạn`…).
+     - Thiếu khoảng trắng quanh dấu `+`/`-` cạnh đơn vị đo (vd `34 mm +16 mm`).
+2. **Tầng 2 — Sau khi build (`src/validators/print_gate.py::check_overfull_log`):**
+   - Tự quét file `.log` cạnh PDF bản HS và Đáp án GV; **CHẶN** (trừ `--force` lúc xem nháp) nếu còn bất kì dòng `Overfull \hbox` nào vượt **3,0 pt**.
+3. **Tầng 3 — Checklist soi nhanh 5 điểm trên ảnh PNG (bắt buộc trước khi lên Drive):**
+   1. Câu cuối 0,5đ THCS đúng mức phân hóa và đúng phạm vi học kì KNTT (không lọt kiến thức HK2 như tỉ lệ thức lớp 7).
+   2. Câu trắc nghiệm không có 2 phương án cùng đúng theo logic tập hợp (vd hình chữ nhật/hình thoi là tập con của hình bình hành).
+   3. Bài thực tế có số liệu hợp lý ngoài đời, đủ đơn vị và có hình minh họa nếu là bài gập giấy / hình không gian.
+   4. Hình vẽ không còn chi tiết thừa của ngữ cảnh gốc khi đã biên tập lại đề.
+   5. Bố cục in ấn cân đối (đặc biệt Tiểu học: dòng ô ly dư ~1 dòng so với lời giải mẫu, không đẩy 1 câu rơi cô độc sang trang cuối); đồng bộ lên Drive đúng tên chuẩn, xoá hết file trùng ` (1).pdf` và kiểm `cmp` byte-for-byte.
+
 ## 14. Quy chuẩn Đề thi & Phiếu học tập Tiểu học (Lớp 5 — Thông tư 27) (Thầy chốt 08/11/2026)
 
 ### 14.1. Triết lý làm bài trực tiếp & Lưới ô ly chuẩn tiểu học

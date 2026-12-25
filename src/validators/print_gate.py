@@ -219,3 +219,35 @@ def check_print_layout(pdf: str | Path, dau_muc: list[str] | None = None, *,
                 out.append(f"print_gate: trang cuối {i}/{len(trang)} chỉ có vài dòng "
                            f"(trống {trong / 28.45:.1f}cm) — đẩy dịch nhẹ để bớt 1 trang.")
     return out
+
+
+_OVERFULL_HBOX = re.compile(
+    r"Overfull \\hbox \(([0-9.]+)pt too wide\).*?lines? ([0-9-]+)"
+)
+
+
+def check_overfull_log(pdf: str | Path, max_pt: float = 3.0) -> list[str]:
+    """Quét file `.log` cạnh PDF để bắt `Overfull \\hbox` vượt `max_pt` (mặc định 3,0pt).
+
+    Trả danh sách thông báo lỗi (tối đa 8 dòng nặng nhất). [] khi sạch hoặc không có `.log`.
+    """
+    log_path = Path(pdf).with_suffix(".log")
+    if not log_path.is_file():
+        return []
+    try:
+        txt = log_path.read_text(encoding="utf-8", errors="ignore")
+    except OSError:
+        return []
+    hits: list[tuple[float, str]] = []
+    for m in _OVERFULL_HBOX.finditer(txt):
+        pt = float(m.group(1))
+        if pt > max_pt:
+            hits.append((pt, m.group(2)))
+    if not hits:
+        return []
+    hits.sort(key=lambda x: x[0], reverse=True)
+    return [
+        f"print_gate: TRÀN LỀ Overfull \\hbox ({pt:.1f}pt > {max_pt:.0f}pt) tại dòng TeX {ln} "
+        f"({log_path.name}) — co bảng/công thức/minipage cho vừa \\linewidth."
+        for pt, ln in hits[:8]
+    ]

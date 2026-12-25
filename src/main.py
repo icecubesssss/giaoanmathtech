@@ -49,6 +49,7 @@ from src.validators import (
     check_lenh_dinh_chu,
     check_loi_giai_thi,
     check_tuong_duong_phieu,
+    check_de_thi,
     check_trinh_bay,
     validate_lesson_structure,
     check_difficulty,
@@ -64,6 +65,7 @@ from src.validators import (
     check_vi_du,
     check_nhan_hinh,
     check_print_layout,
+    check_overfull_log,
     check_thuyetminh,
     check_meta_wrap,
     check_de,
@@ -432,6 +434,7 @@ def _build_kinds(lesson: LessonPackage, kinds, out_root: Path, force: bool = Fal
         # Với phiếu `don_trang`: soi cả `handout` lẫn `btvn`, ngưỡng đáy trắng 5,2cm và CHẶN (trừ --force).
         dau_muc = [f"{s.number}. {s.title}" for s in lesson.stages]
         don_trang = bool(getattr(lesson, "don_trang", False))
+        la_de_thi = getattr(lesson, "theme", "") == "de_thi"
         print_errs: list[str] = []
         for fn, pdf in results:
             if fn in ("handout", "btvn"):
@@ -442,6 +445,14 @@ def _build_kinds(lesson: LessonPackage, kinds, out_root: Path, force: bool = Fal
                 ):
                     tag = f"[{fn}] " if fn == "btvn" else ""
                     if don_trang and not force:
+                        print_errs.append(f"{tag}{m}")
+                        print(f"{prefix}  ✗ {tag}{m}", file=sys.stderr)
+                    else:
+                        print(f"{prefix}  ⚠ {tag}{m}")
+            if fn in ("handout", "guide", "btvn"):
+                for m in check_overfull_log(pdf):
+                    tag = f"[{fn}] "
+                    if la_de_thi and fn in ("handout", "guide") and not force:
                         print_errs.append(f"{tag}{m}")
                         print(f"{prefix}  ✗ {tag}{m}", file=sys.stderr)
                     else:
@@ -785,6 +796,10 @@ def _run_validation(lesson: LessonPackage, fast: bool = False,
     violations.extend(f"[loi_giai_thi_gate] {m}" for m in check_loi_giai_thi(lesson))
     # Phiếu học tập cũng KHÔNG dùng ⇔ (Thầy 16/11/2026) — trước chỉ gác đề thi.
     violations.extend(f"[loi_giai_thi_gate] {m}" for m in check_tuong_duong_phieu(lesson))
+    # Cổng duyệt đề thi (Thầy chốt 18/12/2026): 4 phương án TN, kí hiệu góc chuẩn,
+    # tabular không cứng/dính chữ, minipage không đè nhãn Bài N., cảnh báo lãi suất/khoảng trắng.
+    dt_errs, dt_warns = check_de_thi(lesson)
+    violations.extend(f"[de_thi_gate] {m}" for m in dt_errs)
 
     diff = check_difficulty(lesson)
     for r in diff.reasons:
@@ -797,7 +812,7 @@ def _run_validation(lesson: LessonPackage, fast: bool = False,
     if lesson_path:
         violations.extend(f"[figure_gate] {v}" for v in check_image_paths(lesson_path))
 
-    warns = khoa_la_warns + find_presentation_warnings(lesson)
+    warns = khoa_la_warns + [f"[de_thi_gate] {m}" for m in dt_warns] + find_presentation_warnings(lesson)
     ramp_warns = check_ramp(lesson)
 
     # Dẫn dắt phiếu (Thầy 04/11/2026): mượn hình bài trên, tụt mức / lộn hình thức, khuôn bốn
