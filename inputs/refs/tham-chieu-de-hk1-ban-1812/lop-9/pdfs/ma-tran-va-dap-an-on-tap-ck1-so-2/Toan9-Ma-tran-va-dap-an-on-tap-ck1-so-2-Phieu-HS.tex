@@ -1,0 +1,837 @@
+% PHIẾU HỌC SINH (A4 dọc) — sinh tự động, không sửa tay.
+\documentclass[12pt]{article}
+% Lề IN: chân trang cũ 1,49in (3,8cm) là quá rộng — chân trang chỉ cao ~40pt nên
+% 1,15in đã dư chỗ; headsep 43pt hạ còn 24pt. Hai chỗ này trả lại ~1,6cm chiều cao
+% mỗi trang, tức thêm được 1 bài mỗi trang và bớt vài trang giấy cho cả tập.
+\usepackage[a4paper,top=1.13in,bottom=1.49in,left=0.75in,right=0.75in,headsep=24pt,footskip=30pt]{geometry}
+\setlength{\headheight}{38pt}   % vừa đúng ảnh banner đầu trang kéo hết bề ngang cột chữ
+
+% Font tiếng Việt — XeLaTeX + fontspec, nhúng từ design_tokens.json
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\def\FONTDIR{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/fonts/}
+% Thân bài (serif, phủ dấu tiếng Việt)
+\setmainfont{STIXTwoText}[Path=\FONTDIR, Extension=.otf,
+  UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic ]
+% Tiêu đề & nhãn (sans hình học)
+\setsansfont{BeVietnamPro}[Path=\FONTDIR, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic, FontFace={sb}{n}{*-SemiBold} ]
+% Toán (khớp thân bài)
+\setmathfont{STIXTwoMath-Regular.otf}[Path=\FONTDIR]% Bảng màu — sinh từ config/design_tokens.json (KHÔNG sửa tay hex ở đây)
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1B1B2A}
+\definecolor{brand}{HTML}{C0392B}
+\definecolor{neutral}{HTML}{F4F6F8}
+\definecolor{rule}{HTML}{E1E4EA}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{stage1}{HTML}{0E8A7B}
+\definecolor{stage2}{HTML}{6C5CE7}
+\definecolor{stage3}{HTML}{E08A1E}
+\definecolor{stage4}{HTML}{C0392B}
+\definecolor{stage5}{HTML}{1E8E5A}
+\definecolor{gold}{HTML}{F39C12}
+\definecolor{diamond}{HTML}{06B6D4}
+\definecolor{info}{HTML}{2563EB}
+\definecolor{trap}{HTML}{E11D48}
+\definecolor{footbar}{HTML}{C10005}
+\definecolor{foottitle}{HTML}{C51430}
+\color{ink}% Linh kiện giao diện dùng chung (bất biến đối với AI) — Design System Mục III
+\usepackage{enumitem}
+\usepackage{ragged2e}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage[edges]{forest}
+\usepackage{adjustbox}
+\usepackage{pifont}         % Zapf Dingbats (sao ★, ✓…) — bundled, không cần font ngoài
+\usepackage{qrcode}         % QR sinh thẳng trong TeX (không cần internet/shell-escape)
+\usepackage{setspace}
+% (KHÔNG nạp gói needspace — xem \stageneedspace bên dưới, gói này gây ngắt trang bậy)
+\setstretch{1.15}
+\tcbset{opacityback=0.92, opacitybacktitle=0.92}
+\AtBeginDocument{\color{ink}}
+% Thư viện TikZ cho HÌNH HỌC (block figure): calc=toạ độ suy diễn, angles/quotes=cung góc.
+% positioning: đặt nhãn dưới nút (thanh hành trình). arrows.meta: mũi tên sơ đồ bước giải.
+\usetikzlibrary{calc,angles,quotes,positioning,arrows.meta,shapes.geometric}
+
+% --- SƠ ĐỒ BƯỚC GIẢI (đặc sản): style dùng trong block figure để vẽ quy trình
+%     dạng khối + mũi tên (vd 4 bước ẩn ở mẫu) thay vì liệt kê chữ. In đen trắng rõ. ---
+\tikzset{
+  flownode/.style={draw=ink!70, line width=0.8pt, rounded corners=3pt, fill=neutral,
+    inner sep=4pt, font=\sffamily\footnotesize, align=center, minimum height=20pt, text width=2.2cm},
+  flowkey/.style={flownode, draw=trap, fill=trap!8},   % bước "bẫy"/then chốt
+  flowarrow/.style={-{Stealth[length=5pt]}, line width=0.9pt, draw=brand},
+}
+% Ký hiệu góc vuông tại đỉnh #1 giữa hai tia #1->#2 và #1->#3 (vẽ ô vuông nhỏ).
+% Dùng trong block figure: \rightanglemark{A}{B}{C}. Vẽ theo màu hiện hành.
+\newcommand{\rightanglemark}[3]{%
+  \coordinate (ra1) at ($(#1)!0.26cm!(#2)$);
+  \coordinate (ra2) at ($(#1)!0.26cm!(#3)$);
+  \draw[line width=0.6pt] (ra1)--($(ra1)+(ra2)-(#1)$)--(ra2);}
+
+% Tiêu đề tự CO cho vừa bề ngang: tên bài dài → thu nhỏ cỡ chữ cho khít một dòng,
+% KHÔNG wrap nhiều dòng đẩy các phần cố định (Họ và tên, dòng phụ) đi lung tung.
+% Tên bài ngắn giữ nguyên cỡ gốc. Cấu trúc header BẤT BIẾN.
+\newcommand{\titlefit}[1]{\adjustbox{max width=\linewidth}{#1}}
+
+% --- ĐẦU TRANG / CHÂN TRANG chuẩn MathTech (dùng chung cho phiếu · sổ tay GV · tổng kết).
+% Đầu trang: đúng một ảnh banner kéo hết bề ngang cột chữ, KHÔNG kèm chữ nào.
+% Chân trang: dựng lại theo mẫu công ty assets/images/nguon-goc/footer_mau_goc.jpg —
+% thanh đỏ dày, tên công ty đỏ đậm, dòng website; BỎ dòng hotline (Thầy chốt 2026-08-08).
+% Màu footbar/foottitle lấy đúng từ ảnh mẫu, khai báo trong config/design_tokens.json.
+% Banner rộng đúng bằng cột chữ → hai mép thẳng hàng với khối tiêu đề bên dưới,
+% lề trái/phải bằng nhau. Ảnh đã cắt sát nét (assets/header_banner.png) nên mép
+% ảnh chính là mép chữ, không còn khoảng trắng lệch một bên như file gốc.
+\newcommand{\mathtechheader}{%
+  \includegraphics[width=\textwidth]{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/header_banner.png}}
+\newcommand{\mathtechfooter}{%
+  \makebox[\linewidth][l]{%
+    \begin{minipage}[b]{\linewidth}
+      \setstretch{1}%
+      {\color{footbar}\rule{\linewidth}{5.5pt}}\par\vspace{4pt}
+      {\bfseries\color{foottitle}\fontsize{13}{15}\selectfont CÔNG TY CỔ PHẦN GIÁO DỤC VÀ CÔNG NGHỆ MATHTECH}\par\vspace{2pt}
+      {\fontsize{12}{14}\selectfont Website:\ \href{http://www.mathtech.vn}{\underline{www.mathtech.vn}}%
+        \hfill{\bfseries\color{ink}\thepage}}
+    \end{minipage}}}
+
+% Dấu QED \square — STIX Two Math (unicode-math) không nạp sẵn ký hiệu này;
+% định nghĩa lại bằng hộp rỗng để lời giải Ground Truth dùng \square không vỡ.
+\providecommand{\square}{\ensuremath{\mathord{\hbox{\framebox[1.25ex]{\rule{0pt}{0.95ex}}}}}}
+% Ký hiệu cung tròn \wideparen cho hình học (dùng \overset{\frown}{#1}):
+\providecommand{\wideparen}[1]{\overset{\frown}{#1}}
+
+% --- Bộ ICON NÉT VẼ theo chặng (vector, vẽ bằng MÀU HIỆN HÀNH → in đen trắng vẫn rõ;
+%     đây là thứ KHÔI PHỤC nhận diện chặng khi bản in mất hết màu). ---
+\newcommand{\iconreview}{\tikz[line width=1.1pt,line cap=round]{% kính lúp
+  \draw (0,1pt) circle (3.1pt); \draw (2.3pt,-1.3pt)--(4.7pt,-3.7pt);}}
+\newcommand{\iconconcept}{\tikz[line width=1.1pt,line cap=round,line join=round]{% bóng đèn
+  \draw (0,1.4pt) circle (3pt);
+  \draw (-1.5pt,-1.4pt)--(-1.5pt,-2.7pt)--(1.5pt,-2.7pt)--(1.5pt,-1.4pt);
+  \draw (-1.3pt,-3.6pt)--(1.3pt,-3.6pt);}}
+\newcommand{\iconpractice}{\tikz[line cap=round]{% tạ tay
+  \draw[line width=1.1pt] (-4.2pt,0)--(4.2pt,0);
+  \draw[line width=3pt] (-4.2pt,-2.4pt)--(-4.2pt,2.4pt);
+  \draw[line width=3pt] (4.2pt,-2.4pt)--(4.2pt,2.4pt);}}
+\newcommand{\iconapply}{\tikz[line width=1pt]{% bia bắn (vận dụng/chạm trần)
+  \draw (0,0) circle (4pt); \draw (0,0) circle (2pt); \fill (0,0) circle (0.7pt);}}
+\newcommand{\iconreflect}{\tikz[line width=1.1pt,line cap=round,line join=round]{% lá cờ
+  \draw (-1.4pt,-4.4pt)--(-1.4pt,4.4pt);
+  \draw (-1.4pt,4.4pt)--(4.6pt,2.6pt)--(-1.4pt,0.8pt);}}
+
+% Huy hiệu chặng (badge tròn) — màu nền theo chặng, ICON nét vẽ trắng bên trong.
+% #1=màu chặng, #2=icon (vd \iconreview).
+\newcommand{\stagebadge}[2]{%
+  \begin{tikzpicture}[baseline=-3pt]
+    \node[circle,fill=#1,inner sep=0pt,minimum size=26pt]{\color{white}#2};
+  \end{tikzpicture}}
+
+% Dòng "eyebrow" nhận diện chặng (sắc độ brand, chữ sans nhỏ)
+\newcommand{\stageeyebrow}[1]{{\sffamily\footnotesize\color{brand}\textbf{#1}}\par\vspace{2pt}}
+
+% Chỗ còn lại trên trang không đủ #1 thì SANG TRANG MỚI — dùng ngay trước
+% \begin{stage} để đầu mục chặng không nằm trơ cuối trang.
+% KHÔNG dùng \needspace của gói cùng tên: nó chừa chỗ bằng mẹo "glue co giãn +
+% \penalty-100", biến vị trí đó thành điểm ngắt trang RẺ NHẤT nên TeX ngắt cả khi
+% trang còn trống 2/3 (Thầy 15/08/2026: trang loãng, bài nhảy lung tung).
+% Ở đây chỉ hỏi thẳng \pagegoal-\pagetotal rồi \newpage — không cài điểm ngắt nào.
+% \pagegoal = \maxdimen nghĩa là trang còn trắng, khỏi xét.
+\newcommand{\stageneedspace}[1]{\par
+  \ifdim\pagegoal=\maxdimen\else
+    \ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi
+  \fi}
+
+% Khối CHẶNG — thanh nhấn trái + nền tô NHẠT theo màu chặng (zoning thị giác).
+% #1=số chặng, #2=tiêu đề, #3=màu chặng, #4=icon nét vẽ.
+\colorlet{stagecolor}{brand}
+\newtcolorbox{stage}[4]{
+  enhanced, breakable, colback=white, colframe=#3,
+  boxrule=0pt, arc=6pt, outer arc=6pt,
+  top=10pt,bottom=10pt,left=14pt,right=14pt, boxsep=0pt,
+  borderline west={3pt}{0pt}{#3},
+  overlay unbroken and first={
+    \node[anchor=north west,xshift=14pt,yshift=-8pt] (sb) at (frame.north west) {\stagebadge{#3}{#4}};
+    \node[anchor=west,text=ink] at ([xshift=9pt]sb.east) {\adjustbox{max width=0.8\linewidth}{\sffamily\bfseries\large #1.\;\;#2}}; },
+  before upper={\colorlet{stagecolor}{#3}\vspace{32pt}} }
+
+% --- Thanh HÀNH TRÌNH 5 chặng (tuyến "metro") — ICON trong vòng tròn màu chặng,
+%     tô đậm chặng hiện tại (#1=1..5; truyền 0 = bản đồ tĩnh, không tô đậm chặng nào).
+\newcommand{\journeybar}[1]{%
+  \begin{center}\begin{tikzpicture}[x=2.55cm,baseline]
+    \draw[line width=1.4pt,rule] (0,0) -- (4,0);
+    \foreach \i/\c/\ic/\lb in {%
+        0/stage1/{\iconreview}/{Khám phá}, 1/stage2/{\iconconcept}/{Khái niệm},%
+        2/stage3/{\iconpractice}/{Luyện tập}, 3/stage4/{\iconapply}/{Vận dụng},%
+        4/stage5/{\iconreflect}/{Tổng kết}}{%
+      \pgfmathtruncatemacro{\num}{\i+1}%
+      \ifnum\num=#1\relax
+        \node[circle,fill=\c,minimum size=24pt,inner sep=0pt] (jn\i) at (\i,0) {\color{white}\ic};
+        \node[font=\sffamily\bfseries\tiny,text=\c,below=3pt of jn\i,align=center] {\lb};
+      \else
+        \node[circle,draw=\c!70,line width=0.9pt,fill=\c!12,minimum size=22pt,inner sep=0pt] (jn\i) at (\i,0) {\color{\c}\ic};
+        \node[font=\sffamily\tiny,text=muted,below=3pt of jn\i,align=center] {\lb};
+      \fi}
+  \end{tikzpicture}\end{center}}
+
+% --- Thẻ CALLOUT (nhãn màu, icon) cho block noted có 'variant'. ---
+\newtcolorbox{calloutexample}{enhanced, breakable, drop shadow=black!8, colback=white, colframe=info!50,
+  boxrule=0.6pt, arc=6pt, top=6pt,bottom=4pt,left=8pt,right=8pt, before=\vspace{2pt},
+  coltitle=white, colbacktitle=info, fonttitle=\sffamily\bfseries\small,
+  attach boxed title to top left={xshift=10pt,yshift=-8pt}, boxed title style={arc=3pt,boxrule=0pt},
+  title={\ding{46}\ \ VÍ DỤ MẪU}}
+% Hộp ví dụ tách đôi (18/11/2026): cùng trang trông như một hộp calloutexample; không vừa thì ngắt ở chỗ nối.
+% Vẽ tay (frame code rỗng, nền trắng chồng lấn 0,5pt rồi kẻ cạnh) — viền tcolorbox thường để lộ vạch mờ ở chỗ nối.
+% 19/11/2026: mảnh đầu kẻ cạnh trong interior code (vẽ TRƯỚC nhãn) — overlay vẽ sau nên gạch ngang nhãn VÍ DỤ MẪU.
+\newtcolorbox{calloutexampledau}{enhanced, breakable, colback=white, colframe=info!50,
+  boxrule=0.6pt, top=6pt,bottom=1pt,left=8pt,right=8pt, before skip=2pt, after skip=0pt,
+  frame code={}, interior code={\fill[white] ([yshift=-0.5pt]frame.south west) -- ([yshift=-6pt]frame.north west)
+    arc[start angle=180,end angle=90,radius=6pt] -- ([xshift=-6pt]frame.north east)
+    arc[start angle=90,end angle=0,radius=6pt] -- ([yshift=-0.5pt]frame.south east) -- cycle;
+    \draw[info!50,line width=0.6pt] ([yshift=-0.3pt]frame.south west) -- ([yshift=-6pt]frame.north west)
+    arc[start angle=180,end angle=90,radius=6pt] -- ([xshift=-6pt]frame.north east)
+    arc[start angle=90,end angle=0,radius=6pt] -- ([yshift=-0.3pt]frame.south east);},
+  coltitle=white, colbacktitle=info, fonttitle=\sffamily\bfseries\small,
+  attach boxed title to top left={xshift=10pt,yshift=-8pt}, boxed title style={arc=3pt,boxrule=0pt},
+  title={\ding{46}\ \ VÍ DỤ MẪU}}
+% mảnh giữa của lời giải (một dòng / một bảng): chỉ hai cạnh bên, ngắt trang được giữa hai mảnh
+\newtcolorbox{calloutexamplegiua}{enhanced, breakable, colback=white, colframe=info!50,
+  boxrule=0.6pt, top=3pt,bottom=1pt,left=8pt,right=8pt, before skip=0pt, after skip=0pt,
+  frame code={}, interior code={\fill[white] ([yshift=-0.5pt]frame.south west) rectangle ([yshift=0.5pt]frame.north east);},
+  overlay={\draw[info!50,line width=0.6pt] ([yshift=0.3pt]frame.north west) -- ([yshift=-0.3pt]frame.south west)
+    ([yshift=0.3pt]frame.north east) -- ([yshift=-0.3pt]frame.south east);}}
+% mảnh cuối: hai cạnh bên + đáy bo tròn
+\newtcolorbox{calloutexampletiep}{enhanced, breakable, colback=white, colframe=info!50,
+  boxrule=0.6pt, top=3pt,bottom=4pt,left=8pt,right=8pt, before skip=0pt, after skip=\baselineskip,
+  frame code={}, interior code={\fill[white] ([yshift=0.5pt]frame.north west) -- ([yshift=6pt]frame.south west)
+    arc[start angle=180,end angle=270,radius=6pt] -- ([xshift=-6pt]frame.south east)
+    arc[start angle=270,end angle=360,radius=6pt] -- ([yshift=0.5pt]frame.north east) -- cycle;},
+  overlay={\draw[info!50,line width=0.6pt] ([yshift=0.3pt]frame.north west) -- ([yshift=6pt]frame.south west)
+    arc[start angle=180,end angle=270,radius=6pt] -- ([xshift=-6pt]frame.south east)
+    arc[start angle=270,end angle=360,radius=6pt] -- ([yshift=0.3pt]frame.north east);}}
+\newtcolorbox{callouttrap}{enhanced, breakable, drop shadow=black!8, colback=white, colframe=trap!55,
+  boxrule=0.6pt, arc=6pt, top=6pt,bottom=4pt,left=8pt,right=8pt, before=\vspace{2pt},
+  coltitle=white, colbacktitle=trap, fonttitle=\sffamily\bfseries\small,
+  attach boxed title to top left={xshift=10pt,yshift=-8pt}, boxed title style={arc=3pt,boxrule=0pt},
+  title={\ding{43}\ \ BẪY ĐIỂM}}
+\newtcolorbox{callouttarget}{enhanced, breakable, drop shadow=black!8, colback=white, colframe=gold!75,
+  boxrule=0.6pt, arc=6pt, top=6pt,bottom=4pt,left=8pt,right=8pt, before=\vspace{2pt},
+  coltitle=ink, colbacktitle=gold, fonttitle=\sffamily\bfseries\small,
+  attach boxed title to top left={xshift=10pt,yshift=-8pt}, boxed title style={arc=3pt,boxrule=0pt},
+  title={\ding{72}\ \ ĐÍCH THI VÀO 10}}
+\newtcolorbox{callouttip}{enhanced, breakable, drop shadow=black!8, colback=white, colframe=stage2!45,
+  boxrule=0.6pt, arc=6pt, top=6pt,bottom=4pt,left=8pt,right=8pt, before=\vspace{2pt},
+  coltitle=white, colbacktitle=stage2, fonttitle=\sffamily\bfseries\small,
+  attach boxed title to top left={xshift=10pt,yshift=-8pt}, boxed title style={arc=3pt,boxrule=0pt},
+  title={\ding{42}\ \ MẸO}}
+
+% --- Thẻ MỞ MÀN THỰC TẾ (đặc sản: hook đời thực mở đầu phiếu) ---
+\newtcolorbox{openerbox}[1][MỞ MÀN THỰC TẾ]{enhanced, breakable, drop shadow=black!10, colback=white, colframe=stage1!55,
+  boxrule=0.6pt, arc=6pt, top=7pt,bottom=5pt,left=9pt,right=9pt, before=\vspace{2pt},
+  coltitle=white, colbacktitle=stage1, fonttitle=\sffamily\bfseries\small,
+  attach boxed title to top left={xshift=10pt,yshift=-8pt}, boxed title style={arc=3pt,boxrule=0pt},
+  title={\ding{44}\ \ #1}}
+
+% --- "Thầy mách nhỏ" (chỗ dành cho linh vật; nay dùng icon GV, sau thay ảnh mascot) ---
+\newcommand{\mascottip}[1]{%
+  \par\vspace{3pt}\noindent
+  \begin{tcolorbox}[enhanced,breakable,colback=white,colframe=stage5!40,
+    boxrule=0.5pt,arc=8pt,left=42pt,top=6pt,bottom=6pt,right=10pt,before=\vspace{2pt},
+    overlay={\node[anchor=west,font=\LARGE,text=stage5] at ([xshift=10pt]frame.west) {\ding{43}};}]
+    {\sffamily\footnotesize\bfseries\color{stage5}THẦY MÁCH NHỎ:}\; #1
+  \end{tcolorbox}}
+
+% --- Sao MỨC ĐỘ NHẬN THỨC (Bloom). #1 = level: 1 Nhận biết, 2 Thông hiểu,
+%     3 Vận dụng (★ vàng, đủ-rỗng cho rõ khi in đen trắng), 4 Vận dụng cao
+%     (◆◆◆◆ MÀU KIM CƯƠNG để nổi bật khác hẳn ba mức kia).
+\newcommand{\diffstars}[1]{{\footnotesize%
+  \ifnum#1>3\color{diamond}\ding{72}\hspace{0.5pt}\ding{72}\hspace{0.5pt}\ding{72}\hspace{0.5pt}\ding{72}\else
+  \color{gold}\ding{72}\hspace{0.5pt}%
+  \ifnum#1>1\ding{72}\else\ding{73}\fi\hspace{0.5pt}%
+  \ifnum#1>2\ding{72}\else\ding{73}\fi\fi}}
+
+% --- QR video lời giải (đặc sản: cầu nối giấy → video). #1 = URL ---
+\newcommand{\videoqr}[1]{%
+  \par\nobreak\vspace{1pt}\hfill
+  \begin{tabular}{@{}c@{}}\qrcode[height=0.95cm]{#1}\\[1pt]
+  {\tiny\sffamily\color{muted}\ding{42}\,video lời giải}\end{tabular}\par\vspace{-2pt}}
+
+% Hộp "kiến thức điền khuyết"
+\newtcolorbox{noted}{enhanced, breakable, drop shadow=black!8, colback=white, colframe=rule, boxrule=0.4pt, arc=6pt,
+  left=12pt, right=12pt, top=8pt, bottom=8pt, before=\vspace{4pt}}
+
+% Banner MỤC PHỤ (BTVN / Bài tập mở rộng) — tách hẳn khỏi hộp chặng đánh số.
+% Một thanh nền brand, chữ trắng, full width; đứng riêng ngoài hộp \begin{stage}.
+% Banner cũng mồ côi y như đầu mục chặng (4 phiếu dính, print_gate 15/08/2026): thanh
+% đỏ "BÀI TẬP VỀ NHÀ" nằm chốt cuối trang, BTVN 1 nhảy sang trang sau. Đòi đủ chỗ cho
+% banner + ít nhất một bài có hình (\wrapclumpmin 3,1cm) trước khi in.
+\newcommand{\worksheetsection}[1]{%
+  \stageneedspace{4cm}%
+  \par\addvspace{13pt}\noindent
+  \colorbox{brand}{\makebox[\dimexpr\linewidth-2\fboxsep\relax][l]{%
+    \sffamily\bfseries\color{white}\strut #1}}%
+  \par\addvspace{7pt}%
+}
+
+% Chỗ trống cho HS điền: MỘT kiểu chấm "......" cho MỌI ô — bài tập ([[blank]]), ô trong
+% công thức ([[mblank]]) lẫn ví dụ mẫu ([[fill:]]). Thầy 09/10/2026: "kí hiệu ___ hay ....
+% nhất quán, mỗi chỗ một cái khác nhau". Màu ink!85 chứ KHÔNG dùng `rule` (#E1E4EA): xám
+% nhạt đó in ra giấy gần như mất hẳn, trông như phiếu "thiếu dấu ... chỗ điền khuyết".
+\newcommand{\blank}[1][5cm]{\tikz[baseline]{\draw[ink!85,line width=1.1pt,line cap=round,dash pattern=on 0pt off 3pt](2pt,-.1ex)--(\dimexpr#1-1pt,-.1ex);}}
+\newcommand{\fillline}{\par\nointerlineskip\vspace{7pt}\noindent\blank[\dimexpr\linewidth-8pt]}
+
+% Ô khuyết TRONG VÍ DỤ MẪU (token [[fill:đáp án]]). Cùng một token in ra hai kiểu:
+%   • Phiếu HS + Slide : \fillblank{W} — ô chấm (CÙNG kiểu \blank) để trò điền cùng thầy;
+%   • Sổ tay GV        : \fillans{đáp án} — in sẵn đáp án, khỏi lặp lại bẫy
+%                        "guide.pdf trắng đáp án" (Thầy bắt 2026-08-12).
+\newcommand{\fillblank}[1]{\blank[#1]}
+\newcommand{\fillans}[1]{\textcolor{brand}{\underline{\smash{#1}}}}
+
+% Khung để HS TỰ VẼ HÌNH vào phiếu (Thầy chốt 04/11/2026: chiều cao chuẩn 5.0cm;
+% có thể in sẵn đường tròn nền #2 để cố định vùng vẽ cho HS). Viền đứt mảnh + nhãn nhắc việc.
+\newcommand{\drawbox}[2][5.0]{%
+  \par\nointerlineskip\vspace{6pt}\noindent
+  \begin{tikzpicture}
+    \draw[rule!70, dashed, line width=0.5pt, rounded corners=3pt]
+      (0,0) rectangle (\linewidth, #1);
+    \node[anchor=north west, font=\sffamily\scriptsize\itshape, color=muted]
+      at (4pt, #1-3pt) {\ifx\relax#2\relax Vẽ hình vào khung này\else Vẽ tiếp vào hình trong khung này\fi};
+    \ifx\relax#2\relax\else
+      \node[anchor=center] at (0.50\linewidth, 0.5*#1) {\mbox{#2}};
+    \fi
+  \end{tikzpicture}\par\vspace{4pt}%
+}
+
+% --- Cụm "đề bài + hộp hình treo bên phải" ([[wrap]]) ------------------------
+% Hộp hình dựng bằng \smash nên cao 0pt: TeX KHÔNG biết nó chiếm chỗ, bài rơi sát
+% đáy trang thì hình đè lên chân trang. Trước đây chừa chỗ bằng \needspace — SAI,
+% vì cụm này nằm TRONG hộp \begin{stage} (tcolorbox breakable): tcolorbox cắt hộp
+% bằng \vsplit, mà \needspace cài sẵn \penalty-100 kèm glue co giãn nên điểm đó
+% luôn là điểm cắt RẺ NHẤT ⇒ ngắt trang tại MỌI bài có [[wrap]], kể cả khi trang
+% còn trống 2/3 (đầu mục chặng mồ côi cuối trang, trang loãng — Thầy 15/08/2026).
+% Cách đúng: gói cả cụm vào MỘT hộp. \vsplit không cắt được vào trong hộp nên khi
+% hết chỗ cụm tự nhảy nguyên khối sang trang sau.
+% Đề ngắn hơn hình thì phải chừa thêm chỗ cho phần hình thò xuống — nhưng chừa bằng
+% \vspace* SAU hộp cũng hỏng nốt (\vspace* cài \hrule+\nobreak, lại đẻ ra điểm ngắt
+% xấu: banner "BÀI TẬP VỀ NHÀ" trơ cuối trang). Nên NHÉT phần bù vào ĐỘ SÂU của hộp
+% (\raisebox{0pt}[ht][dp+bù]): TeX thấy hộp cao đúng thật, không thêm glue/penalty nào.
+%
+% ⛔ ĐỪNG "tối ưu" bằng \vsplit ... to \wrapclumpmin để chỉ giữ liền khối 3,1cm đầu
+% rồi \unvbox phần đuôi. Đã thử 15/08/2026 và HỎNG NẶNG: \vsplit ép hộp cao ĐÚNG
+% 3,1cm, nhưng nó chỉ cắt được tại điểm ngắt HỢP LỆ — đề ngắn vài dòng thì điểm ngắt
+% đầu tiên nằm quá 3,1cm ⇒ hộp chứa 6cm nội dung mà khai 3,1cm, phần thừa TRÀN RA ĐÈ
+% lên bài kế tiếp (chữ chồng chữ, hình chồng hình ở cả 4 phiếu chương IV).
+% Giá phải trả của bản an toàn: bài có hình dài (tới 11,5cm) gặp trang gần đầy thì
+% nhảy nguyên khối, bỏ trắng đáy trang. Chấp nhận — thà phí giấy còn hơn chữ đè chữ.
+\newsavebox{\wrapclumpbox}
+\newlength{\wrapclumph}
+\newlength{\wrapclumpmin}\setlength{\wrapclumpmin}{3.1cm}
+\newenvironment{wrapclump}
+  {\par\begin{lrbox}{\wrapclumpbox}%
+   \begin{minipage}[t]{\linewidth}\setlength{\parindent}{0pt}}
+  {\end{minipage}\end{lrbox}%
+   \setlength{\wrapclumph}{\dimexpr\ht\wrapclumpbox+\dp\wrapclumpbox\relax}%
+   \par\noindent
+   \ifdim\wrapclumph<\wrapclumpmin
+     \raisebox{0pt}[\ht\wrapclumpbox][\dimexpr\dp\wrapclumpbox+\wrapclumpmin-\wrapclumph\relax]%
+       {\usebox{\wrapclumpbox}}%
+   \else
+     \usebox{\wrapclumpbox}%
+   \fi
+   \par}
+
+% Hộp "gợi ý mở khi bí" cho bài khó — hạ ngưỡng nhập, KHÔNG phải lời giải.
+\newtcolorbox{hintbox}{enhanced, breakable, colback=white, colframe=brand!35,
+  boxrule=0.4pt, arc=2pt, top=4pt,bottom=4pt,left=10pt,right=10pt,
+  before=\vspace{3pt}}
+
+% Hộp QUY TRÌNH GIẢI BÀI — in trên phiếu HS ngay dưới đề bài VẬN DỤNG (Thầy chốt
+% 30/08/2026: "các dạng vận dụng có phần quy trình giải bài trong phiếu từng bài").
+% Khác `hintbox` (gợi ý mở khi bí): đây là CÁC BƯỚC CHUẨN, luôn hiện, để HS bám mà làm.
+\newtcolorbox{quytrinhbox}{enhanced, breakable, colback=stage3!6, colframe=stage3!45,
+  boxrule=0.5pt, arc=3pt, top=4pt,bottom=4pt,left=10pt,right=10pt,
+  before=\vspace{3pt}}
+
+% Sơ đồ tư duy điền khuyết — style chung cho forest (nút bo, viền brand, nút gốc nổi).
+\forestset{
+  mindmap/.style={
+    for tree={
+      draw=brand!50, rounded corners=2pt, line width=0.5pt,
+      font=\sffamily\footnotesize, align=left, inner sep=3pt,
+      fill=neutral, edge={brand!45, line width=0.6pt},
+      grow'=0, parent anchor=east, child anchor=west, anchor=west,
+      l sep=14pt, s sep=5pt,
+    },
+    where level=0{fill=brand!12, draw=brand, font=\sffamily\bfseries\footnotesize}{},
+    forked edges,
+  },
+}
+
+% --- Linh kiện riêng cho Sổ tay GV (guide.pdf) ---
+% Hộp LỜI GIẢI: viền + nhãn đỏ trầm (brand), chữ giải cũng đỏ trầm để tách khỏi đề.
+\newtcolorbox{solutionbox}{enhanced, breakable, drop shadow=black!8, colback=white, colframe=brand,
+  boxrule=0.6pt, arc=6pt, top=6pt,bottom=4pt,left=8pt,right=8pt, before=\vspace{2pt},
+  coltitle=white, colbacktitle=brand, attach boxed title to top left={xshift=10pt,yshift=-8pt},
+  boxed title style={arc=3pt,boxrule=0pt}, fonttitle=\sffamily\bfseries\small,
+  title={HƯỚNG DẪN CHI TIẾT}}
+
+% Hộp LỜI GIẢI TỪNG BÀI (guide.pdf) — gọn hơn solutionbox vì mỗi phiếu có hàng trăm cái:
+% viền trái đậm, nền nhạt, không đổ bóng. Nhãn "Lời giải." nằm ngay trong dòng đầu.
+\newtcolorbox{answerbox}{enhanced, breakable, colback=white, colframe=brand!55,
+  boxrule=0pt, leftrule=2pt, arc=0pt, sharp corners,
+  top=3pt,bottom=3pt,left=8pt,right=8pt, fontupper=\small\color{brand!85!black},
+  before=\vspace{3pt}, after=\vspace{2pt}}
+
+% Hộp MẸO chung
+\newtcolorbox{tipbox}{enhanced, breakable, drop shadow=black!8, colback=white, colframe=ink!55,
+  boxrule=0.6pt, arc=6pt, top=6pt,bottom=4pt,left=8pt,right=8pt, before=\vspace{2pt},
+  coltitle=white, colbacktitle=ink, attach boxed title to top left={xshift=10pt,yshift=-8pt},
+  boxed title style={arc=3pt,boxrule=0pt}, fonttitle=\sffamily\bfseries\small,
+  title={\ding{42}\ \ MẸO SƯ PHẠM ĐIỀU PHỐI}}
+
+% Đường phân cách chặng nghệ thuật: dòng kẻ ngang màu đỏ mảnh
+\newcommand{\stageseparator}{%
+  \par\vspace{10pt}
+  {\color{brand!40}\hrule height 0.5pt}
+  \par\vspace{10pt}%
+}
+
+% --- Lưới ô ly chuẩn tiểu học (ô vuông lớn 10mm x 10mm chia 4x4 ô nhỏ 2.5mm) ---
+% #1 = số dòng ô vuông lớn (chiều cao, tính theo cm)
+\newcommand{\olyline}[1][2]{%
+  \par\nointerlineskip\vspace{5pt}\noindent
+  \begin{tikzpicture}
+    \draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth, #1);
+    \draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth, #1);
+  \end{tikzpicture}\par\vspace{2pt}%
+}
+
+% Lưới ô ly nằm ngang (inline) với chiều rộng tùy chọn
+% #1 = chiều rộng (vd 2cm, 3cm)
+\newcommand{\olybox}[1]{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (#1, 1);
+    \draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (#1, 1);
+  \end{tikzpicture}%
+}
+
+
+% ═══ LINH KIỆN CHO KHUÔN NỘI DUNG CÓ CẤU TRÚC (22–23/09/2026) ═══════════════
+% Đi kèm các trường mới của schema (`ParaBlock.variant`, `DefListBlock`,
+% `ProblemBlock.options/figure`). Bố cục do template tính, seed chỉ khai nội dung.
+
+% --- Tiêu đề mục trong khối lý thuyết ("1. Đường tròn", "2. Vị trí của một điểm…").
+% Trước đây chỉ gõ `\textbf{1. Đường tròn}` nên tiêu đề CHÌM vào thân bài: cùng cỡ,
+% cùng màu, không khoảng thở ⇒ cả khối lý thuyết đọc thành một mảng chữ đặc.
+% Khoảng TRÊN rộng hơn khoảng DƯỚI (8/3pt) — luật gần-xa: tiêu đề phải dính vào phần
+% nội dung của CHÍNH NÓ, tách khỏi mục trước.
+% Tiêu đề PHẦN (cấp trên \lythuyetmuc): "A. Lý thuyết" / "B. Phương pháp chứng minh…" (10/10/2026).
+% Chữ to hơn + vạch màu chặng bên dưới để mắt tách được phần với mục con.
+\newcommand{\phanmuc}[1]{%
+  \par\addvspace{12pt}%
+  {\sffamily\bfseries\large\color{stagecolor}#1}%
+  \par\nobreak\vspace{2pt}{\color{stagecolor}\hrule height 0.7pt}%
+  \par\nobreak\addvspace{5pt}}
+\newcommand{\lythuyetmuc}[1]{%
+  \par\addvspace{8pt}%
+  {\sffamily\bfseries\color{stagecolor}#1}%
+  \par\nobreak\addvspace{3pt}}% \nobreak: tiêu đề mục KHÔNG được mồ côi cuối trang
+
+% --- Danh sách ĐỊNH NGHĨA: mỗi mục MỘT DÒNG, dòng tràn thụt vào thẳng hàng.
+% Thay lối gõ tay "$\bullet$ A \quad $\bullet$ B" dán hai định nghĩa vào CÙNG một
+% dòng rồi tự ngắt ở chỗ ngẫu nhiên (Thầy chê 22/09: "lý thuyết quá khó nhìn").
+% Thuật ngữ in đậm MÀU MỰC, KHÔNG dùng màu chặng: tô cùng màu với \lythuyetmuc thì
+% hai cấp trông ngang hàng, mắt không tách được mục lớn với mục con.
+\newlist{dinhnghia}{description}{1}
+\setlist[dinhnghia]{
+  leftmargin=1.2em, labelindent=0pt, labelsep=0.4em, align=left,
+  topsep=3pt, itemsep=3.5pt, parsep=0pt, partopsep=0pt,
+  font=\normalfont\bfseries\color{ink}}
+
+% --- Lưới PHƯƠNG ÁN TRẮC NGHIỆM. Thay lối gõ tay \parbox[t]{0.30\linewidth}×4 (chỉ
+% dùng 60% bề ngang, lại phải chèn \par\vspace{6pt} giữa hai hàng). Bề rộng ô TÍNH RA
+% từ số cột; số cột do `_blocks.j2` chọn theo phương án dài nhất.
+% Trừ #1 khe chứ KHÔNG phải #1-1 (dù chỉ có #1-1 khe thật): cộng khít đúng \linewidth
+% thì TeX hết chỗ co, ô CUỐI rớt xuống dòng ⇒ 4 phương án in ra thành 3+1.
+% 18/12/2026 (Thầy chụp "B. A =" rồi "{−3;−2;−1;0;1}" rớt dòng): số cột do Python ước
+% theo SỐ KÝ TỰ nên đoán hụt bề ngang công thức ($A=\{-3;-2;-1;0;1\}$ đếm 14 ký tự mà in
+% rộng hơn ô 4 cột). Nay #1 chỉ là số cột TỐI ĐA: TeX ĐO bề ngang thật của từng phương
+% án (lượt đo chạy \mcqitem kiểu "chỉ đo"), có cái không vừa ô thì giảm 4 → 2 → 1 cột.
+\newlength{\mcqw}\newlength{\mcqgap}\setlength{\mcqgap}{0.02\linewidth}
+\newlength{\mcqmax}\newlength{\mcqdo}
+\newcounter{mcqcol}\newcounter{mcqn}
+\newcommand{\mcqdatw}{% \mcqw theo số cột mcqn hiện tại
+  \setlength{\mcqw}{\mcqgap}\multiply\mcqw by \value{mcqn}\relax
+  \setlength{\mcqw}{\dimexpr(\linewidth-\mcqw)/\value{mcqn}\relax}}
+\NewDocumentEnvironment{mcq}{m +b}
+  {\par\addvspace{3pt}\setcounter{mcqcol}{0}\setcounter{mcqn}{#1}%
+   \global\mcqmax=0pt
+   \begingroup\renewcommand{\mcqitem}[2]{%
+     \settowidth{\mcqdo}{\textbf{##1.}~##2}%
+     \ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi}#2\endgroup
+   \mcqdatw
+   \ifnum\value{mcqn}>1 \ifdim\mcqmax>\mcqw
+     \ifnum\value{mcqn}>2 \setcounter{mcqn}{2}\else\setcounter{mcqn}{1}\fi\mcqdatw\fi\fi
+   \ifnum\value{mcqn}>1 \ifdim\mcqmax>\mcqw \setcounter{mcqn}{1}\mcqdatw\fi\fi
+   \ifnum\value{mcqn}<#1 \typeout{MCQ-GIAM-COT #1->\the\value{mcqn} trang \thepage}\fi
+   \setlength{\parindent}{0pt}\noindent#2}
+  {\par\addvspace{2pt}}
+\newcommand{\mcqitem}[2]{%
+  \parbox[t]{\mcqw}{\raggedright\textbf{#1.}~#2}%
+  \stepcounter{mcqcol}%
+  \ifnum\value{mcqcol}<\value{mcqn}\hspace{\mcqgap}\else
+    \setcounter{mcqcol}{0}\par\addvspace{3pt}\fi}
+
+% --- Hình ĐẶT DƯỚI đề, căn giữa (Thầy chốt 22/09: "đề bài trước → Hình → các đáp án
+% / các câu điền khuyết"; bỏ hẳn kiểu treo hình sang cột phải vì cột hẹp làm hình co
+% nhỏ đọc không ra nhãn, mà bài dài thì cột đề cũng hẹp theo).
+% `width=` (ÉP bề ngang) chứ KHÔNG `max width=` (chỉ THU NHỎ): hình TikZ hình học có
+% kích thước tự nhiên rất nhỏ nên `max width` để nguyên vẫn bé tí.
+% `\par\nobreak` mở đầu: cấm ngắt trang GIỮA đề và hình của chính nó.
+% `\nobreak` trước nhãn: cấm nhãn "Hình N" rớt sang trang sau, xa hình của nó (09/10/2026).
+\newcommand{\hinhcap}[1]{\ifx\relax#1\relax\else
+  \par\nobreak\vspace{2pt}\noindent{\sffamily\scriptsize\itshape\color{muted}#1}\fi}
+% Phạt MỀM (\penalty400) chứ KHÔNG \nobreak: \nobreak = penalty 10000 = CẤM TUYỆT ĐỐI
+% tách đề khỏi hình, nên cụm đề+hình+ý thành khối cao ~9cm nhảy nguyên khối, để lại
+% 8–10cm trắng (phiếu A trang 5, 9, 11). Phạt mềm để TeX tự cân: giữ đề với hình khi
+% còn chỗ, chịu tách khi cái giá phải trả là cả mảng giấy trắng.
+% Tham số TUỲ CHỌN #1 = trần chiều cao (mặc định 5cm). Hình trong HỘP VÍ DỤ dùng
+% trần nhỏ hơn: hộp ví dụ là tcolorbox LỒNG trong hộp chặng nên KHÔNG cắt trang được,
+% hộp cao ~9cm gặp trang còn 8cm là nhảy nguyên khối. Hạ trần hình trong hộp là cách
+% duy nhất bớt chiều cao mà vẫn giữ form đóng khung.
+\newcommand{\figbelow}[4][5cm]{\par\penalty400\addvspace{3pt}%
+  {\centering\adjustbox{width=#2\linewidth, max totalheight=#1}{#3}\hinhcap{#4}\par}\addvspace{2pt}}
+% Bản DÍNH CỨNG (\nobreak) cho đề NGẮN (1–2 dòng): tách đề ngắn khỏi hình không cứu
+% được bao nhiêu giấy (hình vẫn phải sang trang sau) mà HS phải lật trang mới thấy
+% hình (phiếu 2 ch.5 9C: Bài 2 đề cuối trang 3, Hình 3 đầu trang 4). Đề dài vẫn dùng
+% \figbelow phạt mềm như trên. Template chọn theo độ dài đề (xem _blocks.j2).
+\newcommand{\figbelowkeep}[4][5cm]{\par\nobreak\addvspace{3pt}%
+  {\centering\adjustbox{width=#2\linewidth, max totalheight=#1}{#3}\hinhcap{#4}\par}\addvspace{2pt}}
+\usepackage{setspace}\setstretch{1.16}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+
+% Header / footer (MathTech Premium Layout)
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage{eso-pic}
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+        % Watermark IN: ảnh vốn đã 20% mực, nhưng phóng 1.2 + opacity 1.0 thì nó choán
+        % gần hết vùng trống và in ra (nhất là máy in đen trắng) thành một vệt xám lớn
+        % đè lên chỗ học sinh viết. Thu nhỏ và làm nhạt thêm cho dễ đọc, đỡ tốn mực.
+        \node[rotate=60,opacity=0.45] at (current page.center) {\includegraphics[scale=0.8]{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/Watermark_Opacity_20.png}};
+        \draw[line width=0.5pt,color=rule] 
+          ([xshift=8mm,yshift=-8mm]current page.north west) rectangle ([xshift=-8mm,yshift=8mm]current page.south east);
+        \draw[line width=1.5pt,color=brand] 
+          ([xshift=8.5mm,yshift=-8.5mm]current page.north west) -- ([xshift=18mm,yshift=-8.5mm]current page.north west);
+        \draw[line width=1.5pt,color=brand] 
+          ([xshift=8.5mm,yshift=-8.5mm]current page.north west) -- ([xshift=8.5mm,yshift=-18mm]current page.north west);
+        \draw[line width=1.5pt,color=brand] 
+          ([xshift=-8.5mm,yshift=-8.5mm]current page.north east) -- ([xshift=-18mm,yshift=-8.5mm]current page.north east);
+        \draw[line width=1.5pt,color=brand] 
+          ([xshift=-8.5mm,yshift=-8.5mm]current page.north east) -- ([xshift=-8.5mm,yshift=-18mm]current page.north east);
+        \draw[line width=1.5pt,color=brand] 
+          ([xshift=8.5mm,yshift=8.5mm]current page.south west) -- ([xshift=18mm,yshift=8.5mm]current page.south west);
+        \draw[line width=1.5pt,color=brand] 
+          ([xshift=8.5mm,yshift=8.5mm]current page.south west) -- ([xshift=8.5mm,yshift=18mm]current page.south west);
+        \draw[line width=1.5pt,color=brand] 
+          ([xshift=-8.5mm,yshift=8.5mm]current page.south east) -- ([xshift=-18mm,yshift=8.5mm]current page.south east);
+        \draw[line width=1.5pt,color=brand] 
+          ([xshift=-8.5mm,yshift=8.5mm]current page.south east) -- ([xshift=-8.5mm,yshift=18mm]current page.south east);
+  \end{tikzpicture}%
+}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Đầu trang = đúng ảnh banner, không chữ. Chân trang = mẫu công ty, không hotline.
+% Cả hai linh kiện định nghĩa một chỗ ở preamble/_macros.tex.j2.
+\fancyhead[C]{\mathtechheader}
+\fancyfoot[C]{\mathtechfooter}
+
+
+% ── TRÌNH BÀY THOÁNG (Thầy 01/10/2026): chữ 13pt, giãn dòng, cách bài xa hơn ──
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{13}{16}%
+  \abovedisplayskip 10pt plus 2pt minus 4pt\belowdisplayskip \abovedisplayskip
+  \abovedisplayshortskip 4pt plus 2pt\belowdisplayshortskip 6pt plus 2pt}
+\makeatother
+\setstretch{1.32}
+\setlength{\parskip}{7pt}
+\AtBeginDocument{\normalsize\renewcommand{\stageseparator}{\par\vspace{13pt}{\color{brand!40}\hrule height 0.5pt}\par\vspace{13pt}}}
+\begin{document}
+
+% Khối tiêu đề với Top Card thông tin học sinh
+\begin{tcolorbox}[
+  enhanced, colback=neutral, colframe=brand!40, boxrule=0.8pt, arc=4pt,
+  top=4pt,
+  bottom=4pt,
+  left=10pt, right=10pt, boxsep=0pt,
+  before=\vspace{2pt}, after=\vspace{4pt}]
+  \sffamily
+{\setlength{\fboxsep}{4pt}\colorbox{brand}{\color{white}\bfseries\footnotesize\strut\,TÀI LIỆU GIÁO VIÊN • LỚP 9 • ĐỀ ÔN TẬP SỐ 2\,}}\hfill{\footnotesize\color{muted}Lớp 9}\par\vspace{4pt}
+  \titlefit{\bfseries\fontsize{16pt}{19pt}\selectfont\color{brand}MA TRẬN ĐỀ VÀ ĐÁP ÁN CHI TIẾT — ĐỀ ÔN TẬP SỐ 2}\par\vspace{5pt}
+  {Họ và tên:~\blank[6cm]\hfill Lớp:~\blank[3.2cm]}
+\end{tcolorbox}
+\vspace{1pt}
+
+\worksheetsection{Ma trận ĐỀ ÔN TẬP SỐ 2}\justifying\setlength{\parindent}{0pt}
+\textbf{MA TRẬN ĐỀ ÔN TẬP SỐ 2 -- CUỐI HỌC KÌ I TOÁN 9 (90 PHÚT)} \\[3pt] Chuẩn cấu trúc Công văn 6950/SGDĐT-GDTrH-GDTH (04/12/2026): $5$ câu, Tự luận $100\%$, thời gian $90$ phút; Câu II gồm $2$ ý (ý 1: giải phương trình, bất phương trình; ý 2: giải bài toán bằng cách lập phương trình và lập hệ phương trình). \\[3pt] \textbf{Cơ cấu nguồn đề (6 quận/huyện):} Cầu Giấy (3,0đ - 30\%), Ba Đình (2,0đ - 20\%), Long Biên (1,5đ - 15\%), Đống Đa (1,5đ - 15\%), Hoàng Mai (1,5đ - 15\%), Hoài Đức (0,5đ - 5\%) (đạt chuẩn $\le 40\%$ điểm/quận). \\[3pt] \vspace{-4pt}{\scriptsize\renewcommand{\arraystretch}{0.96}\setlength{\tabcolsep}{3.5pt}
+%TACH
+\par{\setlength{\parskip}{0pt}\centering
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+\hline
+\textbf{Câu} & \textbf{Nội dung kiến thức, kĩ năng} & \textbf{Chương} & \textbf{Mức} & \textbf{Điểm} & \textbf{Phút} & \textbf{Nguồn đề} \\ \hline
+I1 & Tính giá trị biểu thức $A$ chứa căn bậc hai tại $x = 9 - 4\sqrt{5}$ & ĐS III & NB & 0,5 & 5 & Quận Ba Đình (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+I2 & Rút gọn biểu thức $B$ chứa căn bậc hai (quy đồng, đổi dấu mẫu) & ĐS III & TH & 1,0 & 9 & Quận Ba Đình (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+I3 & Tìm giá trị của $x$ để $P = \dfrac{\sqrt{x}-3}{\sqrt{x}+1}$ nguyên bằng chặn miền & ĐS III & VD & 0,5 & 7 & Quận Ba Đình (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+II1a & Giải phương trình chứa ẩn ở mẫu (ĐKXĐ, quy đồng, giải và đối chiếu) & ĐS I & TH & 0,5 & 5 & Huyện Hoài Đức (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+II1b & Giải bất phương trình bậc nhất một ẩn chứa phân thức & ĐS II & TH & 0,5 & 4 & THCS Giang Biên (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+II2a & Giải bài toán chuyển động dòng nước bằng cách lập phương trình & ĐS I & VD & 1,0 & 8 & THCS Đức Giang (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+II2b & Bài toán lãi suất đầu tư tài chính hai khoản (lập hệ phương trình) & ĐS I & TH & 1,0 & 8 & THCS Đống Đa (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+III1 & Tỉ số lượng giác sin tính độ sâu tàu ngầm lặn góc $21^\circ$ & HH IV & NB & 1,0 & 5 & THCS Hoàng Liệt (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+III2 & Tính thời gian tàu ngầm lặn đạt độ sâu $200\text{ m}$ với tốc độ $9\text{ km/h}$ & HH IV & VD & 0,5 & 4 & THCS Hoàng Liệt (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+IV1 & Chứng minh bốn điểm $A, B, O, H$ cùng thuộc một đường tròn & HH V & NB & 1,0 & 8 & Quận Cầu Giấy (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+IV2 & Chứng minh $\triangle OHC \backsim \triangle ABC$ (g.g) và hệ thức $CH \cdot CA = 2R^2$ & HH V & TH & 1,0 & 8 & Quận Cầu Giấy (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+IV3 & Chứng minh ba điểm $C, N, I$ thẳng hàng (trọng tâm, trực tâm, trung tuyến) & HH V & VD & 1,0 & 9 & Quận Cầu Giấy (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+V & Bài toán tối ưu chi phí sản xuất bóng tennis bằng bất đẳng thức Cauchy & ĐS II & VDC & 0,5 & 8 & THCS Đống Đa (25–26) \\ \hline
+\multicolumn{4}{|c|}{\textbf{TỔNG CỘNG}} & \textbf{10,0} & \textbf{88} & \\ \hline
+\end{tabular}\par\nointerlineskip\par}}
+
+\noindent\begin{minipage}{\linewidth}\noindent\textbf{TỔNG HỢP THEO MẠCH KIẾN THỨC VÀ CẤP ĐỘ (điểm)} 
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Mạch kiến thức} & \textbf{NB} & \textbf{TH} & \textbf{VD} & \textbf{VDC} & \textbf{Tổng} \\ \hline
+Đại số (Chương I, II, III) & 0,5 & 3,0 & 1,5 & 0,5 & \textbf{5,5} \\ \hline
+Hình học (Chương IV, V) & 2,0 & 1,0 & 1,5 & 0 & \textbf{4,5} \\ \hline
+\textbf{Tổng điểm} & \textbf{2,5} & \textbf{4,0} & \textbf{3,0} & \textbf{0,5} & \textbf{10,0} \\ \hline
+\textbf{Tỉ lệ} & 25\% & 40\% & 30\% & 5\% & 100\% \\ \hline
+\end{tabular}\end{center}\end{minipage}
+
+\textbf{QUY TẮC CHẤM THI CHUẨN:} Điểm toàn bài làm tròn đến $0{,}25$ điểm; mỗi phép biến đổi viết một dòng (không viết dấu tương đương); chứng minh hệ thức hình học qua tam giác đồng dạng; sai hình hoặc thiếu hình minh hoạ Câu IV không chấm điểm.
+
+{\scriptsize\renewcommand{\arraystretch}{1.05}
+%TACH
+\par{\setlength{\parskip}{0pt}\centering
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+\hline
+\multicolumn{4}{|l|}{\textbf{CẨM NANG CHUYÊN ĐỀ: CÁC BẪY TỬ HUYỆT \& LỖI SAI THƯỜNG GẶP}} \\ \hline
+\textbf{Câu} & \textbf{Bẫy đánh lừa} & \textbf{Lỗi sai hay gặp (Mất điểm)} & \textbf{Cách xử lý an toàn (Ăn trọn điểm)} \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài I.2 & Trừ phân thức có ngoặc ở tử $-\dfrac{x-15}{x-9}$ & Phá ngoặc sai dấu thành $-x - 15$ làm sai toàn bộ bước rút gọn. & Luôn đóng mở ngoặc $-(x - 15)$ khi quy đồng rồi mới phá ngoặc thành $-x + 15$. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài I.3 & Tìm $x$ thực để $P \in \mathbb{Z}$ (Tử huyệt) & Lấy $\sqrt{x}+1$ là ước của $4$ (mất nghiệm $x = \dfrac{1}{9}$) hoặc nhận $x = 9$ khi $P = 0$. & Dùng phương pháp chặn miền $-3 \le P < 1$, xét $P \in \{-3; -2; -1; 0\}$ và loại $x = 9$ theo ĐKXĐ. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài II.1a & Phương trình chứa ẩn ở mẫu có mẫu chung $6(x - 4)$ & Quên ĐKXĐ $x \ne 4$, quy đồng thiếu hạng tử $-\dfrac{5}{6}$ hoặc sai dấu khi khử mẫu. & Đặt ĐKXĐ $x \ne 4$, tách $3x - 12 = 3(x - 4)$ và $2x - 8 = 2(x - 4)$, quy đồng mọi hạng tử về $6(x - 4)$ rồi đối chiếu ĐKXĐ. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài II.1b & Giải bất phương trình chứa phân thức $\dfrac{x+2}{3} - \dfrac{1}{2} \ge -1$ & Quên nhân vế phải $-1$ với $6$ khi khử mẫu hoặc chuyển vế $+1$ sang phải quên đổi dấu. & Quy đồng mọi hạng tử về mẫu $6$, giữ nguyên dấu bất đẳng thức khi nhân với $6 > 0$, tính đúng $2x \ge -7$. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài II.2a & Ca nô xuôi dòng $30\text{ km/h}$ rồi ngược dòng, vận tốc nước $3\text{ km/h}$ & Lấy nhầm vận tốc ngược là $30 - 3 = 27\text{ km/h}$ hoặc viết ngược hiệu $\dfrac{x}{30} - \dfrac{x}{24} = \dfrac{1}{2}$. & Xác định $v_{\text{riêng}} = 30 - 3 = 27\text{ km/h}$, $v_{\text{ngược}} = 24\text{ km/h}$; lấy $t_{\text{ngược}} - t_{\text{xuôi}} = \dfrac{1}{2}$. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài II.2b & Lập hệ phương trình lãi suất hai khoản đầu tư & Viết nhầm phương trình tiền lãi thành $0{,}05x + 0{,}06y = 845$. & Xác định tổng tiền lãi $845 - 800 = 45$ triệu đồng để lập $0{,}05x + 0{,}06y = 45$ (hoặc $1{,}05x + 1{,}06y = 845$). \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài III.1–2 & Tàu ngầm lặn góc $21^\circ$ và đổi đơn vị tốc độ & Dùng nhầm $\tan 21^\circ$ cho quãng đường lặn hoặc quên đổi đơn vị $9\text{ km/h}$ sang $\text{m/phút}$. & Vẽ tam giác vuông tại hình chiếu trên mặt biển: quãng đường lặn là cạnh huyền nên dùng $\sin 21^\circ$; đổi $9\text{ km/h} = 150\text{ m/phút}$. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài IV & Chứng minh vuông tại $D$ và hệ thức tích (HK1) & Dùng tính chất góc tròn ở HK2 hoặc áp dụng trực tiếp công thức cạnh và đường cao lớp dưới. & Dùng trung tuyến $OD = \dfrac{1}{2}BC$ chứng minh $\triangle BCD$ vuông tại $D$; xét $\triangle OHC \backsim \triangle ABC$ (g.g) để suy ra hệ thức tích. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài V & Tối ưu chi phí sản xuất bằng bất đẳng thức Cauchy & Quên chỉ ra điều kiện số dương hoặc không kiểm tra dấu bằng xảy ra tại $n = 20$. & Nêu rõ $180n > 0, \dfrac{72000}{n} > 0$, áp dụng bất đẳng thức Cauchy và kiểm tra dấu ``$=$'' cho $n = 20 \in \mathbb{N}^*$. \\ \hline
+\end{tabular}\par\nointerlineskip\par}}
+
+
+\vspace{4pt}
+\worksheetsection{Đáp án Bài I}\justifying\setlength{\parindent}{0pt}
+\textbf{BÀI I (2,0 điểm).}
+
+\textbf{1) (0,5đ)} \\[3pt] Ta có: $x = 9 - 4\sqrt{5} = 5 - 2 \cdot 2 \cdot \sqrt{5} + 4 = (\sqrt{5} - 2)^2$ (thoả mãn ĐKXĐ). \\[3pt] Suy ra $\sqrt{x} = \sqrt{(\sqrt{5} - 2)^2} = |\sqrt{5} - 2| = \sqrt{5} - 2$ (do $\sqrt{5} > 2$). \hfill \textit{(0,25đ)} \\[3pt] Thay vào biểu thức $A$: $A = \dfrac{\sqrt{5} - 2}{\sqrt{5} - 2 + 1} = \dfrac{\sqrt{5} - 2}{\sqrt{5} - 1} = \dfrac{(\sqrt{5} - 2)(\sqrt{5} + 1)}{5 - 1} = \dfrac{3 - \sqrt{5}}{4}$. \\[3pt] Vậy khi $x = 9 - 4\sqrt{5}$ thì $A = \dfrac{3 - \sqrt{5}}{4}$. \hfill \textit{(0,25đ)}
+
+\textbf{2) (1,0đ)} \\[3pt] Với $x \ge 0; x \ne 9$, ta có: \\[3pt] $B = \dfrac{(\sqrt{x}+4)(\sqrt{x}-3) + (\sqrt{x}-1)(\sqrt{x}+3) - (x-15)}{(\sqrt{x}+3)(\sqrt{x}-3)}$ \hfill \textit{(0,25đ)} \\[3pt] $B = \dfrac{x + \sqrt{x} - 12 + x + 2\sqrt{x} - 3 - x + 15}{(\sqrt{x}+3)(\sqrt{x}-3)}$ \hfill \textit{(0,25đ)} \\[3pt] $B = \dfrac{x + 3\sqrt{x}}{(\sqrt{x}+3)(\sqrt{x}-3)} = \dfrac{\sqrt{x}(\sqrt{x}+3)}{(\sqrt{x}+3)(\sqrt{x}-3)}$ \hfill \textit{(0,25đ)} \\[3pt] $B = \dfrac{\sqrt{x}}{\sqrt{x}-3}$ (điều phải chứng minh). \hfill \textit{(0,25đ)}
+
+\textbf{3) (0,5đ)} \\[3pt] Ta có: $P = \dfrac{\sqrt{x}-3}{\sqrt{x}+1} = \dfrac{\sqrt{x}+1-4}{\sqrt{x}+1} = 1 - \dfrac{4}{\sqrt{x}+1}$. \\[3pt] Vì $\sqrt{x} \ge 0$ nên $\sqrt{x}+1 \ge 1$, suy ra $0 < \dfrac{4}{\sqrt{x}+1} \le 4$. \\[3pt] Suy ra $1 - 4 \le 1 - \dfrac{4}{\sqrt{x}+1} < 1$, hay $-3 \le P < 1$. \hfill \textit{(0,25đ)} \\[3pt] Vì $P$ nhận giá trị nguyên nên $P \in \{-3; -2; -1; 0\}$. \\[3pt] + Với $P = -3$: $\dfrac{4}{\sqrt{x}+1} = 4 \Rightarrow \sqrt{x}+1 = 1 \Rightarrow \sqrt{x}=0 \Rightarrow x=0$ (TMĐK). \\[3pt] + Với $P = -2$: $\dfrac{4}{\sqrt{x}+1} = 3 \Rightarrow \sqrt{x}+1 = \dfrac{4}{3} \Rightarrow \sqrt{x}=\dfrac{1}{3} \Rightarrow x=\dfrac{1}{9}$ (TMĐK). \\[3pt] + Với $P = -1$: $\dfrac{4}{\sqrt{x}+1} = 2 \Rightarrow \sqrt{x}+1 = 2 \Rightarrow \sqrt{x}=1 \Rightarrow x=1$ (TMĐK). \\[3pt] + Với $P = 0$: $\sqrt{x}-3 = 0 \Rightarrow \sqrt{x}=3 \Rightarrow x=9$ (không thoả mãn ĐKXĐ $x \ne 9$, loại). \\[3pt] Vậy các giá trị của $x$ để $P$ nhận giá trị nguyên là $x \in \left\{0; \dfrac{1}{9}; 1\right\}$. \hfill \textit{(0,25đ)}
+
+\textit{\footnotesize Lưu ý chấm: Ý 3 cần chặn miền giá trị $-3 \le P < 1$ theo điều kiện $x \ge 0$ (không dùng ước số nguyên) và đối chiếu loại $x = 9$ vi phạm ĐKXĐ.}
+
+
+\vspace{4pt}
+\worksheetsection{Đáp án Bài II}\justifying\setlength{\parindent}{0pt}
+\textbf{BÀI II (3,0 điểm).}
+
+\textbf{1a) (0,5đ)} \\[3pt] Điều kiện xác định: $x \ne 4$. \\[3pt] Phương trình đã cho viết lại thành: $\dfrac{14}{3(x - 4)} - \dfrac{2 + x}{x - 4} = \dfrac{-3}{2(x - 4)} - \dfrac{5}{6}$ \\[3pt] Quy đồng mẫu hai vế với mẫu thức chung $6(x - 4)$: \\[3pt] $\dfrac{28}{6(x - 4)} - \dfrac{6(2 + x)}{6(x - 4)} = \dfrac{-9}{6(x - 4)} - \dfrac{5(x - 4)}{6(x - 4)}$ \\[3pt] Khử mẫu hai vế ta được: $28 - 6(2 + x) = -9 - 5(x - 4)$ \hfill \textit{(0,25đ)} \\[3pt] $28 - 12 - 6x = -9 - 5x + 20$ \\[3pt] $16 - 6x = 11 - 5x$ \\[3pt] $-6x + 5x = 11 - 16$ \\[3pt] $-x = -5$ \\[3pt] $x = 5$ (thoả mãn ĐKXĐ $x \ne 4$). \\[3pt] Vậy phương trình đã cho có nghiệm là $x = 5$. \hfill \textit{(0,25đ)}
+
+\textbf{1b) (0,5đ)} \\[3pt] Quy đồng mẫu hai vế với mẫu thức chung $6$: \\[3pt] $\dfrac{2(x + 2)}{6} - \dfrac{3}{6} \ge \dfrac{-6}{6}$ \\[3pt] Nhân hai vế với $6 > 0$ ta được: $2(x + 2) - 3 \ge -6$ \\[3pt] $2x + 4 - 3 \ge -6$ \\[3pt] $2x + 1 \ge -6$ \hfill \textit{(0,25đ)} \\[3pt] $2x \ge -7$ \\[3pt] $x \ge -\dfrac{7}{2}$. \\[3pt] Vậy bất phương trình đã cho có nghiệm là $x \ge -\dfrac{7}{2}$. \hfill \textit{(0,25đ)}
+
+\textbf{2a) (1,0đ)} \\[3pt] Gọi chiều dài khúc sông $AB$ là $x$ ($\text{km}$), điều kiện $x > 0$. \\[3pt] Đổi $30\text{ phút} = \dfrac{1}{2}\text{ giờ}$. \hfill \textit{(0,25đ)} \\[3pt] Vận tốc riêng của ca nô là: $30 - 3 = 27\text{ (km/h)}$. \\[3pt] Vận tốc ca nô khi đi ngược dòng là: $27 - 3 = 24\text{ (km/h)}$. \\[3pt] Thời gian ca nô đi xuôi dòng là: $\dfrac{x}{30}\text{ (giờ)}$. \\[3pt] Thời gian ca nô đi ngược dòng là: $\dfrac{x}{24}\text{ (giờ)}$. \\[3pt] Vì thời gian đi xuôi ít hơn thời gian đi ngược là $\dfrac{1}{2}$ giờ nên ta có phương trình: $\dfrac{x}{24} - \dfrac{x}{30} = \dfrac{1}{2}$. \hfill \textit{(0,25đ)} \\[3pt] Quy đồng và khử mẫu hai vế với mẫu chung $120$: \\[3pt] $5x - 4x = 60$ \\[3pt] $x = 60$. \hfill \textit{(0,25đ)} \\[3pt] Giá trị $x = 60$ thoả mãn điều kiện $x > 0$. \\[3pt] Vậy chiều dài khúc sông $AB$ là $60\text{ km}$. \hfill \textit{(0,25đ)}
+
+\textbf{2b) (1,0đ)} \\[3pt] Gọi số tiền bác Minh đầu tư cho khoản thứ nhất là $x$ (triệu đồng), cho khoản thứ hai là $y$ (triệu đồng). \\[3pt] Điều kiện: $0 < x, y < 800$. \hfill \textit{(0,25đ)} \\[3pt] Vì tổng số tiền đầu tư là $800$ triệu đồng nên ta có phương trình: $x + y = 800$ (1) \\[3pt] Tổng số tiền lãi thu được sau một năm là: $845 - 800 = 45$ (triệu đồng). \\[3pt] Tiền lãi từ khoản thứ nhất là $5\% \cdot x = 0{,}05x$ (triệu đồng), từ khoản thứ hai là $6\% \cdot y = 0{,}06y$ (triệu đồng) nên ta có phương trình: $0{,}05x + 0{,}06y = 45$ (2) \\[3pt] Từ (1) và (2) ta có hệ phương trình: $\begin{cases} x + y = 800 \\ 0{,}05x + 0{,}06y = 45 \end{cases}$ \hfill \textit{(0,25đ)} \\[3pt] Nhân cả hai vế của (1) với $0{,}05$: $\begin{cases} 0{,}05x + 0{,}05y = 40 \\ 0{,}05x + 0{,}06y = 45 \end{cases}$ \\[3pt] Trừ từng vế hai phương trình ta được: $0{,}01y = 5$, suy ra $y = 500$. \\[3pt] Thay $y = 500$ vào (1) ta được: $x + 500 = 800$, suy ra $x = 300$. \hfill \textit{(0,25đ)} \\[3pt] Các giá trị $x = 300; y = 500$ thoả mãn điều kiện $0 < x, y < 800$. \\[3pt] Vậy bác Minh đầu tư khoản thứ nhất $300$ triệu đồng, khoản thứ hai $500$ triệu đồng. \hfill \textit{(0,25đ)}
+
+\textit{\footnotesize Lưu ý chấm: Ý 1a thiếu ĐKXĐ hoặc không đối chiếu nghiệm trừ 0,25đ; ý 2a học sinh tính đúng vận tốc ngược $30 - 2 \cdot 3 = 24\text{ km/h}$ mới cho điểm lập phương trình; ý 2b chấp nhận phương trình $1{,}05x + 1{,}06y = 845$.}
+
+
+\vspace{4pt}
+\worksheetsection{Đáp án Bài III và Bài IV}\justifying\setlength{\parindent}{0pt}
+\textbf{BÀI III (1,5 điểm).}
+
+\begin{center}
+\adjustbox{max width=0.38\linewidth}{\begin{tikzpicture}[line width=0.8pt,scale=0.6]
+  \fill[gray!10] (-0.5,0) rectangle (6.2,-2.6);
+  \coordinate (A) at (0,0);
+  \coordinate (C) at (5.2,0);
+  \coordinate (B) at (5.2,-2.00);
+  \draw[dashed] (-0.5,0)--(6.2,0);
+  \draw (A)--(B)--(C);
+  \draw[line width=0.5pt] (5.2,-0.3)--(4.9,-0.3)--(4.9,0);
+  \draw[line width=0.6pt] (A) ++(0:1.1) arc (0:-21:1.1);
+  \node at (2.45,-0.46) {$21^\circ$};
+  \fill (A) circle (2pt); \node[above left] at (A) {$A$};
+  \fill (C) circle (2pt); \node[above right] at (C) {$C$};
+  \fill (B) circle (2pt); \node[below right] at (B) {$B$};
+\end{tikzpicture}}
+\par\vspace{3pt}{\sffamily\footnotesize\itshape\color{muted}Minh hoạ Bài III}\end{center}
+
+\textbf{1) (1,0đ)} \\[3pt] Gọi $A$ là vị trí tàu ngầm bắt đầu lặn trên mặt biển, $B$ là vị trí tàu sau khi đi được quãng đường $AB = 250\text{ m}$, $C$ là hình chiếu vuông góc của $B$ lên mặt nước biển (như hình vẽ). \\[3pt] Khi đó $\triangle ABC$ vuông tại $C$, có $AB = 250\text{ m}$ và góc lặn $\widehat{BAC} = 21^\circ$. \hfill \textit{(0,25đ)} \\[3pt] Xét $\triangle ABC$ vuông tại $C$, ta có: $\sin \widehat{BAC} = \dfrac{BC}{AB}$ \hfill \textit{(0,25đ)} \\[3pt] Suy ra $BC = AB \cdot \sin 21^\circ = 250 \cdot \sin 21^\circ \approx 89{,}59 \approx 90\text{ (m)}$. \hfill \textit{(0,25đ)} \\[3pt] Vậy khi đi được $250\text{ m}$ thì tàu ở độ sâu khoảng $90\text{ m}$ so với mặt nước biển. \hfill \textit{(0,25đ)}
+
+\textbf{2) (0,5đ)} \\[3pt] Gọi $B'$ là vị trí tàu ngầm đạt độ sâu $200\text{ m}$ và $C'$ là hình chiếu vuông góc của $B'$ lên mặt nước biển. \\[3pt] Xét $\triangle AB'C'$ vuông tại $C'$ có $B'C' = 200\text{ m}$ và $\widehat{B'AC'} = 21^\circ$, ta có: $\sin \widehat{B'AC'} = \dfrac{B'C'}{AB'}$. \\[3pt] Suy ra quãng đường tàu đã di chuyển là: $AB' = \dfrac{B'C'}{\sin 21^\circ} = \dfrac{200}{\sin 21^\circ}\text{ (m)}$. \hfill \textit{(0,25đ)} \\[3pt] Đổi tốc độ trung bình của tàu: $9\text{ km/h} = \dfrac{9000\text{ m}}{60\text{ phút}} = 150\text{ m/phút}$. \\[3pt] Thời gian để tàu ở độ sâu $200\text{ m}$ là: $t = \dfrac{AB'}{150} = \dfrac{200}{150 \cdot \sin 21^\circ} \approx 3{,}72\text{ (phút)} \approx 4\text{ (phút)}$. \\[3pt] Vậy sau khoảng $4$ phút (tính từ lúc bắt đầu lặn) thì tàu ở độ sâu $200\text{ m}$. \hfill \textit{(0,25đ)}
+
+\textit{\footnotesize Lưu ý chấm: Giữ nguyên giá trị $\sin 21^\circ$ ở bước trung gian, chỉ làm tròn ở bước cuối: ý 1 độ sâu $250 \cdot \sin 21^\circ \approx 90\text{ m}$; ý 2 thời gian $t = \dfrac{200}{150 \cdot \sin 21^\circ} \approx 4\text{ phút}$.}
+
+\textbf{BÀI IV (3,0 điểm).}
+
+\begin{center}
+\adjustbox{max width=0.42\linewidth}{\begin{tikzpicture}[scale=1.2,line width=0.85pt]
+  \coordinate (O) at (0.000,0.000);
+  \coordinate (B) at (0.000,2.400);
+  \coordinate (C) at (0.000,-2.400);
+  \coordinate (A) at (-3.600,2.400);
+  \coordinate (D) at (-2.304,0.672);
+  \coordinate (H) at (-1.152,-0.864);
+  \coordinate (N) at (-0.768,0.224);
+  \coordinate (I) at (-1.152,1.536);
+  \coordinate (K) at (-0.399,1.270);
+  \draw (O) circle (2.400);
+  \draw (A)--(B)--(C)--(A);
+  \draw (A)--(O);
+  \draw (O)--(D);
+  \draw (O)--(H);
+  \draw (B)--(D);
+  \draw (B)--(H);
+  \draw (A)--(K);
+  \draw[dashed] (C)--(I);
+  \draw[line width=0.5pt] (-0.180,2.400)--(-0.180,2.220)--(0.000,2.220);
+  \draw[line width=0.5pt] (-1.008,-0.756)--(-0.900,-0.900)--(-1.044,-1.008);
+  \draw[line width=0.5pt] (-2.160,0.780)--(-2.052,0.636)--(-2.196,0.528);
+  \draw[line width=0.5pt] (-0.569,1.330)--(-0.628,1.160)--(-0.459,1.100);
+  \fill (O) circle (1.6pt); \node[right=2pt] at (O) {$O$};
+  \fill (B) circle (1.6pt); \node[above right] at (B) {$B$};
+  \fill (C) circle (1.6pt); \node[below] at (C) {$C$};
+  \fill (A) circle (1.6pt); \node[above left] at (A) {$A$};
+  \fill (D) circle (1.6pt); \node[below left] at (D) {$D$};
+  \fill (H) circle (1.6pt); \node[below left] at (H) {$H$};
+  \fill (N) circle (1.6pt); \node[below right=3pt] at (N) {$N$};
+  \fill (I) circle (1.6pt); \node[above=2pt] at (I) {$I$};
+  \fill (K) circle (1.6pt); \node[below right] at (K) {$K$};
+\end{tikzpicture}}
+\end{center}
+
+\textbf{a) (1,0đ)} \\[3pt] Vẽ hình đúng (như hình vẽ). \hfill \textit{(0,25đ)} \\[3pt] Vì $AB$ là tiếp tuyến của $(O)$ tại $B$ nên $AB \perp OB$, suy ra $\widehat{ABO} = 90^\circ$ hay $\triangle ABO$ vuông tại $B$. \\[3pt] Do $\triangle ABO$ vuông tại $B \Rightarrow A, B, O$ cùng thuộc đường tròn đường kính $AO$. \hfill \textit{(0,25đ)} \\[3pt] Vì $OH \perp CD$ tại $H$ nên $\widehat{OHA} = 90^\circ$ hay $\triangle AHO$ vuông tại $H$. \\[3pt] Do $\triangle AHO$ vuông tại $H \Rightarrow A, H, O$ cùng thuộc đường tròn đường kính $AO$. \hfill \textit{(0,25đ)} \\[3pt] Vậy bốn điểm $A, B, O, H$ cùng thuộc đường tròn đường kính $AO$. \hfill \textit{(0,25đ)}
+
+\textbf{b) (1,0đ)} \\[3pt] Xét $\triangle OHC$ và $\triangle ABC$ có: \\[3pt] $\widehat{OHC} = \widehat{ABC} = 90^\circ$ (do $OH \perp CD$ và $AB \perp BC$); \\[3pt] $\widehat{ACB}$ chung. \hfill \textit{(0,25đ)} \\[3pt] Suy ra $\triangle OHC \backsim \triangle ABC$ (g.g). \hfill \textit{(0,25đ)} \\[3pt] Từ hai tam giác đồng dạng trên suy ra $\dfrac{CH}{BC} = \dfrac{OC}{CA}$ (cặp cạnh tương ứng tỉ lệ). \hfill \textit{(0,25đ)} \\[3pt] Suy ra $CH \cdot CA = BC \cdot OC$. \\[3pt] Mà $BC = 2R$ và $OC = R$ nên $CH \cdot CA = 2R \cdot R = 2R^2$ (điều phải chứng minh). \hfill \textit{(0,25đ)}
+
+\textbf{c) (1,0đ)} \\[3pt] Ta có $OC = OD = R$ nên $\triangle OCD$ cân tại $O$, mà $OH \perp CD$ nên $OH$ đồng thời là đường trung tuyến của $\triangle OCD$, suy ra $H$ là trung điểm của $CD$. \hfill \textit{(0,25đ)} \\[3pt] Xét $\triangle BCD$ có $O$ là trung điểm của $BC$ nên $DO$ là đường trung tuyến ứng với cạnh $BC$. \\[3pt] Lại có $OD = OB = OC = \dfrac{BC}{2}$ (cùng bằng bán kính $R$) nên $\triangle BCD$ vuông tại $D$, suy ra $BD \perp AC$ (hay $BD \perp AH$). \hfill \textit{(0,25đ)} \\[3pt] Xét $\triangle ABH$ có $BD \perp AH$, $AK \perp BH$ và $BD$ cắt $AK$ tại $I$ nên $I$ là trực tâm của $\triangle ABH$, suy ra $HI \perp AB$. \\[3pt] Mà $BC \perp AB$ nên $HI /\!/ BC$. \\[3pt] Xét $\triangle BCD$ có $H$ là trung điểm của $CD$ và $HI /\!/ BC$, suy ra $I$ là trung điểm của $BD$. \hfill \textit{(0,25đ)} \\[3pt] Xét $\triangle BCD$ có $DO$ là đường trung tuyến (vì $O$ là trung điểm của $BC$), $BH$ là đường trung tuyến (vì $H$ là trung điểm của $CD$), và $DO$ cắt $BH$ tại $N$ nên $N$ là trọng tâm của $\triangle BCD$. \\[3pt] Do $CI$ là đường trung tuyến ứng với cạnh $BD$ của $\triangle BCD$ nên trọng tâm $N$ thuộc $CI$. \\[3pt] Vậy ba điểm $C, N, I$ thẳng hàng (điều phải chứng minh). \hfill \textit{(0,25đ)}
+
+\textit{\footnotesize Lưu ý chấm: Thuần kiến thức HK1: chứng minh $\triangle BCD$ vuông tại $D$ bằng đường trung tuyến $OD = \dfrac{1}{2}BC$, chứng minh $4$ điểm cùng thuộc đường tròn qua hai tam giác vuông chung cạnh huyền $AO$; tích đoạn thẳng chứng minh qua tam giác đồng dạng.}
+
+
+\vspace{4pt}
+\worksheetsection{Đáp án Bài V và biểu điểm}\justifying\setlength{\parindent}{0pt}
+\vspace{-6pt}\textbf{BÀI V (0,5 điểm).} \\[3pt] Gọi số máy móc công ty đưa vào hoạt động là $n$ ($n \in \mathbb{N}^*$, $n \le 225$). \\[3pt] Trong một giờ, $n$ máy sản xuất được: $40n$ (quả bóng). \\[3pt] Thời gian cần thiết để hoàn thành $9000$ quả bóng là: $\dfrac{9000}{40n} = \dfrac{225}{n}$ (giờ). \\[3pt] Chi phí lắp đặt $n$ máy móc là: $180n$ (nghìn đồng). \\[3pt] Chi phí trả lương cho kĩ sư giám sát là: $320 \cdot \dfrac{225}{n} = \dfrac{72000}{n}$ (nghìn đồng). \hfill \textit{(0,25đ)} \\[3pt] Tổng chi phí sản xuất của công ty là: $C(n) = 180n + \dfrac{72000}{n}$ (nghìn đồng). \\[3pt] Vì $n > 0$, áp dụng bất đẳng thức Cauchy cho hai số dương $180n$ và $\dfrac{72000}{n}$: \\[3pt] $C(n) = 180n + \dfrac{72000}{n} \ge 2\sqrt{180n \cdot \dfrac{72000}{n}} = 2\sqrt{12960000} = 2 \cdot 3600 = 7200$ (nghìn đồng). \\[3pt] Dấu ``$=$'' xảy ra khi: $180n = \dfrac{72000}{n} \Rightarrow n^2 = \dfrac{72000}{180} = 400 \Rightarrow n = 20$ (thoả mãn $n \in \mathbb{N}^*$). \\[3pt] Vậy công ty nên đưa vào sử dụng đúng $20$ máy móc để chi phí sản xuất thấp nhất (chi phí tối thiểu là $7{,}2$ triệu đồng). \hfill \textit{(0,25đ)}
+
+\textit{\footnotesize Lưu ý chấm: Cần chỉ rõ điều kiện số dương $n \in \mathbb{N}^*$ trước khi áp dụng bất đẳng thức Cô-si và chỉ ra dấu bằng tại $n = 20$.} \\[3pt] \textbf{Tổng: 10,0 điểm.}
+
+{\scriptsize\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{3pt}
+%TACH
+\par{\setlength{\parskip}{0pt}\centering
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+\hline
+\multicolumn{4}{|l|}{\textbf{BẢN ĐỒ DẠNG BÀI QUA 3 ĐỀ ÔN TẬP}} \\ \hline
+\textbf{Mạch kiến thức} & \textbf{Đề ôn tập số 1} & \textbf{Đề ôn tập số 2} & \textbf{Đề ôn tập số 3} \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+Căn thức \& câu phụ (2,0đ) & I1: Tính giá trị biểu thức chứa căn tại x = 4; I2: Rút gọn biểu thức Q chứa căn thức bậc hai; I3: Tìm giá trị của x để A = P·Q thoả mãn bất phương trình A ≤ 2 & I1: Tính giá trị biểu thức $A$ chứa căn bậc hai tại…; I2: Rút gọn biểu thức $B$ chứa căn bậc hai (quy đồng, đổi dấu mẫu); I3: Tìm giá trị của $x$ để $P = \dfrac{\sqrt{x}-3}{\sqrt{x}+1}$… & I1: Tính giá trị biểu thức chứa căn tại $x = 16$; I2: Rút gọn biểu thức chứa căn quy đồng mẫu $x - 4$; I3: Giải bất phương trình $P = B : A < \dfrac{1}{2}$ kết hợp ĐKXĐ \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+PT, BPT; lập PT, lập hệ (3,0đ) & II1a: Giải phương trình tích (x + 1)(2x - 3)…; II1b: Giải bất phương trình bậc nhất một ẩn…; II2a: Giải bài toán chuyển động bằng cách lập…; II2b: Giải bài toán năng suất bằng cách lập… & II1a: Giải phương trình chứa ẩn ở mẫu (ĐKXĐ…; II1b: Giải bất phương trình bậc nhất một ẩn…; II2a: Giải bài toán chuyển động dòng nước…; II2b: Bài toán lãi suất đầu tư tài chính hai… & II1a: Giải phương trình tích…; II1b: Giải bất phương trình bậc nhất một ẩn…; II2a: Giải bài toán bằng cách lập phương…; II2b: Giải bài toán bằng cách lập hệ phương… \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+Hình học thực tiễn (1,5đ) & III1: Tính độ dài cung tròn lớn nhất của chiếc quạt giấy nửa hình…; III2: Tính diện tích phần giấy của chiếc quạt hình nửa vành khuyên & III1: Tỉ số lượng giác sin tính độ sâu tàu ngầm lặn góc $21^\circ$; III2: Tính thời gian tàu ngầm lặn đạt độ sâu $200\text{ m}$ với tốc… & III1: Tính diện tích chiếc quạt hình quạt tròn $150^\circ$; III2: Tính diện tích giấy dán hai mặt hình vành khuyên quạt tròn \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+Hình học phẳng (3,0đ) & IV1: Chứng minh bốn điểm A, B, O, C cùng thuộc một đường tròn; IV2: Chứng minh OA ⊥ BC và hai tam giác đồng dạng △DBC ~ △BAH; IV3: Chứng minh ba điểm D, H, N thẳng hàng qua tam giác đồng dạng & IV1: Chứng minh bốn điểm $A, B, O, H$ cùng thuộc một đường tròn; IV2: Chứng minh $\triangle OHC \backsim \triangle ABC$ (g.g) và hệ…; IV3: Chứng minh ba điểm $C, N, I$ thẳng hàng (trọng tâm, trực tâm… & IV1: Chứng minh bốn điểm $A, B, O, C$ cùng thuộc đường tròn và…; IV2: Chứng minh $\triangle CMD$ vuông và hệ thức…; IV3: Chứng minh ba đường thẳng $DH, MO, CK$ đồng quy \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+BĐT / GTLN--GTNN (0,5đ) & V: Bài toán tối ưu thực tế: tìm giá niêm yết để doanh thu khách… & V: Bài toán tối ưu chi phí sản xuất bóng tennis bằng bất đẳng… & V: Tìm GTNN tổng diện tích ba hình vuông từ dây ruy-băng… \\ \hline
+\end{tabular}\par\nointerlineskip\par}}
+
+{\footnotesize\renewcommand{\arraystretch}{1.3}
+%TACH
+\par{\setlength{\parskip}{0pt}\centering
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+\hline
+\multicolumn{5}{|p{13.2cm}|}{\textbf{PHIẾU THEO DÕI ĐÁNH GIÁ NĂNG LỰC HỌC SINH} \newline \textit{Ghi điểm từng bài để theo dõi tiến bộ qua 3 đề chuẩn Công văn 6950.}} \\ \hline
+\textbf{Bài (điểm tối đa)} & \textbf{Đề ôn 1} & \textbf{Đề ôn 2} & \textbf{Đề ôn 3} & \textbf{Đạt chuẩn?} \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài I -- Căn thức và câu hỏi phụ (2,0đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài II -- PT, BPT; lập PT và lập hệ (3,0đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài III -- Hình học thực tiễn (1,5đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài IV -- Hình học phẳng đường tròn (3,0đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài V -- Bất đẳng thức / GTLN--GTNN (0,5đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+\textbf{Tổng điểm (10,0đ)} & & & & \\ \hline
+\end{tabular}\par\nointerlineskip\par}}
+
+
+\vspace{4pt}
+
+\end{document}

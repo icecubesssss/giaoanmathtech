@@ -118,7 +118,24 @@ CHEN: dict = {
         },
     },
 }
-SUA_KT: dict = {}
+# 17/12/2026: 4 câu NB cũ là ví dụ CÓ LỜI GIẢI trong sách (như đề ch.I Thầy đã cho thay) → bài tập/thực hành cùng dạng;
+# Câu 2a–c Ngô Sĩ Liên trùng biểu thức B với Phiếu 3 Bài 8 → CK2 Lê Hồng Phong. Đánh số lại Câu 1–9.
+_LHP = "ck2-le-hong-phong-2025-II"
+SUA_KT: dict = {
+    "Câu 1a": ("Câu 1", "cd9-tr051-1", "NB", 0.75, 5, "C3-01: tìm căn bậc hai — đáp số: ±16; ±0,2; ±11/6"),
+    "Câu 1b": ("Câu 2", "ctst9-tr042-4", "NB", 0.75, 4, "C3-01: ĐKXĐ và giá trị căn thức bậc hai — đáp số: x ≥ −2; 4,58"),
+    "Câu 1c": ("Câu 3", "ctst9-tr047-7", "NB", 0.75, 4, "C3-10: giá trị căn thức bậc ba — đáp số: 4; −4; 4/5"),
+    "Câu 1d": ("Câu 4", "ctst9-tr051-1", "NB", 0.75, 4, "C3-02: khai căn một tích (ý a, d) — đáp số: 3,2; 14"),
+    "Câu 2a": ("Câu 5a", _LHP + "/1", "NB", 1, 4, "C3-04 (đề thi): tính A khi x = 9 — đáp số: 3/5"),
+    "Câu 2b": ("Câu 5b", _LHP + "/2", "TH", 1, 10, "C3-05 (đề thi): chứng minh B = 3/(√x + 2)"),
+    "Câu 2c": ("Câu 5c", _LHP + "/3", "VD", 1, 11, "C3-07 (đề thi): x nguyên lớn nhất để 5A + B ≤ 3 — đáp số: x = 2"),
+    "Câu 3a": ("Câu 6a", "ck1-ngoi-sao-ha-noi-2024-1-1", "TH", 0.75, 8, "C3-03 (đề thi): rút gọn biểu thức số — đáp số: −2"),
+    "Câu 3b": ("Câu 6b", "ck1-phuong-ha-dong-2025-1-1/b", "TH", 0.75, 8, "C3-03 (đề thi): rút gọn biểu thức số — đáp số: −3"),
+    "Câu 4": ("Câu 7", "ck1-xuan-la-2024-3-2", "TH", 0.75, 8, "C3-06 (đề thi): phương trình chứa căn — đáp số: x = 7"),
+    "Câu 5": ("Câu 8", "cd9-tr055-6", "TH", 0.75, 9, "C3-11: cạnh hình lập phương — đáp số: 60,4 cm"),
+    "Câu 6": ("Câu 9", "de-thi-thu-ha-noi-dong-da-2025-d17-II/3", "VD", 1, 12,
+              "C3-08 (đề thi): x nguyên để M nguyên lớn nhất — đáp số: x = 49"),
+}
 SOI: list[str] = []
 
 

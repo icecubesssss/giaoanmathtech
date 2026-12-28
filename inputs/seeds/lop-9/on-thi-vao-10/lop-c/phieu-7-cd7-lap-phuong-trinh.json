@@ -1,0 +1,270 @@
+{
+  "slug": "phieu-7-cd7-lap-phuong-trinh",
+  "title": "Giải bài toán bằng cách lập phương trình",
+  "eyebrow": "ÔN THI VÀO 10 — CHUYÊN ĐỀ 7",
+  "grade_label": "Lớp 9 • Ôn thi vào 10",
+  "class_tier": "C",
+  "chuong": "on-thi-vao-10",
+  "btvn_phieu_rieng": true,
+  "luat_16_11": true,
+  "luat_30_11": true,
+  "don_trang": true,
+  "khuon": "khong_vd",
+  "stages": [
+    {
+      "kind": "review",
+      "number": 1,
+      "title": "Khám phá",
+      "teacher_note": "3--5 phút khởi động nhanh, gọi học sinh trả lời miệng 3 ý đổi đơn vị thời gian, ví dụ mồi con thuyền trôi theo dòng nước và biểu thức năng suất trước khi vào Ví dụ 1: 1) 2/3 giờ, 1/2 giờ, 2/5 giờ, 7/12 giờ; 2) x + 3 và x - 3 (điều kiện x > 3); 3) 600/x ngày.",
+      "blocks": [
+        {
+          "type": "opener",
+          "title": "KIỂM TRA BÀI CŨ (3--5 phút)",
+          "text": "Tính nhanh trước khi vào bài:[[br]]1) Đổi ra giờ (phân số tối giản): $40$ phút; $30$ phút; $24$ phút; $35$ phút.[[br]]2) Ví dụ mồi (con thuyền thả trôi theo dòng nước $3\\text{ km/h}$): ca nô có vận tốc thực $x\\text{ (km/h)}$ đi xuôi dòng, ngược dòng có vận tốc bao nhiêu? Nêu điều kiện của $x$.[[br]]3) Tổ sản xuất làm $600$ sản phẩm với năng suất $x$ sản phẩm/ngày ($x \\in \\mathbb{N}^*$) cần bao nhiêu ngày?"
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "number": 2,
+      "title": "Kiến thức cần nhớ",
+      "teacher_note": "Chốt nhanh trong 2--3 phút qua 1 thẻ tóm tắt quy trình 4 bước và công thức chuyển động, năng suất; thời gian giảng chính dành cho 3 Ví dụ mẫu.",
+      "blocks": [
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "Quy trình 4 bước và công thức cốt lõi lập phương trình",
+          "text": "$\\bullet$\\; \\textbf{B1 (Chọn ẩn):} Gọi ẩn $x$ kèm \\textbf{đơn vị}, \\textbf{điều kiện} ($x \\in \\mathbb{N}^*$ với sản phẩm/người; $x > 0$ với vận tốc/quãng đường; $x > v_{\\text{nước}}$ với ca nô; $0 < x < \\tfrac{C}{2}$ với cạnh HCN). Đổi $a\\text{ phút} = \\tfrac{a}{60}\\text{ giờ}$.[[br]]$\\bullet$\\; \\textbf{B2 (Lập phương trình):} Chuyển động $t = \\tfrac{s}{v}$, ca nô $v_{\\text{xuôi}} = v_{\\text{thực}} + v_{\\text{nước}}$, $v_{\\text{ngược}} = v_{\\text{thực}} - v_{\\text{nước}}$ (trừ thời gian nghỉ nếu có); năng suất $t = \\tfrac{\\text{Tổng SP}}{\\text{Năng suất}}$; HCN có nửa chu vi $a + b = \\tfrac{C}{2}$.[[br]]$\\bullet$\\; \\textbf{B3--B4 (Giải \\& kết luận):} Quy đồng khử mẫu đưa về phương trình bậc nhất hoặc bậc hai, tính $\\Delta$ tìm nghiệm; đối chiếu điều kiện để loại nghiệm rồi kết luận bằng \\textbf{Vậy}."
+        }
+      ]
+    },
+    {
+      "kind": "practice1",
+      "number": 3,
+      "title": "Luyện tập 1",
+      "teacher_note": "GV chữa mẫu Ví dụ 1 (khoảng 7 phút) dạng phương trình bậc nhất kế hoạch -- thực tế, rồi HS tự làm Bài 1 (8 phút). Tiếp theo GV chữa mẫu Ví dụ 2 (9 phút) dạng phương trình bậc hai ẩn ở mẫu chuyển động đi -- về, rồi HS tự làm Bài 2 và Bài 3 (18 phút).",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "\\textbf{Đích của buổi học:} giải trọn vẹn và trình bày chuẩn bài thi vào 10 các bài toán lập phương trình bậc nhất và bậc hai ẩn ở mẫu từ Bài 1 đến Bài 5."
+        },
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Thông hiểu"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\textbf{Ví dụ 1.} Một đơn vị hành chính thực hiện chiến dịch số hoá dữ liệu dân cư, dự định mỗi ngày xử lý $40$ bộ hồ sơ cùng loại. Nhờ sử dụng phần mềm hỗ trợ AI, mỗi ngày đơn vị xử lý được $50$ bộ. Do đó, đơn vị hoàn thành công việc sớm $1$ ngày và còn hỗ trợ số hoá thêm được $10$ bộ hồ sơ tồn đọng. Hỏi tổng số hồ sơ cần xử lý theo kế hoạch là bao nhiêu?[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Gọi tổng số hồ sơ cần xử lý theo kế hoạch là $x$ (đơn vị: bộ hồ sơ; điều kiện: $[[fill:x \\in \\mathbb{N}^*]]$).[[br]]Thời gian dự định để hoàn thành kế hoạch là $[[fill:\\dfrac{x}{40}]]$ (ngày).[[br]]Thực tế đơn vị đã xử lý được $x + 10$ (bộ hồ sơ) với năng suất $50$ bộ/ngày, nên thời gian thực tế là $[[fill:\\dfrac{x + 10}{50}]]$ (ngày).[[br]]Vì đơn vị hoàn thành công việc sớm $1$ ngày so với kế hoạch nên ta có phương trình:[[br]]$[[fill:\\dfrac{x}{40} - \\dfrac{x + 10}{50} = 1]]$[[br]]Nhân hai vế của phương trình với $200$ ta được:[[br]]$5x - 4(x + 10) = 200$[[br]]$5x - 4x - [[fill:40]] = 200$[[br]]$x = [[fill:240]]$ (thoả mãn điều kiện).[[br]]Vậy tổng số hồ sơ cần xử lý theo kế hoạch là $[[fill:240]]$ bộ hồ sơ."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 1.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH1",
+          "statement": "[TH] Một ô tô đi từ Hà Nội đến Hải Phòng với vận tốc trung bình $60\\text{ km/h}$. Khi từ Hải Phòng về Hà Nội trên cùng quãng đường đó, do điều kiện thời tiết xấu nên ô tô đi với vận tốc trung bình $45\\text{ km/h}$. Biết thời gian ô tô đi từ Hà Nội đến Hải Phòng ít hơn thời gian ô tô đi từ Hải Phòng về Hà Nội là $40$ phút, tính độ dài quãng đường ô tô đã đi từ Hà Nội đến Hải Phòng.",
+          "solution": "Đổi $40$ phút $= \\dfrac{40}{60} = \\dfrac{2}{3}$ giờ.[[br]]Gọi độ dài quãng đường từ Hà Nội đến Hải Phòng là $x$ (đơn vị: $\\text{km}$; điều kiện: $x > 0$).[[br]]Thời gian ô tô đi từ Hà Nội đến Hải Phòng là $\\dfrac{x}{60}$ (giờ).[[br]]Thời gian ô tô đi từ Hải Phòng về Hà Nội là $\\dfrac{x}{45}$ (giờ).[[br]]Vì thời gian đi ít hơn thời gian về là $\\dfrac{2}{3}$ giờ nên ta có phương trình:[[br]]$\\dfrac{x}{45} - \\dfrac{x}{60} = \\dfrac{2}{3}$[[br]]Nhân hai vế của phương trình với $180$ ta được:[[br]]$4x - 3x = 120$[[br]]$x = 120$ (thoả mãn điều kiện).[[br]]Vậy độ dài quãng đường ô tô đã đi từ Hà Nội đến Hải Phòng là $120\\text{ km}$."
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\textbf{Ví dụ 2.} Ô tô đi quãng đường $AB$ dài $100\\text{ km}$. Lúc về từ $B$ về $A$ trên đường cũ, vận tốc giảm $10\\text{ km/h}$ nên thời gian về nhiều hơn thời gian đi $30$ phút. Tính vận tốc lúc đi từ $A$ đến $B$.[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Đổi $30$ phút $= \\dfrac{30}{60} = [[fill:\\dfrac{1}{2}]]$ giờ.[[br]]Gọi vận tốc của ô tô lúc đi từ $A$ đến $B$ là $x$ (đơn vị: $\\text{km/h}$; điều kiện: $[[fill:x > 10]]$).[[br]]Vận tốc của ô tô lúc về từ $B$ về $A$ là $[[fill:x - 10]]\\text{ (km/h)}$.[[br]]Thời gian ô tô đi từ $A$ đến $B$ là $[[fill:\\dfrac{100}{x}]]$ (giờ).[[br]]Thời gian ô tô đi từ $B$ về $A$ là $[[fill:\\dfrac{100}{x - 10}]]$ (giờ).[[br]]Vì thời gian về nhiều hơn thời gian đi $\\dfrac{1}{2}$ giờ nên ta có phương trình:[[br]]$[[fill:\\dfrac{100}{x - 10} - \\dfrac{100}{x} = \\dfrac{1}{2}]]$[[br]]Nhân hai vế với $2x(x - 10)$ (với $x > 10$) ta được:[[br]]$200x - 200(x - 10) = x(x - 10)$[[br]]$200x - 200x + 2000 = x^2 - 10x$[[br]]$[[fill:x^2 - 10x - 2000 = 0]]$[[br]]Ta có $\\Delta = (-10)^2 - 4 \\cdot 1 \\cdot (-2000) = 100 + 8000 = [[fill:8100]] > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = [[fill:90]]$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{10 + 90}{2} = [[fill:50]]$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{10 - 90}{2} = [[fill:-40]]$ (không thoả mãn điều kiện).[[br]]Vậy vận tốc của ô tô lúc đi từ $A$ đến $B$ là $[[fill:50]]\\text{ km/h}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 2.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH2",
+          "statement": "[TH] Một ca nô xuôi dòng từ bến $A$ đến bến $B$ rồi chạy ngược dòng từ $B$ về $A$ hết tất cả $4$ giờ. Tính vận tốc thực của ca nô, biết quãng đường sông $AB$ dài $35\\text{ km}$ và vận tốc dòng nước là $3\\text{ km/h}$.",
+          "solution": "Gọi vận tốc thực của ca nô là $x$ (đơn vị: $\\text{km/h}$; điều kiện: $x > 3$).[[br]]Vận tốc của ca nô khi xuôi dòng là $x + 3\\text{ (km/h)}$, khi ngược dòng là $x - 3\\text{ (km/h)}$.[[br]]Thời gian ca nô xuôi dòng từ $A$ đến $B$ là $\\dfrac{35}{x + 3}$ (giờ).[[br]]Thời gian ca nô ngược dòng từ $B$ về $A$ là $\\dfrac{35}{x - 3}$ (giờ).[[br]]Vì tổng thời gian cả đi lẫn về là $4$ giờ nên ta có phương trình:[[br]]$\\dfrac{35}{x + 3} + \\dfrac{35}{x - 3} = 4$[[br]]Nhân hai vế với $(x + 3)(x - 3)$ (với $x > 3$) ta được:[[br]]$35(x - 3) + 35(x + 3) = 4(x^2 - 9)$[[br]]$70x = 4x^2 - 36$[[br]]$4x^2 - 70x - 36 = 0$, chia hai vế cho $2$ được $2x^2 - 35x - 18 = 0$.[[br]]Ta có $\\Delta = (-35)^2 - 4 \\cdot 2 \\cdot (-18) = 1225 + 144 = 1369 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 37$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{35 + 37}{4} = 18$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{35 - 37}{4} = -\\dfrac{1}{2}$ (không thoả mãn điều kiện).[[br]]Vậy vận tốc thực của ca nô là $18\\text{ km/h}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 3.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH3",
+          "statement": "[TH] Hai ô tô khởi hành cùng một lúc từ $A$ đến $B$. Vận tốc của ô tô thứ nhất lớn hơn vận tốc của ô tô thứ hai là $15\\text{ km/h}$ nên ô tô thứ nhất đến trước ô tô thứ hai $30$ phút. Tính vận tốc mỗi ô tô biết quãng đường $AB$ dài $150\\text{ km}$.",
+          "solution": "Đổi $30$ phút $= \\dfrac{30}{60} = \\dfrac{1}{2}$ giờ.[[br]]Gọi vận tốc của ô tô thứ hai là $x$ (đơn vị: $\\text{km/h}$; điều kiện: $x > 0$).[[br]]Vận tốc của ô tô thứ nhất là $x + 15\\text{ (km/h)}$.[[br]]Thời gian ô tô thứ hai đi hết quãng đường $AB$ là $\\dfrac{150}{x}$ (giờ).[[br]]Thời gian ô tô thứ nhất đi hết quãng đường $AB$ là $\\dfrac{150}{x + 15}$ (giờ).[[br]]Vì ô tô thứ nhất đến trước ô tô thứ hai $\\dfrac{1}{2}$ giờ nên ta có phương trình:[[br]]$\\dfrac{150}{x} - \\dfrac{150}{x + 15} = \\dfrac{1}{2}$[[br]]Nhân hai vế với $2x(x + 15)$ (với $x > 0$) ta được:[[br]]$300(x + 15) - 300x = x(x + 15)$[[br]]$300x + 4500 - 300x = x^2 + 15x$[[br]]$x^2 + 15x - 4500 = 0$[[br]]Ta có $\\Delta = 15^2 - 4 \\cdot 1 \\cdot (-4500) = 225 + 18\\,000 = 18\\,225 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 135$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{-15 + 135}{2} = 60$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{-15 - 135}{2} = -75$ (không thoả mãn điều kiện).[[br]]Vận tốc của ô tô thứ nhất là $60 + 15 = 75\\text{ (km/h)}$.[[br]]Vậy vận tốc của ô tô thứ nhất là $75\\text{ km/h}$ và vận tốc của ô tô thứ hai là $60\\text{ km/h}$."
+        }
+      ]
+    },
+    {
+      "kind": "practice2",
+      "number": 4,
+      "title": "Luyện tập 2",
+      "teacher_note": "GV chữa mẫu Ví dụ 3 (khoảng 9 phút) dạng năng suất ẩn ở mẫu có thay đổi tổng sản phẩm, nhấn mạnh cách lập bảng Tổng sản phẩm -- Năng suất -- Thời gian. Sau đó HS tự làm Bài 4 (chia hai giai đoạn 400 + 200) và Bài 5 (gấp 600 bông sen giấy) trong khoảng 18 phút.",
+      "blocks": [
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\textbf{Ví dụ 3.} Một cơ sở sản xuất lập kế hoạch làm $600$ sản phẩm trong một thời gian nhất định. Do cải tiến kĩ thuật, năng suất mỗi ngày tăng $10$ sản phẩm. Vì thế không những hoàn thành sớm hơn kế hoạch $1$ ngày, mà đội còn làm được $700$ sản phẩm. Hỏi theo kế hoạch mỗi ngày phải làm bao nhiêu sản phẩm? (Giả định rằng số sản phẩm mà đội đó làm được trong mỗi ngày là bằng nhau.)[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Gọi số sản phẩm mỗi ngày đội phải làm theo kế hoạch là $x$ (đơn vị: sản phẩm; điều kiện: $[[fill:x \\in \\mathbb{N}^*]]$).[[br]]Thời gian dự định hoàn thành kế hoạch là $[[fill:\\dfrac{600}{x}]]$ (ngày).[[br]]Thực tế mỗi ngày đội làm được $[[fill:x + 10]]$ (sản phẩm) và làm tổng cộng $700$ sản phẩm, nên thời gian thực tế là $[[fill:\\dfrac{700}{x + 10}]]$ (ngày).[[br]]Vì đội hoàn thành sớm hơn kế hoạch $1$ ngày nên ta có phương trình:[[br]]$[[fill:\\dfrac{600}{x} - \\dfrac{700}{x + 10} = 1]]$[[br]]Nhân hai vế với $x(x + 10)$ (với $x \\in \\mathbb{N}^*$) ta được:[[br]]$600(x + 10) - 700x = x(x + 10)$[[br]]$600x + 6000 - 700x = x^2 + 10x$[[br]]$[[fill:x^2 + 110x - 6000 = 0]]$[[br]]Ta có $\\Delta = 110^2 - 4 \\cdot 1 \\cdot (-6000) = 12\\,100 + 24\\,000 = [[fill:36\\,100]] > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = [[fill:190]]$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{-110 + 190}{2} = [[fill:40]]$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{-110 - 190}{2} = [[fill:-150]]$ (không thoả mãn điều kiện).[[br]]Vậy theo kế hoạch mỗi ngày đội phải làm $[[fill:40]]$ sản phẩm."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 4.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH4",
+          "statement": "[TH] Một tổ sản xuất phải làm $600$ sản phẩm trong một thời gian với năng suất nhất định. Khi làm xong $400$ sản phẩm, tổ tăng năng suất, mỗi ngày làm thêm $10$ sản phẩm so với dự định. Vì vậy công việc được hoàn thành sớm hơn kế hoạch $1$ ngày. Tính số sản phẩm mỗi ngày tổ phải sản xuất theo dự định.",
+          "solution": "Gọi số sản phẩm mỗi ngày tổ phải sản xuất theo dự định là $x$ (đơn vị: sản phẩm; điều kiện: $x \\in \\mathbb{N}^*$).[[br]]Thời gian dự định để hoàn thành $600$ sản phẩm là $\\dfrac{600}{x}$ (ngày).[[br]]Thời gian tổ làm $400$ sản phẩm đầu tiên là $\\dfrac{400}{x}$ (ngày).[[br]]Số sản phẩm còn lại là $600 - 400 = 200$ (sản phẩm), tổ làm với năng suất $x + 10$ sản phẩm/ngày nên thời gian làm phần còn lại là $\\dfrac{200}{x + 10}$ (ngày).[[br]]Vì công việc hoàn thành sớm hơn kế hoạch $1$ ngày nên ta có phương trình:[[br]]$\\dfrac{400}{x} + \\dfrac{200}{x + 10} = \\dfrac{600}{x} - 1$[[br]]Chuyển vế và rút gọn ta được $\\dfrac{200}{x} - \\dfrac{200}{x + 10} = 1$.[[br]]Nhân hai vế với $x(x + 10)$ (với $x \\in \\mathbb{N}^*$) ta được:[[br]]$200(x + 10) - 200x = x(x + 10)$[[br]]$200x + 2000 - 200x = x^2 + 10x$[[br]]$x^2 + 10x - 2000 = 0$[[br]]Ta có $\\Delta = 10^2 - 4 \\cdot 1 \\cdot (-2000) = 100 + 8000 = 8100 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 90$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{-10 + 90}{2} = 40$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{-10 - 90}{2} = -50$ (không thoả mãn điều kiện).[[br]]Vậy theo dự định, mỗi ngày tổ phải sản xuất $40$ sản phẩm."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 5.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH5",
+          "statement": "[TH] Để chuẩn bị cho không gian triển lãm nghệ thuật nhân dịp kỷ niệm $136$ năm ngày sinh Chủ tịch Hồ Chí Minh ($19/05/1890$ -- $19/05/2026$), tập thể lớp $9\\text{A}$ nhận nhiệm vụ gấp $600$ bông sen giấy để trang trí cụm tiểu cảnh khối hình chữ S. Theo dự kiến, mỗi ngày lớp sẽ cử các bạn khéo tay nhất ở lại gấp một số lượng hoa nhất định. Tuy nhiên, khi bắt tay vào thực hiện, thực tế mỗi ngày các bạn đã gấp nhiều hơn dự kiến $10$ bông, do đó, $3$ ngày trước khi đến hạn, lớp đã gấp xong toàn bộ số bông sen giấy được giao. Hỏi theo kế hoạch ban đầu, mỗi ngày lớp phải gấp bao nhiêu bông sen giấy?",
+          "solution": "Gọi số bông sen giấy mỗi ngày lớp phải gấp theo kế hoạch ban đầu là $x$ (đơn vị: bông; điều kiện: $x \\in \\mathbb{N}^*$).[[br]]Thời gian dự kiến để gấp xong $600$ bông sen giấy là $\\dfrac{600}{x}$ (ngày).[[br]]Thực tế mỗi ngày lớp gấp được $x + 10$ (bông) nên thời gian thực tế hoàn thành là $\\dfrac{600}{x + 10}$ (ngày).[[br]]Vì lớp gấp xong trước hạn $3$ ngày nên ta có phương trình:[[br]]$\\dfrac{600}{x} - \\dfrac{600}{x + 10} = 3$[[br]]Chia hai vế cho $3$ ta được $\\dfrac{200}{x} - \\dfrac{200}{x + 10} = 1$.[[br]]Nhân hai vế với $x(x + 10)$ (với $x \\in \\mathbb{N}^*$) ta được:[[br]]$200(x + 10) - 200x = x(x + 10)$[[br]]$200x + 2000 - 200x = x^2 + 10x$[[br]]$x^2 + 10x - 2000 = 0$[[br]]Ta có $\\Delta = 10^2 - 4 \\cdot 1 \\cdot (-2000) = 100 + 8000 = 8100 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 90$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{-10 + 90}{2} = 40$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{-10 - 90}{2} = -50$ (không thoả mãn điều kiện).[[br]]Vậy theo kế hoạch ban đầu, mỗi ngày lớp phải gấp $40$ bông sen giấy."
+        }
+      ]
+    },
+    {
+      "kind": "reflection",
+      "number": 5,
+      "title": "Tổng kết",
+      "teacher_note": "Dành 3 phút để học sinh điền sơ đồ tư duy tổng kết. BTVN gồm 10 bài (Bài 6--15) in phiếu riêng, xếp từ PT bậc nhất khuôn Sở (Bài 6--8) đến PT ẩn ở mẫu chuyển động/năng suất (Bài 9--14) và 1 bài hình chữ nhật (Bài 15).",
+      "solution": "Đáp án sơ đồ tư duy: điều kiện · loại nghiệm · phút sang giờ · $x + v_{\\text{nước}}$ · Tổng SP / Năng suất · nửa chu vi",
+      "blocks": [
+        {
+          "type": "mindmap",
+          "caption": "Điền các ô trống để tự tóm tắt buổi học",
+          "root": "Lập phương trình",
+          "branches": [
+            {
+              "label": "4 bước chuẩn thi",
+              "children": [
+                {
+                  "label": "Gọi ẩn kèm đơn vị và [[blank:1.8cm]]"
+                },
+                {
+                  "label": "Đối chiếu để [[blank:1.8cm]] và Vậy"
+                }
+              ]
+            },
+            {
+              "label": "Chuyển động \\& dòng nước",
+              "children": [
+                {
+                  "label": "Đổi thống nhất [[blank:1.8cm]]"
+                },
+                {
+                  "label": "Xuôi dòng: $v_{\\text{xuôi}} =$ [[blank:1.8cm]]"
+                }
+              ]
+            },
+            {
+              "label": "Năng suất \\& hình chữ nhật",
+              "children": [
+                {
+                  "label": "Thời gian $=$ [[blank:1.8cm]]"
+                },
+                {
+                  "label": "Tổng hai cạnh bằng [[blank:1.8cm]]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "para",
+          "text": "\\textbf{Bài tập về nhà} --- làm vào vở, buổi sau nộp."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 6.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH6",
+          "statement": "[TH] Một công xưởng sản xuất một lượng hàng, theo kế hoạch mỗi ngày công xưởng phải sản xuất $380$ sản phẩm. Nhưng khi thực hiện, do cải tiến kĩ thuật mỗi ngày công xưởng sản xuất được $480$ sản phẩm. Do đó, công xưởng đã hoàn thành kế hoạch trước thời hạn $1$ ngày và còn vượt mức $20$ sản phẩm. Hỏi theo kế hoạch, công xưởng phải sản xuất bao nhiêu sản phẩm?",
+          "solution": "Gọi số sản phẩm công xưởng phải sản xuất theo kế hoạch là $x$ (đơn vị: sản phẩm; điều kiện: $x \\in \\mathbb{N}^*$).[[br]]Thời gian dự định hoàn thành kế hoạch là $\\dfrac{x}{380}$ (ngày).[[br]]Thực tế công xưởng sản xuất được $x + 20$ (sản phẩm) với năng suất $480$ sản phẩm/ngày, nên thời gian thực tế là $\\dfrac{x + 20}{480}$ (ngày).[[br]]Vì công xưởng hoàn thành kế hoạch trước thời hạn $1$ ngày nên ta có phương trình:[[br]]$\\dfrac{x}{380} - \\dfrac{x + 20}{480} = 1$[[br]]Nhân hai vế của phương trình với $9120$ (bội chung nhỏ nhất của $380$ và $480$) ta được:[[br]]$24x - 19(x + 20) = 9120$[[br]]$24x - 19x - 380 = 9120$[[br]]$5x = 9500$[[br]]$x = 1900$ (thoả mãn điều kiện).[[br]]Vậy theo kế hoạch, công xưởng phải sản xuất $1900$ sản phẩm."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 7.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH7",
+          "statement": "[TH] Một người đi xe máy từ $A$ đến $B$ với vận tốc $36\\text{ km/h}$. Khi đến $B$ người đó nghỉ $30$ phút rồi quay lại $A$ với vận tốc lớn hơn vận tốc lúc đi là $9\\text{ km/h}$. Biết thời gian kể từ lúc đi từ $A$ và về đến $A$ mất $5$ giờ. Tính quãng đường $AB$.",
+          "solution": "Đổi $30$ phút $= \\dfrac{30}{60} = \\dfrac{1}{2}$ giờ.[[br]]Vận tốc của người đi xe máy lúc về từ $B$ về $A$ là $36 + 9 = 45\\text{ (km/h)}$.[[br]]Gọi độ dài quãng đường $AB$ là $x$ (đơn vị: $\\text{km}$; điều kiện: $x > 0$).[[br]]Thời gian người đó đi từ $A$ đến $B$ là $\\dfrac{x}{36}$ (giờ).[[br]]Thời gian người đó đi từ $B$ về $A$ là $\\dfrac{x}{45}$ (giờ).[[br]]Vì tổng thời gian cả đi, nghỉ và về là $5$ giờ nên ta có phương trình:[[br]]$\\dfrac{x}{36} + \\dfrac{1}{2} + \\dfrac{x}{45} = 5$[[br]]$\\dfrac{x}{36} + \\dfrac{x}{45} = \\dfrac{9}{2}$[[br]]Nhân hai vế của phương trình với $180$ ta được:[[br]]$5x + 4x = 810$[[br]]$9x = 810$[[br]]$x = 90$ (thoả mãn điều kiện).[[br]]Vậy độ dài quãng đường $AB$ là $90\\text{ km}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 8.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH8",
+          "statement": "[TH] Bạn Bình dự định dùng hết số tiền $600$ nghìn đồng để mua một số chiếc áo đồng giá tặng các bạn có hoàn cảnh khó khăn. Khi đến cửa hàng, loại áo mà bạn Bình dự định mua được giảm giá $30$ nghìn đồng/chiếc. Do vậy bạn Bình đã mua được số lượng áo gấp $1{,}25$ lần so với số lượng dự định. Tính giá tiền của mỗi chiếc áo mà bạn Bình đã mua.",
+          "solution": "Gọi giá tiền của mỗi chiếc áo mà bạn Bình đã mua là $x$ (đơn vị: nghìn đồng; điều kiện: $x > 0$).[[br]]Giá tiền dự định của mỗi chiếc áo là $x + 30$ (nghìn đồng).[[br]]Số chiếc áo bạn Bình dự định mua là $\\dfrac{600}{x + 30}$ (chiếc).[[br]]Số chiếc áo bạn Bình thực tế đã mua là $\\dfrac{600}{x}$ (chiếc).[[br]]Vì số lượng áo đã mua gấp $1{,}25 = \\dfrac{5}{4}$ lần số lượng dự định nên ta có phương trình:[[br]]$\\dfrac{600}{x} = \\dfrac{5}{4} \\cdot \\dfrac{600}{x + 30}$[[br]]Chia hai vế cho $600$ ta được $\\dfrac{1}{x} = \\dfrac{5}{4(x + 30)}$.[[br]]Nhân hai vế với $4x(x + 30)$ (với $x > 0$) ta được:[[br]]$4(x + 30) = 5x$[[br]]$4x + 120 = 5x$[[br]]$x = 120$ (thoả mãn điều kiện).[[br]]Vậy giá tiền của mỗi chiếc áo mà bạn Bình đã mua là $120$ nghìn đồng (tức $120\\,000$ đồng)."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 9.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH9",
+          "statement": "[TH] Một người đi xe đạp từ $A$ đến $B$ cách nhau $24\\text{ km}$. Khi từ $B$ trở về $A$, người đó tăng vận tốc thêm $4\\text{ km/h}$ so với lúc đi, vì vậy thời gian về ít hơn thời gian đi là $30$ phút. Tính thời gian của người đi xe đạp lúc đi từ $A$ đến $B$.",
+          "solution": "Đổi $30$ phút $= \\dfrac{30}{60} = \\dfrac{1}{2}$ giờ.[[br]]Gọi thời gian của người đi xe đạp lúc đi từ $A$ đến $B$ là $x$ (đơn vị: giờ; điều kiện: $x > \\dfrac{1}{2}$).[[br]]Thời gian người đó đi từ $B$ về $A$ là $x - \\dfrac{1}{2}$ (giờ).[[br]]Vận tốc của người đó lúc đi là $\\dfrac{24}{x}\\text{ (km/h)}$, lúc về là $\\dfrac{24}{x - \\dfrac{1}{2}}\\text{ (km/h)}$.[[br]]Vì vận tốc lúc về lớn hơn vận tốc lúc đi $4\\text{ km/h}$ nên ta có phương trình:[[br]]$\\dfrac{24}{x - \\dfrac{1}{2}} - \\dfrac{24}{x} = 4$[[br]]Chia hai vế cho $4$ được $\\dfrac{6}{x - \\dfrac{1}{2}} - \\dfrac{6}{x} = 1$, hay $\\dfrac{12}{2x - 1} - \\dfrac{6}{x} = 1$.[[br]]Nhân hai vế với $x(2x - 1)$ (với $x > \\dfrac{1}{2}$) ta được:[[br]]$12x - 6(2x - 1) = x(2x - 1)$[[br]]$12x - 12x + 6 = 2x^2 - x$[[br]]$2x^2 - x - 6 = 0$[[br]]Ta có $\\Delta = (-1)^2 - 4 \\cdot 2 \\cdot (-6) = 1 + 48 = 49 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 7$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{1 + 7}{4} = 2$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{1 - 7}{4} = -\\dfrac{3}{2}$ (không thoả mãn điều kiện).[[br]]Vậy thời gian của người đi xe đạp lúc đi từ $A$ đến $B$ là $2$ giờ."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 10.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH10",
+          "statement": "[TH] Anh Đông chở hàng bằng xe đạp lên chợ trung tâm để bán. Lúc về, anh đã tăng tốc độ thêm $3\\text{ km/h}$, do đó thời gian về ít hơn thời gian đi là $20$ phút. Tính tốc độ của anh Đông lúc đi, biết quãng đường từ nhà anh đến chợ là $20\\text{ km}$.",
+          "solution": "Đổi $20$ phút $= \\dfrac{20}{60} = \\dfrac{1}{3}$ giờ.[[br]]Gọi tốc độ của anh Đông lúc đi là $x$ (đơn vị: $\\text{km/h}$; điều kiện: $x > 0$).[[br]]Tốc độ của anh Đông lúc về là $x + 3\\text{ (km/h)}$.[[br]]Thời gian anh Đông đi từ nhà lên chợ là $\\dfrac{20}{x}$ (giờ).[[br]]Thời gian anh Đông đi từ chợ về nhà là $\\dfrac{20}{x + 3}$ (giờ).[[br]]Vì thời gian về ít hơn thời gian đi $\\dfrac{1}{3}$ giờ nên ta có phương trình:[[br]]$\\dfrac{20}{x} - \\dfrac{20}{x + 3} = \\dfrac{1}{3}$[[br]]Nhân hai vế với $3x(x + 3)$ (với $x > 0$) ta được:[[br]]$60(x + 3) - 60x = x(x + 3)$[[br]]$60x + 180 - 60x = x^2 + 3x$[[br]]$x^2 + 3x - 180 = 0$[[br]]Ta có $\\Delta = 3^2 - 4 \\cdot 1 \\cdot (-180) = 9 + 720 = 729 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 27$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{-3 + 27}{2} = 12$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{-3 - 27}{2} = -15$ (không thoả mãn điều kiện).[[br]]Vậy tốc độ của anh Đông lúc đi là $12\\text{ km/h}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 11.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH11",
+          "statement": "[TH] Quãng đường $AB$ dài $80\\text{ km}$. Hai xe khởi hành cùng một lúc từ $A$ để đi đến $B$. Vận tốc của xe thứ nhất lớn hơn vận tốc của xe thứ hai là $10\\text{ km/h}$ nên xe thứ nhất đến $B$ sớm hơn xe thứ hai là $24$ phút. Tính vận tốc của xe thứ hai.",
+          "solution": "Đổi $24$ phút $= \\dfrac{24}{60} = \\dfrac{2}{5}$ giờ.[[br]]Gọi vận tốc của xe thứ hai là $x$ (đơn vị: $\\text{km/h}$; điều kiện: $x > 0$).[[br]]Vận tốc của xe thứ nhất là $x + 10\\text{ (km/h)}$.[[br]]Thời gian xe thứ hai đi từ $A$ đến $B$ là $\\dfrac{80}{x}$ (giờ).[[br]]Thời gian xe thứ nhất đi từ $A$ đến $B$ là $\\dfrac{80}{x + 10}$ (giờ).[[br]]Vì xe thứ nhất đến $B$ sớm hơn xe thứ hai $\\dfrac{2}{5}$ giờ nên ta có phương trình:[[br]]$\\dfrac{80}{x} - \\dfrac{80}{x + 10} = \\dfrac{2}{5}$[[br]]Chia hai vế cho $2$ được $\\dfrac{40}{x} - \\dfrac{40}{x + 10} = \\dfrac{1}{5}$.[[br]]Nhân hai vế với $5x(x + 10)$ (với $x > 0$) ta được:[[br]]$200(x + 10) - 200x = x(x + 10)$[[br]]$200x + 2000 - 200x = x^2 + 10x$[[br]]$x^2 + 10x - 2000 = 0$[[br]]Ta có $\\Delta = 10^2 - 4 \\cdot 1 \\cdot (-2000) = 100 + 8000 = 8100 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 90$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{-10 + 90}{2} = 40$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{-10 - 90}{2} = -50$ (không thoả mãn điều kiện).[[br]]Vậy vận tốc của xe thứ hai là $40\\text{ km/h}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 12.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH12",
+          "statement": "[TH] Lúc $6$ giờ $30$ phút sáng, một ca nô chở hàng đi xuôi dòng từ $A$ đến $B$ dài $48\\text{ km}$. Khi đến $B$, ca nô nghỉ $30$ phút để bốc dỡ hàng sau đó lại đi ngược dòng từ $B$ đến $C$ dài $30\\text{ km}$. Ca nô đến $C$ lúc $10$ giờ $30$ phút buổi sáng cùng ngày. Tìm vận tốc của ca nô khi nước yên lặng, biết vận tốc dòng nước là $2\\text{ km/h}$ và vận tốc ca nô khi nước yên lặng không thay đổi trong suốt quá trình chuyển động của ca nô.",
+          "solution": "Tổng thời gian từ lúc xuất phát ($6$ giờ $30$ phút) đến lúc đến $C$ ($10$ giờ $30$ phút) là $4$ giờ.[[br]]Đổi $30$ phút $= \\dfrac{30}{60} = \\dfrac{1}{2}$ giờ.[[br]]Thời gian ca nô thực sự di chuyển (không tính thời gian nghỉ) là: $4 - \\dfrac{1}{2} = \\dfrac{7}{2}$ (giờ).[[br]]Gọi vận tốc của ca nô khi nước yên lặng là $x$ (đơn vị: $\\text{km/h}$; điều kiện: $x > 2$).[[br]]Vận tốc của ca nô khi xuôi dòng là $x + 2\\text{ (km/h)}$, khi ngược dòng là $x - 2\\text{ (km/h)}$.[[br]]Thời gian ca nô xuôi dòng từ $A$ đến $B$ là $\\dfrac{48}{x + 2}$ (giờ), ngược dòng từ $B$ đến $C$ là $\\dfrac{30}{x - 2}$ (giờ).[[br]]Vì tổng thời gian di chuyển là $\\dfrac{7}{2}$ giờ nên ta có phương trình:[[br]]$\\dfrac{48}{x + 2} + \\dfrac{30}{x - 2} = \\dfrac{7}{2}$[[br]]Nhân hai vế với $2(x + 2)(x - 2)$ (với $x > 2$) ta được:[[br]]$96(x - 2) + 60(x + 2) = 7(x^2 - 4)$[[br]]$96x - 192 + 60x + 120 = 7x^2 - 28$[[br]]$156x - 72 = 7x^2 - 28$[[br]]$7x^2 - 156x + 44 = 0$[[br]]Ta có $\\Delta = (-156)^2 - 4 \\cdot 7 \\cdot 44 = 24\\,336 - 1232 = 23\\,104 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 152$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{156 + 152}{14} = 22$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{156 - 152}{14} = \\dfrac{2}{7}$ (không thoả mãn điều kiện).[[br]]Vậy vận tốc của ca nô khi nước yên lặng là $22\\text{ km/h}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 13.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH13",
+          "statement": "[TH] Một ô tô và một xe máy khởi hành cùng một lúc từ $A$ để đi đến $B$. Vận tốc của ô tô lớn hơn vận tốc của xe máy là $10\\text{ km/h}$ nên ô tô đến $B$ sớm hơn xe máy $30$ phút. Biết quãng đường $AB$ dài $100\\text{ km}$. Tính vận tốc của xe máy.",
+          "solution": "Đổi $30$ phút $= \\dfrac{30}{60} = \\dfrac{1}{2}$ giờ.[[br]]Gọi vận tốc của xe máy là $x$ (đơn vị: $\\text{km/h}$; điều kiện: $x > 0$).[[br]]Vận tốc của ô tô là $x + 10\\text{ (km/h)}$.[[br]]Thời gian xe máy đi từ $A$ đến $B$ là $\\dfrac{100}{x}$ (giờ).[[br]]Thời gian ô tô đi từ $A$ đến $B$ là $\\dfrac{100}{x + 10}$ (giờ).[[br]]Vì ô tô đến $B$ sớm hơn xe máy $\\dfrac{1}{2}$ giờ nên ta có phương trình:[[br]]$\\dfrac{100}{x} - \\dfrac{100}{x + 10} = \\dfrac{1}{2}$[[br]]Nhân hai vế với $2x(x + 10)$ (với $x > 0$) ta được:[[br]]$200(x + 10) - 200x = x(x + 10)$[[br]]$200x + 2000 - 200x = x^2 + 10x$[[br]]$x^2 + 10x - 2000 = 0$[[br]]Ta có $\\Delta = 10^2 - 4 \\cdot 1 \\cdot (-2000) = 100 + 8000 = 8100 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 90$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{-10 + 90}{2} = 40$ (thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{-10 - 90}{2} = -50$ (không thoả mãn điều kiện).[[br]]Vậy vận tốc của xe máy là $40\\text{ km/h}$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 14.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH14",
+          "statement": "[TH] Một công nhân dự định làm $70$ sản phẩm trong thời gian quy định. Nhưng thực tế xí nghiệp lại giao cho người công nhân đó làm $84$ sản phẩm. Vì vậy, mặc dù người đó đã làm mỗi giờ thêm $1$ sản phẩm, song thời gian hoàn thành công việc vẫn chậm hơn so với dự định là $35$ phút. Hỏi theo dự kiến lúc đầu, trung bình mỗi giờ người công nhân đó định làm bao nhiêu sản phẩm, biết rằng khả năng của người đó làm được không quá $10$ sản phẩm mỗi giờ.",
+          "solution": "Đổi $35$ phút $= \\dfrac{35}{60} = \\dfrac{7}{12}$ giờ.[[br]]Gọi số sản phẩm trung bình mỗi giờ người công nhân định làm theo dự kiến lúc đầu là $x$ (đơn vị: sản phẩm; điều kiện: $x \\in \\mathbb{N}^*,\\; x \\le 10$).[[br]]Thời gian dự định làm $70$ sản phẩm là $\\dfrac{70}{x}$ (giờ).[[br]]Thực tế mỗi giờ người đó làm được $x + 1$ (sản phẩm) và làm $84$ sản phẩm, nên thời gian thực tế là $\\dfrac{84}{x + 1}$ (giờ).[[br]]Vì thời gian hoàn thành thực tế chậm hơn dự định $\\dfrac{7}{12}$ giờ nên ta có phương trình:[[br]]$\\dfrac{84}{x + 1} - \\dfrac{70}{x} = \\dfrac{7}{12}$[[br]]Chia hai vế cho $7$ ta được $\\dfrac{12}{x + 1} - \\dfrac{10}{x} = \\dfrac{1}{12}$.[[br]]Nhân hai vế với $12x(x + 1)$ (với $x \\in \\mathbb{N}^*,\\; x \\le 10$) ta được:[[br]]$144x - 120(x + 1) = x(x + 1)$[[br]]$144x - 120x - 120 = x^2 + x$[[br]]$x^2 - 23x + 120 = 0$[[br]]Ta có $\\Delta = (-23)^2 - 4 \\cdot 1 \\cdot 120 = 529 - 480 = 49 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 7$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{23 + 7}{2} = 15$ (không thoả mãn điều kiện $x \\le 10$);[[br]]$x_2 = \\dfrac{23 - 7}{2} = 8$ (thoả mãn điều kiện).[[br]]Vậy theo dự kiến lúc đầu, trung bình mỗi giờ người công nhân đó định làm $8$ sản phẩm."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 15.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH15",
+          "statement": "[TH] Một mảnh vườn hình chữ nhật có chu vi bằng $28\\text{ m}$. Nếu tăng chiều rộng gấp $2$ lần và tăng chiều dài thêm $5\\text{ m}$ thì diện tích mảnh vườn tăng thêm $108\\text{ m}^2$. Tính chiều dài và chiều rộng của mảnh vườn ban đầu.",
+          "solution": "Nửa chu vi của mảnh vườn hình chữ nhật ban đầu là $28 : 2 = 14\\text{ (m)}$.[[br]]Gọi chiều rộng của mảnh vườn ban đầu là $x$ (đơn vị: $\\text{m}$; điều kiện: $0 < x < 7$).[[br]]Chiều dài của mảnh vườn ban đầu là $14 - x\\text{ (m)}$.[[br]]Diện tích của mảnh vườn ban đầu là $x(14 - x)\\text{ (m}^2\\text{)}$.[[br]]Khi tăng chiều rộng gấp $2$ lần và tăng chiều dài thêm $5\\text{ m}$, chiều rộng mới là $2x\\text{ (m)}$ và chiều dài mới là $(14 - x) + 5 = 19 - x\\text{ (m)}$.[[br]]Diện tích mảnh vườn lúc sau là $2x(19 - x)\\text{ (m}^2\\text{)}$.[[br]]Vì diện tích mảnh vườn tăng thêm $108\\text{ m}^2$ nên ta có phương trình:[[br]]$2x(19 - x) - x(14 - x) = 108$[[br]]$38x - 2x^2 - 14x + x^2 = 108$[[br]]$-x^2 + 24x - 108 = 0$, hay $x^2 - 24x + 108 = 0$.[[br]]Ta có $\\Delta = (-24)^2 - 4 \\cdot 1 \\cdot 108 = 576 - 432 = 144 > 0$.[[br]]Khi đó $\\sqrt{\\Delta} = 12$.[[br]]Phương trình có hai nghiệm phân biệt:[[br]]$x_1 = \\dfrac{24 + 12}{2} = 18$ (không thoả mãn điều kiện);[[br]]$x_2 = \\dfrac{24 - 12}{2} = 6$ (thoả mãn điều kiện).[[br]]Chiều dài của mảnh vườn ban đầu là $14 - 6 = 8\\text{ (m)}$.[[br]]Vậy mảnh vườn ban đầu có chiều dài là $8\\text{ m}$ và chiều rộng là $6\\text{ m}$."
+        }
+      ]
+    }
+  ]
+}

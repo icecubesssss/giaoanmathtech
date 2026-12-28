@@ -415,13 +415,28 @@
 % từ số cột; số cột do `_blocks.j2` chọn theo phương án dài nhất.
 % Trừ #1 khe chứ KHÔNG phải #1-1 (dù chỉ có #1-1 khe thật): cộng khít đúng \linewidth
 % thì TeX hết chỗ co, ô CUỐI rớt xuống dòng ⇒ 4 phương án in ra thành 3+1.
+% 18/12/2026 (Thầy chụp "B. A =" rồi "{−3;−2;−1;0;1}" rớt dòng): số cột do Python ước
+% theo SỐ KÝ TỰ nên đoán hụt bề ngang công thức ($A=\{-3;-2;-1;0;1\}$ đếm 14 ký tự mà in
+% rộng hơn ô 4 cột). Nay #1 chỉ là số cột TỐI ĐA: TeX ĐO bề ngang thật của từng phương
+% án (lượt đo chạy \mcqitem kiểu "chỉ đo"), có cái không vừa ô thì giảm 4 → 2 → 1 cột.
 \newlength{\mcqw}\newlength{\mcqgap}\setlength{\mcqgap}{0.02\linewidth}
+\newlength{\mcqmax}\newlength{\mcqdo}
 \newcounter{mcqcol}\newcounter{mcqn}
-\newenvironment{mcq}[1]
+\newcommand{\mcqdatw}{% \mcqw theo số cột mcqn hiện tại
+  \setlength{\mcqw}{\mcqgap}\multiply\mcqw by \value{mcqn}\relax
+  \setlength{\mcqw}{\dimexpr(\linewidth-\mcqw)/\value{mcqn}\relax}}
+\NewDocumentEnvironment{mcq}{m +b}
   {\par\addvspace{3pt}\setcounter{mcqcol}{0}\setcounter{mcqn}{#1}%
-   \setlength{\mcqw}{\mcqgap}\multiply\mcqw by #1\relax
-   \setlength{\mcqw}{\dimexpr(\linewidth-\mcqw)/#1\relax}%
-   \setlength{\parindent}{0pt}\noindent}
+   \global\mcqmax=0pt
+   \begingroup\renewcommand{\mcqitem}[2]{%
+     \settowidth{\mcqdo}{\textbf{##1.}~##2}%
+     \ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi}#2\endgroup
+   \mcqdatw
+   \ifnum\value{mcqn}>1 \ifdim\mcqmax>\mcqw
+     \ifnum\value{mcqn}>2 \setcounter{mcqn}{2}\else\setcounter{mcqn}{1}\fi\mcqdatw\fi\fi
+   \ifnum\value{mcqn}>1 \ifdim\mcqmax>\mcqw \setcounter{mcqn}{1}\mcqdatw\fi\fi
+   \ifnum\value{mcqn}<#1 \typeout{MCQ-GIAM-COT #1->\the\value{mcqn} trang \thepage}\fi
+   \setlength{\parindent}{0pt}\noindent#2}
   {\par\addvspace{2pt}}
 \newcommand{\mcqitem}[2]{%
   \parbox[t]{\mcqw}{\raggedright\textbf{#1.}~#2}%

@@ -37,7 +37,7 @@ TIEN_TO_TL = [
     ("THCS.TOANMATH", "tl-pbt"), ("batdangthuc-SGK", "tl-bdtsgk"), ("batphuongtrinhsgk", "tl-bptsgk"),
     ("toan9-hk1-toanmath-botro", "tl-hk1bt"), ("1. PHƯƠNG TRÌNH QUY VỀ", "tl-ptqv"),
     ("de-minh-hoa-vao-10", "so-hn-mh"), ("vao-10-toan-ha-noi-2025-2026", "so-hn-2025"),
-    ("vao-10-toan-ha-noi-2026-2027", "so-hn-2026"), ("sgk-toan-9-tap-1-cd", "cd9"), ("sgk-toan-9-tap-1-ctst", "ctst9"),
+    ("vao-10-toan-ha-noi-2026-2027", "so-hn-2026"), ("sách hướng dẫn thi vào 10", "tl-hd10"), ("sach hướng dẫn thi vào 10", "tl-hd10"), ("sgk-toan-9-tap-1-cd", "cd9"), ("sgk-toan-9-tap-1-ctst", "ctst9"),
 ]
 
 DAU = """Bạn là thợ nhập liệu đề Toán. Làm CẨN THẬN, ĐỦ, TUYỆT ĐỐI KHÔNG BỊA.
@@ -101,10 +101,20 @@ def phan_luat(md: str) -> str:
     return md[a:b].strip()
 
 
+def da_mo(cd: Path) -> set[str]:
+    """File đã có bản ghi hoặc đã có dòng log (NFC) — dùng cho quét bù ngân hàng đã soát là thật."""
+    mo = {r.get("file", "") for p in (cd / "ban-ghi").glob("*.json") for r in json.loads(p.read_text(encoding="utf-8"))}
+    mo |= {d.split(" | ")[0].strip() for p in (cd / "log").glob("*.txt") for d in p.read_text(encoding="utf-8").splitlines()}
+    return {unicodedata.normalize("NFC", f) for f in mo}
+
+
 def sinh(a) -> None:
     kh = q.load_khung(a.grade, a.subject, a.chuong)
     od = q.out_dir(a.grade, a.subject, a.chuong)
     items = q.kiem_ke(kh)
+    if a.chi_chua_mo:
+        mo = da_mo(q.chuong_dir(a.grade, a.subject, a.chuong))
+        items = [it for it in items if unicodedata.normalize("NFC", it["file"]) not in mo]
     tien = f"q{a.chuong:02d}-"
     hd = GEM / "hang-doi"
     hd.mkdir(parents=True, exist_ok=True)
@@ -283,6 +293,7 @@ def main() -> int:
     ap.add_argument("--chuong", type=int, required=True)
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--gom", action="store_true")
+    ap.add_argument("--chi-chua-mo", action="store_true", help="quét bù: bỏ file đã có bản ghi/log")
     a = ap.parse_args()
     if a.gom:
         return gom(a)

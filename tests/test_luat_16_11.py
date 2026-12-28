@@ -56,6 +56,11 @@ def test_vi_du_dien_khuyet_va_bai_tu_trinh_bay_thi_qua():
     assert check_dien_khuyet_chi_vi_du(les) == []
 
 
+def test_nb_dien_khuyet_trinh_bay_thi_qua():
+    les = _les([_bai(r"[NB] Điền vào chỗ trống để hoàn thành lập luận: $OI \perp [[blank:1.5cm]]$.", level=1)])
+    assert check_dien_khuyet_chi_vi_du(les) == []
+
+
 def test_phieu_cu_khong_co_co_thi_khong_soi():
     les = _les([_bai(r"$\Delta=[[blank:1.5cm]]$")], luat=False)
     assert check_dien_khuyet_chi_vi_du(les) == [] and check_vd_chi_de(les) == []

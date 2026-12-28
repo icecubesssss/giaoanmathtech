@@ -1,0 +1,343 @@
+{
+  "slug": "phieu-1-tam-giac-vuong-bon-diem-tu-giac-noi-tiep",
+  "title": "Chứng minh bốn điểm cùng thuộc một đường tròn và tứ giác nội tiếp",
+  "eyebrow": "HÌNH HỌC — CHƯƠNG IX · PHIẾU 1",
+  "grade_label": "Lớp 9 • Hình học",
+  "class_tier": "C",
+  "khuon": "khong_vd",
+  "chuong": "chuong-09-duong-tron-ngoai-tiep-va-noi-tiep",
+  "btvn_phieu_rieng": true,
+  "luat_16_11": true,
+  "luat_30_11": true,
+  "ve_vao_vo": true,
+  "hinh_to": true,
+  "don_trang": true,
+  "stages": [
+    {
+      "kind": "review",
+      "number": 1,
+      "title": "Khám phá",
+      "solution": "1) $OA = OB = OC = \\dfrac{BC}{2}$ (trung tuyến ứng với cạnh huyền). 2) Đường tròn tâm $O$, đường kính $BC$. 3) Bốn điểm $A, B, C, D$ cùng thuộc đường tròn đường kính $BC$ nên tứ giác $ABDC$ nội tiếp đường tròn đó.",
+      "teacher_note": "Thời lượng: 3--5 phút.[[br]]1) $OA = OB = OC = \\dfrac{BC}{2}$. 2) Đường tròn tâm $O$, đường kính $BC$. 3) $A, B, C, D$ cùng thuộc đường tròn đường kính $BC \\Rightarrow$ tứ giác $ABDC$ nội tiếp.[[br]]Chốt mạch dẫn: cả buổi hôm nay chỉ tập trung 100\\% vào chứng minh bốn điểm cùng thuộc một đường tròn và tứ giác nội tiếp (Câu IV.2a đề thi vào 10).",
+      "blocks": [
+        {
+          "type": "opener",
+          "title": "KIỂM TRA BÀI CŨ (3--5 phút)",
+          "text": "Quan sát hình bên ($\\triangle ABC$ vuông tại $A$, $\\triangle DBC$ vuông tại $D$, $O$ là trung điểm $BC$) và trả lời nhanh:[[br]]1) So sánh độ dài ba đoạn thẳng $OA$, $OB$, $OC$.[[br]]2) Ba điểm $A, B, C$ cùng thuộc đường tròn nào?[[br]]3) Nếu có thêm $\\triangle DBC$ vuông tại $D$, bốn điểm $A, B, C, D$ cùng thuộc đường tròn nào?",
+          "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink, dashed] (0,0) circle (1.25);\\coordinate (O) at (0,0);\\coordinate (B) at (-1.25,0);\\coordinate (C) at (1.25,0);\\coordinate (A) at (-0.50,1.146);\\coordinate (D) at (0.65,1.068);\\draw[ink] (B)--(C) (B)--(A)--(C) (B)--(D)--(C);\\draw[brand, dashed] (O)--(A);\\draw[ink, line width=0.55pt] (-0.588,1.005) -- (-0.447,0.917) -- (-0.359,1.058);\\draw[ink, line width=0.55pt] (0.500,0.985) -- (0.583,0.835) -- (0.733,0.918);\\foreach \\p in {O,A,B,C,D}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=2pt] at (O) {$O$};\\node[above left=1pt] at (A) {$A$};\\node[left=1pt] at (B) {$B$};\\node[right=1pt] at (C) {$C$};\\node[above right=1pt] at (D) {$D$};\\end{tikzpicture}"
+        },
+        {
+          "type": "noted",
+          "variant": "note",
+          "text": "\\textbf{Nhắc lại: bốn nguồn sinh góc $90^\\circ$ hay gặp khi chứng minh bốn điểm cùng thuộc đường tròn}[[br]]$\\bullet$\\; \\textbf{Đường cao, hình chiếu:} $BE \\perp AC$ tại $E \\Rightarrow \\widehat{BEC} = 90^\\circ$.[[br]]$\\bullet$\\; \\textbf{Tiếp tuyến:} $MA$ là tiếp tuyến của $(O)$ tại $A \\Rightarrow MA \\perp OA$.[[br]]$\\bullet$\\; \\textbf{Góc nội tiếp chắn nửa đường tròn:} $AB$ là đường kính của $(O)$, $C \\in (O) \\Rightarrow \\widehat{ACB} = 90^\\circ$.[[br]]$\\bullet$\\; \\textbf{Trung điểm dây cung:} $OC = OD = R \\Rightarrow \\triangle OCD$ cân tại $O$; $I$ là trung điểm $CD \\Rightarrow OI$ là trung tuyến đồng thời là đường cao $\\Rightarrow OI \\perp CD$."
+        }
+      ]
+    },
+    {
+      "kind": "concept",
+      "number": 2,
+      "title": "Kiến thức cần nhớ",
+      "teacher_note": "Khoảng 7 phút: Chốt khuôn 3 bước gọn (B1: xác định 2 tam giác vuông chung cạnh huyền $\\to$ B2: chứng minh 4 điểm cùng thuộc đường tròn đường kính cạnh huyền $\\to$ B3: kết luận tứ giác nội tiếp) và phân biệt rõ 2 mô hình (cùng phía / khác phía bờ là cạnh huyền).",
+      "blocks": [
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "1. Đường tròn ngoại tiếp tam giác vuông",
+          "text": "\\nhanly{Tính chất tam giác vuông.}[[br]]$\\triangle ABC$ vuông tại $A \\Rightarrow A, B, C$ cùng thuộc đường tròn đường kính $BC$ (tâm là trung điểm cạnh huyền $BC$)."
+        },
+        {
+          "type": "noted",
+          "variant": "theory",
+          "title": "2. Tứ giác nội tiếp và 2 mô hình tam giác vuông chung cạnh huyền",
+          "text": "\\nhanly{Định nghĩa.} Tứ giác có bốn đỉnh cùng nằm trên một đường tròn gọi là \\textbf{tứ giác nội tiếp}.[[br]]\\nhanly{Khuôn trình bày 3 bước (chuẩn SGK KNTT):}[[br]]\\textbf{B1:} Xác định 2 tam giác vuông chung cạnh huyền.[[br]]\\textbf{B2:} Chứng minh 4 điểm cùng thuộc 1 đường tròn, đường kính là cạnh huyền.[[br]]\\textbf{B3:} Kết luận là tứ giác nội tiếp.[[br]]\\nhanly{Hai trường hợp thường gặp:}[[br]]\\noindent\\begin{minipage}[t]{0.48\\linewidth}\\vspace{0pt}\\centering\\textbf{TH1: Cùng một phía} với bờ là cạnh huyền $BC$\\par\\vspace{3pt}\\adjustbox{width=0.82\\linewidth,max totalheight=2.9cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink, dashed] (0,0) circle (1.15);\\coordinate (O) at (0,0);\\coordinate (B) at (-1.150,0.000);\\coordinate (C) at (1.150,0.000);\\coordinate (A) at (-0.500,1.036);\\coordinate (D) at (0.550,1.010);\\draw[brand, line width=1.0pt] (B)--(C);\\draw[ink] (B)--(A)--(C) (B)--(D)--(C) (A)--(D);\\draw[ink, line width=0.55pt] (-0.574,0.917) -- (-0.456,0.843) -- (-0.381,0.961);\\draw[ink, line width=0.55pt] (0.430,0.938) -- (0.501,0.818) -- (0.622,0.890);\\foreach \\p in {O,A,B,C,D}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=2pt] at (O) {$O$};\\node[above left=1pt] at (A) {$A$};\\node[left=1pt] at (B) {$B$};\\node[right=1pt] at (C) {$C$};\\node[above right=1pt] at (D) {$D$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\footnotesize $\\triangle ABC, \\triangle DBC$ vuông tại $A, D \\Rightarrow ABDC$ nội tiếp (đường kính $BC$).}\\end{minipage}\\hfill\\begin{minipage}[t]{0.48\\linewidth}\\vspace{0pt}\\centering\\textbf{TH2: Khác phía} với bờ là cạnh huyền $BD$\\par\\vspace{3pt}\\adjustbox{width=0.82\\linewidth,max totalheight=2.9cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink, dashed] (0,0) circle (1.15);\\coordinate (O) at (0,0);\\coordinate (B) at (-1.150,0.000);\\coordinate (D) at (1.150,0.000);\\coordinate (A) at (-0.420,1.071);\\coordinate (C) at (0.480,-1.045);\\draw[brand, line width=1.0pt] (B)--(D);\\draw[ink] (B)--(A)--(D)--(C)--cycle;\\draw[ink, line width=0.55pt] (-0.499,0.955) -- (-0.383,0.876) -- (-0.304,0.992);\\draw[ink, line width=0.55pt] (0.362,-0.969) -- (0.438,-0.852) -- (0.556,-0.927);\\foreach \\p in {O,A,B,C,D}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below left=1pt] at (O) {$O$};\\node[above=1pt] at (A) {$A$};\\node[left=1pt] at (B) {$B$};\\node[below=1pt] at (C) {$C$};\\node[right=1pt] at (D) {$D$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\footnotesize $\\triangle ABD, \\triangle CBD$ vuông tại $A, C \\Rightarrow ABCD$ nội tiếp (đường kính $BD$).}\\end{minipage}"
+        }
+      ]
+    },
+    {
+      "kind": "practice1",
+      "number": 3,
+      "title": "Luyện tập 1",
+      "teacher_note": "Khoảng 15 phút: GV chốt nhanh Ví dụ 1, sau đó HS làm Bài 1--6 (sắp từ hình dễ đến phức tạp, gồm Đúng/Sai, trắc nghiệm, trả lời ngắn liệt kê tứ giác nội tiếp và 2 bài điền khuyết trình bày).",
+      "blocks": [
+        {
+          "type": "para",
+          "text": "\\textbf{Đích của buổi học:} làm được Bài 7, Bài 8 và Bài 9 (tự vẽ hình và trình bày chuẩn bài thi chứng minh bốn điểm cùng thuộc một đường tròn và tứ giác nội tiếp theo cả 2 mô hình cùng phía và khác phía)."
+        },
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Nhận biết"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.56\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 1.} Cho tam giác $ABC$ vuông tại $A$, gọi $O$ là trung điểm cạnh $BC$ (Hình 1). Xác định tâm và đường kính của đường tròn ngoại tiếp tam giác $ABC$.\\end{minipage}\\hfill\\begin{minipage}[t]{0.41\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.92\\linewidth,max totalheight=2.8cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink, dashed] (0,0) circle (1.15);\\coordinate (O) at (0.000,0.000);\\coordinate (B) at (-1.150,0.000);\\coordinate (C) at (1.150,0.000);\\coordinate (A) at (-0.420,1.071);\\draw[ink] (B)--(C)--(A)--cycle;\\draw[brand, dashed] (O)--(A);\\draw[ink, line width=0.55pt] (-0.499,0.955) -- (-0.383,0.876) -- (-0.304,0.992);\\foreach \\p in {O,A,B,C}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=2pt] at (O) {$O$};\\node[above=1pt] at (A) {$A$};\\node[left=1pt] at (B) {$B$};\\node[right=1pt] at (C) {$C$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 1}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Xét $\\triangle ABC$ vuông tại $[[fill:A]]$, có $O$ là trung điểm cạnh huyền $[[fill:BC]]$ $\\Rightarrow OA = OB = OC = \\dfrac{BC}{2}$.[[br]]Vậy đường tròn ngoại tiếp $\\triangle ABC$ có tâm là trung điểm $[[fill:O]]$ của cạnh huyền $BC$ và đường kính là đoạn thẳng $[[fill:BC]]$."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 1.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB1",
+          "statement": "[NB] Quan sát Hình 2 ($PA, PM$ là hai tiếp tuyến của $(O)$ đường kính $AB$). Xét tính Đúng/Sai của các khẳng định sau:",
+          "solution": "$\\triangle OAP$ vuông tại $A$ và $\\triangle OMP$ vuông tại $M$ chung cạnh huyền $OP \\Rightarrow A, P, M, O$ cùng thuộc đường tròn đường kính $OP$, tâm là trung điểm $OP$.[[br]]a) Sai (đường kính là $OP$, không phải $AM$).[[br]]b) Đúng.[[br]]c) Sai (vì $\\widehat{OBP} \\neq 90^\\circ$, điểm $B$ không nằm trên đường tròn đường kính $OP$).",
+          "dung_sai": [
+            "Bốn điểm $A$, $P$, $M$, $O$ cùng thuộc đường tròn đường kính $AM$.",
+            "Đường tròn đi qua bốn điểm $A$, $P$, $M$, $O$ có tâm là trung điểm đoạn thẳng $OP$.",
+            "Điểm $B$ cũng nằm trên đường tròn đi qua bốn điểm $A$, $P$, $M$, $O$."
+          ],
+          "answer": "a) Sai · b) Đúng · c) Sai",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (0.95);\\coordinate (O) at (0,0);\\coordinate (A) at (-0.950,0.000);\\coordinate (B) at (0.950,0.000);\\coordinate (P) at (-0.950,1.450);\\coordinate (M) at (0.379,0.871);\\draw[ink] (A)--(B) (A)--(-0.950,1.75) (P)--(M) (O)--(M);\\draw[brand, dashed] (O)--(P);\\draw[ink, line width=0.55pt] (-0.820,0.000) -- (-0.820,0.130) -- (-0.950,0.130);\\draw[ink, line width=0.55pt] (0.327,0.752) -- (0.208,0.804) -- (0.260,0.923);\\foreach \\p in {O,A,B,P,M}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=1pt] at (O) {$O$};\\node[left=1pt] at (A) {$A$};\\node[right=1pt] at (B) {$B$};\\node[left=1pt] at (P) {$P$};\\node[above right=1pt] at (M) {$M$};\\node[left=1pt] at (-0.950,1.72) {$x$};\\end{tikzpicture}",
+            "caption": "Hình 2",
+            "pos": "ben",
+            "width": "0.27"
+          },
+          "figure_given": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 2.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB2",
+          "statement": "[NB] Quan sát Hình 3 ($\\triangle MNP$ nhọn có hai đường cao $NE, PF$ cắt nhau tại $H$). Phương án nào nêu \\textbf{đúng} đường kính đường tròn ngoại tiếp của hai tứ giác $MFHE$ và $NFEP$?",
+          "solution": "$\\triangle MFH$ và $\\triangle MEH$ vuông tại $F, E$ chung cạnh huyền $MH \\Rightarrow MFHE$ nội tiếp đường tròn đường kính $MH$.[[br]]$\\triangle NFP$ và $\\triangle NEP$ vuông tại $F, E$ chung cạnh huyền $NP \\Rightarrow NFEP$ nội tiếp đường tròn đường kính $NP$.[[br]]Vậy chọn B.",
+          "options": [
+            "$MFHE$ (đường kính $EF$) và $NFEP$ (đường kính $NP$)",
+            "$MFHE$ (đường kính $MH$) và $NFEP$ (đường kính $NP$)",
+            "$MFHE$ (đường kính $MH$) và $NFEP$ (đường kính $EF$)",
+            "$MFHE$ (đường kính $MN$) và $NFEP$ (đường kính $MP$)"
+          ],
+          "answer": "B",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\coordinate (M) at (0.350,2.050);\\coordinate (N) at (-1.150,0.000);\\coordinate (P) at (1.450,0.000);\\coordinate (E) at (0.869,1.083);\\coordinate (F) at (-0.243,1.239);\\coordinate (H) at (0.350,0.805);\\draw[ink] (M)--(N)--(P)--cycle (N)--(E) (P)--(F);\\draw[ink, line width=0.55pt] (0.807,1.198) -- (0.693,1.136) -- (0.754,1.022);\\draw[ink, line width=0.55pt] (-0.167,1.344) -- (-0.062,1.267) -- (-0.138,1.162);\\foreach \\p in {M,N,P,E,F,H}{\\fill[ink] (\\p) circle (1.2pt);}\\node[above=1pt] at (M) {$M$};\\node[below left=1pt] at (N) {$N$};\\node[below right=1pt] at (P) {$P$};\\node[right=1pt] at (E) {$E$};\\node[left=1pt] at (F) {$F$};\\node[below=4pt] at (H) {$H$};\\end{tikzpicture}",
+            "caption": "Hình 3",
+            "pos": "ben",
+            "width": "0.29"
+          },
+          "figure_given": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 3.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB3",
+          "statement": "[NB] Quan sát Hình 4 ($\\triangle ABC$ nhọn có ba đường cao $AD, BE, CF$ cắt nhau tại $H$). Tứ giác nào sau đây nội tiếp đường tròn có đường kính là \\textbf{một cạnh của $\\triangle ABC$}?",
+          "solution": "$AEHF, BFHD, CEHD$ lần lượt có đường kính $AH, BH, CH$.[[br]]Riêng $\\triangle BFC$ vuông tại $F$ và $\\triangle BEC$ vuông tại $E$ chung cạnh huyền $BC \\Rightarrow BCEF$ nội tiếp đường tròn đường kính $BC$ (là cạnh của $\\triangle ABC$).[[br]]Vậy chọn C.",
+          "options": [
+            "Tứ giác $AEHF$",
+            "Tứ giác $BFHD$",
+            "Tứ giác $BCEF$",
+            "Tứ giác $CEHD$"
+          ],
+          "answer": "C",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\coordinate (A) at (-0.300,2.050);\\coordinate (B) at (-1.350,0.000);\\coordinate (C) at (1.450,0.000);\\coordinate (D) at (-0.300,0.000);\\coordinate (E) at (0.270,1.383);\\coordinate (F) at (-0.768,1.136);\\coordinate (H) at (-0.300,0.896);\\draw[ink] (A)--(B)--(C)--cycle (A)--(D) (B)--(E) (C)--(F);\\draw[ink, line width=0.55pt] (-0.300,0.130) -- (-0.170,0.130) -- (-0.170,0.000);\\draw[ink, line width=0.55pt] (0.185,1.482) -- (0.086,1.397) -- (0.171,1.298);\\draw[ink, line width=0.55pt] (-0.709,1.252) -- (-0.593,1.193) -- (-0.652,1.077);\\foreach \\p in {A,B,C,D,E,F,H}{\\fill[ink] (\\p) circle (1.2pt);}\\node[above=1pt] at (A) {$A$};\\node[below left=1pt] at (B) {$B$};\\node[below right=1pt] at (C) {$C$};\\node[below=1pt] at (D) {$D$};\\node[right=1pt] at (E) {$E$};\\node[left=1pt] at (F) {$F$};\\node[right=6pt] at (H) {$H$};\\end{tikzpicture}",
+            "caption": "Hình 4",
+            "pos": "ben",
+            "width": "0.29"
+          },
+          "figure_given": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 4.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB4",
+          "statement": "[NB] Quan sát Hình 5 ($I$ là trung điểm dây cung $CD$ không đi qua tâm của $(O)$). Điền vào chỗ trống để hoàn thiện lập luận chứng minh $OI \\perp CD$ chuẩn SGK Kết nối tri thức:[[br]]Xét $\\triangle OCD$ có $OC = OD = [[blank:1.0cm]] \\Rightarrow \\triangle OCD$ [[blank:1.3cm]] tại $O$.[[br]]Vì $I$ là [[blank:1.5cm]] của $CD$ nên $OI$ là [[blank:1.6cm]] đồng thời là [[blank:1.4cm]] của $\\triangle OCD \\Rightarrow OI \\perp [[blank:1.0cm]]$.",
+          "solution": "Xét $\\triangle OCD$ có $OC = OD = R \\Rightarrow \\triangle OCD$ cân tại $O$.[[br]]Vì $I$ là trung điểm của $CD$ nên $OI$ là đường trung tuyến đồng thời là đường cao của $\\triangle OCD$.[[br]]Vậy $OI \\perp CD$.",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.0);\\coordinate (O) at (0,0);\\coordinate (C) at (-0.900,-0.436);\\coordinate (D) at (0.900,-0.436);\\coordinate (I) at (0.000,-0.436);\\draw[ink] (O)--(C)--(D)--cycle (O)--(I);\\draw[ink, line width=0.6pt] (-0.450,-0.496) -- (-0.450,-0.376);\\draw[ink, line width=0.6pt] (0.450,-0.496) -- (0.450,-0.376);\\foreach \\p in {O,C,D,I}{\\fill[ink] (\\p) circle (1.2pt);}\\node[above=1pt] at (O) {$O$};\\node[below left=1pt] at (C) {$C$};\\node[below right=1pt] at (D) {$D$};\\node[below=4pt] at (I) {$I$};\\end{tikzpicture}",
+            "caption": "Hình 5",
+            "pos": "ben",
+            "width": "0.31"
+          },
+          "figure_given": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 5.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB5",
+          "statement": "[NB] Quan sát Hình 6 ($PA, PM$ là hai tiếp tuyến của $(O)$). Điền vào chỗ trống để hoàn thiện phần trình bày chứng minh tứ giác $APMO$ nội tiếp:[[br]]Vì $PA$ là tiếp tuyến của $(O)$ tại $A$ nên $PA \\perp [[blank:0.9cm]] \\Rightarrow \\triangle OAP$ vuông tại [[blank:0.8cm]] $\\Rightarrow O, A, P$ thuộc đường tròn đường kính [[blank:0.9cm]].[[br]]Tương tự, $PM \\perp [[blank:0.9cm]] \\Rightarrow \\triangle OMP$ vuông tại [[blank:0.8cm]] $\\Rightarrow O, M, P$ thuộc đường tròn đường kính [[blank:0.9cm]].[[br]]Vậy $A, P, M, O$ cùng thuộc đường tròn đường kính [[blank:0.9cm]], suy ra tứ giác [[blank:1.2cm]] nội tiếp.",
+          "solution": "Vì $PA$ là tiếp tuyến của $(O)$ tại $A$ nên $PA \\perp OA \\Rightarrow \\triangle OAP$ vuông tại $A$ $\\Rightarrow O, A, P$ cùng thuộc đường tròn đường kính $OP$.[[br]]Tương tự, $PM \\perp OM \\Rightarrow \\triangle OMP$ vuông tại $M$ $\\Rightarrow O, M, P$ cùng thuộc đường tròn đường kính $OP$.[[br]]Suy ra bốn điểm $A, P, M, O$ cùng thuộc đường tròn đường kính $OP$.[[br]]Vậy tứ giác $APMO$ nội tiếp.",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (0.92);\\coordinate (O) at (0,0);\\coordinate (P) at (2.150,0.000);\\coordinate (A) at (0.394,0.832);\\coordinate (M) at (0.394,-0.832);\\draw[ink] (O)--(A)--(P)--(M)--cycle;\\draw[brand, dashed] (O)--(P);\\draw[ink, line width=0.55pt] (0.338,0.714) -- (0.456,0.658) -- (0.511,0.776);\\draw[ink, line width=0.55pt] (0.338,-0.714) -- (0.456,-0.658) -- (0.511,-0.776);\\foreach \\p in {O,P,A,M}{\\fill[ink] (\\p) circle (1.2pt);}\\node[left=1pt] at (O) {$O$};\\node[right=1pt] at (P) {$P$};\\node[above=1pt] at (A) {$A$};\\node[below=1pt] at (M) {$M$};\\end{tikzpicture}",
+            "caption": "Hình 6",
+            "pos": "ben",
+            "width": "0.32"
+          },
+          "figure_given": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 6.",
+          "level": 1,
+          "tier": "onclass",
+          "dang_id": "NB6",
+          "statement": "[NB] Quan sát Hình 7 ($MA, MB$ là hai tiếp tuyến của $(O)$, $I$ là trung điểm dây $CD$). Xác định tất cả các tứ giác nội tiếp (có bốn đỉnh lấy từ năm điểm $M, A, O, B, I$) có trong hình vẽ.",
+          "solution": "Ba tam giác vuông $\\triangle OAM$ (vuông tại $A$), $\\triangle OBM$ (vuông tại $B$) và $\\triangle OIM$ (vuông tại $I$) cùng chung cạnh huyền $OM$ $\\Rightarrow$ năm điểm $M, A, O, B, I$ cùng thuộc đường tròn đường kính $OM$.[[br]]Do đó mọi tứ giác có 4 đỉnh trong 5 điểm này đều nội tiếp. Có $5$ tứ giác nội tiếp: $MAOB$, $MAOI$, $MBOI$, $MABI$ và $AOBI$.",
+          "answer": "5 tứ giác nội tiếp: $MAOB$, $MAOI$, $MBOI$, $MABI$, $AOBI$ (cùng thuộc đường tròn đường kính $OM$).",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.0);\\coordinate (O) at (0,0);\\coordinate (M) at (2.250,0.000);\\coordinate (A) at (0.444,0.896);\\coordinate (B) at (0.444,-0.896);\\coordinate (C) at (0.863,-0.505);\\coordinate (D) at (-0.337,-0.942);\\coordinate (I) at (0.263,-0.723);\\draw[ink] (O)--(A)--(M)--(B)--(O) (M)--(D) (O)--(I) (O)--(M);\\draw[ink, line width=0.55pt] (0.387,0.779) -- (0.503,0.722) -- (0.561,0.838);\\draw[ink, line width=0.55pt] (0.387,-0.779) -- (0.503,-0.722) -- (0.561,-0.838);\\draw[ink, line width=0.55pt] (0.226,-0.620) -- (0.329,-0.582) -- (0.367,-0.686);\\draw[ink, line width=0.6pt] (-0.016,-0.889) -- (-0.057,-0.776);\\draw[ink, line width=0.6pt] (0.584,-0.670) -- (0.543,-0.558);\\foreach \\p in {O,M,A,B,C,D,I}{\\fill[ink] (\\p) circle (1.2pt);}\\node[above left=1pt] at (O) {$O$};\\node[right=1pt] at (M) {$M$};\\node[above=1pt] at (A) {$A$};\\node[below=1pt] at (B) {$B$};\\node[above right=2pt] at (C) {$C$};\\node[below left=2pt] at (D) {$D$};\\node[above=2pt] at (I) {$I$};\\end{tikzpicture}",
+            "caption": "Hình 7",
+            "width": "0.46"
+          },
+          "figure_given": true
+        }
+      ]
+    },
+    {
+      "kind": "practice2",
+      "number": 4,
+      "title": "Luyện tập 2",
+      "teacher_note": "Khoảng 45 phút: GV chữa Ví dụ 2 (mô hình khác phía) rồi HS tự vẽ hình làm Bài 7; GV chữa Ví dụ 3 (mô hình cùng phía) rồi HS tự vẽ hình làm Bài 8 và Bài 9.",
+      "blocks": [
+        {
+          "type": "para",
+          "variant": "heading",
+          "text": "Thông hiểu"
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.54\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 2.} Cho đường tròn $(O; R)$ đường kính $AB$. Kẻ tiếp tuyến $Ax$, lấy điểm $P$ trên tia $Ax$ ($AP > R$). Từ $P$ kẻ tiếp tuyến $PM$ với đường tròn $(O)$ ($M$ là tiếp điểm) như Hình 8. Chứng minh bốn điểm $A$, $P$, $M$, $O$ cùng thuộc một đường tròn và tứ giác $APMO$ nội tiếp. [[nguon:HK1 THCS Đống Đa (Hà Nội), 2025--2026, Bài IV.2a]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.43\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.92\\linewidth,max totalheight=2.8cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.15);\\coordinate (O) at (0.000,0.000);\\coordinate (A) at (-1.150,0.000);\\coordinate (B) at (1.150,0.000);\\coordinate (P) at (-1.150,1.750);\\coordinate (M) at (0.456,1.056);\\draw[ink] (A)--(B) (A)--(-1.150,2.15) (P)--(M) (O)--(M);\\draw[brand, dashed] (O)--(P);\\draw[ink, line width=0.55pt] (-1.010,0.000) -- (-1.010,0.140) -- (-1.150,0.140);\\draw[ink, line width=0.55pt] (0.401,0.927) -- (0.272,0.983) -- (0.328,1.111);\\foreach \\p in {O,A,B,P,M}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=1pt] at (O) {$O$};\\node[left=1pt] at (A) {$A$};\\node[right=1pt] at (B) {$B$};\\node[left=1pt] at (P) {$P$};\\node[above right=1pt] at (M) {$M$};\\node[left=1pt] at (-1.150,2.10) {$x$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 8}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Vì $Ax$ là [[fill:tiếp tuyến]] của $(O)$ tại $A$ và $P \\in Ax$ nên $PA \\perp [[fill:OA]] \\Rightarrow [[fill:\\triangle OAP]]$ vuông tại $[[fill:A]]$[[br]]$\\Rightarrow O$, $A$, $P$ cùng thuộc đường tròn đường kính $[[fill:OP]]$.[[br]]$PM$ là [[fill:tiếp tuyến]] của $(O)$ tại $M$ nên $PM \\perp [[fill:OM]] \\Rightarrow [[fill:\\triangle OMP]]$ vuông tại $[[fill:M]]$[[br]]$\\Rightarrow O$, $M$, $P$ cùng thuộc đường tròn đường kính $[[fill:OP]]$.[[br]]Vậy bốn điểm $A$, $P$, $M$, $O$ cùng thuộc đường tròn đường kính $[[fill:OP]]$ và tứ giác $[[fill:APMO]]$ nội tiếp đường tròn đó."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 7.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH1",
+          "statement": "\\interlinepenalty=10000 [TH] Cho tam giác $ABC$ có ba góc nhọn nội tiếp đường tròn $(O; R)$ và $AH$ là đường cao của tam giác $ABC$. Gọi $M, N$ lần lượt là chân đường vuông góc kẻ từ $H$ đến $AB$ và $AC$. Chứng minh bốn điểm $A, M, H, N$ cùng thuộc một đường tròn và tứ giác $AMHN$ nội tiếp. [[nguon:HK2 THCS Ngô Gia Tự (Việt Hưng), 2025--2026, Đề 2, Bài 4.2a]]",
+          "solution": "Vẽ hình đúng.[[br]]Vì $M$ là chân đường vuông góc kẻ từ $H$ đến $AB$ nên $HM \\perp AB$ tại $M \\Rightarrow \\triangle AMH$ vuông tại $M$[[br]]$\\Rightarrow A, M, H$ cùng thuộc đường tròn đường kính $AH$.[[br]]Vì $N$ là chân đường vuông góc kẻ từ $H$ đến $AC$ nên $HN \\perp AC$ tại $N \\Rightarrow \\triangle ANH$ vuông tại $N$[[br]]$\\Rightarrow A, N, H$ cùng thuộc đường tròn đường kính $AH$.[[br]]Vậy bốn điểm $A, M, H, N$ cùng thuộc đường tròn đường kính $AH$ và tứ giác $AMHN$ nội tiếp đường tròn đó.",
+          "draw": true
+        },
+        {
+          "type": "noted",
+          "variant": "example",
+          "text": "\\interlinepenalty=10000\\clubpenalty=10000\\widowpenalty=10000 \\noindent\\begin{minipage}[t]{0.54\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 3.} Cho tam giác $ABC$ nhọn ($AB < AC$) có hai đường cao $BD$ và $CE$ cắt nhau tại $H$ (Hình 9). Chứng minh bốn điểm $B, E, D, C$ cùng nằm trên một đường tròn, tứ giác $BEDC$ nội tiếp và xác định tâm $I$ của đường tròn này. [[nguon:HK1 Phòng GD\\&ĐT Hoài Đức, 2024--2025, Bài 4.2a]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.43\\linewidth}\\vspace{0pt}\\centering\\adjustbox{width=0.95\\linewidth,max totalheight=3.1cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\coordinate (A) at (-0.350,2.350);\\coordinate (B) at (-1.450,0.000);\\coordinate (C) at (1.750,0.000);\\coordinate (D) at (0.329,1.590);\\coordinate (E) at (-0.875,1.229);\\coordinate (H) at (-0.350,0.983);\\coordinate (I) at (0.150,0.000);\\draw[ink] (A)--(B)--(C)--cycle (B)--(D) (C)--(E);\\draw[brand, dashed] (E)--(D);\\draw[ink, line width=0.55pt] (0.225,1.497) -- (0.318,1.392) -- (0.422,1.486);\\draw[ink, line width=0.55pt] (-0.934,1.102) -- (-0.807,1.043) -- (-0.748,1.169);\\foreach \\p in {A,B,C,D,E,H,I}{\\fill[ink] (\\p) circle (1.2pt);}\\node[above=1pt] at (A) {$A$};\\node[below left=1pt] at (B) {$B$};\\node[below right=1pt] at (C) {$C$};\\node[right=1pt] at (D) {$D$};\\node[left=1pt] at (E) {$E$};\\node[below=4pt] at (H) {$H$};\\node[below=1pt] at (I) {$I$};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 9}\\end{minipage}\\par\\smallskip \\interlinepenalty=0\\clubpenalty=150\\widowpenalty=150 {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]$BD$ là [[fill:đường cao]] của $\\triangle ABC \\Rightarrow BD \\perp [[fill:AC]]$ tại $D \\Rightarrow [[fill:\\triangle BDC]]$ vuông tại $[[fill:D]]$[[br]]$\\Rightarrow B, D, C$ cùng thuộc đường tròn đường kính $[[fill:BC]]$.[[br]]$CE$ là [[fill:đường cao]] của $\\triangle ABC \\Rightarrow CE \\perp [[fill:AB]]$ tại $E \\Rightarrow [[fill:\\triangle BEC]]$ vuông tại $[[fill:E]]$[[br]]$\\Rightarrow B, E, C$ cùng thuộc đường tròn đường kính $[[fill:BC]]$.[[br]]Vậy bốn điểm $B, E, D, C$ cùng thuộc đường tròn đường kính $[[fill:BC]]$, tâm $I$ là [[fill:trung điểm]] cạnh $BC$, và tứ giác $[[fill:BEDC]]$ nội tiếp đường tròn đó."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 8.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH2",
+          "statement": "\\interlinepenalty=10000 [TH] Cho đường tròn $(O)$ có hai đường kính $AB$ và $CD$ vuông góc với nhau tại $O$. Trên tia đối của tia $CA$ lấy điểm $M$ ($M$ khác $C$). Kẻ $CH$ vuông góc với $BM$ tại $H$. Chứng minh bốn điểm $B, O, C, H$ cùng thuộc một đường tròn và tứ giác $BOCH$ nội tiếp. [[nguon:HK2 THCS Cầu Diễn (Nam Từ Liêm), 2025--2026, Bài IV.2a]]",
+          "solution": "Vẽ hình đúng.[[br]]Vì $AB \\perp CD$ tại $O$ nên $\\triangle BOC$ vuông tại $O$[[br]]$\\Rightarrow B, O, C$ cùng thuộc đường tròn đường kính $BC$.[[br]]Vì $CH \\perp BM$ tại $H$ nên $\\triangle BHC$ vuông tại $H$[[br]]$\\Rightarrow B, H, C$ cùng thuộc đường tròn đường kính $BC$.[[br]]Vậy bốn điểm $B, O, C, H$ cùng thuộc đường tròn đường kính $BC$ và tứ giác $BOCH$ nội tiếp đường tròn đó.",
+          "draw": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 9.",
+          "level": 2,
+          "tier": "onclass",
+          "dang_id": "TH3",
+          "statement": "\\interlinepenalty=10000 [TH] Cho đường tròn $(O; R)$, đường kính $AB$ vuông góc với dây $CD$ tại điểm $I$ (biết $I$ nằm giữa $A$ và $O$). Lấy điểm $E$ bất kì trên cung nhỏ $BC$ ($E$ khác $B$ và $C$), $AE$ cắt $CD$ tại $K$. Chứng minh bốn điểm $K, E, B, I$ cùng thuộc một đường tròn và tứ giác $KEBI$ nội tiếp. [[nguon:HK2 Phòng GD\\&ĐT Hoài Đức, 2024--2025, Bài IV.2a]]",
+          "solution": "Vẽ hình đúng.[[br]]Vì $AB \\perp CD$ tại $I$ và $K \\in CD$ nên $KI \\perp BI \\Rightarrow \\triangle KIB$ vuông tại $I$[[br]]$\\Rightarrow K, I, B$ cùng thuộc đường tròn đường kính $KB$.[[br]]Vì $E \\in (O)$ đường kính $AB$ nên $\\widehat{AEB} = 90^\\circ$ (góc nội tiếp chắn nửa đường tròn) $\\Rightarrow \\widehat{KEB} = 90^\\circ \\Rightarrow \\triangle KEB$ vuông tại $E$[[br]]$\\Rightarrow K, E, B$ cùng thuộc đường tròn đường kính $KB$.[[br]]Vậy bốn điểm $K, E, B, I$ cùng thuộc đường tròn đường kính $KB$ và tứ giác $KEBI$ nội tiếp đường tròn đó.",
+          "draw": true
+        }
+      ]
+    },
+    {
+      "kind": "reflection",
+      "number": 5,
+      "title": "Tổng kết",
+      "solution": "Đáp án sơ đồ tư duy: cạnh huyền · cạnh huyền · tiếp điểm · một đường tròn.",
+      "teacher_note": "Sơ đồ tư duy 2 phút cuối buổi. Bài tập về nhà (Bài 10--13) in thành phiếu riêng, khoảng 43 phút; Bài 11, Bài 12 và Bài 13 HS tự vẽ hình vào vở.",
+      "blocks": [
+        {
+          "type": "mindmap",
+          "caption": "Điền các ô trống để tự tóm tắt buổi học",
+          "root": "4 điểm \\& Tứ giác nội tiếp",
+          "branches": [
+            {
+              "label": "Chứng minh 4 điểm",
+              "children": [
+                {
+                  "label": "Hai tam giác vuông chung [[blank:1.5cm]]"
+                },
+                {
+                  "label": "Tâm: trung điểm [[blank:1.5cm]]"
+                },
+                {
+                  "label": "Tiếp tuyến vuông góc bán kính tại [[blank:1.4cm]]"
+                }
+              ]
+            },
+            {
+              "label": "Tứ giác nội tiếp",
+              "children": [
+                {
+                  "label": "Bốn đỉnh cùng thuộc [[blank:1.6cm]]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "para",
+          "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+        },
+        {
+          "type": "problem",
+          "label": "Bài 10.",
+          "level": 1,
+          "tier": "btvn",
+          "dang_id": "NB7",
+          "statement": "[NB] Quan sát Hình 10 (đường tròn $(O)$ đường kính $AB$, $C, D \\in (O)$, $CH \\perp AB$, $CK \\perp AD$). Khẳng định nào sau đây \\textbf{SAI}?",
+          "solution": "$C, D \\in (O)$ đường kính $AB \\Rightarrow \\widehat{ACB} = \\widehat{ADB} = 90^\\circ$ (A, C đúng).[[br]]$\\triangle AHC$ vuông tại $H$ và $\\triangle AKC$ vuông tại $K$ chung cạnh huyền $AC \\Rightarrow A, H, K, C$ cùng thuộc đường tròn đường kính $AC$ (B đúng).[[br]]$\\widehat{AHD} \\neq 90^\\circ$ và $\\widehat{ACD} \\neq 90^\\circ$ nên $A, H, D, C$ không thuộc đường tròn đường kính $AD$ (D sai).[[br]]Vậy chọn D.",
+          "options": [
+            "$\\widehat{ACB} = 90^\\circ$ và $\\widehat{ADB} = 90^\\circ$",
+            "$A, H, K, C$ cùng thuộc đường tròn đường kính $AC$",
+            "$A, C, D, B$ cùng thuộc đường tròn đường kính $AB$",
+            "$A, H, D, C$ cùng thuộc đường tròn đường kính $AD$"
+          ],
+          "answer": "D",
+          "figure": {
+            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.15);\\coordinate (O) at (0,0);\\coordinate (A) at (-1.150,0.000);\\coordinate (B) at (1.150,0.000);\\coordinate (C) at (-0.540,1.015);\\coordinate (D) at (0.960,0.633);\\coordinate (H) at (-0.540,0.000);\\coordinate (K) at (-0.311,0.252);\\draw[ink] (A)--(B) (A)--(C)--(B) (A)--(D)--(B) (C)--(H) (C)--(K);\\draw[ink, line width=0.55pt] (-0.670,0.000) -- (-0.670,0.130) -- (-0.540,0.130);\\draw[ink, line width=0.55pt] (-0.348,0.376) -- (-0.224,0.414) -- (-0.186,0.289);\\draw[ink, line width=0.55pt] (-0.607,0.904) -- (-0.496,0.837) -- (-0.429,0.948);\\draw[ink, line width=0.55pt] (0.835,0.596) -- (0.873,0.471) -- (0.997,0.509);\\foreach \\p in {O,A,B,C,D,H,K}{\\fill[ink] (\\p) circle (1.2pt);}\\node[below=1pt] at (O) {$O$};\\node[left=1pt] at (A) {$A$};\\node[right=1pt] at (B) {$B$};\\node[above left=1pt] at (C) {$C$};\\node[above right=1pt] at (D) {$D$};\\node[below=1pt] at (H) {$H$};\\node[below=2pt] at (K) {$K$};\\end{tikzpicture}",
+            "caption": "Hình 10",
+            "pos": "ben",
+            "width": "0.28"
+          },
+          "figure_given": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 11.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH4",
+          "statement": "\\interlinepenalty=10000 [TH] Cho đường tròn $(O)$, đường kính $MN$. Trên đường tròn $(O)$ lấy điểm $I$ ($I$ khác $M$ và $N$). Hai tiếp tuyến của đường tròn $(O)$ tại $M$ và $I$ cắt nhau ở $K$. Chứng minh bốn điểm $M, K, I, O$ cùng nằm trên một đường tròn và tứ giác $MKIO$ nội tiếp. [[nguon:HK1 THCS \\& THPT M.V. Lômônôxốp, 2024--2025, Đề 2, Bài IV.2a]]",
+          "solution": "Vẽ hình đúng.[[br]]Vì $KM$ là tiếp tuyến của $(O)$ tại $M$ nên $KM \\perp OM \\Rightarrow \\triangle OMK$ vuông tại $M$[[br]]$\\Rightarrow O, M, K$ cùng thuộc đường tròn đường kính $OK$.[[br]]Vì $KI$ là tiếp tuyến của $(O)$ tại $I$ nên $KI \\perp OI \\Rightarrow \\triangle OIK$ vuông tại $I$[[br]]$\\Rightarrow O, I, K$ cùng thuộc đường tròn đường kính $OK$.[[br]]Vậy bốn điểm $M, K, I, O$ cùng nằm trên đường tròn đường kính $OK$ và tứ giác $MKIO$ nội tiếp đường tròn đó.",
+          "draw": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 12.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH5",
+          "statement": "\\interlinepenalty=10000 [TH] Cho tam giác $ABC$ ($AB < AC$) có ba góc nhọn nội tiếp đường tròn $(O)$. Các đường cao $AI$ và $BE$ của tam giác $ABC$ cắt nhau tại $H$. Chứng minh bốn điểm $A, B, I, E$ cùng thuộc một đường tròn và tứ giác $ABIE$ nội tiếp. [[nguon:HK2 THCS Phan Đình Phùng (Đà Nẵng), 2025--2026, Câu 5a]]",
+          "solution": "Vẽ hình đúng.[[br]]Vì $AI$ là đường cao của $\\triangle ABC$ nên $AI \\perp BC$ tại $I \\Rightarrow \\triangle AIB$ vuông tại $I$[[br]]$\\Rightarrow A, I, B$ cùng thuộc đường tròn đường kính $AB$.[[br]]Vì $BE$ là đường cao của $\\triangle ABC$ nên $BE \\perp AC$ tại $E \\Rightarrow \\triangle AEB$ vuông tại $E$[[br]]$\\Rightarrow A, E, B$ cùng thuộc đường tròn đường kính $AB$.[[br]]Vậy bốn điểm $A, B, I, E$ cùng thuộc đường tròn đường kính $AB$ và tứ giác $ABIE$ nội tiếp đường tròn đó.",
+          "draw": true
+        },
+        {
+          "type": "problem",
+          "label": "Bài 13.",
+          "level": 2,
+          "tier": "btvn",
+          "dang_id": "TH6",
+          "statement": "\\interlinepenalty=10000 [TH] Cho tam giác $ABC$ vuông tại $A$ ($AB < AC$), đường cao $AH$. Vẽ đường tròn tâm $A$, bán kính $AH$. Từ điểm $C$ kẻ tiếp tuyến $CM$ với đường tròn $(A; AH)$ ($M$ là tiếp điểm, $M$ không nằm trên đường thẳng $BC$). Chứng minh bốn điểm $A, M, C, H$ cùng thuộc một đường tròn và tứ giác $AMCH$ nội tiếp. [[nguon:HK1 Phường Hà Đông, 2025--2026, Bài 4.2a]]",
+          "solution": "Vẽ hình đúng.[[br]]Vì $AH$ là đường cao của $\\triangle ABC$ nên $AH \\perp BC$ tại $H \\Rightarrow \\triangle AHC$ vuông tại $H$[[br]]$\\Rightarrow A, H, C$ cùng thuộc đường tròn đường kính $AC$.[[br]]Vì $CM$ là tiếp tuyến của $(A; AH)$ tại $M$ nên $CM \\perp AM \\Rightarrow \\triangle AMC$ vuông tại $M$[[br]]$\\Rightarrow A, M, C$ cùng thuộc đường tròn đường kính $AC$.[[br]]Vậy bốn điểm $A, M, C, H$ cùng thuộc đường tròn đường kính $AC$ và tứ giác $AMCH$ nội tiếp đường tròn đó.",
+          "draw": true
+        }
+      ]
+    }
+  ]
+}

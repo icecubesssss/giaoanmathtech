@@ -40,6 +40,7 @@ import copy
 import json
 import re
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -102,14 +103,25 @@ def br_dinh(s):
 
 
 def ops(opts):
-    """Phương án A–D, bề rộng TƯƠNG ĐỐI \\linewidth (dùng được cả trong minipage cạnh hình)."""
+    """Phương án A–D, bề rộng TƯƠNG ĐỐI \\linewidth (dùng được cả trong minipage cạnh hình).
+    18/12 (Thầy bắt tràn dòng phương án): Python ước số cột TỐI ĐA theo số ký tự; TeX ĐO bề ngang thật từng phương án
+    (\\settowidth, length \\mcqmax/\\mcqdo của preamble; slide không có thì tự tạo) — không vừa ô thì giảm 4 → 2 → 1 cột."""
     m = max(chu_tran(o) for o in opts)
-    n = 4 if m <= 14 else (2 if m <= 36 else 1)
-    w = {4: "0.235", 2: "0.48", 1: "0.97"}[n]
+    n0 = 4 if m <= 14 else (2 if m <= 36 else 1)
+    W = {4: "0.235", 2: "0.48", 1: "0.97"}
     cells = [f"{{\\raggedright \\textbf{{{'ABCD'[i]}.}} {o}}}" for i, o in enumerate(opts)]
-    rows = [" & ".join(cells[i:i + n]) for i in range(0, len(cells), n)]
-    return ("\\par\\nopagebreak\\vspace{1pt}\\noindent{\\setlength{\\tabcolsep}{2pt}\\begin{tabular}{@{}" + f"p{{{w}\\linewidth}}" * n + "@{}}"
-            + " \\tabularnewline[2pt] ".join(rows) + "\\end{tabular}}")
+
+    def luoi(n):
+        rows = [" & ".join(cells[i:i + n]) for i in range(0, len(cells), n)]
+        return ("\\noindent{\\setlength{\\tabcolsep}{2pt}\\begin{tabular}{@{}" + f"p{{{W[n]}\\linewidth}}" * n + "@{}}"
+                + " \\tabularnewline[2pt] ".join(rows) + "\\end{tabular}}")
+    do = "\\ifdefined\\mcqmax\\else\\newlength{\\mcqmax}\\newlength{\\mcqdo}\\fi\\global\\mcqmax=0pt " + "".join(
+        f"\\settowidth{{\\mcqdo}}{{\\textbf{{{'ABCD'[i]}.}} {o}}}\\ifdim\\mcqdo>\\mcqmax\\global\\mcqmax=\\mcqdo\\fi " for i, o in enumerate(opts))
+    chon = luoi(1)
+    for n in (2, 4):
+        if n <= n0:
+            chon = f"\\ifdim\\mcqmax>{W[n]}\\linewidth {chon}\\else {luoi(n)}\\fi "
+    return "\\par\\nopagebreak\\vspace{1pt}" + do + chon
 
 
 def nhan_y(y):
@@ -449,6 +461,195 @@ def khoi_cau(key, q, in_diem, x_sau=0.0, cuoi=False):
     return blk, sau
 
 
+# ------------------------------------------------------------------ đặt tính dọc ở đáp án GV (18/12)
+# Nhận xét tổ chuyên môn 18/12: "đề yêu cầu đặt tính rồi tính nhưng đáp án không có điểm phần đặt tính, thiếu kết luận"
+# ⇒ lời giải Bài Đặt tính SINH TỰ ĐỘNG (nap): hàng phép tính dọc + mỗi ý "đặt tính đúng / tính đúng" (chia đôi điểm ý)
+# + kết luận "Vậy …". Phép tính dọc dựng bằng chính phép tính (tự kiểm đáp án) ⇒ trường loi_giai trong deN.json bỏ qua.
+
+PHAY = r"\makebox[0pt][l]{,}"
+
+
+def _doc_phep(de):
+    s = de.replace("$", "").replace("{,}", ",").replace(" ", "")
+    m = re.fullmatch(r"([\d,]+)(\+|-|\\times|:)([\d,]+)", s)
+    if not m:
+        raise ValueError(f"không đọc được phép đặt tính: {de!r}")
+    a, op, b = m.groups()
+    return a, {"+": "+", "-": "-", "\\times": "x", ":": ":"}[op], b
+
+
+def _D(s):
+    return Decimal(s.replace(",", "."))
+
+
+def _chu(d):
+    """Decimal ⇒ chữ số thập phân kiểu Việt (bỏ 0 thừa)."""
+    t = format(d.normalize(), "f")
+    if "." in t:
+        t = t.rstrip("0").rstrip(".")
+    return t.replace(".", ",")
+
+
+def _tex(s):
+    return s.replace(",", "{,}")
+
+
+def _o(ds_pos, ncol):
+    """ds_pos: {cột: (chữ số, có phẩy sau)} ⇒ list ô theo cột 0..ncol-1 (cột 0 bên trái)."""
+    out = []
+    for c in range(ncol):
+        if c in ds_pos:
+            ch, ph = ds_pos[c]
+            out.append(ch + (PHAY if ph else ""))
+        else:
+            out.append("")
+    return out
+
+
+def _array(rows, ncol, gach, dau, chia=None):
+    """rows: list ô; gach: chỉ số dòng có gạch TRÊN; dau: {dòng: dấu}; chia: (cột chia) — không dùng ở đây."""
+    spec = "@{}c@{\\hspace{3pt}}" + "@{\\hspace{3.2pt}}c" * ncol + "@{}"
+    L = []
+    for i, r in enumerate(rows):
+        if i in gach:
+            L.append(f"\\cline{{2-{ncol + 1}}}")
+        L.append(" & ".join([dau.get(i, "")] + r) + " \\\\")
+    return "$\\begin{array}{" + spec + "}" + " ".join(L) + "\\end{array}$"
+
+
+def _theo_phay(s, maxi, maxd):
+    """Số s căn theo dấu phẩy: cột = maxi-1-p (phần nguyên), maxi-1+j (phần thập phân)."""
+    i, _, d = s.partition(",")
+    pos = {}
+    for k, ch in enumerate(i):
+        pos[maxi - len(i) + k] = (ch, bool(d) and k == len(i) - 1)
+    for k, ch in enumerate(d):
+        pos[maxi + k] = (ch, False)
+    return pos
+
+
+def cong_tru(a, op, b, kq):
+    nums = [a, b, kq]
+    maxi = max(len(x.partition(",")[0]) for x in nums)
+    maxd = max(len(x.partition(",")[2]) for x in nums)
+    n = maxi + maxd
+    rows = [_o(_theo_phay(x, maxi, maxd), n) for x in nums]
+    return _array(rows, n, {2}, {1: "+" if op == "+" else "-"})
+
+
+def _phai(s, ncol, phay_tu_phai):
+    """Số (chuỗi chữ số) căn PHẢI; phẩy sau chữ số có phay_tu_phai chữ số đứng sau nó."""
+    pos = {}
+    for k, ch in enumerate(s):
+        c = ncol - len(s) + k
+        sau = len(s) - 1 - k
+        pos[c] = (ch, phay_tu_phai > 0 and sau == phay_tu_phai)
+    return pos
+
+
+def nhan(a, b, kq):
+    da, db = len(a.partition(",")[2]), len(b.partition(",")[2])
+    A, B = a.replace(",", ""), b.replace(",", "")
+    Ai = int(A)
+    tich = [str(Ai * int(ch)) for ch in reversed(B)]  # tích riêng, hàng đơn vị trước
+    tong = str(Ai * int(B))
+    ncol = max(len(A), len(B), max(len(t) + i for i, t in enumerate(tich)), len(tong)) 
+    rows = [_o(_phai(A, ncol, da), ncol), _o(_phai(B, ncol, db), ncol)]
+    if len(tich) > 1:
+        for i, t in enumerate(tich):
+            rows.append(_o(_phai(t, ncol - i, 0), ncol))
+    rows.append(_o(_phai(tong, ncol, da + db), ncol))
+    gach = {2, len(rows) - 1} if len(tich) > 1 else {2}
+    assert _D(tong[:len(tong) - (da + db)] + "," + tong[len(tong) - (da + db):] if da + db else tong) == _D(kq), (a, b, kq)
+    return _array(rows, ncol, gach, {1: "\\times"})
+
+
+def chia(a, b, kq):
+    db = len(b.partition(",")[2])
+    A = _D(a) * (10 ** db)
+    B = int(_D(b) * (10 ** db))
+    As = _chu(A)
+    ip, _, dp = As.partition(",")
+    ds = [int(c) for c in ip + dp]
+    ci = len(ip)
+    cur, i, q, phay, dong = 0, 0, "", False, []
+    while i < len(ds) and cur < B:
+        cur = cur * 10 + ds[i]
+        i += 1
+    buoc = 0
+    while True:
+        buoc += 1
+        assert buoc < 30
+        if i - 1 >= ci and not phay:
+            q += ","
+            phay = True
+        q += str(cur // B)
+        r = cur % B
+        if i < len(ds):
+            cur = r * 10 + ds[i]
+            dong.append((str(r) + str(ds[i]), i))
+            i += 1
+        elif r:
+            cur = r * 10
+            dong.append((str(r) + "0", i))
+            i += 1
+        else:
+            dong.append(("0", i - 1))
+            break
+    assert _D(q) == _D(kq), (a, b, q, kq)
+    ncol = max(len(ds), max(c for _, c in dong) + 1)
+    trai = [_o({k: (str(d), dp != "" and k == ci - 1) for k, d in enumerate(ds)}, ncol)]
+    for s, c in dong:
+        trai.append(_o({c - len(s) + 1 + k: (ch, False) for k, ch in enumerate(s)}, ncol))
+    phai = [str(B), _tex(q)] + [""] * (len(trai) - 2)
+    spec = "@{}" + "@{\\hspace{3.2pt}}c" * ncol + "@{\\hspace{4pt}}|@{\\hspace{4pt}}l@{}"
+    L = []
+    for j, (r, p) in enumerate(zip(trai, phai)):
+        L.append(" & ".join(r + [p]) + " \\\\")
+        if j == 0:
+            L.append(f"\\cline{{{ncol + 1}-{ncol + 1}}}")
+    doi = "" if db == 0 else f"\\mbox{{\\scriptsize ${_tex(a)} : {_tex(b)} = {_tex(As)} : {B}$}}\\par\\vspace{{2pt}}"
+    return doi + "$\\begin{array}{" + spec + "}" + " ".join(L) + "\\end{array}$"
+
+
+def doc(y):
+    a, op, b = _doc_phep(y["de"])
+    kq = y["dap_an"].replace("$", "").replace("{,}", ",").strip()
+    tinh = {"+": _D(a) + _D(b), "-": _D(a) - _D(b), "x": _D(a) * _D(b), ":": _D(a) / _D(b)}[op]
+    if tinh != _D(kq):
+        raise ValueError(f"đáp án sai: {y['de']} = {_chu(tinh)} (dữ liệu ghi {kq})")
+    return a, op, b, kq
+
+
+def phep_doc(y):
+    a, op, b, kq = doc(y)
+    if op in "+-":
+        return cong_tru(a, op, b, kq)
+    if op == "x":
+        return nhan(a, b, kq)
+    return chia(a, b, kq)
+
+
+def loi_giai_dat_tinh(q):
+    """Lời giải GV bài Đặt tính: hàng phép tính dọc + mỗi ý: đặt tính đúng / tính đúng (chia đôi điểm ý) + kết luận."""
+    ys = q["y"]
+    d = [y.get("diem") or q["diem"] / len(ys) for y in ys]
+    w = f"{0.97 / len(ys):.3f}"
+    o = []
+    for y in ys:
+        n = (y.get("nhan") or "").strip().rstrip(").")
+        o.append(f"\\textbf{{{n})}}\\par\\vspace{{1pt}}" + phep_doc(y))
+    bang = ("\\par\\nopagebreak\\vspace{2pt}\\noindent{\\small\\setlength{\\tabcolsep}{2pt}\\begin{tabular}{@{}"
+            + f"p{{{w}\\linewidth}}" * len(ys) + "@{}}" + " & ".join(o) + "\\end{tabular}}\\par\\vspace{3pt}\\noindent ")
+    from_so = lambda x: f"{x:g}".replace(".", ",")
+    dong = []
+    for y, dd in zip(ys, d):
+        n = (y.get("nhan") or "").strip().rstrip(").")
+        dong.append(f"{n}) Đặt tính đúng \\textit{{({from_so(dd / 2)}đ)}}; "
+                    f"tính đúng \\textit{{({from_so(dd / 2)}đ)}}. Vậy ${y['de'].strip().strip('$')} = {y['dap_an'].strip().strip('$')}$.")
+    return bang + " [[br]] ".join(dong)
+
+
 # ------------------------------------------------------------------ seed đề
 THAY_KY_TU = {"→": r"\ensuremath{\rightarrow}", "⇒": r"\ensuremath{\Rightarrow}", "≈": r"\ensuremath{\approx}"}
 
@@ -472,6 +673,8 @@ def nap(key):
     for q in d["cau"]:
         q.setdefault("y", [])
         q["muc"] = q.get("muc") or "M1"
+        if q["kieu"] == "Đặt tính":
+            q["loi_giai"] = loi_giai_dat_tinh(q)
     if d.get("thu_tu"):
         # Thầy 08/12: được đổi thứ tự câu TRONG CÙNG MỘT PHẦN để lấp khoảng trắng; "thu_tu" = nhãn GỐC theo thứ tự
         # mới. Đánh số lại liên tục (Câu 1.., Bài 1..); nhan_goc giữ số gốc cho dòng nguồn ("Đề N, Câu k" của gốc).
@@ -551,7 +754,10 @@ def dung_de(key, d):
     s = copy.deepcopy(goc)
     st = s["stages"]
     o_diem = {"type": "para", "text": (
-        "\\begin{tabular}{|p{3.5cm}|p{12.2cm}|}\n\\hline\n\\centering\\textbf{Điểm} & \\centering\\textbf{Lời nhận xét của thầy cô} "
+        # slide (không có \\fillline) hẹp hơn 15,7 cm ⇒ ô điểm tràn lề phải 2,5 cm (18/12) ⇒ bề rộng theo \\linewidth
+        "\\ifdefined\\mcqmax\\else\\newlength{\\mcqmax}\\newlength{\\mcqdo}\\fi"
+        "\\ifdefined\\fillline\\setlength{\\mcqdo}{3.5cm}\\setlength{\\mcqmax}{12.2cm}\\else\\setlength{\\mcqdo}{0.2\\linewidth}\\setlength{\\mcqmax}{0.72\\linewidth}\\fi"
+        "\\begin{tabular}{|p{\\mcqdo}|p{\\mcqmax}|}\n\\hline\n\\centering\\textbf{Điểm} & \\centering\\textbf{Lời nhận xét của thầy cô} "
         "\\tabularnewline\n\\rule{0pt}{2.4cm} &  \\tabularnewline\n\\hline\n\\end{tabular}\n\\par\\vspace{4pt}")}
     d1 = f" ({so(tong(qs, 'I'))} điểm)" if in_diem else ""
     d2 = f" ({so(tong(qs, 'II'))} điểm)" if in_diem else ""
@@ -705,8 +911,8 @@ def dung_ma_tran(key, d):
     st[4]["blocks"] = [
         {"type": "para", "text": "\\noindent\\begin{minipage}{\\linewidth}\\textbf{HƯỚNG DẪN CHẤM} \\begin{itemize}\\setlength{\\itemsep}{1pt}\\setlength{\\parskip}{0pt}"
          f"\\item Phần I: {' '.join(hd)}"
-         "\\item Phần II: chấm theo điểm thành phần ghi cuối mỗi dòng của đáp án. Đặt tính: đặt tính đúng (thẳng cột, thẳng dấu phẩy) "
-         "và kết quả đúng mới cho đủ điểm phép tính. Bài giải: câu lời giải sai nhưng phép tính đúng vẫn cho điểm phép tính; "
+         "\\item Phần II: chấm theo điểm thành phần ghi cuối mỗi dòng của đáp án. Đặt tính: mỗi phép, đặt tính đúng (thẳng cột, thẳng dấu phẩy) "
+         "được nửa số điểm phép đó, tính đúng kết quả được nửa còn lại. Bài giải: câu lời giải sai nhưng phép tính đúng vẫn cho điểm phép tính; "
          "thiếu hoặc sai đơn vị ở đáp số trừ $0{,}25$đ."
          "\\item Học sinh làm cách khác đúng vẫn cho đủ điểm."
          "\\item Điểm toàn bài làm tròn thành số nguyên theo Thông tư 27 ($\\ge 0{,}5$ làm tròn lên)."

@@ -1,555 +1,441 @@
 {
-  "slug": "phieu-1-do-dai-cung-dien-tich-quat-vanh-khuyen",
-  "title": "Độ dài cung tròn. Diện tích hình quạt tròn và hình vành khuyên",
-  "eyebrow": "PHIẾU 1 • HÌNH HỌC 9 · CHƯƠNG V — BÀI 15",
-  "grade_label": "Lớp 9 • Hình học",
-  "class_tier": "C",
-  "btvn_trang_rieng": true,
-  "stages": [
+ "slug": "phieu-1-do-dai-cung-dien-tich-quat-vanh-khuyen",
+ "title": "Đường tròn. Độ dài cung, diện tích hình quạt, hình vành khuyên",
+ "eyebrow": "HÌNH HỌC — CHƯƠNG V · PHIẾU 1",
+ "grade_label": "Lớp 9 • Hình học",
+ "class_tier": "C",
+ "chuong": "chuong-05-duong-tron",
+ "khuon": "khong_vd",
+ "btvn_phieu_rieng": true,
+ "luat_16_11": true,
+ "luat_30_11": true,
+ "don_trang": true,
+ "ve_vao_vo": true,
+ "hinh_to": true,
+ "stages": [
+  {
+   "kind": "review",
+   "number": 1,
+   "title": "Khám phá",
+   "teacher_note": "Thời lượng khoảng $4$ phút. Đáp số: 1) $\\dfrac{1}{8}$; 2) $360^\\circ : 8 = 45^\\circ$; 3) có, diện tích miếng bánh bằng $\\dfrac{45}{360}$ diện tích cả ổ bánh. Từ kết quả đó, giáo viên dẫn dắt học sinh vào công thức tính diện tích hình quạt tròn.",
+   "blocks": [
     {
-      "kind": "review",
-      "number": 1,
-      "title": "Khám phá",
-      "teacher_note": "Cho HS trả lời bằng phân số trước ($\\frac{1}{8}$ cái bánh), rồi mới đổi ra độ. Đây là chỗ HS tự nhận ra \\textquotedblleft phần của hình tròn\\textquotedblright{} đo bằng góc ở tâm — mọi công thức của buổi này chỉ là $\\frac{n}{360}$ nhân với chu vi hoặc diện tích cả hình tròn.",
-      "blocks": [
-        {
-          "type": "para",
-          "text": "\\textbf{Một miếng pizza là mấy phần của cả cái bánh?}"
-        },
-        {
-          "type": "noted",
-          "variant": "note",
-          "text": "Một chiếc pizza tròn được cắt thành $8$ miếng bằng nhau, các nhát cắt đều đi qua tâm $O$ (Hình 1).[[br]]\\textbf{a)} Mỗi miếng chiếm mấy phần của cả cái bánh?[[br]]\\textbf{b)} Cả cái bánh ứng với góc ở tâm $360^\\circ$. Góc ở tâm của một miếng bằng bao nhiêu độ?[[br]]\\textbf{c)} Viền cả cái bánh dài $60$ cm. Viền của một miếng dài bao nhiêu xăngtimét?",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\fill[brand!18] (0.0000,0.0000) -- (1.5000,0.0000) arc (0.0000:45.0000:1.5000) -- cycle;\n  \\draw[ink, line width=1.1pt] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (1.5000,0.0000) -- (-1.5000,0.0000);\n  \\draw[ink] (1.0607,1.0607) -- (-1.0607,-1.0607);\n  \\draw[ink] (0.0000,1.5000) -- (-0.0000,-1.5000);\n  \\draw[ink] (-1.0607,1.0607) -- (1.0607,-1.0607);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.4511,0.1642) {$O$};\n\\end{tikzpicture}",
-            "caption": "Hình 1",
-            "pos": "right"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "concept",
-      "number": 2,
-      "title": "Kiến thức cần nhớ",
-      "teacher_note": "Mục 2 chỉ lấy đúng phần góc ở tâm – số đo cung của Bài 14, đủ để tính cung và quạt. Mục 4: phần $\\dfrac{n}{360}$ chỉ để GIẢI THÍCH vì sao có công thức (nối với chiếc pizza ở Khám phá). Khi giải bài: xác định $R$, $n$ rồi thay vào công thức, làm tròn MỘT lần ở bước cuối.",
-      "blocks": [
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "1. Đường tròn"
-        },
-        {
-          "type": "para",
-          "text": "Đường tròn tâm $O$ bán kính $R$, kí hiệu $(O; R)$, gồm các điểm cách $O$ một khoảng bằng $R$."
-        },
-        {
-          "type": "deflist",
-          "items": [
-            {
-              "term": "Bán kính:",
-              "desc": "đoạn nối tâm với một điểm của đường tròn, ví dụ $OA = R$."
-            },
-            {
-              "term": "Đường kính:",
-              "desc": "dây đi qua tâm, ví dụ $BC$; \\quad $d = 2R$, \\quad $R = \\dfrac{d}{2}$."
-            }
-          ]
-        },
-        {
-          "type": "figure",
-          "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (0.0000,0.0000) -- (0.5130,1.4095);\n  \\draw[ink] (-1.4095,-0.5130) -- (1.4095,0.5130);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.5130,1.4095) circle (1.3pt);\n  \\fill[ink] (-1.4095,-0.5130) circle (1.3pt);\n  \\fill[ink] (1.4095,0.5130) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.0821,-0.2255) {$O$};\n  \\node[inner sep=0pt] at (0.6156,1.6914) {$A$};\n  \\node[inner sep=0pt] at (-1.6914,-0.6156) {$B$};\n  \\node[inner sep=0pt] at (1.6914,0.6156) {$C$};\n  \\node[inner sep=0pt] at (0.0310,0.7869) {$R$};\n\\end{tikzpicture}",
-          "caption": "Bán kính $OA$, đường kính $BC$",
-          "width": "0.32\\linewidth"
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "2. Góc ở tâm. Số đo cung"
-        },
-        {
-          "type": "deflist",
-          "items": [
-            {
-              "term": "Góc ở tâm:",
-              "desc": "góc có đỉnh trùng với tâm $O$, ví dụ $\\widehat{AOB}$."
-            },
-            {
-              "term": "Cung nhỏ $AB$:",
-              "desc": "số đo bằng số đo góc ở tâm $\\widehat{AOB}$ chắn cung đó."
-            },
-            {
-              "term": "Cung lớn $AB$:",
-              "desc": "số đo bằng $360^\\circ -$ số đo cung nhỏ $AB$."
-            },
-            {
-              "term": "Nửa đường tròn:",
-              "desc": "số đo $180^\\circ$; \\quad cả đường tròn ứng với $360^\\circ$."
-            }
-          ]
-        },
-        {
-          "type": "figure",
-          "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.6000);\n  \\draw[ink, line width=1.8pt] (1.5035,-0.5472) arc (-20.0000:90.0000:1.6000);\n  \\draw[ink] (0.0000,0.0000) -- (1.5035,-0.5472);\n  \\draw[ink] (0.0000,0.0000) -- (0.0000,1.6000);\n  \\draw[ink, line width=0.5pt] (0.3759,-0.1368) arc (-20.0000:90.0000:0.4000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.5035,-0.5472) circle (1.3pt);\n  \\fill[ink] (0.0000,1.6000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$O$};\n  \\node[inner sep=0pt] at (1.7854,-0.6498) {$A$};\n  \\node[inner sep=0pt] at (0.0000,1.9000) {$B$};\n  \\node[inner sep=0pt] at (0.9080,0.3900) {$n^\\circ$};\n\\end{tikzpicture}",
-          "caption": "Góc ở tâm $\\widehat{AOB} = n^\\circ$ chắn cung nhỏ $AB$ (nét đậm)",
-          "width": "0.32\\linewidth"
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "3. Độ dài đường tròn. Diện tích hình tròn"
-        },
-        {
-          "type": "deflist",
-          "items": [
-            {
-              "term": "Độ dài đường tròn (chu vi):",
-              "desc": "$C = 2\\pi R = \\pi d$."
-            },
-            {
-              "term": "Diện tích hình tròn:",
-              "desc": "$S = \\pi R^2$."
-            }
-          ]
-        },
-        {
-          "type": "figure",
-          "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\fill[brand!18] (0,0) circle (1.5000);\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (0.0000,0.0000) -- (1.2990,0.7500);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$O$};\n  \\node[inner sep=0pt] at (0.8932,0.7928) {$R$};\n\\end{tikzpicture}",
-          "caption": "Hình tròn bán kính $R$: chu vi là đường viền, diện tích là phần tô màu",
-          "width": "0.32\\linewidth"
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "4. Độ dài cung tròn. Diện tích hình quạt tròn"
-        },
-        {
-          "type": "para",
-          "text": "Cả đường tròn ứng với góc ở tâm $360^\\circ$[[br]]nên cung (hình quạt) $n^\\circ$ chiếm $\\dfrac{n}{360}$ đường tròn (hình tròn).[[br]]Do đó:"
-        },
-        {
-          "type": "deflist",
-          "items": [
-            {
-              "term": "Độ dài cung $n^\\circ$:",
-              "desc": "$l = \\dfrac{n}{360} \\cdot 2\\pi R$ \\quad (SGK viết gọn $l = \\dfrac{\\pi R n}{180}$)."
-            },
-            {
-              "term": "Diện tích hình quạt $n^\\circ$:",
-              "desc": "$S_q = \\dfrac{n}{360} \\cdot \\pi R^2$ \\quad (SGK viết gọn $S_q = \\dfrac{\\pi R^2 n}{360}$)."
-            }
-          ]
-        },
-        {
-          "type": "para",
-          "text": "\\textbf{Khi giải bài:} xác định bán kính $R$ và số đo $n^\\circ$, rồi thay thẳng vào công thức. Hỏi \\textit{độ dài} thì dùng $l$, hỏi \\textit{diện tích} thì dùng $S_q$."
-        },
-        {
-          "type": "figure",
-          "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\fill[brand!18] (0.0000,0.0000) -- (1.5035,0.5472) arc (20.0000:120.0000:1.6000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) circle (1.6000);\n  \\draw[ink] (0.0000,0.0000) -- (1.5035,0.5472);\n  \\draw[ink] (0.0000,0.0000) -- (-0.8000,1.3856);\n  \\draw[ink, line width=1.6pt] (1.5035,0.5472) arc (20.0000:120.0000:1.6000);\n  \\draw[ink, line width=0.5pt] (0.3571,0.1300) arc (20.0000:120.0000:0.3800);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.5035,0.5472) circle (1.3pt);\n  \\fill[ink] (-0.8000,1.3856) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.0821,-0.2255) {$O$};\n  \\node[inner sep=0pt] at (1.7854,0.6498) {$A$};\n  \\node[inner sep=0pt] at (-0.9500,1.6454) {$B$};\n  \\node[inner sep=0pt] at (0.5767,0.6202) {$n^\\circ$};\n  \\node[inner sep=0pt] at (0.8338,0.0481) {$R$};\n  \\node[inner sep=0pt] at (0.6464,1.7760) {$l$};\n\\end{tikzpicture}",
-          "caption": "Hình quạt $OAB$: bán kính $R$, cung $l$, góc ở tâm $n^\\circ$",
-          "width": "0.32\\linewidth"
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "5. Hình vành khuyên"
-        },
-        {
-          "type": "para",
-          "text": "Hai đường tròn đồng tâm bán kính $R > r$: hình vành khuyên $=$ hình tròn lớn bỏ đi hình tròn nhỏ.[[br]]$S = \\pi R^2 - \\pi r^2$. \\quad Đề cho đường kính thì chia đôi trước."
-        },
-        {
-          "type": "figure",
-          "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\fill[brand!18, even odd rule] (0,0) circle (2.4000) (0,0) circle (1.5000);\n  \\draw[ink] (0.0000,0.0000) circle (2.4000);\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (0.0000,0.0000) -- (2.0785,1.2000);\n  \\draw[ink] (0.0000,0.0000) -- (-1.2990,0.7500);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.0000,-0.2400) {$O$};\n  \\node[inner sep=0pt] at (1.5012,1.1438) {$R$};\n  \\node[inner sep=0pt] at (-0.5945,0.6203) {$r$};\n\\end{tikzpicture}",
-          "caption": "Hình vành khuyên giữa $(O; R)$ và $(O; r)$",
-          "width": "0.32\\linewidth"
-        }
-      ]
-    },
-    {
-      "kind": "practice1",
-      "number": 3,
-      "title": "Luyện tập 1",
-      "teacher_note": "9 thẻ nhận biết, mỗi dạng một thẻ (Bài 6 là khung bài giải ba bước). Ô trống bắt HS viết CÔNG THỨC trước rồi mới thay số, đừng cho bấm máy thẳng. Bài 6 (tính từng hình tròn rồi trừ) và Bài 7 (xác định $R$, $r$ từ đề thực tế) là hai bước của Bài 8 ở Luyện tập 2. Các ý cùng kỹ năng đã chuyển sang BTVN 1 đến BTVN 8.",
-      "blocks": [
-        {
-          "type": "problem",
-          "label": "Bài 1.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB1",
-          "statement": "[NB] Điền vào chỗ chấm: Đường tròn có đường kính $18$ cm thì bán kính $R = [[blank:1.1cm]]$ cm.",
-          "figure_given": true,
-          "answer": "$R = \\dfrac{18}{2} = 9$ cm."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 2.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Trên Hình 2, góc ở tâm $\\widehat{MON} = 110^\\circ$. Điền vào chỗ chấm: Số đo cung lớn $MN$ bằng [[blank:2.4cm]] $=$ [[blank:2.4cm]].",
-          "figure_given": true,
-          "answer": "Số đo cung nhỏ $MN$ bằng $110^\\circ$ nên số đo cung lớn $MN$ bằng $360^\\circ - 110^\\circ = 250^\\circ$.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=1.33]\n  \\draw[ink] (0.0000,0.0000) circle (1.6000);\n  \\draw[ink, line width=1.8pt] (1.3856,-0.8000) arc (-30.0000:80.0000:1.6000);\n  \\draw[ink] (0.0000,0.0000) -- (1.3856,-0.8000);\n  \\draw[ink] (0.0000,0.0000) -- (0.2778,1.5757);\n  \\draw[ink, line width=0.5pt] (0.3464,-0.2000) arc (-30.0000:80.0000:0.4000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.3856,-0.8000) circle (1.3pt);\n  \\fill[ink] (0.2778,1.5757) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2255,-0.0821) {$O$};\n  \\node[inner sep=0pt] at (1.6454,-0.9500) {$M$};\n  \\node[inner sep=0pt] at (0.3299,1.8711) {$N$};\n  \\node[inner sep=0pt] at (0.9950,0.4416) {$110^\\circ$};\n\\end{tikzpicture}",
-            "caption": "Hình 2",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "problem",
-          "label": "Bài 3.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB3",
-          "statement": "[NB] Điền vào chỗ chấm để được công thức độ dài cung $n^\\circ$ của đường tròn bán kính $R$: $l = \\dfrac{n}{[[blank:1.1cm]]} \\cdot [[blank:2.4cm]]$.",
-          "figure_given": true,
-          "answer": "$l = \\dfrac{n}{360} \\cdot 2\\pi R$."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 4.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB4",
-          "statement": "[NB] Đường tròn có đường kính $d = 12$ cm. Điền vào chỗ chấm để tính độ dài đường tròn (lấy $\\pi \\approx 3{,}14$): $C = [[blank:2.4cm]] = [[blank:2.4cm]] \\approx [[blank:2.4cm]]$ cm.",
-          "figure_given": true,
-          "answer": "$C = \\pi \\cdot 12 = 12\\pi \\approx 37{,}68$ cm."
-        },
-        {
-          "type": "problem",
-          "label": "Bài 5.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB5",
-          "statement": "[NB] Hình tròn có đường kính $d = 10$ cm. Điền vào chỗ chấm để tính diện tích hình tròn (lấy $\\pi \\approx 3{,}14$): $R = [[blank:1.1cm]]$ cm, $S = [[blank:2.4cm]] \\approx [[blank:2.4cm]]$ cm$^2$.",
-          "figure_given": true,
-          "answer": "$R = 5$ cm; $S = \\pi \\cdot 5^2 = 25\\pi \\approx 78{,}5$ cm$^2$."
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 1.} Hình quạt tô màu ở Hình 3 có bán kính $4$ cm, góc ở tâm $90^\\circ$ (lấy $\\pi \\approx 3{,}14$).[[br]]a) [NB] ★ Tính độ dài cung của hình quạt.[[br]]b) [NB] ★ Tính diện tích của hình quạt.[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]a) $l = \\dfrac{n}{360} \\cdot 2\\pi R = [[fill:\\dfrac{90}{360} \\cdot 2\\pi \\cdot 4]] = [[fill:2\\pi]] \\approx [[fill:6{,}28]]$ (cm).[[br]]b) $S_q = \\dfrac{n}{360} \\cdot \\pi R^2 = [[fill:\\dfrac{90}{360} \\cdot \\pi \\cdot 4^2]] = [[fill:4\\pi]] \\approx [[fill:12{,}56]]$ (cm$^2$).[[br]]Vậy cung dài khoảng [[fill:6{,}28]] cm, hình quạt có diện tích khoảng [[fill:12{,}56]] cm$^2$.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\fill[brand!18] (0.0000,0.0000) -- (1.6000,0.0000) arc (0.0000:90.0000:1.6000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) circle (1.6000);\n  \\draw[ink] (0.0000,0.0000) -- (1.6000,0.0000);\n  \\draw[ink] (0.0000,0.0000) -- (0.0000,1.6000);\n  \\draw[ink, line width=1.6pt] (1.6000,0.0000) arc (0.0000:90.0000:1.6000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.6000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.0000,1.6000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.1839,-0.1543) {$O$};\n  \\node[inner sep=0pt] at (1.9000,0.0000) {$A$};\n  \\node[inner sep=0pt] at (0.0000,1.9000) {$B$};\n  \\node[inner sep=0pt] at (0.8000,0.2400) {$4$ cm};\n\\end{tikzpicture}",
-            "caption": "Hình 3",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "problem",
-          "label": "Bài 6.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB8",
-          "statement": "Hình 4 là hình vành khuyên giới hạn bởi $(O; 8\\text{ cm})$ và $(O; 5\\text{ cm})$. Điền vào chỗ chấm để hoàn thành bài giải (lấy $\\pi \\approx 3{,}14$):[[br]]a) [NB] ★ Diện tích hình tròn lớn: $S_1 = [[blank:2.4cm]] = [[blank:1.6cm]]$ (cm$^2$).[[br]]b) [NB] ★ Diện tích hình tròn nhỏ: $S_2 = [[blank:2.4cm]] = [[blank:1.6cm]]$ (cm$^2$).[[br]]c) [NB] ★ Diện tích hình vành khuyên: $S = S_1 - S_2 = [[blank:1.6cm]] \\approx [[blank:1.6cm]]$ (cm$^2$).",
-          "figure_given": true,
-          "answer": "a) $S_1 = \\pi \\cdot 8^2 = 64\\pi$.[[br]]b) $S_2 = \\pi \\cdot 5^2 = 25\\pi$.[[br]]c) $S = 39\\pi \\approx 122{,}46$ cm$^2$.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=1.71]\n  \\fill[brand!18, even odd rule] (0,0) circle (2.4000) (0,0) circle (1.5000);\n  \\draw[ink] (0.0000,0.0000) circle (2.4000);\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (0.0000,0.0000) -- (2.0785,1.2000);\n  \\draw[ink] (0.0000,0.0000) -- (-1.2990,0.7500);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.0000,-0.2400) {$O$};\n  \\node[inner sep=0pt] at (1.4524,1.2931) {$8$ cm};\n  \\node[inner sep=0pt] at (-0.4815,0.6723) {$5$ cm};\n  \\path (-3.4,0) (3.4,0);\n\\end{tikzpicture}",
-            "caption": "Hình 4",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "problem",
-          "label": "Bài 7.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB7",
-          "statement": "[NB] Một hồ nước hình tròn bán kính $50$ m, xung quanh có lối đi rộng $5$ m. Vẽ phác vào vở hai đường tròn đồng tâm (bờ hồ và mép ngoài lối đi), rồi điền vào chỗ chấm: $r = [[blank:1.1cm]]$ m, $R = [[blank:1.1cm]]$ m.",
-          "figure_given": true,
-          "answer": "$r = 50$ m, $R = 50 + 5 = 55$ m."
-        }
-      ]
-    },
-    {
-      "kind": "practice2",
-      "number": 4,
-      "title": "Luyện tập 2",
-      "teacher_note": "Bài nào cũng làm đúng khuôn: xác định $R$, $n$ $\\to$ thay vào công thức; để nguyên $\\pi$ đến bước cuối mới làm tròn. Bài 8 nối thẳng từ Bài 6 (khung bài giải vành khuyên) và Bài 7 nên không cần ví dụ riêng. Ví dụ 2 dạy cách TÌM $n$ (bài toán ngược, luyện tiếp ở BTVN 11); ngay sau đó Bài 9 HS cũng phải tự tìm $n = 360^\\circ : 6$ trước khi tính. Bài 10 là đề thật (Ái Mộ, đổi số): nhắc HS đề hỏi phần cỏ CÒN LẠI, không phải phần bò ăn.",
-      "blocks": [
-        {
-          "type": "problem",
-          "label": "Bài 8.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "TH2",
-          "statement": "[TH] Người ta dùng một chiếc khăn hình tròn đường kính $160$ cm để phủ lên một mặt bàn hình tròn đường kính $120$ cm, tâm khăn trùng tâm mặt bàn. Tính diện tích phần khăn rủ xuống khỏi mép bàn (coi phần đó là hình vành khuyên, lấy $\\pi \\approx 3{,}14$).",
-          "figure_given": false,
-          "hints": [
-            "Phần khăn rủ xuống nằm giữa hai đường tròn nào? Bán kính của mỗi đường tròn là bao nhiêu?",
-            "Lấy diện tích hình tròn nào trừ đi hình tròn nào?"
-          ],
-          "answer": "Khăn: $R = \\dfrac{160}{2} = 80$ cm; mặt bàn: $r = \\dfrac{120}{2} = 60$ cm.[[br]]$S = \\pi \\cdot 80^2 - \\pi \\cdot 60^2 = 2800\\pi \\approx 8792$ (cm$^2$).[[br]]Vậy phần khăn rủ xuống có diện tích khoảng $8792$ cm$^2$."
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 2.} Một cung tròn của đường tròn bán kính $12$ cm có độ dài $4\\pi$ cm (Hình 5). Tính số đo $n^\\circ$ của cung đó.[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]$l = \\dfrac{n}{360} \\cdot 2\\pi R$ $\\Rightarrow$ $[[fill:\\dfrac{n}{360} \\cdot 2\\pi \\cdot 12]] = 4\\pi$.[[br]]$\\Rightarrow n = [[fill:\\dfrac{4 \\cdot 360}{24}]] = [[fill:60]]$.[[br]]Vậy cung có số đo [[fill:60]]$^\\circ$.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\fill[white] (0.0000,0.0000) -- (1.3023,1.0927) arc (40.0000:100.0000:1.7000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) circle (1.7000);\n  \\draw[ink] (0.0000,0.0000) -- (1.3023,1.0927);\n  \\draw[ink] (0.0000,0.0000) -- (-0.2952,1.6742);\n  \\draw[ink, line width=1.6pt] (1.3023,1.0927) arc (40.0000:100.0000:1.7000);\n  \\draw[ink, line width=0.5pt] (0.2911,0.2443) arc (40.0000:100.0000:0.3800);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.3023,1.0927) circle (1.3pt);\n  \\fill[ink] (-0.2952,1.6742) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.0821,-0.2255) {$O$};\n  \\node[inner sep=0pt] at (1.5321,1.2856) {$A$};\n  \\node[inner sep=0pt] at (-0.3473,1.9696) {$B$};\n  \\node[inner sep=0pt] at (0.4747,0.7745) {$n^\\circ$};\n  \\node[inner sep=0pt] at (1.0782,0.2553) {$12$ cm};\n  \\node[inner sep=0pt] at (0.6936,1.8700) {$4\\pi$};\n\\end{tikzpicture}",
-            "caption": "Hình 5",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "problem",
-          "label": "Bài 9.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "TH1",
-          "statement": "[TH] Một chiếc bánh pizza hình tròn đường kính $30$ cm được cắt thành $6$ miếng bằng nhau có dạng hình quạt tròn. Tính diện tích bề mặt một miếng bánh và độ dài phần viền cong của miếng bánh đó (lấy $\\pi \\approx 3{,}14$).",
-          "figure_given": false,
-          "hints": [
-            "Bán kính chiếc bánh là bao nhiêu? Cắt $6$ miếng bằng nhau thì góc ở tâm của một miếng bằng bao nhiêu độ?",
-            "Viền cong là \\textit{độ dài} hay \\textit{diện tích}?"
-          ],
-          "answer": "$R = \\dfrac{30}{2} = 15$ cm, $n = \\dfrac{360^\\circ}{6} = 60^\\circ$.[[br]]$S_q = \\dfrac{60}{360} \\cdot \\pi \\cdot 15^2 = 37{,}5\\pi \\approx 117{,}75$ (cm$^2$).[[br]]$l = \\dfrac{60}{360} \\cdot 2\\pi \\cdot 15 = 5\\pi \\approx 15{,}7$ (cm).[[br]]Vậy mỗi miếng bánh có diện tích khoảng $117{,}75$ cm$^2$, viền cong dài khoảng $15{,}7$ cm."
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 3.} Một con dê được buộc vào cọc $O$ đóng sát chân một bức tường thẳng rất dài, sợi dây dài $4$ m (Hình 6). Tính diện tích phần cỏ con dê ăn được (lấy $\\pi \\approx 3{,}14$).[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]Bức tường qua $O$ $\\Rightarrow$ phần cỏ là nửa hình tròn: $R = 4$ m, $n = [[fill:180^\\circ]]$.[[br]]$S_q = \\dfrac{n}{360} \\cdot \\pi R^2 = [[fill:\\dfrac{180}{360} \\cdot \\pi \\cdot 4^2]] = [[fill:8\\pi]] \\approx [[fill:25{,}12]]$ (m$^2$).[[br]]Vậy con dê ăn được khoảng [[fill:25{,}12]] m$^2$ cỏ.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\fill[brand!18] (0.0000,0.0000) -- (1.5000,0.0000) arc (0.0000:180.0000:1.5000) -- cycle;\n  \\draw[ink, line width=1.6pt] (-2.1000,0.0000) -- (2.1000,0.0000);\n  \\draw[ink, dashed] (1.5000,0.0000) arc (0.0000:180.0000:1.5000);\n  \\draw[ink] (0.0000,0.0000) -- (0.9642,1.1491);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.0000,-0.2400) {$O$};\n  \\node[inner sep=0pt] at (0.1081,0.6945) {$4$ m};\n\\end{tikzpicture}",
-            "caption": "Hình 6",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "problem",
-          "label": "Bài 10.",
-          "level": 3,
-          "tier": "onclass",
-          "dang_id": "VD1",
-          "statement": "[VD] \\textbf{Bài toán thực tế.} Con bò trong vườn cỏ hình vuông $ABCD$ cạnh $6$ m bị buộc vào cột ở góc $A$ bằng dây dài $2$ m (Hình 7). Tính diện tích phần cỏ bò không ăn tới được (lấy $\\pi \\approx 3{,}14$).",
-          "figure_given": false,
-          "quy_trinh": [
-            "Phần cỏ bò ăn được: hình quạt tâm $A$, $R$ bằng dây buộc, $n = 90^\\circ$",
-            "Lấy diện tích vườn trừ diện tích hình quạt, làm tròn ở bước cuối"
-          ],
-          "solution": "Vì cột ở góc vuông $A$, dây dài $2$ m nên phần cỏ bò ăn được là hình quạt tâm $A$, $R = 2$ m, $n = \\widehat{DAB} = 90^\\circ$.[[br]]$S_q = \\dfrac{90}{360} \\cdot \\pi \\cdot 2^2 = \\pi$ (m$^2$).[[br]]$S_{ABCD} = 6^2 = 36$ (m$^2$).[[br]]$S_{\\text{còn lại}} = 36 - \\pi \\approx 32{,}86$ (m$^2$).[[br]]Vậy phần cỏ còn lại khoảng $32{,}86$ m$^2$.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=1.33]\n  \\fill[brand!18] (0.0000,0.0000) -- (0.8000,0.0000) arc (0.0000:90.0000:0.8000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) -- (2.4000,0.0000) -- (2.4000,2.4000) -- (0.0000,2.4000) -- cycle;\n  \\draw[ink] (0.8000,0.0000) arc (0.0000:90.0000:0.8000);\n  \\draw[ink] (0.0000,0.0000) -- (0.5657,0.5657);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.4000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.4000,2.4000) circle (1.3pt);\n  \\fill[ink] (0.0000,2.4000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.1839,-0.1543) {$A$};\n  \\node[inner sep=0pt] at (2.5543,-0.1839) {$B$};\n  \\node[inner sep=0pt] at (2.5839,2.5543) {$C$};\n  \\node[inner sep=0pt] at (-0.1543,2.5839) {$D$};\n  \\node[inner sep=0pt] at (1.2000,-0.2400) {$6$ m};\n  \\node[inner sep=0pt] at (0.9397,0.6857) {$2$ m};\n\\end{tikzpicture}",
-            "caption": "Hình 7",
-            "pos": "right"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "reflection",
-      "number": 5,
-      "title": "Sơ đồ tư duy",
-      "teacher_note": "BTVN dày hơn quỹ, Thầy tự cắt khi giao. BTVN 12 cùng khuôn Bài 10, chữa đầu buổi sau; nhắc ghi đơn vị cm$^2$, m$^2$.",
-      "blocks": [
-        {
-          "type": "mindmap",
-          "caption": "Sơ đồ tư duy: Chu vi, diện tích, cung, quạt, vành khuyên",
-          "root": "ĐƯỜNG TRÒN BÁN KÍNH $R$",
-          "branches": [
-            {
-              "label": "CẢ HÌNH TRÒN",
-              "children": [
-                {
-                  "label": "Chu vi $C = 2\\pi R = \\pi d$"
-                },
-                {
-                  "label": "Diện tích $S = \\pi R^2$"
-                },
-                {
-                  "label": "Đề cho $d$ thì $R = \\dfrac{d}{2}$"
-                }
-              ]
-            },
-            {
-              "label": "GÓC Ở TÂM",
-              "children": [
-                {
-                  "label": "Cung nhỏ $=$ góc ở tâm"
-                },
-                {
-                  "label": "Cung lớn $= 360^\\circ -$ cung nhỏ"
-                },
-                {
-                  "label": "Nửa đường tròn $= 180^\\circ$"
-                }
-              ]
-            },
-            {
-              "label": "CUNG VÀ QUẠT",
-              "children": [
-                {
-                  "label": "$l = \\dfrac{n}{360} \\cdot 2\\pi R$"
-                },
-                {
-                  "label": "$S_q = \\dfrac{n}{360} \\cdot \\pi R^2$"
-                },
-                {
-                  "label": "Hỏi độ dài dùng $l$, hỏi diện tích dùng $S_q$"
-                }
-              ]
-            },
-            {
-              "label": "VÀNH KHUYÊN, THỰC TẾ",
-              "children": [
-                {
-                  "label": "$S = \\pi R^2 - \\pi r^2$; lối đi rộng $a$: $R = r + a$"
-                },
-                {
-                  "label": "Buộc ở góc vuông: quạt $90^\\circ$; sát tường: $180^\\circ$"
-                },
-                {
-                  "label": "Làm tròn MỘT LẦN ở bước cuối"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 1.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB1",
-          "statement": "Điền vào chỗ chấm:[[br]]a) [NB] ★ Đường tròn có đường kính $26$ cm thì bán kính $R = [[blank:1.1cm]]$ cm.[[br]]b) [NB] ★ Đường tròn có bán kính $4{,}5$ cm thì đường kính $d = [[blank:1.1cm]]$ cm.",
-          "figure_given": true,
-          "answer": "a) $13$ cm.[[br]]b) $9$ cm."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 2.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "Góc ở tâm $\\widehat{AOB} = 45^\\circ$. Điền vào chỗ chấm:[[br]]a) [NB] ★ Số đo cung nhỏ $AB$ bằng [[blank:2.4cm]].[[br]]b) [NB] ★ Số đo cung lớn $AB$ bằng [[blank:2.4cm]].",
-          "figure_given": true,
-          "answer": "a) $45^\\circ$.[[br]]b) $315^\\circ$."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 3.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB3",
-          "statement": "Điền vào chỗ chấm (đường tròn bán kính $R$, đường kính $d$, cung $n^\\circ$):[[br]]a) [NB] ★ Độ dài đường tròn: $C = [[blank:1.6cm]] = [[blank:1.6cm]]$.[[br]]b) [NB] ★ Diện tích hình quạt tròn $n^\\circ$: $S_q = [[blank:1.1cm]] \\cdot [[blank:1.6cm]]$.",
-          "figure_given": true,
-          "answer": "a) $C = 2\\pi R = \\pi d$.[[br]]b) $S_q = \\dfrac{n}{360} \\cdot \\pi R^2$."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 4.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB4",
-          "statement": "Tính độ dài đường tròn (lấy $\\pi \\approx 3{,}14$). Điền vào chỗ chấm:[[br]]a) [NB] ★ $R = 7$ cm: $C = [[blank:2.4cm]] \\approx [[blank:2.4cm]]$ cm.[[br]]b) [NB] ★ $d = 20$ cm: $C = [[blank:2.4cm]] \\approx [[blank:2.4cm]]$ cm.[[br]]c) [NB] ★ $R = 1{,}5$ m: $C = [[blank:2.4cm]] \\approx [[blank:2.4cm]]$ m.",
-          "figure_given": true,
-          "answer": "a) $14\\pi \\approx 43{,}96$ cm.[[br]]b) $20\\pi \\approx 62{,}8$ cm.[[br]]c) $3\\pi \\approx 9{,}42$ m."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 5.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB5",
-          "statement": "Tính diện tích hình tròn (lấy $\\pi \\approx 3{,}14$). Điền vào chỗ chấm:[[br]]a) [NB] ★ $R = 6$ cm: $S = [[blank:2.4cm]] \\approx [[blank:2.4cm]]$ cm$^2$.[[br]]b) [NB] ★ $d = 8$ cm: $S = [[blank:2.4cm]] \\approx [[blank:2.4cm]]$ cm$^2$.[[br]]c) [NB] ★ $R = 10$ m: $S = [[blank:2.4cm]] \\approx [[blank:2.4cm]]$ m$^2$.",
-          "figure_given": true,
-          "answer": "a) $36\\pi \\approx 113{,}04$ cm$^2$.[[br]]b) $16\\pi \\approx 50{,}24$ cm$^2$.[[br]]c) $100\\pi \\approx 314$ m$^2$."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 6.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB7",
-          "statement": "Vẽ phác hình vào vở rồi điền vào chỗ chấm:[[br]]a) [NB] ★ Mặt đĩa CD là hình vành khuyên: đường kính ngoài $12$ cm, lỗ giữa đường kính $3$ cm: $R = [[blank:1.1cm]]$ cm, $r = [[blank:1.1cm]]$ cm.[[br]]b) [NB] ★ Khăn tròn đường kính $160$ cm phủ mặt bàn tròn đường kính $108$ cm: $R = [[blank:1.1cm]]$ cm, $r = [[blank:1.1cm]]$ cm.",
-          "figure_given": true,
-          "answer": "a) $R = 6$ cm, $r = 1{,}5$ cm.[[br]]b) $R = 80$ cm, $r = 54$ cm."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 7.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB8",
-          "statement": "Hình vành khuyên giữa $(O; 10\\text{ cm})$ và $(O; 6\\text{ cm})$. Điền vào chỗ chấm (lấy $\\pi \\approx 3{,}14$):[[br]]a) [NB] ★ $S_1 = [[blank:2.4cm]] = [[blank:1.6cm]]$ (cm$^2$).[[br]]b) [NB] ★ $S_2 = [[blank:2.4cm]] = [[blank:1.6cm]]$ (cm$^2$).[[br]]c) [NB] ★ $S = S_1 - S_2 = [[blank:1.6cm]] \\approx [[blank:1.6cm]]$ (cm$^2$).",
-          "figure_given": true,
-          "answer": "a) $\\pi \\cdot 10^2 = 100\\pi$.[[br]]b) $\\pi \\cdot 6^2 = 36\\pi$.[[br]]c) $64\\pi \\approx 200{,}96$ cm$^2$."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 8.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB6",
-          "statement": "Đọc Hình 8 rồi điền vào chỗ chấm (lấy $\\pi \\approx 3{,}14$):[[br]]a) [NB] ★ $R = [[blank:1.1cm]]$ cm, $n = [[blank:1.1cm]]^\\circ$.[[br]]b) [NB] ★ $l = [[blank:3.2cm]] \\approx [[blank:1.6cm]]$ cm.[[br]]c) [NB] ★ $S_q = [[blank:3.2cm]] \\approx [[blank:1.6cm]]$ cm$^2$.",
-          "figure_given": true,
-          "answer": "a) $R = 12$ cm, $n = 30^\\circ$.[[br]]b) $l = \\dfrac{30}{360} \\cdot 2\\pi \\cdot 12 = 2\\pi \\approx 6{,}28$ cm.[[br]]c) $S_q = \\dfrac{30}{360} \\cdot \\pi \\cdot 12^2 = 12\\pi \\approx 37{,}68$ cm$^2$.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=1.89]\n  \\fill[brand!18] (0.0000,0.0000) -- (1.7854,0.6498) arc (20.0000:50.0000:1.9000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) circle (1.9000);\n  \\draw[ink] (0.0000,0.0000) -- (1.7854,0.6498);\n  \\draw[ink] (0.0000,0.0000) -- (1.2213,1.4555);\n  \\draw[ink, line width=1.6pt] (1.7854,0.6498) arc (20.0000:50.0000:1.9000);\n  \\draw[ink, line width=0.5pt] (0.3571,0.1300) arc (20.0000:50.0000:0.3800);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.7854,0.6498) circle (1.3pt);\n  \\fill[ink] (1.2213,1.4555) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$O$};\n  \\node[inner sep=0pt] at (2.0673,0.7524) {$A$};\n  \\node[inner sep=0pt] at (1.4141,1.6853) {$B$};\n  \\node[inner sep=0pt] at (1.0383,0.6871) {$30^\\circ$};\n  \\node[inner sep=0pt] at (1.0471,0.0430) {$12$ cm};\n\\end{tikzpicture}",
-            "caption": "Hình 8",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 9.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH1",
-          "statement": "[TH] Cho đường tròn bán kính $R = 6$ cm. Tính độ dài cung $150^\\circ$ và diện tích hình quạt tròn ứng với cung đó (lấy $\\pi \\approx 3{,}14$).",
-          "figure_given": false,
-          "hints": [
-            "Xác định $R$ và $n$ trước. Đại lượng nào là độ dài, đại lượng nào là diện tích?"
-          ],
-          "answer": "$l = \\dfrac{150}{360} \\cdot 2\\pi \\cdot 6 = 5\\pi \\approx 15{,}7$ (cm).[[br]]$S_q = \\dfrac{150}{360} \\cdot \\pi \\cdot 6^2 = 15\\pi \\approx 47{,}1$ (cm$^2$).[[br]]Vậy cung dài khoảng $15{,}7$ cm, hình quạt có diện tích khoảng $47{,}1$ cm$^2$."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 10.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH2",
-          "statement": "[TH] Mặt một đĩa CD có dạng hình vành khuyên giới hạn bởi hai đường tròn đồng tâm bán kính $6$ cm và $1{,}5$ cm. Tính diện tích mặt đĩa (lấy $\\pi \\approx 3{,}14$, làm tròn đến hàng đơn vị).",
-          "figure_given": false,
-          "hints": [
-            "Mặt đĩa là phần nằm giữa hai đường tròn nào? Lấy hình nào trừ hình nào?"
-          ],
-          "answer": "$S = \\pi \\cdot 6^2 - \\pi \\cdot 1{,}5^2 = 33{,}75\\pi \\approx 106$ (cm$^2$).[[br]]Vậy mặt đĩa có diện tích khoảng $106$ cm$^2$."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 11.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH3",
-          "statement": "[TH] Kim phút của một chiếc đồng hồ dài $10$ cm. Sau một khoảng thời gian, đầu kim phút đi được một cung dài $15{,}7$ cm. Kim phút đã quay được một góc bao nhiêu độ? (lấy $\\pi \\approx 3{,}14$)",
-          "figure_given": false,
-          "hints": [
-            "Đầu kim vạch nên cung tròn có bán kính bằng gì? Công thức độ dài cung còn thiếu gì?"
-          ],
-          "answer": "Cung có $R = 10$ cm, $l = 15{,}7$ cm.[[br]]$\\dfrac{n}{360} \\cdot 2 \\cdot 3{,}14 \\cdot 10 = 15{,}7$.[[br]]$\\Rightarrow n = \\dfrac{15{,}7 \\cdot 360}{62{,}8} = 90$.[[br]]Vậy kim phút quay được góc $90^\\circ$."
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 12.",
-          "level": 3,
-          "tier": "btvn",
-          "dang_id": "VD1",
-          "statement": "[VD] \\textbf{Bài toán thực tế.} Một sân cỏ hình chữ nhật $ABCD$ có $AB = 10$ m, $BC = 6$ m. Người ta đặt một vòi phun nước ở góc $A$, vòi tưới xa được $4$ m theo mọi hướng (Hình 9). Tính diện tích phần sân cỏ \\textit{không} được tưới (lấy $\\pi \\approx 3{,}14$).",
-          "figure_given": false,
-          "solution": "Vì vòi đặt ở góc vuông $A$, tưới xa $4$ m nên phần được tưới là hình quạt tâm $A$, $R = 4$ m, $n = \\widehat{DAB} = 90^\\circ$.[[br]]$S_q = \\dfrac{90}{360} \\cdot \\pi \\cdot 4^2 = 4\\pi$ (m$^2$).[[br]]$S_{ABCD} = 10 \\cdot 6 = 60$ (m$^2$).[[br]]$S = 60 - 4\\pi \\approx 47{,}44$ (m$^2$).[[br]]Vậy phần sân không được tưới khoảng $47{,}44$ m$^2$.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=1.61]\n  \\fill[brand!18] (0.0000,0.0000) -- (1.2000,0.0000) arc (0.0000:90.0000:1.2000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) -- (3.0000,0.0000) -- (3.0000,1.8000) -- (0.0000,1.8000) -- cycle;\n  \\draw[ink] (1.2000,0.0000) arc (0.0000:90.0000:1.2000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.0000,1.8000) circle (1.3pt);\n  \\fill[ink] (0.0000,1.8000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.1839,-0.1543) {$A$};\n  \\node[inner sep=0pt] at (3.1543,-0.1839) {$B$};\n  \\node[inner sep=0pt] at (3.1839,1.9543) {$C$};\n  \\node[inner sep=0pt] at (-0.1543,1.9839) {$D$};\n  \\node[inner sep=0pt] at (1.5000,-0.2400) {$10$ m};\n  \\node[inner sep=0pt] at (3.4615,0.9000) {$6$ m};\n\\end{tikzpicture}",
-            "caption": "Hình 9",
-            "pos": "right"
-          }
-        }
-      ]
+     "type": "opener",
+     "title": "MỞ MÀN THỰC TẾ (3--5 phút)",
+     "text": "Một ổ bánh pizza hình tròn được cắt thành $8$ miếng bằng nhau như hình bên.[[br]]1) Mỗi miếng bánh bằng mấy phần của cả ổ bánh?[[br]]2) Góc ở đỉnh của mỗi miếng bánh bằng bao nhiêu độ?[[br]]3) Ta có thể tính diện tích của miếng bánh pizza theo góc ở tâm và bán kính của ổ bánh hay không?",
+     "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[orange!22] (0,0) circle (1.45);\\fill[brand!28] (0,0) -- (1.450,0.000) arc (0:45:1.45) -- cycle;\\draw[ink, line width=1.3pt] (0,0) circle (1.45);\\draw[ink] (1.450,0.000) -- (-1.450,0.000);\\draw[ink] (1.025,1.025) -- (-1.025,-1.025);\\draw[ink] (0.000,1.450) -- (-0.000,-1.450);\\draw[ink] (-1.025,1.025) -- (1.025,-1.025);\\fill[red!55] (0.375,0.905) circle (0.11);\\fill[red!55] (-0.375,0.905) circle (0.11);\\fill[red!55] (-0.905,0.375) circle (0.11);\\fill[red!55] (-0.905,-0.375) circle (0.11);\\fill[red!55] (-0.375,-0.905) circle (0.11);\\fill[red!55] (0.375,-0.905) circle (0.11);\\fill[red!55] (0.905,-0.375) circle (0.11);\\fill[ink] (0,0) circle (1.3pt);\\end{tikzpicture}"
     }
-  ],
-  "btvn_phieu_rieng": true
+   ]
+  },
+  {
+   "kind": "concept",
+   "number": 2,
+   "title": "Kiến thức cần nhớ",
+   "teacher_note": "Thời lượng khoảng $8$ phút. Thẻ $1$ và thẻ $2$ nhắc nhanh về vị trí của điểm, dây, góc ở tâm và số đo cung (học sinh chỉ ôn ở phần này). Thẻ $3$, $4$, $5$ hướng dẫn học sinh ghi nhớ công thức. Giáo viên nhấn mạnh độ dài cung và diện tích hình quạt tròn đều bằng $\\dfrac{n}{360}$ của cả đường tròn và cả hình tròn.",
+   "blocks": [
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "1. Đường tròn",
+     "text": "$\\bullet$\\; Đường tròn tâm $O$ bán kính $R$, kí hiệu $(O; R)$, gồm tất cả các điểm cách $O$ một khoảng bằng $R$.[[br]]$\\bullet$\\; Điểm $M$ nằm trên $(O; R)$ nếu $OM = R$, nằm trong nếu $OM < R$, nằm ngoài nếu $OM > R$.[[br]]$\\bullet$\\; Dây là đoạn thẳng nối hai điểm của đường tròn, ví dụ dây $CD$.[[br]]$\\bullet$\\; Đường kính là dây đi qua tâm, $AB = 2R$; đường kính là dây lớn nhất của đường tròn.",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.4);\\draw[ink] (-1.316,-0.479) -- (1.316,0.479);\\draw[ink] (0,0) -- (-0.243,1.379);\\draw[ink] (-0.803,-1.147) -- (1.072,-0.900);\\fill[ink] (0,0) circle (1.3pt);\\fill[ink] (-1.316,-0.479) circle (1.3pt);\\fill[ink] (1.316,0.479) circle (1.3pt);\\fill[ink] (-0.243,1.379) circle (1.3pt);\\fill[ink] (-0.803,-1.147) circle (1.3pt);\\fill[ink] (1.072,-0.900) circle (1.3pt);\\node[inner sep=1pt] at (0.1,-0.24) {$O$};\\node[inner sep=1pt] at (-0.290,1.645) {$M$};\\node[inner sep=1pt] at (-1.569,-0.571) {$A$};\\node[inner sep=1pt] at (1.569,0.571) {$B$};\\node[inner sep=1pt] at (-0.958,-1.368) {$C$};\\node[inner sep=1pt] at (1.279,-1.073) {$D$};\\node[inner sep=0pt, font=\\scriptsize] at (0.08,0.75) {$R$};\\end{tikzpicture}",
+      "caption": "Bán kính $OM$, đường kính $AB$, dây $CD$"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "2. Góc ở tâm. Số đo cung",
+     "text": "$\\bullet$\\; Góc ở tâm là góc có đỉnh trùng với tâm của đường tròn, ví dụ $\\widehat{AOB} = n^\\circ$.[[br]]$\\bullet$\\; Số đo cung nhỏ bằng số đo góc ở tâm chắn cung đó: sđ $\\wideparen{AmB} = \\widehat{AOB} = n^\\circ$.[[br]]$\\bullet$\\; Số đo cung lớn bằng $360^\\circ$ trừ số đo cung nhỏ có chung hai mút: sđ $\\wideparen{AnB} = 360^\\circ - n^\\circ$.[[br]]$\\bullet$\\; Nửa đường tròn có số đo bằng $180^\\circ$, cả đường tròn có số đo bằng $360^\\circ$.",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.4);\\draw[brand, line width=1.7pt] (1.352,-0.362) arc (-15:65:1.4);\\draw[ink] (0.592,1.269) -- (0,0) -- (1.352,-0.362);\\draw[brand] (0.386,-0.104) arc (-15:65:0.4);\\node[inner sep=0pt, font=\\scriptsize] at (0.598,0.279) {$n^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\fill[ink] (1.352,-0.362) circle (1.3pt);\\fill[ink] (0.592,1.269) circle (1.3pt);\\node[inner sep=1pt] at (-0.2,-0.16) {$O$};\\node[inner sep=1pt] at (0.706,1.514) {$A$};\\node[inner sep=1pt] at (1.613,-0.432) {$B$};\\node[inner sep=0pt, font=\\scriptsize] at (1.495,0.697) {$m$};\\node[inner sep=0pt, font=\\scriptsize] at (-1.495,-0.697) {$n$};\\end{tikzpicture}",
+      "caption": "Góc ở tâm $\\widehat{AOB}$ chắn cung nhỏ $AmB$"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "3. Độ dài đường tròn. Độ dài cung tròn",
+     "text": "$\\bullet$\\; Độ dài đường tròn (chu vi hình tròn) là $C = 2\\pi R = \\pi d$, với $d = 2R$ là đường kính.[[br]]$\\bullet$\\; Độ dài cung $AB$ có số đo $n^\\circ$ là $l = \\dfrac{n}{180}\\pi R$.[[br]]$\\bullet$\\; Nhận xét: cung $n^\\circ$ dài bằng $\\dfrac{n}{360}$ độ dài cả đường tròn, tức là $l = \\dfrac{n}{360} \\cdot C$.",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[white] (0,0) -- (1.316,0.479) arc (20:110:1.4) -- cycle;\\draw[ink] (0,0) circle (1.4);\\draw[ink] (-0.479,1.316) -- (0,0) -- (1.316,0.479);\\draw[ink, line width=1.3pt] (1.316,0.479) arc (20:110:1.4);\\draw[brand] (0.395,0.144) arc (20:110:0.42);\\node[inner sep=0pt, font=\\scriptsize] at (0.321,0.689) {$n^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\fill[ink] (-0.479,1.316) circle (1.3pt);\\fill[ink] (1.316,0.479) circle (1.3pt);\\node[inner sep=1pt] at (-0.18,-0.2) {$O$};\\node[inner sep=1pt] at (-0.571,1.569) {$A$};\\node[inner sep=1pt] at (1.569,0.571) {$B$};\\node[inner sep=0pt, font=\\scriptsize] at (0.759,-0.039) {$R$};\\node[inner sep=1pt] at (0.685,1.468) {$l$};\\end{tikzpicture}",
+      "caption": "Cung $AB$ có số đo $n^\\circ$, độ dài $l$"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "4. Diện tích hình quạt tròn",
+     "text": "$\\bullet$\\; Diện tích hình tròn bán kính $R$ là $S = \\pi R^2$.[[br]]$\\bullet$\\; Hình quạt tròn $OAB$ là phần hình tròn giới hạn bởi một cung tròn và hai bán kính $OA$, $OB$ đi qua hai đầu mút của cung đó.[[br]]$\\bullet$\\; Diện tích hình quạt tròn ứng với cung $n^\\circ$ là $S_q = \\dfrac{n}{360}\\pi R^2$.",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16] (0,0) -- (1.316,0.479) arc (20:110:1.4) -- cycle;\\draw[ink] (0,0) circle (1.4);\\draw[ink] (-0.479,1.316) -- (0,0) -- (1.316,0.479);\\draw[ink, line width=1.3pt] (1.316,0.479) arc (20:110:1.4);\\draw[brand] (0.395,0.144) arc (20:110:0.42);\\node[inner sep=0pt, font=\\scriptsize] at (0.321,0.689) {$n^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\fill[ink] (-0.479,1.316) circle (1.3pt);\\fill[ink] (1.316,0.479) circle (1.3pt);\\node[inner sep=1pt] at (-0.18,-0.2) {$O$};\\node[inner sep=1pt] at (-0.571,1.569) {$A$};\\node[inner sep=1pt] at (1.569,0.571) {$B$};\\node[inner sep=0pt, font=\\scriptsize] at (0.759,-0.039) {$R$};\\end{tikzpicture}",
+      "caption": "Hình quạt tròn $OAB$ (phần tô màu)"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "5. Diện tích hình vành khuyên",
+     "text": "$\\bullet$\\; Hình vành khuyên (còn gọi là hình vành khăn) là phần nằm giữa hai đường tròn có cùng tâm và bán kính khác nhau.[[br]]$\\bullet$\\; Diện tích hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kính $R$ và $r$ ($R > r$) là $S_v = \\pi(R^2 - r^2)$.[[br]]$\\bullet$\\; Nếu phần giữa rộng $a$ thì $R = r + a$ và $r = R - a$.",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16, even odd rule] (0,0) circle (1.5) (0,0) circle (0.8);\\draw[ink] (0,0) circle (1.5);\\draw[ink] (0,0) circle (0.8);\\draw[ink] (0,0) -- (1.149,0.964);\\node[inner sep=0pt, font=\\scriptsize] at (1.425,1.196) {$R$};\\draw[ink] (0,0) -- (-0.693,0.400);\\node[inner sep=0.8pt, font=\\scriptsize, fill=white, fill opacity=1, text opacity=1] at (-0.346,0.200) {$r$};\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (0,-0.24) {$O$};\\end{tikzpicture}",
+      "caption": "Hình vành khuyên (phần tô màu)"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "trap",
+     "title": "Bẫy mất điểm cần tránh",
+     "text": "$\\bullet$\\; Đề cho đường kính thì phải chia đôi để có bán kính trước khi thay số.[[br]]$\\bullet$\\; Phân biệt $\\pi(R^2 - r^2)$ khác với $\\pi(R - r)^2$.[[br]]$\\bullet$\\; Chu vi (hàng rào) quanh hình quạt tròn gồm độ dài cung và hai bán kính.[[br]]$\\bullet$\\; Giữ $\\pi$ ở bước trung gian, chỉ làm tròn một lần ở kết quả cuối và ghi đủ đơn vị."
+    }
+   ]
+  },
+  {
+   "kind": "practice1",
+   "number": 3,
+   "title": "Luyện tập 1 — Nhận biết",
+   "teacher_note": "Thời lượng khoảng $20$ phút. Học sinh làm nhanh từ Bài $1$ đến Bài $8$, mỗi bài đều xác định $R$, $n$ rồi thay vào công thức; giáo viên làm mẫu Ví dụ $1$ trước Bài $5$. Bài $7$ giúp học sinh nắm công thức để vận dụng ở Bài $8$, Bài $10$ và Bài $11$. Riêng Bài $2$ đề không cho giá trị $\\pi$ nên để kết quả $700\\pi$ mm là đủ.",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "\\textbf{Đích của buổi học:} làm được Bài 9, Bài 10 và Bài 11 (cung, hình quạt, hình vành khuyên trong bài toán thực tế)."
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Góc ở tâm và độ dài cung tròn"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 1.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB1",
+     "statement": "[NB] Cho đường tròn $(O)$ như Hình 1, biết số đo $\\wideparen{AmB} = 65^\\circ$. Số đo góc ở tâm $AOB$ là: [[nguon:Sách “Hình học 9 -- Chương 5: Đường tròn” (Trương Ngọc Vỹ), Bài 14, Phần I, Câu 19]]",
+     "solution": "Vì cung nhỏ $\\wideparen{AmB}$ bị chắn bởi góc ở tâm $\\widehat{AOB}$ nên $\\widehat{AOB} = \\text{sđ }\\wideparen{AmB} = 65^\\circ$.[[br]]Vậy chọn A.",
+     "options": [
+      "$65^\\circ$",
+      "$130^\\circ$",
+      "$35^\\circ$",
+      "$25^\\circ$"
+     ],
+     "answer": "A",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.3);\\draw[ink] (-1.102,-0.689) -- (0,0) -- (0.158,-1.290);\\fill[ink] (0,0) circle (1.3pt);\\fill[ink] (-1.102,-0.689) circle (1.3pt);\\fill[ink] (0.158,-1.290) circle (1.3pt);\\node[inner sep=1pt] at (0.06,0.24) {$O$};\\node[inner sep=1pt] at (-1.331,-0.832) {$A$};\\node[inner sep=1pt] at (0.191,-1.558) {$B$};\\node[inner sep=0pt, font=\\scriptsize] at (-0.659,-1.381) {$m$};\\end{tikzpicture}",
+      "caption": "Hình 1",
+      "pos": "ben",
+      "width": "0.26"
+     }
+    },
+    {
+     "type": "problem",
+     "label": "Bài 2.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB2",
+     "statement": "[NB] Bạn Nam đi học từ nhà đến trường bằng chiếc xe đạp có đường kính bánh xe là $700$ mm. Biết rằng hai bánh xe bằng nhau. Tính chu vi của một bánh xe. [[nguon:GK2 THCS Mai Dịch, 2025--2026, Bài 4.1a]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Chu vi của một bánh xe là:[[br]]$C = \\pi d = \\pi \\cdot 700 = 700\\pi \\approx 2199$ (mm).[[br]]Vậy chu vi của một bánh xe là $700\\pi$ mm (khoảng $2199$ mm).\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!12] (0,0) circle (1.2);\\draw[ink] (0,0) circle (1.2);\\draw[ink] (-1.2,0) -- (1.2,0);\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (0,-0.24) {$O$};\\node[inner sep=0pt, font=\\scriptsize] at (0,0.2) {$700$ mm};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip ",
+     "answer": "$700\\pi$ mm"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 3.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB3",
+     "statement": "[NB] Một con lắc di chuyển từ vị trí $A$ đến vị trí $B$ (Hình 2). Tính độ dài quãng đường $AB$ mà con lắc di chuyển, biết rằng sợi dây $OA$ có chiều dài bằng $1{,}2$ mét và số đo góc $AOB$ bằng $60^\\circ$ (lấy $\\pi \\approx 3{,}14$, sợi dây không giãn trong quá trình di chuyển). [[nguon:HK1 Phòng GD\\&ĐT Hai Bà Trưng, 2024--2025, Bài IV.1]]",
+     "solution": "Độ dài quãng đường $AB$ mà con lắc di chuyển là:[[br]]$l = \\dfrac{n}{180}\\pi R = \\dfrac{60}{180} \\cdot \\pi \\cdot 1{,}2 = 0{,}4\\pi \\approx 1{,}256$ (m).[[br]]Vậy độ dài quãng đường $AB$ là khoảng $1{,}256$ m.",
+     "answer": "$\\approx 1{,}256$ m",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink, line width=1.4pt] (-0.75,0) -- (0.75,0);\\draw[ink, dashed] (-0.950,-1.645) -- (0,0) -- (0.950,-1.645);\\draw[brand, line width=1.3pt] (-0.950,-1.645) arc (240.0:300.0:1.9);\\draw[ink] (0,0) -- (0,-1.9);\\fill[ink] (0,-1.9) circle (0.13);\\draw[brand] (-0.250,-0.433) arc (240.0:300.0:0.5);\\node[inner sep=0pt, font=\\scriptsize] at (0.619,-0.5) {$60^\\circ$};\\draw[ink, fill=white] (-0.950,-1.645) circle (0.1);\\draw[ink, fill=white] (0.950,-1.645) circle (0.1);\\node[inner sep=1pt] at (0,0.22) {$O$};\\node[inner sep=1pt] at (-1.110,-1.923) {$A$};\\node[inner sep=1pt] at (1.110,-1.923) {$B$};\\node[inner sep=0pt, font=\\scriptsize] at (-0.895,-0.743) {$1{,}2$ m};\\end{tikzpicture}",
+      "caption": "Hình 2",
+      "pos": "ben",
+      "width": "0.26"
+     }
+    },
+    {
+     "type": "problem",
+     "label": "Bài 4.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB4",
+     "statement": "[NB] Một chiếc đồng hồ quả lắc có thanh treo con lắc dài $60$ cm. Khi hoạt động ổn định, đầu con lắc dao động qua lại trên một mặt phẳng và quét nên một cung tròn có tâm là điểm treo con lắc với góc ở tâm là $30^\\circ$ (Hình 3). Tính độ dài quãng đường con lắc di chuyển từ điểm $A$ đến điểm $B$ (lấy $\\pi \\approx 3{,}14$). [[nguon:HK1 THCS Trưng Vương, 2025--2026, Bài III.1]]",
+     "solution": "Độ dài quãng đường con lắc di chuyển từ điểm $A$ đến điểm $B$ là:[[br]]$l = \\dfrac{n}{180}\\pi R = \\dfrac{30}{180} \\cdot \\pi \\cdot 60 = 10\\pi \\approx 31{,}4$ (cm).[[br]]Vậy độ dài quãng đường con lắc di chuyển là khoảng $31{,}4$ cm.",
+     "answer": "$\\approx 31{,}4$ cm",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink, line width=1.4pt] (-0.75,0) -- (0.75,0);\\draw[ink, dashed] (-0.544,-2.028) -- (0,0) -- (0.544,-2.028);\\draw[brand, line width=1.3pt] (-0.544,-2.028) arc (255.0:285.0:2.1);\\draw[ink] (0,0) -- (0,-2.1);\\fill[ink] (0,-2.1) circle (0.13);\\draw[brand] (-0.129,-0.483) arc (255.0:285.0:0.5);\\node[inner sep=0pt, font=\\scriptsize] at (0.464,-0.5) {$30^\\circ$};\\draw[ink, fill=white] (-0.544,-2.028) circle (0.1);\\draw[ink, fill=white] (0.544,-2.028) circle (0.1);\\node[inner sep=1pt] at (0,0.22) {$O$};\\node[inner sep=1pt] at (-0.626,-2.338) {$A$};\\node[inner sep=1pt] at (0.626,-2.338) {$B$};\\node[inner sep=0pt, font=\\scriptsize] at (-0.692,-0.934) {$60$ cm};\\end{tikzpicture}",
+      "caption": "Hình 3",
+      "pos": "ben",
+      "width": "0.24"
+     }
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Diện tích hình quạt tròn"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 1.} Hình quạt tô màu ở Hình 4 có bán kính bằng $2$ dm và góc ở tâm bằng $150^\\circ$. Tính diện tích của hình quạt đó. [[nguon:GK2 THCS Phan Đình Giót, 2024--2025, Bài 4.1a]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16] (0,0) -- (1.449,0.388) arc (15:165:1.5) -- cycle;\\draw[ink] (-1.449,0.388) -- (0,0) -- (1.449,0.388);\\draw[ink, line width=1.3pt] (1.449,0.388) arc (15:165:1.5);\\draw[brand] (0.406,0.109) arc (15:165:0.42);\\node[inner sep=0pt, font=\\scriptsize] at (0.000,0.760) {$150^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (-0.000,-0.270) {$O$};\\node[inner sep=0pt, font=\\scriptsize] at (0.795,-0.069) {$2$ dm};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 4}\\end{minipage}\\par\\smallskip {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Hình quạt tròn có bán kính $R = [[fill:2]]$ dm và góc ở tâm $n = [[fill:150]]^\\circ$.[[br]]\\hspace*{1.4em}Diện tích của hình quạt tròn đó là:[[br]]\\hspace*{1.4em}$S_q = [[fill:\\dfrac{n}{360}\\pi R^2]] = [[fill:\\dfrac{150}{360}]] \\cdot \\pi \\cdot 2^2 = [[fill:\\dfrac{5\\pi}{3}]]$ (dm$^2$).[[br]]\\hspace*{1.4em}Vậy diện tích của hình quạt tròn đó là $[[fill:\\dfrac{5\\pi}{3}]]$ dm$^2$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 5.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB5",
+     "statement": "[NB] Tính diện tích hình quạt tròn có bán kính $4$ cm và số đo cung là $72^\\circ$ (lấy $\\pi \\approx 3{,}14$ và làm tròn kết quả đến hàng phần trăm). [[nguon:HK1 Ban Mai School, 2024--2025, mã 001, Bài 6a]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Diện tích hình quạt tròn là:[[br]]$S_q = \\dfrac{n}{360}\\pi R^2 = \\dfrac{72}{360} \\cdot \\pi \\cdot 4^2 = 3{,}2\\pi \\approx 10{,}05$ (cm$^2$).[[br]]Vậy diện tích hình quạt tròn là khoảng $10{,}05$ cm$^2$.\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16] (0,0) -- (1.316,0.479) arc (20:92:1.4) -- cycle;\\draw[ink] (-0.049,1.399) -- (0,0) -- (1.316,0.479);\\draw[ink, line width=1.3pt] (1.316,0.479) arc (20:92:1.4);\\draw[brand] (0.395,0.144) arc (20:92:0.42);\\node[inner sep=0pt, font=\\scriptsize] at (0.425,0.630) {$72^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (-0.151,-0.224) {$O$};\\node[inner sep=0pt, font=\\scriptsize] at (0.759,-0.039) {$4$ cm};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip ",
+     "answer": "$\\approx 10{,}05$ cm$^2$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 6.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB6",
+     "statement": "[NB] Một chiếc quạt giấy đang xòe ra có dạng của một hình quạt tròn với bán kính $25$ cm và góc tạo bởi hai thanh nan ngoài cùng của chiếc quạt là $150^\\circ$ (Hình 5). Cho $\\pi \\approx 3{,}14$. Tính diện tích của chiếc quạt (làm tròn kết quả đến hàng đơn vị). [[nguon:HK1 THCS Nguyễn Du, 2025--2026, Bài 4.1a]]",
+     "solution": "Diện tích của chiếc quạt là:[[br]]$S_q = \\dfrac{n}{360}\\pi R^2 = \\dfrac{150}{360} \\cdot \\pi \\cdot 25^2 = \\dfrac{3125}{12}\\pi \\approx 818$ (cm$^2$).[[br]]Vậy diện tích của chiếc quạt là khoảng $818$ cm$^2$.",
+     "answer": "$\\approx 818$ cm$^2$",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16] (0.734,0.197) -- (1.835,0.492) arc (15:165:1.9) -- (-0.734,0.197) arc (165:15:0.76) -- cycle;\\draw[ink!45, line width=0.4pt] (0,0) -- (1.645,0.950);\\draw[ink!45, line width=0.4pt] (0,0) -- (1.344,1.344);\\draw[ink!45, line width=0.4pt] (0,0) -- (0.950,1.645);\\draw[ink!45, line width=0.4pt] (0,0) -- (0.492,1.835);\\draw[ink!45, line width=0.4pt] (0,0) -- (0.000,1.900);\\draw[ink!45, line width=0.4pt] (0,0) -- (-0.492,1.835);\\draw[ink!45, line width=0.4pt] (0,0) -- (-0.950,1.645);\\draw[ink!45, line width=0.4pt] (0,0) -- (-1.344,1.344);\\draw[ink!45, line width=0.4pt] (0,0) -- (-1.645,0.950);\\draw[ink] (1.835,0.492) arc (15:165:1.9);\\draw[ink, line width=0.5pt] (0.734,0.197) arc (15:165:0.76);\\draw[ink] (-1.835,0.492) -- (0,0) -- (1.835,0.492);\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (-0.2,-0.2) {$O$};\\draw[brand] (0.290,0.078) arc (15:165:0.3);\\node[inner sep=1pt, font=\\scriptsize, fill=white] at (0.000,0.560) {$150^\\circ$};\\draw[brand, <->, >=stealth] (0.057,-0.213) -- (1.892,0.279);\\node[inner sep=0pt, font=\\scriptsize] at (1.157,-0.200) {$25$ cm};\\end{tikzpicture}",
+      "caption": "Hình 5",
+      "pos": "ben",
+      "width": "0.32"
+     }
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Diện tích hình vành khuyên"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 7.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB7",
+     "statement": "[NB] Công thức tính diện tích hình vành khuyên tạo bởi hai đường tròn đồng tâm có bán kính $R$ và $r$ (với $R > r$) là [[nguon:Sách “Hình học 9 -- Chương 5: Đường tròn” (Trương Ngọc Vỹ), Bài 15, Phần I, Câu 16; sách in phương án D trùng phương án A, đã đổi D]]",
+     "solution": "Diện tích hình vành khuyên bằng diện tích hình tròn lớn trừ diện tích hình tròn nhỏ: $S_v = \\pi R^2 - \\pi r^2 = \\pi(R^2 - r^2)$.[[br]]Vậy chọn A.",
+     "options": [
+      "$S_v = \\pi(R^2 - r^2)$",
+      "$S_v = \\pi(r^2 - R^2)$",
+      "$S_v = \\pi(R - r)^2$",
+      "$S_v = \\pi(R^2 + r^2)$"
+     ],
+     "answer": "A"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 8.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB8",
+     "statement": "[NB] Mặt đĩa CD (Hình 6) có dạng hình vành khuyên, giới hạn bởi hai đường tròn có bán kính lần lượt $1{,}5$ cm và $6$ cm. Cho $\\pi \\approx 3{,}14$. Hỏi hình vành khuyên có diện tích bằng bao nhiêu centimét vuông (làm tròn kết quả đến hàng đơn vị)? [[nguon:HK1 THCS Phúc Đồng, 2025--2026, Bài IV.1]]",
+     "solution": "Diện tích hình vành khuyên là:[[br]]$S_v = \\pi(R^2 - r^2) = \\pi(6^2 - 1{,}5^2) = 33{,}75\\pi \\approx 106$ (cm$^2$).[[br]]Vậy diện tích hình vành khuyên là khoảng $106$ cm$^2$.",
+     "answer": "$\\approx 106$ cm$^2$",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16, even odd rule] (0,0) circle (1.6) (0,0) circle (0.4);\\draw[ink] (0,0) circle (1.6);\\draw[ink] (0,0) circle (0.4);\\draw[ink] (0,0) -- (1.311,0.918);\\node[inner sep=0.8pt, font=\\scriptsize, fill=white, fill opacity=0.85, text opacity=1] at (0.819,0.574) {$6$ cm};\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (0,-0.24) {$O$};\\draw[ink] (0,0) -- (-0.328,0.229);\\node[inner sep=0.8pt, font=\\scriptsize] at (-0.672,0.470) {$1{,}5$ cm};\\end{tikzpicture}",
+      "caption": "Hình 6",
+      "pos": "ben",
+      "width": "0.26"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "practice2",
+   "number": 4,
+   "title": "Luyện tập 2 — Thông hiểu",
+   "teacher_note": "Thời lượng khoảng $30$ phút cho học sinh tự làm và $21$ phút chữa ba ví dụ: Ví dụ $2$ trước Bài $9$ (lưu ý hàng rào gồm cung và hai bán kính), Ví dụ $3$ trước Bài $10$ (đổi đường kính ra bán kính rồi tính diện tích hình vành khuyên), Ví dụ $4$ trước Bài $11$ (tìm bán kính ngoài). Ở Bài $10$, đề không cho $\\pi \\approx 3{,}14$; bấm $\\pi$ trên máy tính cho kết quả $7{,}04$, còn lấy $3{,}14$ thì ra $7{,}03$.",
+   "blocks": [
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 2.} Một gia đình xây một bồn cây hình tròn có bán kính $OA$ là $15$ m (Hình 7). Phần quạt tròn $AOB$ (phần tô màu) với $\\widehat{AOB} = 120^\\circ$ được dùng để trồng hoa. Phần còn lại của hình tròn (phần không tô màu) dùng để lát gạch (lấy $\\pi \\approx 3{,}14$, các kết quả làm tròn đến hàng phần mười).[[br]]a) Chủ nhà làm hàng rào xung quanh phần trồng hoa (bao gồm cung tròn $AB$, $2$ bán kính $OA$, $OB$). Tính chiều dài hàng rào.[[br]]b) Tính diện tích phần lát gạch. [[nguon:GK2 THCS Nam Từ Liêm, 2025--2026, Bài IV.1]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16] (0,0) -- (1.256,0.725) arc (30:150:1.45) -- cycle;\\draw[ink] (0,0) circle (1.45);\\draw[ink] (-1.256,0.725) -- (0,0) -- (1.256,0.725);\\draw[ink, line width=1.3pt] (1.256,0.725) arc (30:150:1.45);\\draw[brand] (0.364,0.210) arc (30:150:0.42);\\node[inner sep=0pt, font=\\scriptsize] at (0.000,0.760) {$120^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\fill[ink] (-1.256,0.725) circle (1.3pt);\\fill[ink] (1.256,0.725) circle (1.3pt);\\node[inner sep=1pt] at (-0.000,-0.270) {$O$};\\node[inner sep=1pt] at (-1.490,0.860) {$A$};\\node[inner sep=1pt] at (1.490,0.860) {$B$};\\node[inner sep=0pt, font=\\scriptsize] at (0.798,0.068) {$15$ m};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 7}\\end{minipage}\\par\\smallskip {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}a) Độ dài cung tròn $AB$ là:[[br]]\\hspace*{1.4em}$l = [[fill:\\dfrac{n}{180}\\pi R]] = [[fill:\\dfrac{120}{180}]] \\cdot \\pi \\cdot 15 = [[fill:10\\pi]]$ (m).[[br]]\\hspace*{1.4em}Chiều dài hàng rào xung quanh phần trồng hoa là:[[br]]\\hspace*{1.4em}$OA + OB + l = 15 + 15 + [[fill:10\\pi]] = [[fill:30 + 10\\pi]] \\approx [[fill:61{,}4]]$ (m).[[br]]\\hspace*{1.4em}Vậy chiều dài hàng rào khoảng $[[fill:61{,}4]]$ m.[[br]]\\hspace*{1.4em}b) Diện tích của bồn cây hình tròn là:[[br]]\\hspace*{1.4em}$S = \\pi R^2 = \\pi \\cdot [[fill:15^2]] = [[fill:225\\pi]]$ (m$^2$).[[br]]\\hspace*{1.4em}Diện tích phần trồng hoa là:[[br]]\\hspace*{1.4em}$S_q = \\dfrac{120}{360} \\cdot \\pi \\cdot [[fill:15^2]] = [[fill:75\\pi]]$ (m$^2$).[[br]]\\hspace*{1.4em}Diện tích phần lát gạch là:[[br]]\\hspace*{1.4em}$[[fill:225\\pi]] - [[fill:75\\pi]] = [[fill:150\\pi]] \\approx [[fill:471{,}0]]$ (m$^2$).[[br]]\\hspace*{1.4em}Vậy diện tích phần lát gạch khoảng $[[fill:471{,}0]]$ m$^2$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 9.",
+     "tier": "onclass",
+     "level": 2,
+     "dang_id": "TH1",
+     "statement": "Một công viên có dạng một hình quạt tròn $OAB$ giới hạn bởi hai bán kính $OA$, $OB$ sao cho $OA = 50$ m, $\\widehat{AOB} = 72^\\circ$ (lấy $\\pi \\approx 3{,}14$ và các kết quả làm tròn $2$ chữ số thập phân). [[nguon:Thi thử vào 10 lần 3 THCS Thọ Lộc, 2025--2026, Bài IV.1]][[br]]a) [TH] Nếu người ta làm hàng rào xung quanh công viên thì hàng rào có chiều dài là bao nhiêu?[[br]]b) [TH] Người ta trồng cỏ trong công viên với diện tích bằng $30\\%$ diện tích công viên. Tính diện tích trồng cỏ trong công viên.",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}a) Áp dụng công thức tính độ dài cung tròn, độ dài cung $AB$ là:[[br]]$l = \\dfrac{n}{180}\\pi R = \\dfrac{72}{180} \\cdot \\pi \\cdot 50 = 20\\pi$ (m).[[br]]Chiều dài hàng rào xung quanh công viên là:[[br]]$50 + 50 + 20\\pi = 100 + 20\\pi \\approx 162{,}80$ (m).[[br]]Vậy hàng rào có chiều dài khoảng $162{,}80$ m.[[br]]b) Diện tích công viên là:[[br]]$S_q = \\dfrac{n}{360}\\pi R^2 = \\dfrac{72}{360} \\cdot \\pi \\cdot 50^2 = 500\\pi$ (m$^2$).[[br]]Diện tích trồng cỏ trong công viên là:[[br]]$30\\% \\cdot 500\\pi = 150\\pi \\approx 471{,}00$ (m$^2$).[[br]]Vậy diện tích trồng cỏ trong công viên là khoảng $471{,}00$ m$^2$.\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16] (0,0) -- (0.940,1.294) arc (54:126:1.6) -- cycle;\\draw[ink] (-0.940,1.294) -- (0,0) -- (0.940,1.294);\\draw[ink, line width=1.3pt] (0.940,1.294) arc (54:126:1.6);\\draw[brand] (0.247,0.340) arc (54:126:0.42);\\node[inner sep=0pt, font=\\scriptsize] at (0.000,0.760) {$72^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\fill[ink] (-0.940,1.294) circle (1.3pt);\\fill[ink] (0.940,1.294) circle (1.3pt);\\node[inner sep=1pt] at (-0.000,-0.270) {$O$};\\node[inner sep=1pt] at (-1.099,1.513) {$A$};\\node[inner sep=1pt] at (1.099,1.513) {$B$};\\node[inner sep=0pt, font=\\scriptsize] at (0.815,0.397) {$50$ m};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip "
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 3.} Một chiếc long đen (vòng đệm) bằng sắt có bề mặt là một hình vành khuyên. Tính diện tích bề mặt (một mặt) của chiếc long đen này biết rằng đường kính của hai đường tròn đồng tâm lần lượt là $4$ cm và $6$ cm (Hình 8) (với $\\pi \\approx 3{,}14$). [[nguon:Thi thử vào 10 THCS Thái Thịnh, 2026--2027, Câu IV.1]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16, even odd rule] (0,0) circle (1.5) (0,0) circle (1.0);\\draw[ink] (0,0) circle (1.5);\\draw[ink] (0,0) circle (1.0);\\draw[brand, <->, >=stealth] (-1.000,0.000) -- (1.000,0.000);\\node[inner sep=0pt, font=\\scriptsize] at (0,0.2) {$4$ cm};\\draw[ink, thin, densely dotted] (-1.5,0) -- (-1.5,-1.720) (1.5,0) -- (1.5,-1.720);\\draw[brand, <->, >=stealth] (-1.5,-1.720) -- (1.5,-1.720);\\node[inner sep=0pt, font=\\scriptsize] at (0,-1.920) {$6$ cm};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 8}\\end{minipage}\\par\\smallskip {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Bán kính đường tròn lớn là:[[br]]\\hspace*{1.4em}$R = [[fill:6]] : 2 = [[fill:3]]$ (cm).[[br]]\\hspace*{1.4em}Bán kính đường tròn nhỏ là:[[br]]\\hspace*{1.4em}$r = 4 : 2 = [[fill:2]]$ (cm).[[br]]\\hspace*{1.4em}Diện tích bề mặt của chiếc long đen là:[[br]]\\hspace*{1.4em}$S_v = [[fill:\\pi(R^2 - r^2)]] = \\pi([[fill:3^2]] - [[fill:2^2]]) = [[fill:5\\pi]] \\approx [[fill:15{,}7]]$ (cm$^2$).[[br]]\\hspace*{1.4em}Vậy diện tích bề mặt của chiếc long đen khoảng $[[fill:15{,}7]]$ cm$^2$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 10.",
+     "tier": "onclass",
+     "level": 2,
+     "dang_id": "TH2",
+     "statement": "[TH] Một chiếc quạt giấy khi xòe ra có dạng nửa hình tròn bán kính $2{,}2$ dm. Tính diện tích phần giấy của chiếc quạt, biết rằng khi gấp lại, phần giấy có chiều dài khoảng $1{,}6$ dm (làm tròn kết quả đến hàng phần trăm của dm$^2$). [[nguon:GK2 THCS Mai Dịch, 2024--2025, Bài 4.1]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Ta có phần giấy của chiếc quạt là một nửa hình vành khuyên có bán kính lớn $R = 2{,}2$ dm.[[br]]Bán kính phần không dán giấy là:[[br]]$r = 2{,}2 - 1{,}6 = 0{,}6$ (dm).[[br]]Diện tích phần giấy của chiếc quạt là:[[br]]$S = \\dfrac{1}{2} \\cdot \\pi(R^2 - r^2) = \\dfrac{1}{2} \\cdot \\pi(2{,}2^2 - 0{,}6^2) = 2{,}24\\pi \\approx 7{,}04$ (dm$^2$).[[br]]Vậy diện tích phần giấy của chiếc quạt khoảng $7{,}04$ dm$^2$.\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16] (0.510,0.000) -- (1.870,0.000) arc (0:180:1.87) -- (-0.510,0.000) arc (180:0:0.51) -- cycle;\\draw[ink!45, line width=0.4pt] (0,0) -- (1.806,0.484);\\draw[ink!45, line width=0.4pt] (0,0) -- (1.619,0.935);\\draw[ink!45, line width=0.4pt] (0,0) -- (1.322,1.322);\\draw[ink!45, line width=0.4pt] (0,0) -- (0.935,1.619);\\draw[ink!45, line width=0.4pt] (0,0) -- (0.484,1.806);\\draw[ink!45, line width=0.4pt] (0,0) -- (0.000,1.870);\\draw[ink!45, line width=0.4pt] (0,0) -- (-0.484,1.806);\\draw[ink!45, line width=0.4pt] (0,0) -- (-0.935,1.619);\\draw[ink!45, line width=0.4pt] (0,0) -- (-1.322,1.322);\\draw[ink!45, line width=0.4pt] (0,0) -- (-1.619,0.935);\\draw[ink!45, line width=0.4pt] (0,0) -- (-1.806,0.484);\\draw[ink] (1.870,0.000) arc (0:180:1.87);\\draw[ink, line width=0.5pt] (0.510,0.000) arc (0:180:0.51);\\draw[ink] (-1.870,0.000) -- (0,0) -- (1.870,0.000);\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (-0.2,-0.2) {$O$};\\draw[brand, <->, >=stealth] (0.000,-0.220) -- (1.870,-0.220);\\node[inner sep=0pt, font=\\scriptsize] at (1.055,-0.462) {$2{,}2$ dm};\\draw[brand, <->, >=stealth] (-1.87,-0.2) -- (-0.51,-0.2);\\node[inner sep=0pt, font=\\scriptsize] at (-1.190,-0.42) {$1{,}6$ dm};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip "
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "text": "\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}\\textbf{Ví dụ 4.} Dùng một khăn vải hình tròn để phủ lên mặt bàn hình tròn, mặt bàn có đường kính $150$ cm (Hình 9). Biết phần khăn rủ xuống khỏi mép bàn dài $20$ cm. Tính diện tích phần khăn rủ xuống khỏi mép bàn biết bề dày mặt bàn không đáng kể (lấy $\\pi \\approx 3{,}14$, kết quả làm tròn đến hàng đơn vị). [[nguon:HK1 THCS Ngọc Lâm, 2025--2026, Bài IV.1b]]\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16, even odd rule] (0,0) circle (1.52) (0,0) circle (1.2);\\draw[ink] (0,0) circle (1.52);\\draw[ink] (0,0) circle (1.2);\\draw[ink] (-1.2,0) -- (1.2,0);\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (0,-0.24) {$O$};\\node[inner sep=0pt, font=\\scriptsize] at (0,0.2) {$150$ cm};\\draw[brand, line width=1.1pt] (1.2,0) -- (1.52,0);\\fill[ink] (1.2,0) circle (1.3pt);\\fill[ink] (1.52,0) circle (1.3pt);\\node[inner sep=0pt, font=\\scriptsize] at (1.970,0) {$20$ cm};\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 9}\\end{minipage}\\par\\smallskip {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}Bán kính của mặt bàn hình tròn là:[[br]]\\hspace*{1.4em}$r = [[fill:150]] : 2 = [[fill:75]]$ (cm).[[br]]\\hspace*{1.4em}Bán kính của chiếc khăn hình tròn là:[[br]]\\hspace*{1.4em}$R = [[fill:75]] + 20 = [[fill:95]]$ (cm).[[br]]\\hspace*{1.4em}Phần khăn rủ xuống khỏi mép bàn là hình vành khuyên tạo bởi hai đường tròn đồng tâm bán kính $R$ và $r$.[[br]]\\hspace*{1.4em}Diện tích phần khăn rủ xuống khỏi mép bàn là:[[br]]\\hspace*{1.4em}$S_v = \\pi(R^2 - r^2) = \\pi([[fill:95^2]] - [[fill:75^2]]) = [[fill:3400\\pi]] \\approx [[fill:10676]]$ (cm$^2$).[[br]]\\hspace*{1.4em}Vậy diện tích phần khăn rủ xuống khỏi mép bàn khoảng $[[fill:10676]]$ cm$^2$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 11.",
+     "tier": "onclass",
+     "level": 2,
+     "dang_id": "TH3",
+     "statement": "[TH] Một công viên có hồ nước hình tròn với bán kính $50$ m. Xung quanh hồ, người ta xây một lối đi hình vành khăn có chiều rộng $5$ m. Tính diện tích hồ nước và diện tích lối đi (lấy $\\pi \\approx 3{,}14$ và kết quả làm tròn đến hàng đơn vị). [[nguon:HK1 THCS Tân Triều, 2025--2026, Câu 4.1]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Ta có diện tích hồ nước hình tròn là:[[br]]$S = \\pi r^2 = \\pi \\cdot 50^2 = 2500\\pi \\approx 7850$ (m$^2$).[[br]]Bán kính ngoài của lối đi là:[[br]]$R = 50 + 5 = 55$ (m).[[br]]Diện tích lối đi hình vành khuyên là:[[br]]$S_v = \\pi(R^2 - r^2) = \\pi(55^2 - 50^2) = 525\\pi \\approx 1649$ (m$^2$).[[br]]Vậy diện tích hồ nước là khoảng $7850$ m$^2$ và diện tích lối đi là khoảng $1649$ m$^2$.\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16, even odd rule] (0,0) circle (1.54) (0,0) circle (1.4);\\draw[ink] (0,0) circle (1.54);\\draw[ink] (0,0) circle (1.4);\\draw[ink] (0,0) -- (1.4,0);\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (0,-0.24) {$O$};\\node[inner sep=0pt, font=\\scriptsize] at (0.7,0.2) {$50$ m};\\draw[brand, line width=1.1pt] (1.4,0) -- (1.54,0);\\fill[ink] (1.4,0) circle (1.3pt);\\fill[ink] (1.54,0) circle (1.3pt);\\node[inner sep=0pt, font=\\scriptsize] at (1.990,0) {$5$ m};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip "
+    }
+   ]
+  },
+  {
+   "kind": "reflection",
+   "number": 5,
+   "title": "Tổng kết",
+   "teacher_note": "Thời lượng khoảng $2$ phút để học sinh hoàn thành sơ đồ tư duy. Các bài từ Bài $12$ đến Bài $19$ in thành phiếu bài tập về nhà riêng, thời lượng làm khoảng $37$ phút. Buổi học sau giáo viên chữa Bài $17$ và Bài $19$.",
+   "solution": "Đáp án sơ đồ tư duy: $2\\pi R$ · $\\dfrac{n}{180}\\pi R$ · $\\dfrac{n}{360}\\pi R^2$ · $\\pi(R^2 - r^2)$ · chia đôi · kết quả cuối",
+   "blocks": [
+    {
+     "type": "mindmap",
+     "caption": "Điền các ô trống để tự tóm tắt buổi học",
+     "root": "ĐƯỜNG TRÒN $(O; R)$",
+     "branches": [
+      {
+       "label": "Độ dài",
+       "children": [
+        {
+         "label": "Cả đường tròn: $C =$ [[blank:1.6cm]]"
+        },
+        {
+         "label": "Cung $n^\\circ$: $l =$ [[blank:1.6cm]]"
+        }
+       ]
+      },
+      {
+       "label": "Diện tích",
+       "children": [
+        {
+         "label": "Hình tròn: $S = \\pi R^2$"
+        },
+        {
+         "label": "Hình quạt: $S_q =$ [[blank:1.6cm]]"
+        },
+        {
+         "label": "Vành khuyên: $S_v =$ [[blank:1.6cm]]"
+        }
+       ]
+      },
+      {
+       "label": "Khi làm bài",
+       "children": [
+        {
+         "label": "Đề cho đường kính: [[blank:1.6cm]] để có $R$"
+        },
+        {
+         "label": "Giữ $\\pi$ ở các bước trung gian"
+        },
+        {
+         "label": "Làm tròn ở [[blank:1.6cm]]"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "para",
+     "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 12.",
+     "tier": "btvn",
+     "level": 1,
+     "dang_id": "NB9",
+     "statement": "[NB] Một chiếc bàn hình tròn được ghép bởi hai nửa hình tròn có đường kính $AB = 1{,}2$ m (lấy $\\pi \\approx 3{,}14$ và kết quả làm tròn đến chữ số thập phân thứ hai). Tính diện tích mặt bàn. [[nguon:GK2 THCS Nhật Tân, 2025--2026, Bài IV.1a]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Bán kính mặt bàn hình tròn là:[[br]]$R = 1{,}2 : 2 = 0{,}6$ (m).[[br]]Diện tích mặt bàn là:[[br]]$S = \\pi R^2 = \\pi \\cdot 0{,}6^2 = 0{,}36\\pi \\approx 1{,}13$ (m$^2$).[[br]]Vậy diện tích mặt bàn khoảng $1{,}13$ m$^2$.\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!12] (0,0) circle (1.2);\\draw[ink] (0,0) circle (1.2);\\draw[ink] (-1.2,0) -- (1.2,0);\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (0,-0.24) {$O$};\\node[inner sep=0pt, font=\\scriptsize] at (0,0.2) {$1{,}2$ m};\\fill[ink] (-1.2,0) circle (1.3pt);\\fill[ink] (1.2,0) circle (1.3pt);\\node[inner sep=1pt] at (-1.45,0) {$A$};\\node[inner sep=1pt] at (1.45,0) {$B$};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip ",
+     "answer": "$\\approx 1{,}13$ m$^2$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 13.",
+     "tier": "btvn",
+     "level": 1,
+     "dang_id": "NB10",
+     "statement": "[NB] Tính độ dài cung $72^\\circ$ của một đường tròn có bán kính $25$ cm. [[nguon:SGK Toán 9 CTST tập 1, Chương 5, Thực hành 1, tr.99]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Độ dài cung $72^\\circ$ của đường tròn là:[[br]]$l = \\dfrac{n}{180}\\pi R = \\dfrac{72}{180} \\cdot \\pi \\cdot 25 = 10\\pi \\approx 31{,}42$ (cm).[[br]]Vậy độ dài cung tròn là $10\\pi$ cm (khoảng $31{,}42$ cm).\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[white] (0,0) -- (1.316,0.479) arc (20:92:1.4) -- cycle;\\draw[ink] (-0.049,1.399) -- (0,0) -- (1.316,0.479);\\draw[ink, line width=1.3pt] (1.316,0.479) arc (20:92:1.4);\\draw[brand] (0.395,0.144) arc (20:92:0.42);\\node[inner sep=0pt, font=\\scriptsize] at (0.425,0.630) {$72^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (-0.151,-0.224) {$O$};\\node[inner sep=0pt, font=\\scriptsize] at (0.759,-0.039) {$25$ cm};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip ",
+     "answer": "$10\\pi \\approx 31{,}42$ cm"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 14.",
+     "tier": "btvn",
+     "level": 1,
+     "dang_id": "NB11",
+     "statement": "[NB] Tính diện tích của hình quạt tròn bán kính $4$ cm, ứng với cung $36^\\circ$. [[nguon:Tài liệu MathTech, Bài 15, phần Hình quạt tròn, Bài 1 (cũng là SGK KNTT, Bài 5.10)]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Diện tích hình quạt tròn là:[[br]]$S_q = \\dfrac{n}{360}\\pi R^2 = \\dfrac{36}{360} \\cdot \\pi \\cdot 4^2 = 1{,}6\\pi \\approx 5{,}03$ (cm$^2$).[[br]]Vậy diện tích hình quạt tròn là $1{,}6\\pi$ cm$^2$ (khoảng $5{,}03$ cm$^2$).\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16] (0,0) -- (1.316,0.479) arc (20:56:1.4) -- cycle;\\draw[ink] (0.783,1.161) -- (0,0) -- (1.316,0.479);\\draw[ink, line width=1.3pt] (1.316,0.479) arc (20:56:1.4);\\draw[brand] (0.517,0.188) arc (20:56:0.55);\\node[inner sep=0pt, font=\\scriptsize] at (0.701,0.548) {$36^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (-0.24,-0.1) {$O$};\\node[inner sep=0pt, font=\\scriptsize] at (0.759,-0.039) {$4$ cm};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip ",
+     "answer": "$1{,}6\\pi \\approx 5{,}03$ cm$^2$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 15.",
+     "tier": "btvn",
+     "level": 1,
+     "dang_id": "NB12",
+     "statement": "[NB] Một bồn hoa trong công viên có dạng hình vành khăn (tô đậm như Hình 10) người ta muốn trồng hoa bên trong phần tô đậm. Tính diện tích phần trồng hoa, biết rằng bán kính đường tròn lớn là $12$ m và bán kính đường tròn nhỏ là $10$ m. [[nguon:HK1 THCS Phan Đình Giót, 2024--2025, Bài IV.1]]",
+     "solution": "Diện tích phần trồng hoa là:[[br]]$S_v = \\pi(R^2 - r^2) = \\pi(12^2 - 10^2) = 44\\pi \\approx 138{,}23$ (m$^2$).[[br]]Vậy diện tích phần trồng hoa là $44\\pi$ m$^2$ (khoảng $138{,}23$ m$^2$).",
+     "answer": "$44\\pi$ m$^2$",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!45, even odd rule] (0,0) circle (1.5) (0,0) circle (1.25);\\draw[ink] (0,0) circle (1.5);\\draw[ink] (0,0) circle (1.25);\\draw[ink] (0,0) -- (1.229,0.860);\\node[inner sep=0pt, font=\\scriptsize] at (1.524,1.067) {$12$ m};\\draw[ink] (0,0) -- (-1.083,0.625);\\node[inner sep=0.8pt, font=\\scriptsize, fill=white, fill opacity=1, text opacity=1] at (-0.541,0.312) {$10$ m};\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (0,-0.24) {$O$};\\end{tikzpicture}",
+      "caption": "Hình 10",
+      "pos": "ben",
+      "width": "0.26"
+     }
+    },
+    {
+     "type": "problem",
+     "label": "Bài 16.",
+     "tier": "btvn",
+     "level": 1,
+     "dang_id": "NB13",
+     "statement": "[NB] Người ta muốn dùng một chiếc khăn trải bàn hình tròn có đường kính $160$ cm để phủ lên một chiếc bàn hình tròn có đường kính là $108$ cm. Tính diện tích phần khăn rủ xuống khỏi mép bàn (lấy $\\pi \\approx 3{,}14$ và làm tròn đến số thập phân thứ nhất). [[nguon:HK1 THCS Cầu Diễn, 2025--2026, Câu 4.1b]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Bán kính chiếc khăn là:[[br]]$R = 160 : 2 = 80$ (cm).[[br]]Bán kính mặt bàn là:[[br]]$r = 108 : 2 = 54$ (cm).[[br]]Diện tích phần khăn rủ xuống khỏi mép bàn là:[[br]]$S_v = \\pi(R^2 - r^2) = \\pi(80^2 - 54^2) = 3484\\pi \\approx 10939{,}8$ (cm$^2$).[[br]]Vậy diện tích phần khăn rủ xuống khỏi mép bàn khoảng $10939{,}8$ cm$^2$.\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16, even odd rule] (0,0) circle (1.5) (0,0) circle (1.0125);\\draw[ink] (0,0) circle (1.5);\\draw[ink] (0,0) circle (1.0125);\\draw[brand, <->, >=stealth] (-1.012,0.000) -- (1.012,0.000);\\node[inner sep=0pt, font=\\scriptsize] at (0,0.2) {$108$ cm};\\draw[ink, thin, densely dotted] (-1.5,0) -- (-1.5,-1.720) (1.5,0) -- (1.5,-1.720);\\draw[brand, <->, >=stealth] (-1.5,-1.720) -- (1.5,-1.720);\\node[inner sep=0pt, font=\\scriptsize] at (0,-1.920) {$160$ cm};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip ",
+     "answer": "$\\approx 10939{,}8$ cm$^2$"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 17.",
+     "tier": "btvn",
+     "level": 2,
+     "dang_id": "TH4",
+     "statement": "[TH] Bánh xe của một ròng rọc có dạng hình tròn tâm $O$ với chu vi là $460$ mm. Dây Curoa (Courroie) bao bánh xe theo cung $AB$. Tính độ dài phần dây Curoa bao bánh xe theo cung $AB$, biết $\\widehat{AOB} = 144^\\circ$. [[nguon:HK2 THCS Phúc Lợi, 2024--2025, mã 901, Bài 4.1]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Ta có chu vi bánh xe là $C = 2\\pi R = 460$ (mm).[[br]]Số đo cung $AB$ bằng góc ở tâm $\\widehat{AOB} = 144^\\circ$.[[br]]Độ dài phần dây Curoa bao bánh xe theo cung $AB$ là:[[br]]$l = \\dfrac{n}{180}\\pi R = \\dfrac{144}{360} \\cdot 2\\pi R = \\dfrac{144}{360} \\cdot 460 = 184$ (mm).[[br]]Vậy độ dài phần dây Curoa bao bánh xe theo cung $AB$ là $184$ mm.\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\draw[ink] (0,0) circle (1.2);\\draw[brand, line width=1.6pt] (-1.605,-1.056) -- (-1.141,0.371) arc (162:18:1.2) -- (1.605,-1.056);\\draw[ink, dashed] (-1.141,0.371) -- (0,0) -- (1.141,0.371);\\draw[brand] (0.285,0.093) arc (18:162:0.3);\\node[inner sep=0pt, font=\\scriptsize] at (0.000,0.520) {$144^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\fill[ink] (-1.141,0.371) circle (1.3pt);\\fill[ink] (1.141,0.371) circle (1.3pt);\\node[inner sep=1pt] at (0,-0.24) {$O$};\\node[inner sep=1pt] at (-1.427,0.464) {$A$};\\node[inner sep=1pt] at (1.427,0.464) {$B$};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip "
+    },
+    {
+     "type": "problem",
+     "label": "Bài 18.",
+     "tier": "btvn",
+     "level": 2,
+     "dang_id": "TH5",
+     "statement": "Một phần bánh pizza có dạng hình quạt tròn với đường kính $30$ cm, góc ở tâm là $45^\\circ$ (lấy $\\pi \\approx 3{,}14$ và làm tròn kết quả đến hàng đơn vị). [[nguon:GK2 THCS Ngọc Lâm, 2025--2026, mã T901, Bài IV.1]][[br]]\\parbox[t]{0.48\\linewidth}{a) [TH] Tính độ dài cung tròn của miếng pizza.}\\hfill\\parbox[t]{0.48\\linewidth}{b) [TH] Tính diện tích của miếng pizza.}",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}a) Ta có bán kính miếng pizza là:[[br]]$R = 30 : 2 = 15$ (cm).[[br]]Độ dài cung tròn của miếng pizza là:[[br]]$l = \\dfrac{n}{180}\\pi R = \\dfrac{45}{180} \\cdot \\pi \\cdot 15 = 3{,}75\\pi \\approx 12$ (cm).[[br]]Vậy độ dài cung tròn của miếng pizza khoảng $12$ cm.[[br]]b) Diện tích của miếng pizza là:[[br]]$S_q = \\dfrac{n}{360}\\pi R^2 = \\dfrac{45}{360} \\cdot \\pi \\cdot 15^2 = 28{,}125\\pi \\approx 88$ (cm$^2$).[[br]]Vậy diện tích của miếng pizza khoảng $88$ cm$^2$.\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16] (0,0) -- (0.612,1.478) arc (67.5:112.5:1.6) -- cycle;\\draw[ink] (-0.612,1.478) -- (0,0) -- (0.612,1.478);\\draw[ink, line width=1.3pt] (0.612,1.478) arc (67.5:112.5:1.6);\\draw[brand] (0.191,0.462) arc (67.5:112.5:0.5);\\node[inner sep=0pt, font=\\scriptsize] at (0.000,0.840) {$45^\\circ$};\\fill[ink] (0,0) circle (1.3pt);\\node[inner sep=1pt] at (-0.000,-0.270) {$O$};\\node[inner sep=0pt, font=\\scriptsize] at (0.730,0.564) {$15$ cm};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip "
+    },
+    {
+     "type": "problem",
+     "label": "Bài 19.",
+     "tier": "btvn",
+     "level": 2,
+     "dang_id": "TH6",
+     "statement": "[TH] Long đen, hay còn gọi là vòng đệm, là một chi tiết cơ khí có dạng $2$ hình tròn đồng tâm, có lỗ ở giữa. Phần lỗ ở giữa là hình tròn có đường kính $AB = 1{,}8$ cm. Viền ngoài của long đen là hình tròn có đường kính $CD = 2{,}4$ cm. Tính diện tích một bề mặt long đen (làm tròn kết quả với độ chính xác $0{,}005$). [[nguon:Thi thử vào 10 lần 4 Phòng GD\\&ĐT Chương Mỹ, 2025--2026, Bài IV.1b]]",
+     "solution": "\\par\\noindent\\begin{minipage}[t]{0.675\\linewidth}\\vspace{0pt}Ta có bán kính ngoài của long đen là:[[br]]$R = 2{,}4 : 2 = 1{,}2$ (cm).[[br]]Bán kính trong của long đen là:[[br]]$r = 1{,}8 : 2 = 0{,}9$ (cm).[[br]]Diện tích một bề mặt long đen là:[[br]]$S_v = \\pi(R^2 - r^2) = \\pi(1{,}2^2 - 0{,}9^2) = 0{,}63\\pi \\approx 1{,}98$ (cm$^2$).[[br]]Vậy diện tích một bề mặt long đen khoảng $1{,}98$ cm$^2$.\\end{minipage}\\hfill\\begin{minipage}[t]{0.300\\linewidth}\\vspace{0pt}\\centering\\adjustbox{max width=\\linewidth,max totalheight=3.2cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\\fill[brand!16, even odd rule] (0,0) circle (1.35) (0,0) circle (1.0125);\\draw[ink] (0,0) circle (1.35);\\draw[ink] (0,0) circle (1.0125);\\draw[ink] (-1.034,0.868) -- (1.034,-0.868);\\fill[ink] (0,0) circle (1.3pt);\\fill[ink] (1.034,-0.868) circle (1.3pt);\\fill[ink] (-1.034,0.868) circle (1.3pt);\\fill[ink] (0.776,-0.651) circle (1.3pt);\\fill[ink] (-0.776,0.651) circle (1.3pt);\\node[inner sep=1pt] at (-0.16,-0.18) {$O$};\\node[inner sep=1pt] at (-1.226,1.028) {$C$};\\node[inner sep=1pt] at (1.226,-1.028) {$D$};\\node[inner sep=1pt] at (-0.730,0.310) {$A$};\\node[inner sep=1pt] at (0.730,-0.310) {$B$};\\end{tikzpicture}}\\end{minipage}\\par\\smallskip "
+    }
+   ]
+  }
+ ]
 }

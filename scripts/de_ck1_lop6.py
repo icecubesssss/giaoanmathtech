@@ -209,7 +209,7 @@ DE["on1"] = dict(
           "Hình bình hành (1) không có trục đối xứng; hình tròn, hình thang cân, hình chữ nhật đều có.", "Hình có trục đối xứng"),
         T("lomonoxop#I.5", r"Cho $a=2^4\cdot3$; $b=2\cdot3\cdot7$. Khi đó $\mathrm{BCNN}(a,b)$ bằng",
           [r"$2\cdot3$", r"$2^4\cdot3\cdot7$", r"$2\cdot3\cdot7$", r"$2^4\cdot3$"], "B",
-          r"Lấy các thừa số nguyên tố chung và riêng $2$, $3$, $7$ với số mũ lớn nhất: $\mathrm{BCNN}(a,b)=2^4\cdot3\cdot7$.", "BCNN"),
+          r"Thừa số chung và riêng $2$, $3$, $7$ với số mũ lớn nhất: $\mathrm{BCNN}(a,b)=2^4\cdot3\cdot7$.", "BCNN"),
         T("nguyenbinhkhiem#I.1", r"Kết quả của $3^4$ là:", ["$12$", "$81$", "$64$", "$7$"], "B",
           r"$3^4=3\cdot3\cdot3\cdot3=81$.", "Tính luỹ thừa"),
         T("phucdien#I.4", r"Tập hợp các ước của $7$ là", [r"$\{1;7\}$", r"$\{7;-7\}$", r"$\{-1;-7;1;7\}$", r"$\{-1;1\}$"], "C",
@@ -306,8 +306,9 @@ DE["on2"] = dict(
               "dongocdu#II.1b", "Cộng số nguyên, tính hợp lí", 4),
             Y("b", 0.5, r"$63\cdot79+79\cdot38-79$", [(r"$=79\cdot(63+38-1)$", 0.25), (r"$=79\cdot100=7900$.", 0.25)],
               "ngocthuy#1c", "Tính chất phân phối", 4),
-            Y("c", 0.5, r"$120-\{17+[3^2\cdot2:(10-2^5:2^3)]\}$", [(r"$=120-\{17+[9\cdot2:(10-4)]\}$", 0.25), (r"$=120-\{17+18:6\}=120-20=100$.", 0.25)],
-              "tantrieu#II.1c", "Biểu thức nhiều tầng ngoặc, luỹ thừa", 6),
+            # 18/12 cùng lỗi "ý quá dài": Tân Triều II.1c (0,75đ ở đề gốc) → Phúc Đồng II.1c (0,5đ ở đề gốc)
+            Y("c", 0.5, r"$407-[(190-170):2^2+3^2]:2$", [(r"$=407-[20:4+9]:2$", 0.25), (r"$=407-14:2=407-7=400$.", 0.25)],
+              "phucdong#II.1c", "Biểu thức có ngoặc, luỹ thừa", 5),
         ]),
         B(2, "Tìm x", "Tìm số nguyên $x$, biết:", [
             Y("a", 0.5, r"$(x-3)-12=25$", [(r"$x-3=25+12=37$", 0.25), (r"$x=40$.", 0.25)], "donganh#2a", "Tìm x hai bước", 3),
@@ -469,8 +470,9 @@ DE["ct1"] = dict(
               "quocoai#II.1c", "Tính chất phân phối", 4),
             Y("c", 0.5, r"$(55-537)-(463-45)$", [(r"$=55-537-463+45$", 0.25), (r"$=(55+45)-(537+463)=100-1000=-900$.", 0.25)],
               "donganh#3b", "Quy tắc dấu ngoặc", 4),
-            Y("d", 0.5, r"$63\cdot27-20\cdot[(30-3^2):3+2^3]$", [(r"$=1701-20\cdot[21:3+8]$", 0.25), (r"$=1701-20\cdot15=1701-300=1401$.", 0.25)],
-              "phucdien#II.1c", "Biểu thức có ngoặc, luỹ thừa", 6),
+            # 18/12 nhận xét "ý d quá dài": Phúc Diễn II.1c (0,75đ ở đề gốc) → Ngọc Lâm II.1d (0,5đ ở đề gốc)
+            Y("d", 0.5, r"$(3^2\cdot2^3-24):3+2025^0$", [(r"$=(9\cdot8-24):3+1$", 0.25), (r"$=(72-24):3+1=48:3+1=16+1=17$.", 0.25)],
+              "ngoclam#II.1d", "Biểu thức có ngoặc, luỹ thừa", 5),
         ]),
         B(2, "Tìm x", "Tìm số nguyên $x$, biết:", [
             Y("a", 0.5, r"$23-x=19$", [(r"$x=23-19$", 0.25), (r"$x=4$.", 0.25)], "phucdong#II.2a", "Tìm x một bước", 3),
@@ -662,6 +664,177 @@ DE["ct3"] = dict(
 
 
 # ======================================================================= KIỂM + XUẤT
+# ------------------------------------------------------------------ SỬA 18/12/2026 theo nhận xét tab "Đề thi HK1"
+# (Bài 1 điểm thành phần từng bước chưa rõ; Bài 2 thiếu kết luận; quét lỗi tương tự: Bài 4 ý thiếu kết luận).
+# Gemini viết (scripts/gemini/viec_1812_sua_hk1_lop6.py), Claude soát. Khoá "đề|bài|ý"; None = dòng trung gian không điểm.
+SUA_BUOC = {
+    'on1|1|c': [
+        '$=\\{310-[13+3^3]\\}:9+1$',
+        ('$=\\{310-[13+27]\\}:9+1$', 0.25),
+        '$=\\{310-40\\}:9+1$',
+        '$=270:9+1$',
+        ('$=30+1=31$.', 0.25),
+    ],
+    'on1|2|a': [
+        ('$x=-19-13$', 0.25),
+        '$x=-32$',
+        ('Vậy $x=-32$.', 0.25),
+    ],
+    'on1|2|b': [
+        ('$x-9=45:3=15$', 0.25),
+        '$x=15+9=24$',
+        ('Vậy $x=24$.', 0.25),
+    ],
+    'on1|2|c': [
+        '$(x-1)^3=3^3$',
+        ('$x-1=3$', 0.25),
+        '$x=4$',
+        ('Vậy $x=4$.', 0.25),
+    ],
+    'on2|1|c': [
+        ('$=407-[20:4+9]:2$', 0.25),
+        '$=407-[5+9]:2$',
+        '$=407-14:2$',
+        ('$=407-7=400$.', 0.25),
+    ],
+    'on2|2|a': [
+        ('$x-3=25+12=37$', 0.25),
+        '$x=37+3=40$',
+        ('Vậy $x=40$.', 0.25),
+    ],
+    'on2|2|b': [
+        ('$2\\cdot(1-x)=84$', 0.25),
+        '$1-x=42$, suy ra $x=-41$',
+        ('Vậy $x=-41$.', 0.25),
+    ],
+    'on2|2|c': [
+        ('$2^{x+5}=12+20=32=2^5$', 0.25),
+        '$x+5=5$, suy ra $x=0$',
+        ('Vậy $x=0$.', 0.25),
+    ],
+    'on2|4|b': [
+        ('Ba hình thoi xếp liền nhau theo chiều dài nên mỗi hình thoi có một đường chéo dài $18:3=6$ (m).', 0.25),
+        ('Đường chéo còn lại bằng chiều rộng sân, dài $4$ m.', 0.25),
+        ('Diện tích một khu trồng cỏ là $6\\cdot4:2=12$ (m$^2$).', 0.25),
+        ('Vậy diện tích một khu trồng cỏ là $12$ m$^2$.', 0.25),
+    ],
+    'on3|2|a': [
+        ('$30+x=24-(-7)=31$', 0.25),
+        '$x=31-30=1$',
+        ('Vậy $x=1$.', 0.25),
+    ],
+    'on3|2|b': [
+        ('$80:2^x=40$', 0.25),
+        '$2^x=2$, suy ra $x=1$',
+        ('Vậy $x=1$.', 0.25),
+    ],
+    'on3|2|c': [
+        ('$x=\\mathrm{ƯCLN}(48,120,168)$; $48=2^4\\cdot3$, $120=2^3\\cdot3\\cdot5$, $168=2^3\\cdot3\\cdot7$', 0.25),
+        '$x=2^3\\cdot3=24$',
+        ('Vậy $x=24$.', 0.25),
+    ],
+    'on3|4|a': [
+        ('$EF=30+14=44$ (m).', 0.25),
+        ('Vậy độ dài đáy $EF$ của khu đất là $44$ m.', 0.25),
+    ],
+    'on3|4|b': [
+        ('Diện tích khu đất là $(30+44)\\cdot24:2=888$ (m$^2$).', 0.25),
+        ('Vậy diện tích khu đất hình thang cân là $888$ m$^2$.', 0.25),
+    ],
+    'ct1|1|c': [
+        ('$=55-537-463+45$', 0.25),
+        '$=(55+45)-(537+463)$',
+        ('$=100-1000=-900$.', 0.25),
+    ],
+    'ct1|1|d': [
+        ('$=(9\\cdot8-24):3+1$', 0.25),
+        '$=(72-24):3+1$',
+        '$=48:3+1$',
+        ('$=16+1=17$.', 0.25),
+    ],
+    'ct1|2|a': [
+        ('$x=23-19$', 0.25),
+        '$x=4$',
+        ('Vậy $x=4$.', 0.25),
+    ],
+    'ct1|2|b': [
+        ('$16:x=8$', 0.25),
+        '$x=16:8=2$',
+        ('Vậy $x=2$.', 0.25),
+    ],
+    'ct1|2|c': [
+        ('$x-1=0$ hoặc $3x+6=0$', 0.25),
+        '$x=1$ hoặc $x=-2$',
+        ('Vậy $x\\in\\{1;-2\\}$.', 0.25),
+    ],
+    'ct1|4|b': [
+        ('$AB$ là cạnh hình thoi nên $AB=60$ m.', 0.25),
+        ('Đáy nhỏ $EF=60-20=40$ (m).', 0.25),
+        ('Diện tích cái ao là $(60+40)\\cdot40:2=2000$ (m$^2$).', 0.25),
+        ('Vậy diện tích của cái ao $ABEF$ là $2000$ m$^2$.', 0.25),
+    ],
+    'ct2|1|d': [
+        ('$=500:\\{150-[64+(-14)]\\}$', 0.25),
+        '$=500:(150-50)$',
+        ('$=500:100=5$.', 0.25),
+    ],
+    'ct2|2|a': [
+        ('$x-16=5$', 0.25),
+        '$x=5+16=21$',
+        ('Vậy $x=21$.', 0.25),
+    ],
+    'ct2|2|b': [
+        ('$x+18=80:(-40)=-2$', 0.25),
+        '$x=-2-18=-20$',
+        ('Vậy $x=-20$.', 0.25),
+    ],
+    'ct2|2|c': [
+        ('$x-3=0$ hoặc $2x-8=0$', 0.25),
+        '$x=3$ hoặc $x=4$',
+        ('Vậy $x\\in\\{3;4\\}$.', 0.25),
+    ],
+    'ct2|4|a': [
+        ('Diện tích mảnh vườn là $25\\cdot15=375$ (m$^2$).', 0.25),
+        ('Vậy diện tích mảnh vườn là $375$ m$^2$.', 0.25),
+    ],
+    'ct2|4|b': [
+        ('Phần trồng cà chua là hình chữ nhật có chiều dài $25-2=23$ (m), chiều rộng $15-2=13$ (m).', 0.5),
+        ('Diện tích phần trồng cà chua là $23\\cdot13=299$ (m$^2$).', 0.25),
+        ('Vậy diện tích phần vườn trồng cà chua là $299$ m$^2$.', 0.25),
+    ],
+    'ct3|2|a': [
+        ('$x:2=-8+5=-3$', 0.25),
+        '$x=(-3)\\cdot2=-6$',
+        ('Vậy $x=-6$.', 0.25),
+    ],
+    'ct3|2|b': [
+        ('$9(x-4)=9$', 0.25),
+        '$x-4=1$, suy ra $x=5$',
+        ('Vậy $x=5$.', 0.25),
+    ],
+    'ct3|2|c': [
+        ('$(x+1)^2=1+8+27=36=6^2$', 0.25),
+        '$x+1=6$, suy ra $x=5$',
+        ('Vậy $x=5$.', 0.25),
+    ],
+    'ct3|4|b': [
+        ('Hình bình hành trồng hoa có cạnh đáy $6$ m, chiều cao tương ứng bằng chiều rộng mảnh đất là $10$ m.', 0.25),
+        ('Diện tích trồng hoa là $6\\cdot10=60$ (m$^2$).', 0.25),
+        ('Vậy diện tích trồng hoa là $60$ m$^2$.', 0.25),
+    ],
+}
+
+
+def ap_sua_buoc():
+    for ma, steps in SUA_BUOC.items():
+        k, so, nhan = ma.split("|")
+        b = next(bb for bb in DE[k]["bai"] if bb["so"] == int(so))
+        yy = next(y for y in b["ys"] if y["nhan"] == nhan)
+        yy["steps"] = steps
+
+
+ap_sua_buoc()
+
 def kiem():
     loi = []
     bo_quan, bo_truong = {}, {}
@@ -743,7 +916,7 @@ def de_bai(b):
     st = f"\\textbf{{({d(tong)} điểm)}} " + b["mo"]
     if b["hinh"] and b.get("ys_canh"):
         st += "".join(BR + f"{yy['nhan']}) \\textit{{({d(yy['diem'])}đ)}} " + yy["de"] for yy in b["ys"])
-        return (f"\\begin{{minipage}}[t]{{0.62\\linewidth}}\\raggedright {st}\\end{{minipage}}\\hfill"
+        return (f"\\par\\noindent\\begin{{minipage}}[t]{{0.62\\linewidth}}\\raggedright {st}\\end{{minipage}}\\hfill"
                 f"\\begin{{minipage}}[t]{{0.35\\linewidth}}\\centering\\adjustbox{{valign=t,max width=0.95\\linewidth,max totalheight=3.8cm}}{{{b['hinh']}}}\\end{{minipage}}")
     if b["hinh"]:  # hình đứng cạnh lời dẫn (renderer ép hình dưới đề rộng 0,44 ⇒ đề tràn trang 3)
         st = (f"\\begin{{minipage}}[t]{{0.50\\linewidth}}\\raggedright {st}\\end{{minipage}}\\hfill"

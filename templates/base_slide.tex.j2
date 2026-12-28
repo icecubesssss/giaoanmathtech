@@ -18,25 +18,21 @@
     \fill[color=ink] ([xshift=0.3in]current page.north west) rectangle ([xshift=0.33in]current page.south west);
   \end{tikzpicture}
 
-  % Có badge "LỚP C" thì nhích lề trên lên để badge KHÔNG đẩy tiêu đề/chữ ký
-  % tràn xuống đáy (badge + khoảng hở chiếm thêm ~1 dòng).
-  ((* if lesson.class_tier *))\vspace*{0.12in}((* else *))\vspace*{0.3in}((* endif *))
+  % Có badge "LỚP C" thì đặt cùng dòng eyebrow và nhích lề trên lên để không đẩy tiêu đề/chữ ký tràn đáy.
+  ((* if lesson.class_tier *))\vspace*{0.08in}((* else *))\vspace*{0.25in}((* endif *))
   \begin{flushleft}
     \hspace*{0.55in}
     \begin{minipage}{0.82\textwidth}
-      \includegraphics[height=26pt]{((( assets_dir )))((( branding.logo_file )))}\par\vspace{14pt}
-      ((* if lesson.class_tier *))
-      {\setlength{\fboxsep}{4pt}\colorbox{ink}{\color{white}\sffamily\bfseries\normalsize\strut\,LỚP ((( lesson.class_tier )))\,}}\par\vspace{7pt}
+      \includegraphics[height=24pt]{((( assets_dir )))((( branding.logo_file )))}\par\vspace{10pt}
+      ((* if lesson.class_tier or lesson.eyebrow *))
+      ((* if lesson.class_tier *)){\setlength{\fboxsep}{4pt}\colorbox{ink}{\color{white}\sffamily\bfseries\normalsize\strut\,LỚP ((( lesson.class_tier )))\,}}((* if lesson.eyebrow *))\hspace{8pt}((* endif *))((* endif *))((* if lesson.eyebrow *)){\color{brand}\sffamily\bfseries\normalsize ((( lesson.eyebrow | upper )))}((* endif *))\par\vspace{8pt}
       ((* endif *))
-      ((* if lesson.eyebrow *))
-      {\color{brand}\sffamily\bfseries\normalsize ((( lesson.eyebrow | upper )))}\par\vspace{7pt}
-      ((* endif *))
-      {\bfseries\huge\color{ink}((( lesson.title | upper )))}\par\vspace{11pt}
-      {\color{brand}\rule{120pt}{3pt}}\par\vspace{11pt}
+      {\bfseries((* if (lesson.title | length) > 50 *))\LARGE((* else *))\huge((* endif *))\color{ink}((( lesson.title | upper )))}\par\vspace{10pt}
+      {\color{brand}\rule{120pt}{3pt}}\par\vspace{10pt}
       ((* if lesson.grade_label *))
       {\color{muted}\large\sffamily ((( lesson.grade_label )))}\par
       ((* endif *))
-      \vspace{9pt}{\color{muted}\normalsize\sffamily Biên soạn: \textbf{((( branding.author_name )))} • ((( branding.author_phone )))}\par
+      \vspace{8pt}{\color{muted}\normalsize\sffamily Biên soạn: \textbf{((( branding.author_name )))} • ((( branding.author_phone )))}\par
     \end{minipage}
   \end{flushleft}
   \vfill

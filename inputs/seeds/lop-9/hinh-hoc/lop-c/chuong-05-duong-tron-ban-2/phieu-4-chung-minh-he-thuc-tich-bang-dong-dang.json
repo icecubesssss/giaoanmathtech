@@ -1,542 +1,332 @@
 {
-  "slug": "phieu-4-chung-minh-he-thuc-tich-bang-dong-dang",
-  "title": "Chứng minh đẳng thức tích bằng tam giác đồng dạng",
-  "eyebrow": "PHIẾU 4 • HÌNH HỌC 9 · CHƯƠNG V — BÀI 16 (LUYỆN TẬP)",
-  "grade_label": "Lớp 9 • Hình học",
-  "class_tier": "C",
-  "khuon": "chung_minh",
-  "btvn_phieu_rieng": true,
-  "stages": [
+ "slug": "phieu-4-chung-minh-he-thuc-tich-bang-dong-dang",
+ "title": "Chứng minh đẳng thức tích và hai góc bằng nhau bằng tam giác đồng dạng",
+ "eyebrow": "HÌNH HỌC — CHƯƠNG V · PHIẾU 4",
+ "grade_label": "Lớp 9 • Hình học",
+ "class_tier": "C",
+ "khuon": "chung_minh",
+ "chuong": "chuong-05-duong-tron-ban-2",
+ "btvn_phieu_rieng": true,
+ "luat_16_11": true,
+ "luat_30_11": true,
+ "don_trang": true,
+ "ve_vao_vo": true,
+ "hinh_to": true,
+ "stages": [
+  {
+   "kind": "review",
+   "number": 1,
+   "title": "Khám phá",
+   "teacher_note": "Thời lượng 3--5 phút. Đáp án: $AB = AC$, $OB = OC$ nên $OA$ là đường trung trực của $BC$; các góc vuông gồm $\\widehat{ABO}$, $\\widehat{ACO}$ và các góc tại $H$; tổng hai góc nhọn bằng $90^\\circ$.",
+   "blocks": [
     {
-      "kind": "review",
-      "number": 1,
-      "title": "Khám phá",
-      "teacher_note": "Không tính bằng số (góp ý 09/10): câu a, b dẫn vào trường hợp đồng dạng g.g của hai tam giác vuông (Lớp 8), công cụ duy nhất của buổi này. Hệ thức lượng đã giảm tải, HS không được dùng thẳng. Câu c cho đẳng thức tích đầu tiên $AB^2 = AH \\cdot AO$.",
-      "blocks": [
-        {
-          "type": "para",
-          "text": "\\textbf{Hai tích bằng nhau — trùng hợp hay có lí do?}"
-        },
-        {
-          "type": "noted",
-          "variant": "note",
-          "text": "Tam giác $ABO$ vuông tại $B$, đường cao $BH$ (Hình 1).[[br]]\\textbf{a)} Hai tam giác vuông $AHB$ và $ABO$ có chung góc nào?[[br]]\\textbf{b)} Hai tam giác đó có đồng dạng không? Viết các tỉ số cạnh tương ứng bằng nhau.[[br]]\\textbf{c)} Từ tỉ số $\\dfrac{AH}{AB} = \\dfrac{AB}{AO}$ rút ra được đẳng thức nào giữa $AB$, $AH$, $AO$?",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) -- (3.4000,0.0000);\n  \\draw[ink] (3.4000,0.0000) -- (0.7529,1.4118);\n  \\draw[ink] (0.0000,0.0000) -- (0.7529,1.4118);\n  \\draw[ink] (0.7529,1.4118) -- (0.7529,0.0000);\n  \\draw[ink] (0.7529,0.1600) -- (0.9129,0.1600) -- (0.9129,0.0000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.4000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.7529,1.4118) circle (1.3pt);\n  \\fill[ink] (0.7529,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$O$};\n  \\node[inner sep=0pt] at (3.6364,-0.0417) {$A$};\n  \\node[inner sep=0pt] at (0.6708,1.6373) {$B$};\n  \\node[inner sep=0pt] at (0.7529,-0.2400) {$H$};\n\\end{tikzpicture}",
-            "caption": "Hình 1",
-            "pos": "right"
-          }
-        }
-      ]
+     "type": "opener",
+     "title": "KIỂM TRA BÀI CŨ (3--5 phút)",
+     "text": "Từ điểm $A$ nằm ngoài đường tròn $(O)$ kẻ hai tiếp tuyến $AB$, $AC$ ($B$, $C$ là hai tiếp điểm), $OA$ cắt $BC$ tại $H$ (xem hình bên).[[br]]1) Vì sao $OA \\perp BC$?[[br]]2) Kể tên các góc vuông đỉnh $B$, $C$, $H$ trên hình.[[br]]3) Trong tam giác vuông $ABO$, hai góc nhọn $\\widehat{BAO}$ và $\\widehat{BOA}$ có tổng bằng bao nhiêu?",
+     "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.9000);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (4.3000,0.0000);\n  \\draw[ink] (0.8395,1.7045) -- (0.8395,-1.7045);\n  \\draw[ink] (0.7688,1.5609) -- (0.9124,1.4902) -- (0.9831,1.6338);\n  \\draw[ink] (0.7688,-1.5609) -- (0.9124,-1.4902) -- (0.9831,-1.6338);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.3000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.8395,1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,-1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (4.5400,0.0000) {$A$};\n  \\node[inner sep=0pt] at (0.9895,1.9643) {$B$};\n  \\node[inner sep=0pt] at (0.9895,-1.9643) {$C$};\n  \\node[inner sep=0pt] at (1.0234,0.1543) {$H$};\n\\end{tikzpicture}"
     },
     {
-      "kind": "concept",
-      "number": 2,
-      "title": "Kiến thức trọng tâm",
-      "teacher_note": "Phần A đọc đúng lời SGK Toán 8 tập 2 (Bài 36, Định lí 1, tr.98). Phần B là phương pháp cho vế tích của ý b Câu IV.2: đọc từng ý ở 66 đề Kì I, khuôn hai tiếp tuyến $OH \\cdot OA = R^2$ có ở 24\\% đề, có đường kính 15\\%, hai cát tuyến bắc cầu 6\\%. Hệ thức lượng đã giảm tải nên mọi đẳng thức tích phải đi qua tam giác đồng dạng.",
-      "blocks": [
-        {
-          "type": "para",
-          "variant": "part",
-          "text": "A. Lý thuyết"
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "1. HAI TAM GIÁC VUÔNG ĐỒNG DẠNG (LỚP 8)",
-          "text": "\\nhanly{Định lí.} Nếu một góc nhọn của tam giác vuông này bằng một góc nhọn của tam giác vuông kia thì hai tam giác vuông đó đồng dạng với nhau.[[br]]\\nhanly{Từ tỉ số ra tích:} $\\triangle AHB \\backsim \\triangle ABO \\Rightarrow \\dfrac{AH}{AB} = \\dfrac{AB}{AO} \\Rightarrow AB^2 = AH \\cdot AO$.[[br]]\\nhanly{Chú ý:} viết hai tam giác đúng thứ tự đỉnh tương ứng: đỉnh góc vuông ứng với đỉnh góc vuông, đỉnh góc chung ứng với đỉnh góc chung.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) -- (3.4000,0.0000);\n  \\draw[ink] (3.4000,0.0000) -- (0.7529,1.4118);\n  \\draw[ink] (0.0000,0.0000) -- (0.7529,1.4118);\n  \\draw[ink] (0.7529,1.4118) -- (0.7529,0.0000);\n  \\draw[ink] (0.7529,0.1600) -- (0.9129,0.1600) -- (0.9129,0.0000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.4000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.7529,1.4118) circle (1.3pt);\n  \\fill[ink] (0.7529,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$O$};\n  \\node[inner sep=0pt] at (3.6364,-0.0417) {$A$};\n  \\node[inner sep=0pt] at (0.6708,1.6373) {$B$};\n  \\node[inner sep=0pt] at (0.7529,-0.2400) {$H$};\n\\end{tikzpicture}",
-            "caption": "$\\triangle AHB$ và $\\triangle ABO$ vuông, chung góc $A$",
-            "pos": "below"
-          }
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "2. KIẾN THỨC ĐÃ HỌC THƯỜNG DÙNG",
-          "text": "\\nhanly{Tiếp tuyến (Bài 16):} Tiếp tuyến vuông góc với bán kính đi qua tiếp điểm.[[br]]\\nhanly{Hai tiếp tuyến (Phiếu 3):} $AB = AC$, $OB = OC$ $\\Rightarrow OA$ là đường trung trực của $BC$ $\\Rightarrow OA \\perp BC$.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.2000);\n  \\draw[ink] (2.8000,0.0000) -- (0.5143,1.0842);\n  \\draw[ink] (2.8000,0.0000) -- (0.5143,-1.0842);\n  \\draw[ink] (0.0000,0.0000) -- (0.5143,1.0842);\n  \\draw[ink] (0.0000,0.0000) -- (0.5143,-1.0842);\n  \\draw[ink] (0.0000,0.0000) -- (2.8000,0.0000);\n  \\draw[ink] (0.5143,1.0842) -- (0.5143,-1.0842);\n  \\draw[ink] (0.5143,0.1600) -- (0.6743,0.1600) -- (0.6743,0.0000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.8000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.5143,1.0842) circle (1.3pt);\n  \\fill[ink] (0.5143,-1.0842) circle (1.3pt);\n  \\fill[ink] (0.5143,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (3.0400,0.0000) {$A$};\n  \\node[inner sep=0pt] at (0.6643,1.3440) {$B$};\n  \\node[inner sep=0pt] at (0.6643,-1.3440) {$C$};\n  \\node[inner sep=0pt] at (0.3600,0.1839) {$H$};\n\\end{tikzpicture}",
-            "caption": "$OA \\perp BC$ tại $H$, $AB \\perp OB$ tại $B$",
-            "pos": "below"
-          }
-        },
-        {
-          "type": "para",
-          "variant": "part",
-          "text": "B. Phương pháp chứng minh — các dạng quen thuộc"
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "DẠNG 1. MỘT CẶP TAM GIÁC VUÔNG CHUNG GÓC NHỌN",
-          "text": "\\nhanly{Phương pháp.} đưa về hai tam giác đồng dạng.[[br]]\\nhanly{Bước 1 (nháp):} Đổi tích thành tỉ số $\\dfrac{AE}{AD} = \\dfrac{AC}{AB}$, đọc ra $\\triangle AEC$ và $\\triangle ADB$.[[br]]\\nhanly{Bước 2:} Chỉ ra góc vuông và góc nhọn chung (g.g).[[br]]\\nhanly{Bước 3:} Viết tỉ số cạnh tương ứng $\\Rightarrow$ đẳng thức tích.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.0000,2.0000) -- (0.0000,0.0000);\n  \\draw[ink] (0.0000,0.0000) -- (3.4000,0.0000);\n  \\draw[ink] (1.0000,2.0000) -- (3.4000,0.0000);\n  \\draw[ink] (0.0000,0.0000) -- (1.3934,1.6721);\n  \\draw[ink] (3.4000,0.0000) -- (0.6800,1.3600);\n  \\draw[ink] (0.7516,1.5031) -- (0.8947,1.4316) -- (0.8231,1.2884);\n  \\fill[ink] (1.0000,2.0000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.4000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.3934,1.6721) circle (1.3pt);\n  \\fill[ink] (0.6800,1.3600) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.9583,2.2364) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (3.6255,-0.0821) {$C$};\n  \\node[inner sep=0pt] at (1.5477,1.8560) {$D$};\n  \\node[inner sep=0pt] at (0.4722,1.4800) {$E$};\n\\end{tikzpicture}",
-            "caption": "$\\triangle AEC$ và $\\triangle ADB$ vuông, chung góc $A$",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "noted",
-          "variant": "theory",
-          "title": "DẠNG 2. HAI TIẾP TUYẾN: VUÔNG GÓC RỒI ĐẲNG THỨC TÍCH",
-          "text": "\\nhanly{Phương pháp.} lấy góc vuông từ $OA \\perp BC$ và từ tiếp tuyến.[[br]]\\nhanly{Bước 1:} Chứng minh $OA \\perp BC$ tại $H$ (Phiếu 3).[[br]]\\nhanly{Bước 2:} $\\triangle OHB \\backsim \\triangle OBA$ (g.g, chung góc $O$).[[br]]\\nhanly{Bước 3:} Viết tỉ số $\\Rightarrow OH \\cdot OA = OB^2 = R^2$.",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.2000);\n  \\draw[ink] (2.8000,0.0000) -- (0.5143,1.0842);\n  \\draw[ink] (2.8000,0.0000) -- (0.5143,-1.0842);\n  \\draw[ink] (0.0000,0.0000) -- (0.5143,1.0842);\n  \\draw[ink] (0.0000,0.0000) -- (0.5143,-1.0842);\n  \\draw[ink] (0.0000,0.0000) -- (2.8000,0.0000);\n  \\draw[ink] (0.5143,1.0842) -- (0.5143,-1.0842);\n  \\draw[ink] (0.5143,0.1600) -- (0.6743,0.1600) -- (0.6743,0.0000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.8000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.5143,1.0842) circle (1.3pt);\n  \\fill[ink] (0.5143,-1.0842) circle (1.3pt);\n  \\fill[ink] (0.5143,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (3.0400,0.0000) {$A$};\n  \\node[inner sep=0pt] at (0.6643,1.3440) {$B$};\n  \\node[inner sep=0pt] at (0.6643,-1.3440) {$C$};\n  \\node[inner sep=0pt] at (0.3600,0.1839) {$H$};\n\\end{tikzpicture}",
-            "caption": "$\\triangle OHB$ và $\\triangle OBA$ vuông, chung góc $O$",
-            "pos": "right"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "practice1",
-      "number": 3,
-      "title": "Luyện tập 1",
-      "teacher_note": "Hai ví dụ: GV vẽ trên bảng, HS vẽ cùng vào hình nền trên phiếu (Ví dụ 1: hai đường cao $BD$, $CE$; Ví dụ 2: hai tiếp tuyến, các đoạn $OA$, $BC$, $OB$). Khoảng 52 phút với lớp C theo định mức: Bài 1 đến Bài 4 đổi tích ra tỉ lệ thức rồi đọc ra hai tam giác (tử số cùng một tam giác, mẫu số cùng một tam giác) ~10′, Bài 5 đến Bài 7 trắc nghiệm đồng dạng ~8′, 2 ví dụ GV giảng cùng HS điền khuyết theo các bước ~22′ (gồm 5′ vẽ), Bài 8 HS vẽ tiếp, tự trình bày theo các ý giàn giáo a, b vào vở ~12′.",
-      "blocks": [
-        {
-          "type": "para",
-          "text": "\\textbf{Đích của buổi học:} đề thi Câu IV.2 (đề phường Ba Đình) ở Bài 9: ý a chứng minh bốn điểm cùng thuộc một đường tròn (đã học ở Phiếu 2), ý b chứng minh vuông góc (đã học ở Phiếu 3) và đẳng thức tích."
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 1. Ý b — Từ đẳng thức tích đến hai tam giác vuông chung góc nhọn"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 1.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB1",
-          "statement": "[NB] Đẳng thức $OH \\cdot OA = OB^2$ có được từ tỉ lệ thức nào?",
-          "answer": "B",
-          "options": [
-            "$\\dfrac{OH}{OA} = \\dfrac{OA}{OB}$.",
-            "$\\dfrac{OH}{OB} = \\dfrac{OB}{OA}$.",
-            "$\\dfrac{OH}{OB} = \\dfrac{OA}{OB}$.",
-            "$\\dfrac{OB}{OA} = \\dfrac{OA}{OH}$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "Bài 2.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB1",
-          "statement": "[NB] Để có tỉ lệ thức $\\dfrac{OH}{OB} = \\dfrac{OB}{OA}$, cần chứng minh hai tam giác nào đồng dạng?",
-          "answer": "C",
-          "options": [
-            "$\\triangle OHB \\backsim \\triangle OAB$.\\phantom{xxxxx}",
-            "$\\triangle OHB \\backsim \\triangle BOA$.",
-            "$\\triangle OHB \\backsim \\triangle OBA$.",
-            "$\\triangle HOB \\backsim \\triangle OBA$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "Bài 3.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB1",
-          "statement": "[NB] Đẳng thức $CH \\cdot CA = CO \\cdot CB$ có được từ tỉ lệ thức nào?",
-          "answer": "C",
-          "options": [
-            "$\\dfrac{CH}{CO} = \\dfrac{CA}{CB}$.",
-            "$\\dfrac{CH}{CB} = \\dfrac{CA}{CO}$.",
-            "$\\dfrac{CH}{CB} = \\dfrac{CO}{CA}$.",
-            "$\\dfrac{CA}{CB} = \\dfrac{CH}{CO}$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "Bài 4.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB1",
-          "statement": "[NB] Để có tỉ lệ thức $\\dfrac{CH}{CB} = \\dfrac{CO}{CA}$, cần chứng minh hai tam giác nào đồng dạng?",
-          "answer": "B",
-          "options": [
-            "$\\triangle CHO \\backsim \\triangle CAB$.\\phantom{xxxxx}",
-            "$\\triangle CHO \\backsim \\triangle CBA$.",
-            "$\\triangle HCO \\backsim \\triangle CBA$.",
-            "$\\triangle CHO \\backsim \\triangle BCA$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "Bài 5.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Nếu $\\triangle MNP$ và $\\triangle DEF$ có $\\widehat{M} = \\widehat{D} = 90^\\circ$, $\\widehat{P} = 50^\\circ$. Để $\\triangle MNP \\backsim \\triangle DEF$ thì cần thêm điều kiện",
-          "answer": "B",
-          "options": [
-            "$\\widehat{E} = 50^\\circ$.",
-            "$\\widehat{F} = 50^\\circ$.",
-            "$\\widehat{E} = 60^\\circ$.",
-            "$\\widehat{F} = 40^\\circ$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "Bài 6.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Nếu $\\triangle ABC$ và $\\triangle MNP$ có $\\widehat{BAC} = \\widehat{NPM}$, $\\widehat{ACB} = \\widehat{MNP}$, cách viết nào sau đây đúng?",
-          "answer": "B",
-          "options": [
-            "$\\triangle ABC \\backsim \\triangle MNP$.\\phantom{xxxxx}",
-            "$\\triangle ABC \\backsim \\triangle PMN$.",
-            "$\\triangle ABC \\backsim \\triangle PNM$.",
-            "$\\triangle ABC \\backsim \\triangle NMP$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 1.} Cho $\\triangle ABC$ nhọn có ba đỉnh nằm trên $(O)$ và $AB < AC$. Các đường cao $BD$, $CE$ cắt nhau tại $H$ (Hình 2). Vẽ tiếp vào Hình 2 các yếu tố còn thiếu theo đề.[[br]]a) [TH] ★★ Chứng minh $\\triangle BEH \\backsim \\triangle BDA$.[[br]]b) [TH] ★★ Chứng minh $BE \\cdot BA = BH \\cdot BD$.[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]a) Xét $\\triangle BEH$ và $\\triangle BDA$ có:[[br]]$\\widehat{BEH} = \\widehat{BDA} = [[fill:90^\\circ]]$ ($CE \\perp AB$, $BD \\perp AC$)[[br]]$[[fill:\\widehat{ABD}]]$ chung[[br]]$\\Rightarrow \\triangle BEH \\backsim \\triangle [[fill:BDA]]$ (g.g).[[br]]b) Từ $\\triangle BEH \\backsim \\triangle BDA \\Rightarrow \\dfrac{BE}{BD} = [[fill:\\dfrac{BH}{BA}|1.3cm]]$.[[br]]Vậy $BE \\cdot BA = BH \\cdot BD$ (nhân [[fill:chéo]] hai vế).",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (-0.3882,1.4489) -- (-1.3595,-0.6339);\n  \\draw[ink] (-1.3595,-0.6339) -- (1.3595,-0.6339);\n  \\draw[ink] (-0.3882,1.4489) -- (1.3595,-0.6339);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-0.3882,1.4489) circle (1.3pt);\n  \\fill[ink] (-1.3595,-0.6339) circle (1.3pt);\n  \\fill[ink] (1.3595,-0.6339) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (-0.4403,1.7443) {$A$};\n  \\node[inner sep=0pt] at (-1.6414,-0.7365) {$B$};\n  \\node[inner sep=0pt] at (1.6193,-0.7839) {$C$};\n  \\path (-1.7914,-0.9339) rectangle (1.7693,1.8943);\n\\end{tikzpicture}",
-            "tikz_gv": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (-0.3882,1.4489) -- (-1.3595,-0.6339);\n  \\draw[ink] (-1.3595,-0.6339) -- (1.3595,-0.6339);\n  \\draw[ink] (-0.3882,1.4489) -- (1.3595,-0.6339);\n  \\draw[ink] (-1.3595,-0.6339) -- (0.2361,0.7049);\n  \\draw[ink] (1.3595,-0.6339) -- (-0.8738,0.4075);\n  \\draw[ink] (-0.8062,0.5525) -- (-0.6612,0.4849) -- (-0.7288,0.3399);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-0.3882,1.4489) circle (1.3pt);\n  \\fill[ink] (-1.3595,-0.6339) circle (1.3pt);\n  \\fill[ink] (1.3595,-0.6339) circle (1.3pt);\n  \\fill[ink] (0.2361,0.7049) circle (1.3pt);\n  \\fill[ink] (-0.8738,0.4075) circle (1.3pt);\n  \\fill[ink] (-0.3882,0.1810) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.1200,0.2078) {$O$};\n  \\node[inner sep=0pt] at (-0.4403,1.7443) {$A$};\n  \\node[inner sep=0pt] at (-1.6414,-0.7365) {$B$};\n  \\node[inner sep=0pt] at (1.6193,-0.7839) {$C$};\n  \\node[inner sep=0pt] at (0.4199,0.8592) {$D$};\n  \\node[inner sep=0pt] at (-1.0817,0.5275) {$E$};\n  \\node[inner sep=0pt] at (-0.4299,0.4174) {$H$};\n\\end{tikzpicture}",
-            "caption": "Hình 2",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "problem",
-          "label": "Bài 7.",
-          "level": 1,
-          "tier": "onclass",
-          "dang_id": "NB2",
-          "statement": "[NB] Cho $\\triangle ABC$ vuông tại $A$, đường cao $AH$ (Hình 3). Trong hình có những cặp tam giác đồng dạng là",
-          "answer": "D",
-          "options": [
-            "$\\triangle HBA \\backsim \\triangle ABC$.",
-            "$\\triangle HAC \\backsim \\triangle ABC$.",
-            "$\\triangle HAC \\backsim \\triangle HBA$.",
-            "Cả ba câu A, B, C đều đúng."
-          ],
-          "figure_given": true,
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.3000,1.8735) -- (4.0000,0.0000);\n  \\draw[ink] (4.0000,0.0000) -- (0.0000,0.0000);\n  \\draw[ink] (1.3000,1.8735) -- (0.0000,0.0000);\n  \\draw[ink] (1.3000,1.8735) -- (1.3000,0.0000);\n  \\draw[ink] (1.3000,0.1600) -- (1.4600,0.1600) -- (1.4600,0.0000);\n  \\fill[ink] (1.3000,1.8735) circle (1.3pt);\n  \\fill[ink] (4.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.3000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.2583,2.1099) {$A$};\n  \\node[inner sep=0pt] at (4.2255,-0.0821) {$B$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$C$};\n  \\node[inner sep=0pt] at (1.3000,-0.2400) {$H$};\n\\end{tikzpicture}",
-            "caption": "Hình 3",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Mạch 2. Ý b — Hai tiếp tuyến: vuông góc rồi đẳng thức tích"
-        },
-        {
-          "type": "noted",
-          "variant": "example",
-          "text": "\\textbf{Ví dụ 2.} Cho đường tròn $(O; R)$. Từ điểm $A$ nằm ngoài đường tròn kẻ các tiếp tuyến $AB$, $AC$ với đường tròn ($B$, $C$ là các tiếp điểm). Gọi $H$ là giao điểm của $OA$ và $BC$ (Hình 4). Vẽ tiếp vào Hình 4 các yếu tố còn thiếu theo đề.[[br]]a) [TH] ★★ Chứng minh $OA \\perp BC$ tại $H$.[[br]]b) [TH] ★★ Chứng minh $OH \\cdot OA = R^2$.[[br]]{\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]a) $AB$, $AC$ là hai tiếp tuyến của $(O)$ cắt nhau tại $A \\Rightarrow AB = [[fill:AC]]$.[[br]]$OB = OC$ ([[fill:bán kính]] của $(O)$)[[br]]$\\Rightarrow OA$ là [[fill:đường trung trực]] của đoạn thẳng $BC \\Rightarrow OA \\perp BC$ tại $H$.[[br]]b) Xét $\\triangle OHB$ và $\\triangle OBA$ có:[[br]]$\\widehat{OHB} = \\widehat{OBA} = 90^\\circ$ ($OA \\perp BC$ tại $H$, $AB$ là [[fill:tiếp tuyến]] của $(O)$ tại $B$)[[br]]$[[fill:\\widehat{AOB}]]$ chung[[br]]$\\Rightarrow \\triangle OHB \\backsim \\triangle [[fill:OBA]]$ (g.g)[[br]]$\\Rightarrow \\dfrac{OH}{OB} = [[fill:\\dfrac{OB}{OA}|1.3cm]] \\Rightarrow OH \\cdot OA = [[fill:OB^2]]$.[[br]]Vậy $OH \\cdot OA = R^2$ (vì $OB = [[fill:R]]$).",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.2400,0.0000) {$O$};\n  \\path (-0.3900,-1.7651) rectangle (3.8900,1.7651);\n\\end{tikzpicture}",
-            "tikz_gv": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (3.5000,0.0000) -- (0.6429,1.3553);\n  \\draw[ink] (3.5000,0.0000) -- (0.6429,-1.3553);\n  \\draw[ink] (0.0000,0.0000) -- (0.6429,1.3553);\n  \\draw[ink] (0.0000,0.0000) -- (0.6429,-1.3553);\n  \\draw[ink] (0.0000,0.0000) -- (3.5000,0.0000);\n  \\draw[ink] (0.6429,1.3553) -- (0.6429,-1.3553);\n  \\draw[ink] (0.6429,0.1600) -- (0.8029,0.1600) -- (0.8029,0.0000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.5000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.6429,1.3553) circle (1.3pt);\n  \\fill[ink] (0.6429,-1.3553) circle (1.3pt);\n  \\fill[ink] (0.6429,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (3.7400,0.0000) {$A$};\n  \\node[inner sep=0pt] at (0.7929,1.6151) {$B$};\n  \\node[inner sep=0pt] at (0.7929,-1.6151) {$C$};\n  \\node[inner sep=0pt] at (0.4886,0.1839) {$H$};\n\\end{tikzpicture}",
-            "caption": "Hình 4",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "problem",
-          "label": "Bài 8.",
-          "level": 2,
-          "tier": "onclass",
-          "dang_id": "TH3",
-          "statement": "Cho đường tròn $(O; R)$ đường kính $AB$, lấy điểm $M$ bất kì trên đường tròn ($M \\ne A$, $M \\ne B$), tiếp tuyến tại $A$ và $M$ cắt nhau tại $C$. Qua $O$ kẻ đường thẳng vuông góc với dây cung $MB$ cắt tia $CM$ tại $D$, $OD$ cắt $MB$ tại $H$ (Hình 5). Vẽ tiếp vào Hình 5 các yếu tố còn thiếu theo đề:[[br]]a) [TH] ★★ Chứng minh tam giác $OMD$ vuông tại $M$.[[br]]b) [TH] ★★ Chứng minh $\\triangle OHM \\backsim \\triangle OMD$ (g.g) và suy ra $OH \\cdot OD = R^2$.",
-          "answer": "a) Vì $CD$ là tiếp tuyến của $(O)$ tại $M$ $\\Rightarrow CD \\perp OM$ tại $M \\Rightarrow \\triangle OMD$ vuông tại $M$.[[br]]b) Xét $\\triangle OHM$ và $\\triangle OMD$ có:[[br]]$\\widehat{OHM} = \\widehat{OMD} = 90^\\circ$ ($OD \\perp MB$ tại $H$, $CD \\perp OM$ tại $M$)[[br]]$\\widehat{MOD}$ chung[[br]]$\\Rightarrow \\triangle OHM \\backsim \\triangle OMD$ (g.g)[[br]]$\\Rightarrow \\dfrac{OH}{OM} = \\dfrac{OM}{OD}$[[br]]$\\Rightarrow OH \\cdot OD = OM^2$.[[br]]Vậy $OH \\cdot OD = R^2$ (vì $OM = R$).",
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (-1.5000,0.0000) -- (1.5000,0.0000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.5000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.5000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.0000,0.2400) {$O$};\n  \\node[inner sep=0pt] at (-1.8000,0.0000) {$A$};\n  \\node[inner sep=0pt] at (1.8000,0.0000) {$B$};\n  \\path (-1.9500,-0.3900) rectangle (1.9500,2.6588);\n\\end{tikzpicture}",
-            "tikz_gv": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (-1.5000,0.0000) -- (1.5000,0.0000);\n  \\draw[ink] (-1.5000,0.0000) -- (-1.5000,0.9556);\n  \\draw[ink] (-1.5000,0.9556) -- (1.5000,2.3545);\n  \\draw[ink] (0.0000,0.0000) -- (-0.6339,1.3595);\n  \\draw[ink] (-0.6339,1.3595) -- (1.5000,0.0000);\n  \\draw[ink] (0.0000,0.0000) -- (1.5000,2.3545);\n  \\draw[ink] (-1.3400,0.0000) -- (-1.3400,0.1600) -- (-1.5000,0.1600);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.5000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.5000,0.0000) circle (1.3pt);\n  \\fill[ink] (-0.6339,1.3595) circle (1.3pt);\n  \\fill[ink] (-1.5000,0.9556) circle (1.3pt);\n  \\fill[ink] (1.5000,2.3545) circle (1.3pt);\n  \\fill[ink] (0.4330,0.6797) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.0000,-0.2400) {$O$};\n  \\node[inner sep=0pt] at (-1.8000,0.0000) {$A$};\n  \\node[inner sep=0pt] at (1.8000,0.0000) {$B$};\n  \\node[inner sep=0pt] at (-0.7365,1.6414) {$M$};\n  \\node[inner sep=0pt] at (-1.7078,1.0756) {$C$};\n  \\node[inner sep=0pt] at (1.6839,2.5088) {$D$};\n  \\node[inner sep=0pt] at (0.7285,0.7318) {$H$};\n\\end{tikzpicture}",
-            "caption": "Hình 5",
-            "pos": "right"
-          },
-          "ve_tiep": 3,
-          "hints": [
-            "Tiếp tuyến tại $M$ có quan hệ gì với bán kính $OM$?",
-            "Từ hai tam giác đồng dạng, viết tỉ lệ thức chứa $OH$, $OD$ rồi đổi thành tích; $OM$ bằng bao nhiêu?"
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "practice2",
-      "number": 4,
-      "title": "Luyện tập 2",
-      "teacher_note": "Khoảng 21 phút với lớp C theo định mức: HS tự vẽ hình đề phường Ba Đình (~5′), tự trình bày ý b (~16′): phần vuông góc như Phiếu 3, $OH \\cdot OM = R^2$ như Ví dụ 2, Bài 8. Ý a đã học ở Phiếu 2, GV chữa ở phần chữa bài cuối buổi.",
-      "blocks": [
-        {
-          "type": "para",
-          "variant": "heading",
-          "text": "Đề thi Học kì I — phường Ba Đình"
-        },
-        {
-          "type": "problem",
-          "label": "Bài 9.",
-          "level": 3,
-          "tier": "onclass",
-          "dang_id": "TH1+VD1",
-          "statement": "Cho đường tròn $(O; R)$ và một điểm $M$ cố định nằm ngoài đường tròn $(O)$. Từ $M$ kẻ các tiếp tuyến $MA$, $MB$ tới đường tròn $(O)$ ($A$, $B$ là các tiếp điểm).[[br]]a) [TH] ★★ Chứng minh bốn điểm $M$, $A$, $O$, $B$ cùng thuộc một đường tròn.[[br]]b) [VD] ★★★ Gọi giao điểm của $MO$ và $AB$ là $H$. Chứng minh $MO \\perp AB$ và $OH \\cdot OM = R^2$.",
-          "answer": "a) $MA$ là tiếp tuyến của $(O)$ tại $A$ $\\Rightarrow \\triangle MAO$ vuông tại $A$[[br]]$\\Rightarrow M, A, O$ cùng thuộc đường tròn đường kính $MO$.[[br]]$MB$ là tiếp tuyến của $(O)$ tại $B$ $\\Rightarrow \\triangle MBO$ vuông tại $B$[[br]]$\\Rightarrow M, B, O$ cùng thuộc đường tròn đường kính $MO$.[[br]]Vậy bốn điểm $M, A, O, B$ cùng thuộc đường tròn đường kính $MO$.[[br]]b) $MA$, $MB$ là hai tiếp tuyến của $(O)$ cắt nhau tại $M$ $\\Rightarrow MA = MB$.[[br]]$OA = OB$ (bán kính của $(O)$)[[br]]$\\Rightarrow MO$ là đường trung trực của đoạn thẳng $AB$[[br]]$\\Rightarrow MO \\perp AB$ tại $H$.[[br]]Xét $\\triangle OHA$ và $\\triangle OAM$ có:[[br]]$\\widehat{OHA} = \\widehat{OAM} = 90^\\circ$ ($MO \\perp AB$ tại $H$, $MA$ là tiếp tuyến của $(O)$ tại $A$)[[br]]$\\widehat{AOM}$ chung[[br]]$\\Rightarrow \\triangle OHA \\backsim \\triangle OAM$ (g.g)[[br]]$\\Rightarrow \\dfrac{OH}{OA} = \\dfrac{OA}{OM}$[[br]]$\\Rightarrow OH \\cdot OM = OA^2$.[[br]]Vậy $MO \\perp AB$ và $OH \\cdot OM = R^2$ (vì $OA = R$).",
-          "figure_given": false,
-          "draw": true,
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.5000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (3.7400,0.0000) {$M$};\n  \\path (-0.3900,-1.7651) rectangle (3.8900,1.7651);\n\\end{tikzpicture}",
-            "tikz_gv": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (3.5000,0.0000) -- (0.6429,1.3553);\n  \\draw[ink] (3.5000,0.0000) -- (0.6429,-1.3553);\n  \\draw[ink] (0.0000,0.0000) -- (0.6429,1.3553);\n  \\draw[ink] (0.0000,0.0000) -- (0.6429,-1.3553);\n  \\draw[ink] (0.0000,0.0000) -- (3.5000,0.0000);\n  \\draw[ink] (0.6429,1.3553) -- (0.6429,-1.3553);\n  \\draw[ink] (0.6429,0.1600) -- (0.8029,0.1600) -- (0.8029,0.0000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.5000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.6429,1.3553) circle (1.3pt);\n  \\fill[ink] (0.6429,-1.3553) circle (1.3pt);\n  \\fill[ink] (0.6429,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (3.7400,0.0000) {$M$};\n  \\node[inner sep=0pt] at (0.7929,1.6151) {$A$};\n  \\node[inner sep=0pt] at (0.7929,-1.6151) {$B$};\n  \\node[inner sep=0pt] at (0.4886,0.1839) {$H$};\n\\end{tikzpicture}",
-            "caption": "Hình 6",
-            "pos": "right"
-          },
-          "hints": [
-            "Đỉnh góc vuông thuộc đường tròn nào? Hai điểm nào cách đều $A$ và $B$?",
-            "Đẳng thức $OH \\cdot OM = OA^2$ có được từ tỉ lệ thức nào? Tỉ lệ thức đó đọc ra hai tam giác nào?"
-          ],
-          "quy_trinh": [
-            "Vẽ tiếp hình: hai tiếp tuyến $MA$, $MB$; đoạn $OM$, $AB$ cắt nhau tại $H$; đánh dấu các góc vuông",
-            "Ý a: hai tiếp tuyến $\\Rightarrow$ hai tam giác vuông chung cạnh huyền $MO$ $\\Rightarrow$ bốn điểm cùng thuộc đường tròn đường kính $MO$",
-            "Ý b: $MA = MB$, $OA = OB = R$ $\\Rightarrow MO$ là đường trung trực của $AB$ $\\Rightarrow MO \\perp AB$ tại $H$",
-            "$\\triangle OHA \\backsim \\triangle OAM$ (g.g) $\\Rightarrow OH \\cdot OM = OA^2 = R^2$ (như Ví dụ 2, Bài 8)"
-          ]
-        }
-      ]
-    },
-    {
-      "kind": "reflection",
-      "number": 5,
-      "title": "Sơ đồ tư duy",
-      "teacher_note": "BTVN khoảng 80 phút với lớp C, dày hơn quỹ 40 phút để HS có thêm bài: BTVN 1 đến BTVN 4 đổi tích ra tỉ lệ thức, đọc ra hai tam giác (~9′), BTVN 5, BTVN 6 trắc nghiệm đồng dạng (~4′), BTVN 7 vẽ tiếp hình rồi điền khung (~9′), BTVN 8 tự vẽ hình, tự trình bày theo các ý giàn giáo a, b vào vở (~16′), BTVN 9 cùng cách (~15′), BTVN 10 tự vẽ hình, tự trình bày như Bài 9 (~28′).",
-      "blocks": [
-        {
-          "type": "mindmap",
-          "caption": "Sơ đồ tư duy: Chứng minh đẳng thức tích bằng tam giác đồng dạng",
-          "root": "ĐẲNG THỨC TÍCH",
-          "branches": [
-            {
-              "label": "CÔNG CỤ",
-              "children": [
-                {
-                  "label": "Hai tam giác vuông có một góc nhọn bằng nhau thì đồng dạng"
-                },
-                {
-                  "label": "Tỉ số cạnh tương ứng $\\Rightarrow$ tích"
-                }
-              ]
-            },
-            {
-              "label": "CÁCH NGHĨ",
-              "children": [
-                {
-                  "label": "Đổi tích thành tỉ lệ thức"
-                },
-                {
-                  "label": "Đọc ra hai tam giác từ tử số, mẫu số"
-                }
-              ]
-            },
-            {
-              "label": "HAI TIẾP TUYẾN",
-              "children": [
-                {
-                  "label": "$OA \\perp BC$ tại $H$"
-                },
-                {
-                  "label": "$\\triangle OHB \\backsim \\triangle OBA$ $\\Rightarrow OH \\cdot OA = R^2$"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 1.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB1",
-          "statement": "[NB] Đẳng thức $OA^2 = OH \\cdot OM$ có được từ tỉ lệ thức nào?",
-          "answer": "C",
-          "options": [
-            "$\\dfrac{OH}{OM} = \\dfrac{OM}{OA}$.",
-            "$\\dfrac{OH}{OA} = \\dfrac{OM}{OA}$.",
-            "$\\dfrac{OH}{OA} = \\dfrac{OA}{OM}$.",
-            "$\\dfrac{OA}{OM} = \\dfrac{OM}{OH}$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 2.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB1",
-          "statement": "[NB] Để có tỉ lệ thức $\\dfrac{OH}{OA} = \\dfrac{OA}{OM}$, cần chứng minh hai tam giác nào đồng dạng?",
-          "answer": "A",
-          "options": [
-            "$\\triangle OHA \\backsim \\triangle OAM$.\\phantom{xxxxx}",
-            "$\\triangle OHA \\backsim \\triangle OMA$.",
-            "$\\triangle HOA \\backsim \\triangle OAM$.",
-            "$\\triangle OHA \\backsim \\triangle AOM$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 3.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB1",
-          "statement": "[NB] Đẳng thức $AE \\cdot AB = AD^2$ có được từ tỉ lệ thức nào?",
-          "answer": "B",
-          "options": [
-            "$\\dfrac{AE}{AB} = \\dfrac{AB}{AD}$.",
-            "$\\dfrac{AE}{AD} = \\dfrac{AD}{AB}$.",
-            "$\\dfrac{AE}{AD} = \\dfrac{AB}{AD}$.",
-            "$\\dfrac{AD}{AB} = \\dfrac{AB}{AE}$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 4.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB1",
-          "statement": "[NB] Để có tỉ lệ thức $\\dfrac{AE}{AD} = \\dfrac{AD}{AB}$, cần chứng minh hai tam giác nào đồng dạng?",
-          "answer": "D",
-          "options": [
-            "$\\triangle AED \\backsim \\triangle ABD$.\\phantom{xxxxx}",
-            "$\\triangle EAD \\backsim \\triangle ADB$.",
-            "$\\triangle AED \\backsim \\triangle DBA$.",
-            "$\\triangle AED \\backsim \\triangle ADB$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 5.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "[NB] Cho $\\triangle DEF \\backsim \\triangle HKI$. Tỉ số nào sau đây là đúng?",
-          "answer": "C",
-          "options": [
-            "$\\dfrac{DE}{HK} = \\dfrac{DF}{KI}$.",
-            "$\\dfrac{DE}{HK} = \\dfrac{EF}{HI}$.",
-            "$\\dfrac{EF}{KI} = \\dfrac{DF}{HI}$.",
-            "$\\dfrac{DF}{HI} = \\dfrac{EF}{HK}$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 6.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB2",
-          "statement": "[NB] Nếu $\\triangle ABC$ và $\\triangle FED$ có $\\widehat{A} = \\widehat{F}$, cần thêm điều kiện gì dưới đây để $\\triangle ABC \\backsim \\triangle FED$?",
-          "answer": "A",
-          "options": [
-            "$\\widehat{B} = \\widehat{E}$.",
-            "$\\widehat{C} = \\widehat{E}$.",
-            "$\\widehat{B} = \\widehat{D}$.",
-            "$\\widehat{C} = \\widehat{F}$."
-          ],
-          "figure_given": true
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 7.",
-          "level": 1,
-          "tier": "btvn",
-          "dang_id": "NB3",
-          "statement": "Cho $\\triangle ABC$ có $3$ góc nhọn, đường cao $AH$, kẻ $HE \\perp AC$ tại $E$, $HD \\perp AB$ tại $D$ (Hình 7).[[br]]Vẽ tiếp vào Hình 7 các yếu tố còn thiếu theo đề, đánh dấu các góc vuông, rồi điền vào chỗ chấm để hoàn thành bài giải:[[br]]a) [NB] ★ Chứng minh $AH^2 = AD \\cdot AB$:[[br]]Xét $\\triangle ADH$ và $\\triangle AHB$ có:[[br]]$\\widehat{ADH} = \\widehat{AHB} = [[blank:1.1cm]]$ ($HD \\perp AB$, $AH \\perp BC$)[[br]]$[[blank:1.6cm]]$ chung[[br]]$\\Rightarrow \\triangle ADH \\backsim \\triangle [[blank:1.6cm]]$ (g.g)[[br]]$\\Rightarrow \\dfrac{AD}{AH} = [[blank:1.6cm]]$[[br]]Vậy $AH^2 = AD \\cdot AB$.[[br]]b) [NB] ★ Chứng minh $AD \\cdot AB = AE \\cdot AC$:[[br]]Tương tự, $\\triangle AEH \\backsim \\triangle [[blank:1.6cm]]$ (g.g)[[br]]$\\Rightarrow AH^2 = [[blank:2.4cm]]$.[[br]]Vậy $AD \\cdot AB = AE \\cdot AC$ (cùng bằng $[[blank:1.6cm]]$).",
-          "answer": "a) $90^\\circ$; $\\widehat{BAH}$; $AHB$; $\\dfrac{AH}{AB}$.[[br]]b) $AHC$; $AE \\cdot AC$; $AH^2$.",
-          "statement_slide": "Cho $\\triangle ABC$ có $3$ góc nhọn, đường cao $AH$, kẻ $HE \\perp AC$ tại $E$, $HD \\perp AB$ tại $D$ (Hình 7).[[br]]a) [NB] Chứng minh $AH^2 = AD \\cdot AB$.[[br]]b) [NB] Chứng minh $AD \\cdot AB = AE \\cdot AC$.",
-          "figure_given": true,
-          "ve_tiep": 3,
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.2000,2.1000) -- (0.0000,0.0000);\n  \\draw[ink] (0.0000,0.0000) -- (4.2000,0.0000);\n  \\draw[ink] (1.2000,2.1000) -- (4.2000,0.0000);\n  \\fill[ink] (1.2000,2.1000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.2000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.1583,2.3364) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (4.4255,-0.0821) {$C$};\n  \\path (-0.3578,-0.3900) rectangle (4.5755,2.4864);\n\\end{tikzpicture}",
-            "tikz_gv": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.2000,2.1000) -- (0.0000,0.0000);\n  \\draw[ink] (0.0000,0.0000) -- (4.2000,0.0000);\n  \\draw[ink] (1.2000,2.1000) -- (4.2000,0.0000);\n  \\draw[ink] (1.2000,2.1000) -- (1.2000,0.0000);\n  \\draw[ink] (1.2000,0.0000) -- (0.2954,0.5169);\n  \\draw[ink] (1.2000,0.0000) -- (2.1866,1.4094);\n  \\draw[ink] (0.2160,0.3780) -- (0.3549,0.2986) -- (0.4343,0.4375);\n  \\fill[ink] (1.2000,2.1000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.2000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.2000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.2954,0.5169) circle (1.3pt);\n  \\fill[ink] (2.1866,1.4094) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.1583,2.3364) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (4.4255,-0.0821) {$C$};\n  \\node[inner sep=0pt] at (1.2000,-0.2400) {$H$};\n  \\node[inner sep=0pt] at (0.0875,0.6369) {$D$};\n  \\node[inner sep=0pt] at (2.3066,1.6172) {$E$};\n\\end{tikzpicture}",
-            "caption": "Hình 7",
-            "pos": "right"
-          }
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 8.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH2",
-          "statement": "Cho tam giác $ABC$ nhọn ($AB < AC$), đường cao $AD$ ($D \\in BC$). Gọi $E$, $F$ lần lượt là hình chiếu vuông góc của $D$ lên $AB$ và $AC$ (Hình 8). Vẽ tiếp vào Hình 8 các yếu tố còn thiếu theo đề:[[br]]a) [TH] ★★ Chứng minh $\\triangle AED \\backsim \\triangle ADB$ và suy ra $AE \\cdot AB = AD^2$.[[br]]b) [TH] ★★ Chứng minh $\\triangle AFD \\backsim \\triangle ADC$ và suy ra $AE \\cdot AB = AF \\cdot AC$.",
-          "answer": "a) Xét $\\triangle AED$ và $\\triangle ADB$ có:[[br]]$\\widehat{AED} = \\widehat{ADB} = 90^\\circ$ ($DE \\perp AB$ tại $E$, $AD \\perp BC$ tại $D$)[[br]]$\\widehat{BAD}$ chung[[br]]$\\Rightarrow \\triangle AED \\backsim \\triangle ADB$ (g.g)[[br]]$\\Rightarrow \\dfrac{AE}{AD} = \\dfrac{AD}{AB}$[[br]]Vậy $AE \\cdot AB = AD^2$.[[br]]b) Xét $\\triangle AFD$ và $\\triangle ADC$ có:[[br]]$\\widehat{AFD} = \\widehat{ADC} = 90^\\circ$ ($DF \\perp AC$ tại $F$, $AD \\perp BC$ tại $D$)[[br]]$\\widehat{CAD}$ chung[[br]]$\\Rightarrow \\triangle AFD \\backsim \\triangle ADC$ (g.g)[[br]]$\\Rightarrow \\dfrac{AF}{AD} = \\dfrac{AD}{AC}$[[br]]$\\Rightarrow AF \\cdot AC = AD^2$.[[br]]Mà $AE \\cdot AB = AD^2$ (câu a)[[br]]Vậy $AE \\cdot AB = AF \\cdot AC$.",
-          "draw": true,
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=0.8]\n  \\draw[ink] (1.1000,2.3000) -- (0.0000,0.0000);\n  \\draw[ink] (0.0000,0.0000) -- (4.0000,0.0000);\n  \\draw[ink] (1.1000,2.3000) -- (4.0000,0.0000);\n  \\fill[ink] (1.1000,2.3000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.0000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.0583,2.5364) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (4.2255,-0.0821) {$C$};\n  \\path (-0.3578,-0.3900) rectangle (4.3755,2.6864);\n\\end{tikzpicture}",
-            "tikz_gv": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.1000,2.3000) -- (0.0000,0.0000);\n  \\draw[ink] (0.0000,0.0000) -- (4.0000,0.0000);\n  \\draw[ink] (1.1000,2.3000) -- (4.0000,0.0000);\n  \\draw[ink] (1.1000,2.3000) -- (1.1000,0.0000);\n  \\draw[ink] (1.1000,0.0000) -- (0.2048,0.4282);\n  \\draw[ink] (1.1000,0.0000) -- (2.2198,1.4119);\n  \\draw[ink] (2.3451,1.3125) -- (2.2457,1.1871) -- (2.1204,1.2865);\n  \\fill[ink] (1.1000,2.3000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.1000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.2048,0.4282) circle (1.3pt);\n  \\fill[ink] (2.2198,1.4119) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.0583,2.5364) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (4.2255,-0.0821) {$C$};\n  \\node[inner sep=0pt] at (1.1000,-0.2400) {$D$};\n  \\node[inner sep=0pt] at (-0.0031,0.5482) {$E$};\n  \\node[inner sep=0pt] at (2.3741,1.5957) {$F$};\n\\end{tikzpicture}",
-            "caption": "Hình 8",
-            "pos": "right"
-          },
-          "hints": [
-            "Hai tam giác vuông $AED$ và $ADB$ có chung góc nào?",
-            "Hai tích $AE \\cdot AB$ và $AF \\cdot AC$ cùng bằng bình phương của đoạn thẳng nào?"
-          ],
-          "draw_height": 2.8
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 9.",
-          "level": 2,
-          "tier": "btvn",
-          "dang_id": "TH3",
-          "statement": "Cho nửa đường tròn $(O; R)$, đường kính $AB$. Từ điểm $M$ bất kì trên tiếp tuyến $Ax$ của nửa đường tròn $(O)$ vẽ tiếp tuyến thứ hai $MC$ ($C$ là tiếp điểm). Gọi $I$ là giao điểm của $OM$ và $AC$ (Hình 9). Vẽ tiếp vào Hình 9 các yếu tố còn thiếu theo đề:[[br]]a) [TH] ★★ Chứng minh $OM \\perp AC$ tại $I$.[[br]]b) [TH] ★★ Chứng minh $\\triangle OIA \\backsim \\triangle OAM$ (g.g) và suy ra $OI \\cdot OM = R^2$.",
-          "answer": "a) $MA$, $MC$ là hai tiếp tuyến của $(O)$ cắt nhau tại $M$ $\\Rightarrow MA = MC$.[[br]]$OA = OC$ (bán kính của $(O)$)[[br]]$\\Rightarrow OM$ là đường trung trực của đoạn thẳng $AC$[[br]]Vậy $OM \\perp AC$ tại $I$.[[br]]b) Xét $\\triangle OIA$ và $\\triangle OAM$ có:[[br]]$\\widehat{OIA} = \\widehat{OAM} = 90^\\circ$ ($OM \\perp AC$ tại $I$, $MA$ là tiếp tuyến của $(O)$ tại $A$)[[br]]$\\widehat{AOM}$ chung[[br]]$\\Rightarrow \\triangle OIA \\backsim \\triangle OAM$ (g.g)[[br]]$\\Rightarrow \\dfrac{OI}{OA} = \\dfrac{OA}{OM}$[[br]]$\\Rightarrow OI \\cdot OM = OA^2$.[[br]]Vậy $OI \\cdot OM = R^2$ (vì $OA = R$).",
-          "draw": true,
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=0.8]\n  \\draw[ink] (1.5000,0.0000) arc (0.0000:180.0000:1.5000);\n  \\draw[ink] (-1.5000,0.0000) -- (1.5000,0.0000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.5000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.5000,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.0000,0.2400) {$O$};\n  \\node[inner sep=0pt] at (-1.6839,-0.1543) {$A$};\n  \\node[inner sep=0pt] at (1.6839,-0.1543) {$B$};\n  \\path (-1.8900,-0.3900) rectangle (1.8339,3.5881);\n\\end{tikzpicture}",
-            "tikz_gv": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.5000,0.0000) arc (0.0000:180.0000:1.5000);\n  \\draw[ink] (-1.5000,0.0000) -- (1.5000,0.0000);\n  \\draw[ink] (-1.5000,0.0000) -- (-1.5000,3.1981);\n  \\draw[ink] (-1.5000,2.5981) -- (0.7500,1.2990);\n  \\draw[ink] (0.0000,0.0000) -- (-1.5000,2.5981);\n  \\draw[ink] (-1.5000,0.0000) -- (0.7500,1.2990);\n  \\draw[ink] (0.0000,0.0000) -- (0.7500,1.2990);\n  \\draw[ink] (-0.5136,0.5695) -- (-0.4336,0.4310) -- (-0.2950,0.5110);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.5000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.5000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.7500,1.2990) circle (1.3pt);\n  \\fill[ink] (-1.5000,2.5981) circle (1.3pt);\n  \\fill[ink] (-0.3750,0.6495) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.0000,-0.2400) {$O$};\n  \\node[inner sep=0pt] at (-1.6839,-0.1543) {$A$};\n  \\node[inner sep=0pt] at (1.6839,-0.1543) {$B$};\n  \\node[inner sep=0pt] at (0.9755,1.3811) {$C$};\n  \\node[inner sep=0pt] at (-1.7400,2.5981) {$M$};\n  \\node[inner sep=0pt] at (-0.2724,0.9314) {$I$};\n  \\node[inner sep=0pt] at (-1.5000,3.4381) {$x$};\n\\end{tikzpicture}",
-            "caption": "Hình 9",
-            "pos": "right"
-          },
-          "hints": [
-            "Hai điểm nào cùng cách đều hai đầu mút của đoạn thẳng $AC$?",
-            "Viết tỉ lệ thức từ hai tam giác đồng dạng rồi đổi thành tích; $OA$ bằng bao nhiêu?"
-          ],
-          "draw_height": 3.6
-        },
-        {
-          "type": "problem",
-          "label": "BTVN 10.",
-          "level": 3,
-          "tier": "btvn",
-          "dang_id": "TH1+VD1",
-          "statement": "Từ điểm $M$ nằm ngoài đường tròn $(O; R)$ với $OM > 2R$, kẻ các tiếp tuyến $MA$, $MB$ của đường tròn $(O)$ ($A$, $B$ là các tiếp điểm). Gọi $H$ là giao điểm của $AB$ và $OM$.[[br]]a) [TH] ★★ Chứng minh bốn điểm $O$, $A$, $M$, $B$ cùng nằm trên một đường tròn.[[br]]b) [VD] ★★★ Chứng minh $AB \\perp OM$ tại $H$ và $OA^2 = OH \\cdot OM$.",
-          "answer": "a) $MA$ là tiếp tuyến của $(O)$ tại $A$ $\\Rightarrow \\triangle MAO$ vuông tại $A$[[br]]$\\Rightarrow M, A, O$ cùng thuộc đường tròn đường kính $MO$.[[br]]$MB$ là tiếp tuyến của $(O)$ tại $B$ $\\Rightarrow \\triangle MBO$ vuông tại $B$[[br]]$\\Rightarrow M, B, O$ cùng thuộc đường tròn đường kính $MO$.[[br]]Vậy bốn điểm $O, A, M, B$ cùng nằm trên đường tròn đường kính $MO$.[[br]]b) $MA$, $MB$ là hai tiếp tuyến của $(O)$ cắt nhau tại $M$ $\\Rightarrow MA = MB$.[[br]]$OA = OB$ (bán kính của $(O)$)[[br]]$\\Rightarrow OM$ là đường trung trực của đoạn thẳng $AB$[[br]]$\\Rightarrow AB \\perp OM$ tại $H$.[[br]]Xét $\\triangle OHA$ và $\\triangle OAM$ có:[[br]]$\\widehat{OHA} = \\widehat{OAM} = 90^\\circ$ ($AB \\perp OM$ tại $H$, $MA$ là tiếp tuyến của $(O)$ tại $A$)[[br]]$\\widehat{AOM}$ chung[[br]]$\\Rightarrow \\triangle OHA \\backsim \\triangle OAM$ (g.g)[[br]]$\\Rightarrow \\dfrac{OH}{OA} = \\dfrac{OA}{OM}$[[br]]$\\Rightarrow OA^2 = OH \\cdot OM$.[[br]]Vậy $AB \\perp OM$ tại $H$ và $OA^2 = OH \\cdot OM$.",
-          "figure_given": false,
-          "draw": true,
-          "figure": {
-            "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small, scale=0.85]\n    \\fill[ink] (0,0) circle (1.3pt);\n\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\path (-0.3900,-1.7651) rectangle (3.8900,1.7651);\n\\end{tikzpicture}",
-            "tikz_gv": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.5000);\n  \\draw[ink] (3.5000,0.0000) -- (0.6429,1.3553);\n  \\draw[ink] (3.5000,0.0000) -- (0.6429,-1.3553);\n  \\draw[ink] (0.0000,0.0000) -- (0.6429,1.3553);\n  \\draw[ink] (0.0000,0.0000) -- (0.6429,-1.3553);\n  \\draw[ink] (0.0000,0.0000) -- (3.5000,0.0000);\n  \\draw[ink] (0.6429,1.3553) -- (0.6429,-1.3553);\n  \\draw[ink] (0.6429,0.1600) -- (0.8029,0.1600) -- (0.8029,0.0000);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.5000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.6429,1.3553) circle (1.3pt);\n  \\fill[ink] (0.6429,-1.3553) circle (1.3pt);\n  \\fill[ink] (0.6429,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (3.7400,0.0000) {$M$};\n  \\node[inner sep=0pt] at (0.7929,1.6151) {$A$};\n  \\node[inner sep=0pt] at (0.7929,-1.6151) {$B$};\n  \\node[inner sep=0pt] at (0.4886,0.1839) {$H$};\n\\end{tikzpicture}",
-            "caption": "Hình 10",
-            "pos": "right"
-          },
-          "hints": [
-            "Đỉnh góc vuông thuộc đường tròn nào? Hai điểm nào cách đều $A$ và $B$?",
-            "Đẳng thức $OA^2 = OH \\cdot OM$ có được từ tỉ lệ thức nào? Tỉ lệ thức đó đọc ra hai tam giác nào?"
-          ],
-          "draw_height": 3.4
-        }
-      ]
+     "type": "noted",
+     "variant": "note",
+     "text": "\\noindent\\begin{minipage}[c]{0.66\\linewidth}\\textbf{Nhắc lại kiến thức đã học:}[[br]]$\\bullet$ Tiếp tuyến vuông góc với bán kính tại tiếp điểm.[[br]]$\\bullet$ Hai tiếp tuyến cắt nhau tại $M$, tiếp điểm $A$, $B$: $MA = MB$, $OM \\perp AB$ (chứng minh lại).[[br]]$\\bullet$ Tam giác có đường trung tuyến bằng nửa cạnh tương ứng thì vuông (Toán 8, hình bên).[[br]]$\\bullet$ Tỉ lệ thức $\\dfrac{a}{b} = \\dfrac{c}{d}$ thì $ad = bc$ (Toán 7).\\end{minipage}\\hfill\\begin{minipage}[c]{0.315\\linewidth}\\centering\\adjustbox{width=0.96\\linewidth,max totalheight=3.6cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.9000);\n  \\draw[ink] (-1.9000,0.0000) -- (0.8920,1.6776) -- (1.9000,0.0000) -- cycle;\n  \\draw[brand] (0.0000,0.0000) -- (0.8920,1.6776);\n  \\draw[ink] (0.7548,1.5952) -- (0.8373,1.4580) -- (0.9744,1.5405);\n  \\draw[ink] (-0.9500,-0.0800) -- (-0.9500,0.0800);\n  \\draw[ink] (0.9500,0.0800) -- (0.9500,-0.0800);\n  \\draw[ink] (0.3754,0.8764) -- (0.5166,0.8012);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.9000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.9000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.8920,1.6776) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.0000,-0.2400) {$O$};\n  \\node[inner sep=0pt] at (-2.2000,0.0000) {$A$};\n  \\node[inner sep=0pt] at (2.2000,0.0000) {$D$};\n  \\node[inner sep=0pt] at (1.0420,1.9374) {$C$};\n\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}$CO$ là trung tuyến, $CO = OA = OD$}\\end{minipage}\\par\\smallskip "
     }
-  ]
+   ]
+  },
+  {
+   "kind": "concept",
+   "number": 2,
+   "title": "Kiến thức cần nhớ",
+   "teacher_note": "Thời lượng khoảng 5 phút. Thẻ 1 ôn kiến thức lớp 8, hai thẻ Dạng 1 và Dạng 2 nêu phương pháp làm bài. Giáo viên nhấn mạnh việc viết đúng thứ tự đỉnh tương ứng khi lập tỉ số.",
+   "blocks": [
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "1. Nhận biết hai tam giác đồng dạng",
+     "text": "$\\bullet$ $\\triangle ABC \\backsim \\triangle MNP$ (đúng thứ tự đỉnh) thì $\\dfrac{AB}{MN} = \\dfrac{AC}{MP} = \\dfrac{BC}{NP}$ và các góc tương ứng bằng nhau.[[br]]$\\bullet$ \\textbf{g.g:} hai cặp góc bằng nhau.[[br]]$\\bullet$ Hai tam giác vuông chỉ cần thêm một cặp góc nhọn bằng nhau.[[br]]$\\bullet$ \\textbf{c.g.c:} hai cặp cạnh tỉ lệ và góc xen giữa bằng nhau.",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.0500,1.9500) -- (0.0000,0.0000) -- (2.7000,0.0000) -- cycle;\n  \\draw[brand] (0.3000,0.0000) arc (0.0000:61.6992:0.3000);\n  \\draw[brand] (2.5062,0.2290) arc (130.2364:180.0000:0.3000);\n  \\draw[brand] (2.4545,0.2901) arc (130.2364:180.0000:0.3800);\n  \\draw[ink] (4.3510,1.2090) -- (3.7000,0.0000) -- (5.3740,0.0000) -- cycle;\n  \\draw[brand] (4.0000,0.0000) arc (0.0000:61.6992:0.3000);\n  \\draw[brand] (5.1802,0.2290) arc (130.2364:180.0000:0.3000);\n  \\draw[brand] (5.1285,0.2901) arc (130.2364:180.0000:0.3800);\n  \\fill[ink] (1.0500,1.9500) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.7000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.3510,1.2090) circle (1.3pt);\n  \\fill[ink] (3.7000,0.0000) circle (1.3pt);\n  \\fill[ink] (5.3740,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.0083,2.1864) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (2.9255,-0.0821) {$C$};\n  \\node[inner sep=0pt] at (4.3093,1.4454) {$M$};\n  \\node[inner sep=0pt] at (3.4922,-0.1200) {$N$};\n  \\node[inner sep=0pt] at (5.5995,-0.0821) {$P$};\n\\end{tikzpicture}",
+      "caption": "$\\widehat{B} = \\widehat{N}$, $\\widehat{C} = \\widehat{P}$ nên $\\triangle ABC \\backsim \\triangle MNP$ (g.g)"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "DẠNG 1. Chứng minh đẳng thức tích",
+     "text": "$\\bullet$ \\textbf{Bước 1 (nháp):} từ $OA^2 = OH \\cdot OM$ viết $\\dfrac{OH}{OA} = \\dfrac{OA}{OM}$ để chọn $\\triangle OHA$ và $\\triangle OAM$.[[br]]$\\bullet$ \\textbf{Bước 2:} chỉ ra hai cặp góc bằng nhau, thường gồm một cặp góc vuông và một góc chung.[[br]]$\\bullet$ \\textbf{Bước 3:} viết đồng dạng đúng thứ tự đỉnh, lập tỉ số cạnh rồi nhân chéo.[[br]]$\\bullet$ \\textbf{Hai tích không cùng một cặp tam giác:} chứng minh hai tích cùng bằng một tích hoặc bình phương thứ ba.",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.9000);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (4.3000,0.0000);\n  \\draw[ink] (0.8395,1.7045) -- (0.8395,-1.7045);\n  \\draw[ink] (0.7688,1.5609) -- (0.9124,1.4902) -- (0.9831,1.6338);\n  \\draw[ink] (0.7688,-1.5609) -- (0.9124,-1.4902) -- (0.9831,-1.6338);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.3000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.8395,1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,-1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (4.5400,0.0000) {$M$};\n  \\node[inner sep=0pt] at (0.9895,1.9643) {$A$};\n  \\node[inner sep=0pt] at (0.9895,-1.9643) {$B$};\n  \\node[inner sep=0pt] at (1.0234,0.1543) {$H$};\n\\end{tikzpicture}",
+      "caption": "$\\triangle OHA \\backsim \\triangle OAM$ (g.g) $\\Rightarrow OA^2 = OH \\cdot OM$"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "theory",
+     "title": "DẠNG 2. Chứng minh hai góc bằng nhau",
+     "text": "$\\bullet$ \\textbf{Cách 1:} từ $AM \\cdot AB = AN \\cdot AC$ viết $\\dfrac{AM}{AC} = \\dfrac{AN}{AB}$, thêm $\\widehat{A}$ chung thì $\\triangle AMN \\backsim \\triangle ACB$ (c.g.c), hai góc tương ứng bằng nhau.[[br]]$\\bullet$ \\textbf{Cách 2:} chỉ ra hai góc cùng phụ với một góc thứ ba.",
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.7500,3.0000) -- (0.0000,0.0000) -- (4.4000,0.0000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) -- (2.4715,2.1832);\n  \\draw[ink] (4.4000,0.0000) -- (1.1171,1.9150);\n  \\draw[ink] (2.4715,2.1832) -- (1.1171,1.9150);\n  \\draw[ink] (2.3516,2.0773) -- (2.4575,1.9573) -- (2.5774,2.0633);\n  \\draw[ink] (1.2553,1.8344) -- (1.1747,1.6962) -- (1.0365,1.7768);\n  \\fill[ink] (1.7500,3.0000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.4000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.4715,2.1832) circle (1.3pt);\n  \\fill[ink] (1.1171,1.9150) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.7083,3.2364) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (4.6255,-0.0821) {$C$};\n  \\node[inner sep=0pt] at (2.6554,2.3374) {$D$};\n  \\node[inner sep=0pt] at (0.9093,2.0350) {$E$};\n\\end{tikzpicture}",
+      "caption": "$\\triangle ADE \\backsim \\triangle ABC$ (c.g.c) $\\Rightarrow \\widehat{ADE} = \\widehat{ABC}$"
+     }
+    },
+    {
+     "type": "noted",
+     "variant": "trap",
+     "text": "$\\bullet$ Dùng ngay $OH \\cdot OM = R^2$ mà không chứng minh hai tam giác đồng dạng.[[br]]$\\bullet$ Viết sai thứ tự đỉnh tương ứng nên lập sai tỉ số.[[br]]$\\bullet$ Chứng minh c.g.c mà góc bằng nhau không xen giữa hai cạnh tỉ lệ."
+    }
+   ]
+  },
+  {
+   "kind": "practice1",
+   "number": 3,
+   "title": "Luyện tập 1",
+   "teacher_note": "Thời lượng khoảng 10 phút với Bài 1--4 dạng nhận biết, chữa miệng tại lớp. Bài 1 phục vụ kĩ năng lập tỉ số, Bài 2 ôn góc cùng phụ, Bài 3 luyện trường hợp g.g và Bài 4 luyện trường hợp c.g.c.",
+   "blocks": [
+    {
+     "type": "para",
+     "text": "\\textbf{Đích của buổi học:} Bài 7 --- chứng minh đẳng thức tích $AH^2 = AM \\cdot AB$ rồi chứng minh hai góc bằng nhau, dạng câu hình trong đề kiểm tra học kì."
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Nhận biết"
+    },
+    {
+     "type": "problem",
+     "label": "Bài 1.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB1",
+     "statement": "[NB] Trong Hình 1, cho biết $\\triangle ABC \\backsim \\triangle A'B'C'$. Viết tỉ số của các cạnh tương ứng và chỉ ra các cặp góc tương ứng. [[nguon:SGK Chân trời sáng tạo 8 tập 2, tr. 65, Bài 3a]]\\rule[-1.9cm]{0pt}{0pt}",
+     "solution": "Vì $\\triangle ABC \\backsim \\triangle A'B'C'$ nên:[[br]]Tỉ số của các cạnh tương ứng là $\\dfrac{AB}{A'B'} = \\dfrac{AC}{A'C'} = \\dfrac{BC}{B'C'}$.[[br]]Các cặp góc tương ứng bằng nhau là $\\widehat{A} = \\widehat{A'}$, $\\widehat{B} = \\widehat{B'}$, $\\widehat{C} = \\widehat{C'}$.[[br]]Vậy tỉ số các cạnh tương ứng là $\\dfrac{AB}{A'B'} = \\dfrac{AC}{A'C'} = \\dfrac{BC}{B'C'}$ và các cặp góc tương ứng là $\\widehat{A} = \\widehat{A'}$, $\\widehat{B} = \\widehat{B'}$, $\\widehat{C} = \\widehat{C'}$.",
+     "figure_given": true,
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.7500,1.0500) -- (0.0000,0.0000) -- (1.3500,0.0000) -- cycle;\n  \\draw[ink] (3.7125,1.4175) -- (2.7000,0.0000) -- (4.5225,0.0000) -- cycle;\n  \\fill[ink] (0.7500,1.0500) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.3500,0.0000) circle (1.3pt);\n  \\fill[ink] (3.7125,1.4175) circle (1.3pt);\n  \\fill[ink] (2.7000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.5225,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.7500,1.2900) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (1.5578,-0.1200) {$C$};\n  \\node[inner sep=0pt] at (3.7125,1.6575) {$A'$};\n  \\node[inner sep=0pt] at (2.4089,-0.1200) {$B'$};\n  \\node[inner sep=0pt] at (4.8136,-0.1200) {$C'$};\n\\end{tikzpicture}",
+      "caption": "Hình 1",
+      "pos": "ben",
+      "width": "0.42"
+     }
+    },
+    {
+     "type": "problem",
+     "label": "Bài 2.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB2",
+     "statement": "[NB] Ta gọi hai góc có tổng bằng $90^\\circ$ là hai góc phụ nhau. Hãy viết giả thiết, kết luận bằng kí hiệu và chứng minh định lí: “Hai góc cùng phụ một góc thứ ba thì bằng nhau”. [[nguon:SGK Chân trời sáng tạo 7 tập 1, tr. 84, Bài 5]]",
+     "solution": "\\par\\noindent\\begin{minipage}[c]{0.62\\linewidth}\\textbf{Giả thiết:} $\\widehat{O_1} + \\widehat{O_3} = 90^\\circ$, $\\widehat{O_2} + \\widehat{O_3} = 90^\\circ$.[[br]]\\textbf{Kết luận:} $\\widehat{O_1} = \\widehat{O_2}$.[[br]]\\textbf{Chứng minh:}[[br]]Ta có $\\widehat{O_1} + \\widehat{O_3} = 90^\\circ$ (giả thiết)[[br]]$\\Rightarrow \\widehat{O_1} = 90^\\circ - \\widehat{O_3}$\\end{minipage}\\hfill\\begin{minipage}[c]{0.36\\linewidth}\\centering\\adjustbox{max width=\\linewidth,max totalheight=4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) -- (1.5000,0.0000);\n  \\draw[ink] (0.0000,0.0000) -- (1.2287,0.8604);\n  \\draw[brand] (0.4000,0.0000) arc (0.0000:35.0000:0.4000);\n  \\draw[ink] (2.6000,0.0000) -- (4.1000,0.0000);\n  \\draw[ink] (2.6000,0.0000) -- (3.8287,0.8604);\n  \\draw[brand] (3.0000,0.0000) arc (0.0000:35.0000:0.4000);\n  \\draw[ink] (5.0000,0.0000) -- (6.5000,0.0000);\n  \\draw[ink] (5.0000,0.0000) -- (5.8604,1.2287);\n  \\draw[brand] (5.4000,0.0000) arc (0.0000:55.0000:0.4000);\n  \\node[inner sep=0pt] at (0.9885,0.3226) {$1$};\n  \\node[inner sep=0pt] at (3.5885,0.3226) {$2$};\n  \\node[inner sep=0pt] at (5.9175,0.4894) {$3$};\n\\end{tikzpicture}}\\end{minipage}\\par\\smallskip Ta lại có $\\widehat{O_2} + \\widehat{O_3} = 90^\\circ$ (giả thiết)[[br]]$\\Rightarrow \\widehat{O_2} = 90^\\circ - \\widehat{O_3}$[[br]]$\\Rightarrow \\widehat{O_1} = \\widehat{O_2}$ (cùng bằng $90^\\circ - \\widehat{O_3}$)[[br]]Vậy hai góc cùng phụ một góc thứ ba thì bằng nhau ($\\widehat{O_1} = \\widehat{O_2}$)."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 3.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB3",
+     "statement": "[NB] Hai tam giác $IMN$ và $IPQ$ ở Hình 2 có đồng dạng hay không? Vì sao? [[nguon:SGK Cánh Diều 8 tập 2, tr. 84, Ví dụ 4]]\\rule[-3.3cm]{0pt}{0pt}",
+     "solution": "Xét $\\triangle IMN$ và $\\triangle IPQ$ có:[[br]]$\\widehat{IMN} = \\widehat{IPQ} = 90^\\circ$ (giả thiết)[[br]]$\\widehat{MIN} = \\widehat{PIQ}$ (góc $I$ chung)[[br]]$\\Rightarrow \\triangle IMN \\backsim \\triangle IPQ$ (g.g)[[br]]Vậy hai tam giác $IMN$ và $IPQ$ có đồng dạng ($\\triangle IMN \\backsim \\triangle IPQ$).",
+     "figure_given": true,
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,2.5000) -- (0.0000,0.0000) -- (-1.9000,0.0000) -- cycle;\n  \\draw[ink] (-0.9153,1.2956) -- (0.0000,0.6000);\n  \\draw[ink] (-0.1600,0.0000) -- (-0.1600,0.1600) -- (0.0000,0.1600);\n  \\draw[ink] (-0.7879,1.1988) -- (-0.6911,1.3262) -- (-0.8185,1.4230);\n  \\fill[ink] (0.0000,2.5000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.9000,0.0000) circle (1.3pt);\n  \\fill[ink] (-0.9153,1.2956) circle (1.3pt);\n  \\fill[ink] (0.0000,0.6000) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.0821,2.7255) {$I$};\n  \\node[inner sep=0pt] at (0.1543,-0.1839) {$M$};\n  \\node[inner sep=0pt] at (-2.1078,-0.1200) {$N$};\n  \\node[inner sep=0pt] at (-1.0992,1.4499) {$P$};\n  \\node[inner sep=0pt] at (0.2400,0.6000) {$Q$};\n\\end{tikzpicture}",
+      "caption": "Hình 2",
+      "pos": "ben",
+      "width": "0.34"
+     }
+    },
+    {
+     "type": "problem",
+     "label": "Bài 4.",
+     "tier": "onclass",
+     "level": 1,
+     "dang_id": "NB4",
+     "statement": "[NB] Cho tam giác $ADE$ và tam giác $ACF$ có các kích thước như trong Hình 3. Chứng minh rằng $\\triangle ADE \\backsim \\triangle ACF$. [[nguon:SGK Chân trời sáng tạo 8 tập 2, tr. 69, Thực hành 2]]\\rule[-2.8cm]{0pt}{0pt}",
+     "solution": "Xét $\\triangle ADE$ và $\\triangle ACF$ có:[[br]]$\\dfrac{AD}{AC} = \\dfrac{6}{8} = \\dfrac{3}{4}$ và $\\dfrac{AE}{AF} = \\dfrac{3}{4}$ nên $\\dfrac{AD}{AC} = \\dfrac{AE}{AF}$[[br]]$\\widehat{DAE} = \\widehat{CAF}$ (hai góc đối đỉnh), xen giữa hai cạnh tỉ lệ[[br]]$\\Rightarrow \\triangle ADE \\backsim \\triangle ACF$ (c.g.c)[[br]]Vậy $\\triangle ADE \\backsim \\triangle ACF$.",
+     "figure_given": true,
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (-0.9353,0.5400) -- (2.4942,-1.4400);\n  \\draw[ink] (-1.9733,-0.8786) -- (1.3155,0.5857);\n  \\draw[ink] (-0.9353,0.5400) -- (-1.9733,-0.8786);\n  \\draw[ink] (1.3155,0.5857) -- (2.4942,-1.4400);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (-1.9733,-0.8786) circle (1.3pt);\n  \\fill[ink] (-0.9353,0.5400) circle (1.3pt);\n  \\fill[ink] (2.4942,-1.4400) circle (1.3pt);\n  \\fill[ink] (1.3155,0.5857) circle (1.3pt);\n  \\node[inner sep=0pt] at (0.0000,0.2400) {$A$};\n  \\node[inner sep=0pt] at (-2.1571,-1.0328) {$D$};\n  \\node[inner sep=0pt] at (-0.9770,0.7764) {$E$};\n  \\node[inner sep=0pt] at (2.6780,-1.5943) {$C$};\n  \\node[inner sep=0pt] at (1.3976,0.8112) {$F$};\n  \\node[inner sep=0pt] at (-0.3477,0.4778) {$3$};\n  \\node[inner sep=0pt] at (0.5757,0.5184) {$4$};\n  \\node[inner sep=0pt] at (-1.0687,-0.2137) {$6$};\n  \\node[inner sep=0pt] at (1.3671,-0.5122) {$8$};\n\\end{tikzpicture}",
+      "caption": "Hình 3",
+      "pos": "ben",
+      "width": "0.46"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "practice2",
+   "number": 4,
+   "title": "Luyện tập 2",
+   "teacher_note": "Ví dụ 1 thực hiện khoảng 7 phút trước Bài 5, 6; Ví dụ 2 và Ví dụ 3 mỗi ví dụ khoảng 10 phút trước Bài 7; Bài 5, 6 mỗi bài khoảng 15 phút và Bài 7 khoảng 21 phút (đã gồm thời gian học sinh tự vẽ hình vào vở). Ở Ví dụ 2, hướng dẫn học sinh nhận ra $MH$, $MO$ nằm trên $OM$ còn $MC$, $MD$ nằm trên $MD$ nên cần qua tích trung gian $MA^2$. Tổng thời lượng cả buổi khoảng 89 phút.",
+   "blocks": [
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Thông hiểu"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "title": "Ví dụ 1",
+     "text": "\\noindent\\begin{minipage}[c]{0.52\\linewidth}\\textbf{Ví dụ 1.} Từ điểm $M$ nằm ngoài đường tròn $(O; R)$, kẻ các tiếp tuyến $MA$, $MB$ của đường tròn $(O)$ ($A$, $B$ là các tiếp điểm). Gọi $H$ là giao điểm của $AB$ và $OM$. Chứng minh: $AB \\perp OM$ tại $H$ và $OA^2 = OH \\cdot OM$. (Hình 4) [[nguon:Đề cuối kì I Phòng GD\\&ĐT Gia Lâm 2024--2025, Bài 4.2, ý b]]\\end{minipage}\\hfill\\begin{minipage}[c]{0.455\\linewidth}\\centering\\adjustbox{width=0.96\\linewidth,max totalheight=5.0cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.9000);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (4.3000,0.0000);\n  \\draw[ink] (0.8395,1.7045) -- (0.8395,-1.7045);\n  \\draw[ink] (0.7688,1.5609) -- (0.9124,1.4902) -- (0.9831,1.6338);\n  \\draw[ink] (0.7688,-1.5609) -- (0.9124,-1.4902) -- (0.9831,-1.6338);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.3000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.8395,1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,-1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (4.5400,0.0000) {$M$};\n  \\node[inner sep=0pt] at (0.9895,1.9643) {$A$};\n  \\node[inner sep=0pt] at (0.9895,-1.9643) {$B$};\n  \\node[inner sep=0pt] at (1.0234,0.1543) {$H$};\n\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 4}\\end{minipage}\\par\\smallskip {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}$MA = MB$ ([[fill:tính chất hai tiếp tuyến cắt nhau]])[[br]]\\hspace*{1.4em}$OA = OB = R$ (cùng bán kính)[[br]]\\hspace*{1.4em}$\\Rightarrow OM$ là [[fill:đường trung trực]] của $AB$[[br]]\\hspace*{1.4em}$\\Rightarrow [[fill:AB \\perp OM]]$ tại $H$[[br]]\\hspace*{1.4em}$\\Rightarrow \\widehat{OHA} = 90^\\circ$[[br]]\\hspace*{1.4em}$MA$ là tiếp tuyến của $(O)$ tại $A$ nên $MA \\perp OA$ ([[fill:tính chất tiếp tuyến]])[[br]]\\hspace*{1.4em}$\\Rightarrow \\widehat{OAM} = 90^\\circ$[[br]]\\hspace*{1.4em}Xét $\\triangle OHA$ và $[[fill:\\triangle OAM]]$ có:[[br]]\\hspace*{1.4em}$\\widehat{OHA} = [[fill:\\widehat{OAM}]] = 90^\\circ$ (chứng minh trên)[[br]]\\hspace*{1.4em}$[[fill:\\widehat{AOM}]]$ là góc chung[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle OHA \\backsim [[fill:\\triangle OAM]]$ ([[fill:g.g]])[[br]]\\hspace*{1.4em}$\\Rightarrow \\dfrac{OH}{[[fill:OA]]} = \\dfrac{OA}{[[fill:OM]]}$ (tỉ số các cạnh tương ứng)[[br]]\\hspace*{1.4em}$\\Rightarrow OA^2 = OH \\cdot OM$[[br]]\\hspace*{1.4em}Vậy $AB \\perp OM$ tại $H$ và $[[fill:OA^2 = OH \\cdot OM]]$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 5.",
+     "tier": "onclass",
+     "level": 2,
+     "dang_id": "TH1",
+     "statement": "[TH] Cho đường tròn $(O; R)$ và điểm $A$ nằm ngoài đường tròn. Từ $A$ kẻ tiếp tuyến $AB$ với đường tròn $(O)$ ($B$ là tiếp điểm). Kẻ đường kính $BC$ của đường tròn $(O)$, đoạn thẳng $AC$ cắt đường tròn $(O)$ tại điểm thứ hai $D$. Kẻ $OH \\perp CD$ ($H \\in CD$). Chứng minh $\\triangle OHC$ đồng dạng với $\\triangle ABC$ và $CH \\cdot CA = 2R^2$. [[nguon:Đề cuối kì I Phòng GD\\&ĐT Cầu Giấy 2024--2025, Câu IV.2, ý b]]",
+     "solution": "\\par\\noindent\\begin{minipage}[c]{0.62\\linewidth}Vì $AB$ là tiếp tuyến của $(O)$ tại tiếp điểm $B$ nên $AB \\perp OB$[[br]]$\\Rightarrow \\widehat{ABC} = 90^\\circ$ (vì $O \\in BC$)[[br]]Vì $OH \\perp CD$ tại $H$ nên $\\widehat{OHC} = 90^\\circ$[[br]]Xét $\\triangle OHC$ và $\\triangle ABC$ có:[[br]]$\\widehat{OHC} = \\widehat{ABC} = 90^\\circ$ (chứng minh trên)[[br]]$\\widehat{OCH} = \\widehat{ACB}$ (góc $C$ chung, vì $O \\in BC$ và $H \\in AC$)[[br]]$\\Rightarrow \\triangle OHC \\backsim \\triangle ABC$ (g.g)\\end{minipage}\\hfill\\begin{minipage}[c]{0.36\\linewidth}\\centering\\adjustbox{max width=\\linewidth,max totalheight=4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.9000);\n  \\draw[ink] (4.6000,-1.9000) -- (0.0000,-1.9000) -- (0.0000,1.9000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) -- (0.9329,1.1293);\n  \\draw[ink] (0.1600,-1.9000) -- (0.1600,-1.7400) -- (0.0000,-1.7400);\n  \\draw[ink] (0.8310,1.0060) -- (0.9544,0.9041) -- (1.0563,1.0274);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.0000,-1.9000) circle (1.3pt);\n  \\fill[ink] (0.0000,1.9000) circle (1.3pt);\n  \\fill[ink] (4.6000,-1.9000) circle (1.3pt);\n  \\fill[ink] (0.9329,1.1293) circle (1.3pt);\n  \\fill[ink] (1.8658,0.3587) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (-0.0000,-2.2000) {$B$};\n  \\node[inner sep=0pt] at (0.0000,2.2000) {$C$};\n  \\node[inner sep=0pt] at (4.8255,-1.9821) {$A$};\n  \\node[inner sep=0pt] at (1.0872,1.3132) {$H$};\n  \\node[inner sep=0pt] at (2.1257,0.5087) {$D$};\n\\end{tikzpicture}}\\end{minipage}\\par\\smallskip $\\Rightarrow \\dfrac{CO}{CA} = \\dfrac{CH}{CB}$ (tỉ số các cạnh tương ứng)[[br]]$\\Rightarrow CH \\cdot CA = CO \\cdot CB$[[br]]Mà $CO = R$ và $CB = 2R$ nên $CH \\cdot CA = R \\cdot 2R = 2R^2$[[br]]Vậy $\\triangle OHC \\backsim \\triangle ABC$ và $CH \\cdot CA = 2R^2$.",
+     "draw": true
+    },
+    {
+     "type": "problem",
+     "label": "Bài 6.",
+     "tier": "onclass",
+     "level": 2,
+     "dang_id": "TH2",
+     "statement": "[TH] Cho $\\triangle ABC$ có ba góc nhọn, $AB > AC$, hai đường cao $BD$ và $CE$. Chứng minh: $AB \\cdot AE = AC \\cdot AD$. [[nguon:Đề giữa kì I THCS Thanh Quan 2024--2025 (Đề số 1), Bài IV, ý 2]]",
+     "solution": "\\par\\noindent\\begin{minipage}[c]{0.62\\linewidth}Vì $BD$ và $CE$ là hai đường cao của $\\triangle ABC$ nên $BD \\perp AC$ tại $D$ và $CE \\perp AB$ tại $E$[[br]]$\\Rightarrow \\widehat{ADB} = \\widehat{AEC} = 90^\\circ$[[br]]Xét $\\triangle ABD$ và $\\triangle ACE$ có:[[br]]$\\widehat{ADB} = \\widehat{AEC} = 90^\\circ$ (chứng minh trên)[[br]]$\\widehat{BAC}$ là góc chung[[br]]$\\Rightarrow \\triangle ABD \\backsim \\triangle ACE$ (g.g)[[br]]$\\Rightarrow \\dfrac{AB}{AC} = \\dfrac{AD}{AE}$ (tỉ số các cạnh tương ứng)[[br]]$\\Rightarrow AB \\cdot AE = AC \\cdot AD$[[br]]Vậy $AB \\cdot AE = AC \\cdot AD$.\\end{minipage}\\hfill\\begin{minipage}[c]{0.36\\linewidth}\\centering\\adjustbox{max width=\\linewidth,max totalheight=4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (2.6000,3.0000) -- (0.0000,0.0000) -- (4.2000,0.0000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) -- (3.2699,1.7439);\n  \\draw[ink] (4.2000,0.0000) -- (1.8015,2.0787);\n  \\draw[ink] (3.1287,1.6687) -- (3.2040,1.5275) -- (3.3452,1.6028);\n  \\draw[ink] (1.9224,1.9739) -- (1.8176,1.8530) -- (1.6967,1.9578);\n  \\fill[ink] (2.6000,3.0000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.2000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.2699,1.7439) circle (1.3pt);\n  \\fill[ink] (1.8015,2.0787) circle (1.3pt);\n  \\node[inner sep=0pt] at (2.6417,3.2364) {$A$};\n  \\node[inner sep=0pt] at (-0.2255,-0.0821) {$B$};\n  \\node[inner sep=0pt] at (4.4078,-0.1200) {$C$};\n  \\node[inner sep=0pt] at (3.4777,1.8639) {$D$};\n  \\node[inner sep=0pt] at (1.6177,2.2329) {$E$};\n\\end{tikzpicture}}\\end{minipage}",
+     "draw": true
+    },
+    {
+     "type": "para",
+     "variant": "heading",
+     "text": "Vận dụng"
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "title": "Ví dụ 2",
+     "text": "\\noindent\\begin{minipage}[c]{0.52\\linewidth}\\textbf{Ví dụ 2.} Cho đường tròn $(O; R)$ và điểm $M$ nằm ngoài đường tròn. Qua $M$ kẻ hai tiếp tuyến $MA$, $MB$ với đường tròn ($A$, $B$ là các tiếp điểm). Đoạn thẳng $OM$ cắt đoạn thẳng $AB$ tại $H$. Kẻ đường kính $AD$ của đường tròn $(O; R)$. Đoạn thẳng $MD$ cắt đường tròn tại điểm $C$ khác $D$. Chứng minh $AB \\perp OM$ và $MH \\cdot MO = MC \\cdot MD$. (Hình 5) [[nguon:Đề học kì I THCS\\&THPT Tạ Quang Bửu 2025--2026, Bài IV.2, ý b]]\\end{minipage}\\hfill\\begin{minipage}[c]{0.455\\linewidth}\\centering\\adjustbox{width=0.96\\linewidth,max totalheight=5.0cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.9000);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (4.3000,0.0000);\n  \\draw[ink] (0.8395,1.7045) -- (0.8395,-1.7045);\n  \\draw[ink] (0.7688,1.5609) -- (0.9124,1.4902) -- (0.9831,1.6338);\n  \\draw[ink] (0.7688,-1.5609) -- (0.9124,-1.4902) -- (0.9831,-1.6338);\n  \\draw[ink] (0.8395,1.7045) -- (-0.8395,-1.7045);\n  \\draw[ink] (4.3000,0.0000) -- (-0.8395,-1.7045);\n  \\draw[ink] (0.8395,1.7045) -- (1.6917,-0.8650);\n  \\draw[ink, dashed] (0.0000,0.0000) -- (1.6917,-0.8650);\n  \\draw[ink] (1.6413,-0.7132) -- (1.7932,-0.6628) -- (1.8435,-0.8147);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.3000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.8395,1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,-1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,0.0000) circle (1.3pt);\n  \\fill[ink] (-0.8395,-1.7045) circle (1.3pt);\n  \\fill[ink] (1.6917,-0.8650) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2078,0.1200) {$O$};\n  \\node[inner sep=0pt] at (4.5400,0.0000) {$M$};\n  \\node[inner sep=0pt] at (0.9895,1.9643) {$A$};\n  \\node[inner sep=0pt] at (0.9895,-1.9643) {$B$};\n  \\node[inner sep=0pt] at (1.0234,0.1543) {$H$};\n  \\node[inner sep=0pt] at (-0.9895,-1.9643) {$D$};\n  \\node[inner sep=0pt] at (1.9745,-0.5280) {$C$};\n\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 5}\\end{minipage}\\par\\smallskip {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}$MA = MB$ ([[fill:tính chất hai tiếp tuyến cắt nhau]])[[br]]\\hspace*{1.4em}$OA = OB = R$ (cùng bán kính)[[br]]\\hspace*{1.4em}$\\Rightarrow OM$ là [[fill:đường trung trực]] của $AB$[[br]]\\hspace*{1.4em}$\\Rightarrow [[fill:AB \\perp OM]]$ tại $H$[[br]]\\hspace*{1.4em}$\\Rightarrow \\widehat{MHA} = 90^\\circ$[[br]]\\hspace*{1.4em}$MA$ là tiếp tuyến của $(O)$ tại $A$ nên $MA \\perp OA$ ([[fill:tính chất tiếp tuyến]])[[br]]\\hspace*{1.4em}$\\Rightarrow \\widehat{MAO} = \\widehat{MAD} = 90^\\circ$ ($O$ thuộc $AD$)[[br]]\\hspace*{1.4em}Xét $\\triangle MHA$ và $[[fill:\\triangle MAO]]$ có:[[br]]\\hspace*{1.4em}$\\widehat{MHA} = [[fill:\\widehat{MAO}]] = 90^\\circ$ (chứng minh trên)[[br]]\\hspace*{1.4em}$[[fill:\\widehat{AMO}]]$ là góc chung[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle MHA \\backsim \\triangle MAO$ (g.g)[[br]]\\hspace*{1.4em}$\\Rightarrow \\dfrac{MH}{[[fill:MA]]} = \\dfrac{MA}{[[fill:MO]]}$ (tỉ số các cạnh tương ứng)[[br]]\\hspace*{1.4em}$\\Rightarrow MH \\cdot MO = [[fill:MA^2]] \\quad (1)$[[br]]\\hspace*{1.4em}$\\triangle ACD$ có $CO$ là [[fill:đường trung tuyến]] ($O$ là trung điểm của $AD$) và $CO = \\dfrac{AD}{2}$ (bán kính bằng nửa đường kính)[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle ACD$ vuông tại $C$[[br]]\\hspace*{1.4em}$\\Rightarrow AC \\perp MD$, $\\widehat{MCA} = 90^\\circ$[[br]]\\hspace*{1.4em}Xét $\\triangle MCA$ và $[[fill:\\triangle MAD]]$ có:[[br]]\\hspace*{1.4em}$\\widehat{MCA} = \\widehat{MAD} = 90^\\circ$ ([[fill:chứng minh trên]])[[br]]\\hspace*{1.4em}$[[fill:\\widehat{AMD}]]$ là góc chung[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle MCA \\backsim \\triangle MAD$ ([[fill:g.g]])[[br]]\\hspace*{1.4em}$\\Rightarrow \\dfrac{MC}{MA} = \\dfrac{[[fill:MA]]}{[[fill:MD]]}$ (tỉ số các cạnh tương ứng)[[br]]\\hspace*{1.4em}$\\Rightarrow MC \\cdot MD = MA^2 \\quad (2)$[[br]]\\hspace*{1.4em}Từ $(1)$ và $(2)$ $\\Rightarrow MH \\cdot MO = MC \\cdot MD$[[br]]\\hspace*{1.4em}Vậy $AB \\perp OM$ và $[[fill:MH \\cdot MO = MC \\cdot MD]]$."
+    },
+    {
+     "type": "noted",
+     "variant": "example",
+     "title": "Ví dụ 3",
+     "text": "\\noindent\\begin{minipage}[c]{0.6\\linewidth}\\textbf{Ví dụ 3.} Cho tam giác $ABC$ nhọn ($AB < AC$) có hai đường cao $BD$ và $CE$. Chứng minh: $AE \\cdot AB = AD \\cdot AC$ và $\\widehat{ADE} = \\widehat{ABC}$. (Hình 6) [[nguon:Đề cuối kì I Phòng GD\\&ĐT Hoài Đức 2024--2025, Bài 4.2, ý b]]\\end{minipage}\\hfill\\begin{minipage}[c]{0.375\\linewidth}\\centering\\adjustbox{width=0.96\\linewidth,max totalheight=3.0cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.7500,3.0000) -- (0.0000,0.0000) -- (4.4000,0.0000) -- cycle;\n  \\draw[ink] (0.0000,0.0000) -- (2.4715,2.1832);\n  \\draw[ink] (4.4000,0.0000) -- (1.1171,1.9150);\n  \\draw[ink] (2.4715,2.1832) -- (1.1171,1.9150);\n  \\draw[ink] (2.3516,2.0773) -- (2.4575,1.9573) -- (2.5774,2.0633);\n  \\draw[ink] (1.2553,1.8344) -- (1.1747,1.6962) -- (1.0365,1.7768);\n  \\fill[ink] (1.7500,3.0000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.4000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.4715,2.1832) circle (1.3pt);\n  \\fill[ink] (1.1171,1.9150) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.7083,3.2364) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (4.6255,-0.0821) {$C$};\n  \\node[inner sep=0pt] at (2.6554,2.3374) {$D$};\n  \\node[inner sep=0pt] at (0.9093,2.0350) {$E$};\n\\end{tikzpicture}}\\par\\vspace{2pt}{\\sffamily\\scriptsize\\itshape\\color{muted}Hình 6}\\end{minipage}\\par\\smallskip {\\sffamily\\bfseries\\color{brand}Lời giải}[[br]]\\hspace*{1.4em}$BD$, $CE$ là [[fill:đường cao]] của $\\triangle ABC$ nên $BD \\perp AC$ tại $D$, $CE \\perp AB$ tại $E$[[br]]\\hspace*{1.4em}$\\Rightarrow \\widehat{AEC} = [[fill:\\widehat{ADB}]] = 90^\\circ$[[br]]\\hspace*{1.4em}Xét $\\triangle AEC$ và $[[fill:\\triangle ADB]]$ có:[[br]]\\hspace*{1.4em}$\\widehat{AEC} = \\widehat{ADB} = 90^\\circ$ ([[fill:chứng minh trên]])[[br]]\\hspace*{1.4em}$[[fill:\\widehat{BAC}]]$ là góc chung[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle AEC \\backsim [[fill:\\triangle ADB]]$ ([[fill:g.g]])[[br]]\\hspace*{1.4em}$\\Rightarrow \\dfrac{AE}{[[fill:AD]]} = \\dfrac{AC}{[[fill:AB]]}$ (tỉ số các cạnh tương ứng)[[br]]\\hspace*{1.4em}$\\Rightarrow AE \\cdot AB = AD \\cdot AC$[[br]]\\hspace*{1.4em}$\\Rightarrow \\dfrac{AD}{AB} = \\dfrac{[[fill:AE]]}{[[fill:AC]]}$[[br]]\\hspace*{1.4em}Xét $\\triangle ADE$ và $[[fill:\\triangle ABC]]$ có:[[br]]\\hspace*{1.4em}$\\dfrac{AD}{AB} = \\dfrac{AE}{AC}$ ([[fill:chứng minh trên]])[[br]]\\hspace*{1.4em}$[[fill:\\widehat{BAC}]]$ là góc chung (xen giữa)[[br]]\\hspace*{1.4em}$\\Rightarrow \\triangle ADE \\backsim \\triangle ABC$ ([[fill:c.g.c]])[[br]]\\hspace*{1.4em}$\\Rightarrow \\widehat{ADE} = \\widehat{ABC}$ ([[fill:hai góc tương ứng]])[[br]]\\hspace*{1.4em}Vậy $[[fill:AE \\cdot AB = AD \\cdot AC]]$ và $[[fill:\\widehat{ADE} = \\widehat{ABC}]]$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 7.",
+     "tier": "onclass",
+     "level": 3,
+     "dang_id": "VD1",
+     "statement": "[VD] Cho tam giác $ABC$ có ba góc nhọn và $AH$ là đường cao của tam giác $ABC$. Gọi $M$, $N$ lần lượt là chân đường vuông góc kẻ từ $H$ đến $AB$ và $AC$. Chứng minh $AH^2 = AM \\cdot AB$ và $\\widehat{ANM} = \\widehat{ABC}$. [[nguon:Đề học kì II THCS Ngọc Thụy (Long Biên) 2024--2025, Đề 1, Bài IV.2, ý b]]",
+     "solution": "\\par\\noindent\\begin{minipage}[c]{0.62\\linewidth}$AH$ là đường cao nên $\\widehat{AHB} = \\widehat{AHC} = 90^\\circ$[[br]]$HM \\perp AB$ tại $M$ nên $\\widehat{AMH} = 90^\\circ$[[br]]$HN \\perp AC$ tại $N$ nên $\\widehat{ANH} = 90^\\circ$[[br]]Xét $\\triangle AMH$ và $\\triangle AHB$ có:[[br]]$\\widehat{AMH} = \\widehat{AHB} = 90^\\circ$ (chứng minh trên)[[br]]$\\widehat{BAH}$ là góc chung[[br]]$\\Rightarrow \\triangle AMH \\backsim \\triangle AHB$ (g.g)[[br]]$\\Rightarrow \\dfrac{AM}{AH} = \\dfrac{AH}{AB}$ (tỉ số các cạnh tương ứng)[[br]]$\\Rightarrow AH^2 = AM \\cdot AB$ (1)\\end{minipage}\\hfill\\begin{minipage}[c]{0.36\\linewidth}\\centering\\adjustbox{max width=\\linewidth,max totalheight=4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.7500,3.0000) -- (0.0000,0.0000) -- (4.4000,0.0000) -- cycle;\n  \\draw[ink] (1.7500,3.0000) -- (1.7500,0.0000);\n  \\draw[ink] (1.7500,0.0000) -- (0.4443,0.7617);\n  \\draw[ink] (1.7500,0.0000) -- (3.2385,1.3149);\n  \\draw[ink] (0.4443,0.7617) -- (3.2385,1.3149);\n  \\draw[ink] (1.7500,0.1600) -- (1.9100,0.1600) -- (1.9100,0.0000);\n  \\draw[ink] (0.5825,0.6810) -- (0.5019,0.5428) -- (0.3637,0.6235);\n  \\draw[ink] (3.1186,1.2089) -- (3.2245,1.0890) -- (3.3445,1.1950);\n  \\fill[ink] (1.7500,3.0000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.4000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.7500,0.0000) circle (1.3pt);\n  \\fill[ink] (0.4443,0.7617) circle (1.3pt);\n  \\fill[ink] (3.2385,1.3149) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.7083,3.2364) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (4.6255,-0.0821) {$C$};\n  \\node[inner sep=0pt] at (1.7500,-0.2400) {$H$};\n  \\node[inner sep=0pt] at (0.2365,0.8817) {$M$};\n  \\node[inner sep=0pt] at (3.4224,1.4691) {$N$};\n\\end{tikzpicture}}\\end{minipage}\\par\\smallskip \\noindent\\begin{minipage}[t]{0.485\\linewidth}Xét $\\triangle ANH$ và $\\triangle AHC$ có:[[br]]$\\widehat{ANH} = \\widehat{AHC} = 90^\\circ$ (chứng minh trên)[[br]]$\\widehat{CAH}$ là góc chung[[br]]$\\Rightarrow \\triangle ANH \\backsim \\triangle AHC$ (g.g)[[br]]$\\Rightarrow \\dfrac{AN}{AH} = \\dfrac{AH}{AC}$ (tỉ số các cạnh tương ứng)[[br]]$\\Rightarrow AH^2 = AN \\cdot AC$ (2)[[br]]Từ (1) và (2) $\\Rightarrow AN \\cdot AC = AM \\cdot AB$[[br]]$\\Rightarrow \\dfrac{AN}{AB} = \\dfrac{AM}{AC}$\\end{minipage}\\hfill\\begin{minipage}[t]{0.485\\linewidth}Xét $\\triangle ANM$ và $\\triangle ABC$ có:[[br]]$\\dfrac{AN}{AB} = \\dfrac{AM}{AC}$ (chứng minh trên)[[br]]$\\widehat{BAC}$ là góc chung, xen giữa hai cạnh tỉ lệ[[br]]$\\Rightarrow \\triangle ANM \\backsim \\triangle ABC$ (c.g.c)[[br]]$\\Rightarrow \\widehat{ANM} = \\widehat{ABC}$ (hai góc tương ứng)\\end{minipage}[[br]]Vậy $AH^2 = AM \\cdot AB$ và $\\widehat{ANM} = \\widehat{ABC}$.",
+     "draw": true
+    }
+   ]
+  },
+  {
+   "kind": "reflection",
+   "number": 5,
+   "title": "Tổng kết",
+   "teacher_note": "Hệ thống lại bằng sơ đồ tư duy trong 2 phút. Giao bài tập về nhà Bài 8--12 (khoảng 40 phút, in phiếu riêng), buổi sau chữa Bài 12 trước.[[br]]Đáp án sơ đồ tư duy: tỉ số · trung gian · góc · xen giữa · nhân chéo · tương ứng.",
+   "blocks": [
+    {
+     "type": "mindmap",
+     "caption": "Điền các ô trống để tự tóm tắt buổi học",
+     "root": "Đẳng thức tích, hai góc bằng nhau",
+     "branches": [
+      {
+       "label": "Chọn hai tam giác",
+       "children": [
+        {
+         "label": "đưa đẳng thức tích về [[blank:1.8cm]]"
+        },
+        {
+         "label": "hai tích khác cặp tam giác thì qua tích [[blank:1.8cm]]"
+        }
+       ]
+      },
+      {
+       "label": "Chứng minh đồng dạng",
+       "children": [
+        {
+         "label": "g.g cần hai cặp [[blank:1.8cm]] bằng nhau"
+        },
+        {
+         "label": "c.g.c cần góc [[blank:1.8cm]] hai cạnh tỉ lệ"
+        }
+       ]
+      },
+      {
+       "label": "Kết luận",
+       "children": [
+        {
+         "label": "lập tỉ số rồi [[blank:1.8cm]]"
+        },
+        {
+         "label": "hai góc [[blank:1.8cm]] thì bằng nhau"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "para",
+     "text": "\\textbf{Bài tập về nhà} — làm vào vở, buổi sau nộp."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 8.",
+     "tier": "btvn",
+     "level": 1,
+     "dang_id": "NB5",
+     "statement": "[NB] Quan sát Hình 1, cho biết $\\triangle AMN \\backsim \\triangle ABC$. Hãy viết tỉ số của các cạnh tương ứng và tính tỉ số đồng dạng. [[nguon:SGK Chân trời sáng tạo 8 tập 2, tr. 63, Thực hành 1a]]",
+     "solution": "Vì $\\triangle AMN \\backsim \\triangle ABC$ nên tỉ số của các cạnh tương ứng là $\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$[[br]]Tỉ số đồng dạng là $k = \\dfrac{MN}{BC} = \\dfrac{4}{12} = \\dfrac{1}{3}$[[br]]Vậy tỉ số các cạnh tương ứng là $\\dfrac{AM}{AB} = \\dfrac{AN}{AC} = \\dfrac{MN}{BC}$ và tỉ số đồng dạng là $k = \\dfrac{1}{3}$.",
+     "figure_given": true,
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (1.2000,2.6000) -- (0.0000,0.0000) -- (3.6000,0.0000) -- cycle;\n  \\draw[ink] (0.8000,1.7333) -- (2.0000,1.7333);\n  \\fill[ink] (1.2000,2.6000) circle (1.3pt);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.6000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.8000,1.7333) circle (1.3pt);\n  \\fill[ink] (2.0000,1.7333) circle (1.3pt);\n  \\node[inner sep=0pt] at (1.1583,2.8364) {$A$};\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$B$};\n  \\node[inner sep=0pt] at (3.8255,-0.0821) {$C$};\n  \\node[inner sep=0pt] at (0.5745,1.8154) {$M$};\n  \\node[inner sep=0pt] at (2.1839,1.8876) {$N$};\n  \\node[inner sep=0pt] at (1.4000,1.9733) {$4$};\n  \\node[inner sep=0pt] at (1.8000,0.2400) {$12$};\n\\end{tikzpicture}",
+      "caption": "Hình 1",
+      "pos": "ben",
+      "width": "0.34"
+     }
+    },
+    {
+     "type": "problem",
+     "label": "Bài 9.",
+     "tier": "btvn",
+     "level": 1,
+     "dang_id": "NB6",
+     "statement": "Cho Hình 2, biết $\\triangle ABC \\backsim \\triangle MNP$. [[nguon:SGK Cánh Diều 8 tập 2, tr. 81, Bài 1b, 1c]][[br]]{}a) [NB] Góc nào của tam giác $MNP$ bằng góc $B$?[[br]]{}b) [NB] Góc nào của tam giác $ABC$ bằng góc $P$?",
+     "solution": "a) Vì $\\triangle ABC \\backsim \\triangle MNP$ nên $\\widehat{B} = \\widehat{N}$ (hai góc tương ứng)[[br]]b) Vì $\\triangle ABC \\backsim \\triangle MNP$ nên $\\widehat{P} = \\widehat{C}$ (hai góc tương ứng)[[br]]Vậy góc của tam giác $MNP$ bằng góc $B$ là $\\widehat{N}$ và góc của tam giác $ABC$ bằng góc $P$ là $\\widehat{C}$.",
+     "figure_given": true,
+     "figure": {
+      "tikz": "\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) -- (2.0000,0.0000) -- (1.2500,2.1651) -- cycle;\n  \\draw[ink] (3.6000,1.4095) -- (3.0870,-0.0000) -- (4.8052,-0.0268) -- cycle;\n  \\draw[brand] (0.3000,0.0000) arc (0.0000:60.0000:0.3000);\n  \\draw[brand] (3.5042,1.1464) arc (-110.0000:-50.0000:0.2800);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (2.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (1.2500,2.1651) circle (1.3pt);\n  \\fill[ink] (3.6000,1.4095) circle (1.3pt);\n  \\fill[ink] (3.0870,-0.0000) circle (1.3pt);\n  \\fill[ink] (4.8052,-0.0268) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$A$};\n  \\node[inner sep=0pt] at (2.1839,-0.1543) {$B$};\n  \\node[inner sep=0pt] at (1.2917,2.4014) {$C$};\n  \\node[inner sep=0pt] at (3.5583,1.6459) {$M$};\n  \\node[inner sep=0pt] at (2.8791,-0.1200) {$N$};\n  \\node[inner sep=0pt] at (5.0131,-0.1468) {$P$};\n  \\node[inner sep=0pt] at (0.9938,0.4300) {\\scriptsize$60^\\circ$};\n  \\node[inner sep=0pt] at (3.7802,0.4444) {\\scriptsize$60^\\circ$};\n  \\node[inner sep=0pt] at (1.0000,-0.2400) {$4$};\n  \\node[inner sep=0pt] at (0.4172,1.2025) {$5$};\n  \\node[inner sep=0pt] at (3.1180,0.7869) {$3$};\n  \\node[inner sep=0pt] at (4.7213,0.7735) {$3{,}75$};\n\\end{tikzpicture}",
+      "caption": "Hình 2",
+      "pos": "ben",
+      "width": "0.34"
+     }
+    },
+    {
+     "type": "problem",
+     "label": "Bài 10.",
+     "tier": "btvn",
+     "level": 1,
+     "dang_id": "NB7",
+     "statement": "[NB] Từ tỉ lệ thức $\\dfrac{a}{b} = \\dfrac{c}{d}$, ta nhân cả hai vế với $bd$ thì có kết quả gì? [[nguon:SGK Chân trời sáng tạo 7 tập 2, tr. 6, Khám phá 2b]]",
+     "solution": "Nhân cả hai vế của tỉ lệ thức $\\dfrac{a}{b} = \\dfrac{c}{d}$ với $bd$ ta được:[[br]]$\\dfrac{a}{b} \\cdot bd = \\dfrac{c}{d} \\cdot bd$[[br]]Vế trái bằng $ad$, vế phải bằng $bc$[[br]]$\\Rightarrow ad = bc$[[br]]Vậy $ad = bc$."
+    },
+    {
+     "type": "problem",
+     "label": "Bài 11.",
+     "tier": "btvn",
+     "level": 2,
+     "dang_id": "TH3",
+     "statement": "[TH] Từ điểm $A$ nằm ngoài đường tròn $(O)$, kẻ hai tiếp tuyến $AB$ và $AC$ tới đường tròn $(O)$ ($B$, $C$ là các tiếp điểm). Gọi $H$ là giao điểm của $AO$ và $BC$. Chứng minh rằng $OA \\perp BC$ và $BC^2 = 4HO \\cdot HA$. [[nguon:Đề cuối kì I THCS Nhật Tân 2025--2026, Bài IV.2, ý b]]",
+     "solution": "\\par\\noindent\\begin{minipage}[c]{0.62\\linewidth}Ta có $AB = AC$ (tính chất hai tiếp tuyến cắt nhau) và $OB = OC$ (bán kính của $(O)$) nên $O$ và $A$ cùng thuộc đường trung trực của đoạn thẳng $BC$.[[br]]$\\Rightarrow OA$ là đường trung trực của đoạn thẳng $BC$, nên $OA \\perp BC$ tại $H$ và $H$ là trung điểm của $BC$, hay $BC = 2HB$ và $\\widehat{BHA} = \\widehat{OHB} = 90^\\circ$.[[br]]Vì $AB$ là tiếp tuyến của $(O)$ tại $B$ nên $AB \\perp OB$ tại $B$, hay $\\widehat{OBA} = 90^\\circ$, nên $\\widehat{HBA} + \\widehat{OBH} = 90^\\circ$.[[br]]Trong $\\triangle OHB$ vuông tại $H$, ta có $\\widehat{HOB} + \\widehat{OBH} = 90^\\circ$.[[br]]$\\Rightarrow \\widehat{HBA} = \\widehat{HOB}$ (cùng phụ với $\\widehat{OBH}$).[[br]]Xét $\\triangle HBA$ và $\\triangle HOB$ có:[[br]]$\\widehat{BHA} = \\widehat{OHB} = 90^\\circ$ (chứng minh trên)\\end{minipage}\\hfill\\begin{minipage}[c]{0.36\\linewidth}\\centering\\adjustbox{max width=\\linewidth,max totalheight=4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.9000);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (4.3000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (0.8395,-1.7045);\n  \\draw[ink] (0.0000,0.0000) -- (4.3000,0.0000);\n  \\draw[ink] (0.8395,1.7045) -- (0.8395,-1.7045);\n  \\draw[ink] (0.7688,1.5609) -- (0.9124,1.4902) -- (0.9831,1.6338);\n  \\draw[ink] (0.7688,-1.5609) -- (0.9124,-1.4902) -- (0.9831,-1.6338);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (4.3000,0.0000) circle (1.3pt);\n  \\fill[ink] (0.8395,1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,-1.7045) circle (1.3pt);\n  \\fill[ink] (0.8395,0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2400,0.0000) {$O$};\n  \\node[inner sep=0pt] at (4.5400,0.0000) {$A$};\n  \\node[inner sep=0pt] at (0.9895,1.9643) {$B$};\n  \\node[inner sep=0pt] at (0.9895,-1.9643) {$C$};\n  \\node[inner sep=0pt] at (1.0234,0.1543) {$H$};\n\\end{tikzpicture}}\\end{minipage}\\par\\smallskip $\\widehat{HBA} = \\widehat{HOB}$ (chứng minh trên)[[br]]$\\Rightarrow \\triangle HBA \\backsim \\triangle HOB$ (g.g)[[br]]$\\Rightarrow \\dfrac{HB}{HO} = \\dfrac{HA}{HB}$ (hai cặp cạnh tương ứng tỉ lệ)[[br]]$\\Rightarrow HB^2 = HO \\cdot HA$.[[br]]Vì $BC = 2HB$ nên $BC^2 = (2HB)^2 = 4HB^2 = 4HO \\cdot HA$.[[br]]Vậy $OA \\perp BC$ và $BC^2 = 4HO \\cdot HA$.",
+     "draw": true
+    },
+    {
+     "type": "problem",
+     "label": "Bài 12.",
+     "tier": "btvn",
+     "level": 3,
+     "dang_id": "VD2",
+     "statement": "[VD] Cho đường tròn $(O; R)$ và điểm $A$ nằm ngoài đường tròn. Qua $A$ kẻ đường thẳng $(d) \\perp OA$. Lấy điểm $M$ bất kì trên $(d)$. Kẻ tiếp tuyến $MB$ với đường tròn $(O)$ ($B$ là tiếp điểm). Trên đường tròn $(O)$ lấy điểm $C$ sao cho $OM$ là tia phân giác của $\\widehat{BOC}$. Dây $BC$ cắt $OA$, $OM$ lần lượt tại $K$, $H$. Chứng minh rằng $OK \\cdot OA = OH \\cdot OM = R^2$. [[nguon:Đề cuối kì I THCS Hoàng Liệt 2025--2026, Bài 4.2, ý b]]",
+     "solution": "\\par\\noindent\\begin{minipage}[c]{0.62\\linewidth}Xét $\\triangle OBC$ có $OB = OC = R$ nên $\\triangle OBC$ cân tại $O$[[br]]Mà $OH$ là tia phân giác của $\\widehat{BOC}$ nên $OH$ đồng thời là đường cao của $\\triangle OBC$[[br]]$\\Rightarrow OM \\perp BC$ tại $H$, nên $\\widehat{OHK} = \\widehat{OHB} = 90^\\circ$[[br]]Vì $(d) \\perp OA$ tại $A$ nên $\\widehat{OAM} = 90^\\circ$[[br]]Xét $\\triangle OHK$ và $\\triangle OAM$ có:[[br]]$\\widehat{OHK} = \\widehat{OAM} = 90^\\circ$ (chứng minh trên)[[br]]$\\widehat{AOM}$ là góc chung (hay $\\widehat{HOK} = \\widehat{AOM}$)[[br]]$\\Rightarrow \\triangle OHK \\backsim \\triangle OAM$ (g.g)\\end{minipage}\\hfill\\begin{minipage}[c]{0.36\\linewidth}\\centering\\adjustbox{max width=\\linewidth,max totalheight=4cm}{\\begin{tikzpicture}[line width=0.8pt, font=\\small]\n  \\draw[ink] (0.0000,0.0000) circle (1.9000);\n  \\draw[ink] (0.0000,0.0000) -- (3.9000,0.0000);\n  \\draw[ink] (3.9000,-1.1000) -- (3.9000,3.3000);\n  \\draw[ink] (0.0000,0.0000) -- (3.9000,2.7000);\n  \\draw[ink] (3.9000,2.7000) -- (-0.3652,1.8646);\n  \\draw[ink] (0.0000,0.0000) -- (-0.3652,1.8646);\n  \\draw[ink] (0.0000,0.0000) -- (1.6167,-0.9982);\n  \\draw[ink] (-0.3652,1.8646) -- (1.6167,-0.9982);\n  \\draw[ink] (3.7400,0.0000) -- (3.7400,0.1600) -- (3.9000,0.1600);\n  \\draw[ink] (-0.3345,1.7076) -- (-0.1774,1.7383) -- (-0.2082,1.8953);\n  \\draw[ink] (0.7573,0.5243) -- (0.8484,0.3927) -- (0.7168,0.3016);\n  \\fill[ink] (0.0000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.9000,0.0000) circle (1.3pt);\n  \\fill[ink] (3.9000,2.7000) circle (1.3pt);\n  \\fill[ink] (-0.3652,1.8646) circle (1.3pt);\n  \\fill[ink] (1.6167,-0.9982) circle (1.3pt);\n  \\fill[ink] (0.6257,0.4332) circle (1.3pt);\n  \\fill[ink] (0.9256,-0.0000) circle (1.3pt);\n  \\node[inner sep=0pt] at (-0.2078,-0.1200) {$O$};\n  \\node[inner sep=0pt] at (4.1400,0.0000) {$A$};\n  \\node[inner sep=0pt] at (4.1400,2.7000) {$M$};\n  \\node[inner sep=0pt] at (-0.4173,2.1600) {$B$};\n  \\node[inner sep=0pt] at (1.8765,-1.1482) {$C$};\n  \\node[inner sep=0pt] at (0.6778,0.7286) {$H$};\n  \\node[inner sep=0pt] at (1.0456,0.2078) {$K$};\n  \\node[inner sep=0pt] at (4.1400,-0.9000) {$d$};\n\\end{tikzpicture}}\\end{minipage}\\par\\smallskip $\\Rightarrow \\dfrac{OH}{OA} = \\dfrac{OK}{OM}$ (tỉ số các cạnh tương ứng)[[br]]$\\Rightarrow OK \\cdot OA = OH \\cdot OM$ (1)[[br]]Vì $MB$ là tiếp tuyến của $(O)$ tại tiếp điểm $B$ nên $MB \\perp OB$, hay $\\widehat{OBM} = 90^\\circ$[[br]]Xét $\\triangle OHB$ và $\\triangle OBM$ có:[[br]]$\\widehat{OHB} = \\widehat{OBM} = 90^\\circ$ (chứng minh trên)[[br]]$\\widehat{BOM}$ là góc chung[[br]]$\\Rightarrow \\triangle OHB \\backsim \\triangle OBM$ (g.g)[[br]]$\\Rightarrow \\dfrac{OH}{OB} = \\dfrac{OB}{OM}$ (tỉ số các cạnh tương ứng)[[br]]$\\Rightarrow OH \\cdot OM = OB^2 = R^2$ (2)[[br]]Từ (1) và (2) $\\Rightarrow OK \\cdot OA = OH \\cdot OM = R^2$[[br]]Vậy $OK \\cdot OA = OH \\cdot OM = R^2$.",
+     "draw": true
+    }
+   ]
+  }
+ ]
 }

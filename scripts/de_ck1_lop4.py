@@ -3,6 +3,9 @@
 
 Câu bốc từ đề TRƯỜNG THẬT trong ngân hàng (inputs/refs/ngan-hang-sheet/tieu-hoc/lop-4/ban-ghi), nguồn ghi ở lời giải GV.
     .venv/bin/python scripts/de_ck1_lop4.py
+
+⚠️ 18/12/2026: seed đã sửa theo nhận xét bằng scripts/sua_nhan_xet_hk1_lop4.py (ô ly, Bài 2, câu Đúng/Sai).
+Chạy lại script này thì PHẢI chạy tiếp sua_nhan_xet_hk1_lop4.py rồi ma_tran_ck1_lop4.py.
 """
 import copy, json
 from pathlib import Path

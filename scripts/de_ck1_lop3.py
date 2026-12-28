@@ -3,7 +3,7 @@
 
 Barem theo đề trung tâm lớp 3 (T3-HKI-KNTT-01, inputs/refs/de-thi/lop-3/de-trung-tam), 40 phút:
   PHẦN I (5đ): Câu 1–4 mỗi câu 1đ (2 ý a, b × 0,5đ), Câu 5–6 mỗi câu 0,5đ.
-  PHẦN II (5đ): Câu 7 đặt tính 4 phép (2đ) · Câu 8 bài toán hai bước (2đ) · Câu 9 tư duy 2 ý (1đ).
+  PHẦN II (5đ): Câu 7 đặt tính 4 phép (2đ) · Câu 8 bài toán hai bước (2,5đ = 5 phần × 0,5) · Câu 9 tư duy 1 ý (0,5đ).
 Chỉ dùng Chủ đề 1–7 (kì I). Câu bốc từ đề TRƯỜNG THẬT trong ngân hàng
 inputs/refs/ngan-hang-sheet/tieu-hoc/lop-3/ban-ghi; nguồn ghi ở lời giải GV và cột Nguồn của ma trận.
     .venv/bin/python scripts/de_ck1_lop3.py
@@ -61,7 +61,7 @@ def ng(ref, note=""):
 
 # ------------------------------------------------------------------ dựng câu
 def ops(opts, n=4):
-    w = {4: "3.9cm", 3: "5.2cm", 2: "8cm", 1: "16cm"}[n]
+    w = "\\linewidth" if n == 1 else f"\\dimexpr(\\linewidth-{2 * (n - 1)}\\tabcolsep)/{n}\\relax"
     cells = [f"\\textbf{{{'ABCD'[i]}.}} {o}" for i, o in enumerate(opts)]
     rows = [" & ".join(cells[i:i + n]) for i in range(0, len(cells), n)]
     return "\\par\\noindent\\begin{tabular}{@{}" + f"p{{{w}}}" * n + "@{}}" + " \\\\ ".join(rows) + "\\end{tabular}"
@@ -146,7 +146,8 @@ def giai(*dong):
 
 
 def dat_tinh(cac):
-    return "Đặt tính rồi tính: \\par\\noindent\\begin{tabular}{@{}p{3.9cm}p{3.9cm}p{3.9cm}p{3.9cm}@{}}" + " & ".join(
+    col = "p{\\dimexpr(\\linewidth-6\\tabcolsep)/4\\relax}"
+    return "Đặt tính rồi tính: \\par\\noindent\\begin{tabular}{@{}" + col * 4 + "@{}}" + " & ".join(
         f"\\textbf{{{'abcd'[i]})}} ${p}$" for i, (p, _) in enumerate(cac)) + "\\end{tabular}"
 
 
@@ -162,8 +163,8 @@ DE = {}
 
 # ---------------------------------------------------------------- ĐỀ 1
 DE[1] = ("Đề 1", [
-    Q("Câu 1", 1, "1", y("a", "Viết số: [[br]] Số gồm $3$ trăm và $6$ đơn vị: \\makebox[3.2cm]{\\dotfill} \\qquad Số gồm $5$ trăm, $7$ chục và $8$ đơn vị: \\makebox[3.2cm]{\\dotfill}")
-      + y("b", "Số chẵn lớn nhất có ba chữ số là:") + ops(["$998$", "$986$", "$999$"], 3),
+    Q("Câu 1", 1, "1", y("a", "Viết số: [[br]] Số gồm $3$ trăm và $6$ đơn vị: \\makebox[2.4cm]{\\dotfill} \\quad Số gồm $5$ trăm, $7$ chục và $8$ đơn vị: \\makebox[2.4cm]{\\dotfill}")
+      + y("b", "Số chẵn lớn nhất có ba chữ số là:") + ops(["$998$", "$986$", "$999$", "$988$"]),
       "a) 306; 578 – b) A", "a) $306$; $578$ (mỗi số $0{,}25$đ). b) Chọn \\textbf{A}: số lớn nhất có ba chữ số là $999$ (lẻ) nên số chẵn lớn nhất là $998$.",
       "a) " + ng("ck1-2526-donghoa#1a") + "; b) " + ng("ck1-2526-phuluong#2b"),
       ("Viết số theo hàng; số chẵn lớn nhất", ["ck1-2526-donghoa#1a", "ck1-2526-phuluong#2b"], 1, 3)),
@@ -173,12 +174,12 @@ DE[1] = ("Đề 1", [
       "a) " + ng("ck1-2526-khanhthien#1a") + "; b) " + ng("ck1-2425-nguyenbinhkhiem#6"),
       ("Một phần mấy; giảm một số đi một số lần", ["ck1-2526-khanhthien#1a", "ck1-2425-nguyenbinhkhiem#6"], 1, 3)),
     Q("Câu 3", 2, "1", fig("Quan sát hình bên rồi làm theo yêu cầu:" + y("a", "Kể tên các bán kính có trong hình: [[br]] \\mbox{}\\dotfill\\mbox{}")
-      + y("b", "Vẽ thêm vào hình bên bán kính $OA$ và đường kính $BC$."), F_DH5),
-      "a) OJ, OK – b) HS vẽ", "a) Bán kính: $OJ$, $OK$ ($0{,}5$đ). $LN$ không đi qua tâm $O$ nên $OM$, $LN$ không phải bán kính hay đường kính. b) Vẽ đúng bán kính $OA$ ($A$ trên đường tròn) và đường kính $BC$ (đi qua $O$) ($0{,}5$đ).",
-      ng("ck1-2526-donghoa#5", "hình vẽ lại theo đề gốc"),
+      + y("b", "Đường kính của hình tròn tâm $O$ trong hình bên là:") + ops(["$LN$", "$OJ$", "$JK$", "$OM$"], 2), F_DH5),
+      "a) OJ, OK – b) C", "a) Bán kính: $OJ$, $OK$ ($0{,}5$đ). $M$ không nằm trên đường tròn nên $OM$ không phải bán kính. b) Chọn \\textbf{C}: $JK$ đi qua tâm $O$ và nối hai điểm trên đường tròn; $LN$ không đi qua tâm, $OJ$ là bán kính, $M$ không nằm trên đường tròn ($0{,}5$đ).",
+      ng("ck1-2526-donghoa#5", "hình vẽ lại theo đề gốc; ý b gốc \"kẻ thêm bán kính, đường kính\" chuyển thành trắc nghiệm nhận biết đường kính trên cùng hình"),
       ("Hình tròn: tâm, bán kính, đường kính", ["ck1-2526-donghoa#5"], 2, 3)),
     Q("Câu 4", 1, "1", y("a", "Trong phích có $1$ l nước. Rót nước ở phích sang $2$ ca, mỗi ca $200$ ml. Hỏi sau khi rót xong, lượng nước còn lại trong phích là bao nhiêu?") + ops(["$800$ ml", "$400$ ml", "$200$ ml", "$600$ ml"])
-      + y("b", "$34$ mm $+ 16$ mm $= \\dots$ cm. Số thích hợp điền vào chỗ chấm là:") + ops(["$50$", "$5$", "$500$", "$100$"]),
+      + y("b", "$34$ mm $+$ $16$ mm $=$ $\\dots$ cm. Số thích hợp điền vào chỗ chấm là:") + ops(["$50$", "$5$", "$500$", "$100$"]),
       "a) D – b) B", "a) Chọn \\textbf{D}: $1$ l $= 1\\,000$ ml; $1\\,000 - 200 \\times 2 = 600$ (ml). b) Chọn \\textbf{B}: $34 + 16 = 50$ (mm) $= 5$ cm.",
       "a) " + ng("ck1-2526-nguyenvantroi#6b") + "; b) " + ng("ck1-2526-thanhuyen#1a"),
       ("Đơn vị đo: ml, mm – cm", ["ck1-2526-nguyenvantroi#6b", "ck1-2526-thanhuyen#1a"], 1, 3)),
@@ -191,21 +192,19 @@ DE[1] = ("Đề 1", [
     Q("Câu 7", 1, "2", dat_tinh([("38 + 548", "586"), ("402 - 256", "146"), ("124 \\times 7", "868"), ("189 : 9", "21")]),
       "586; 146; 868; 21", dt_sol([("38 + 548", "586"), ("402 - 256", "146"), ("124 \\times 7", "868"), ("189 : 9", "21")]),
       ng("ck1-2526-donghoa#7"), ("Đặt tính cộng, trừ, nhân, chia trong phạm vi 1000", ["ck1-2526-donghoa#7"], 1, 7)),
-    Q("Câu 8", 2, "2", "Để giúp đỡ các bạn học sinh vùng bão lũ, nhà trường phát động học sinh ủng hộ vở. Ngày thứ nhất ủng hộ được $215$ quyển vở, ngày thứ hai ủng hộ được số vở gấp ba lần số vở ngày thứ nhất. Hỏi cả hai ngày các bạn học sinh ủng hộ được bao nhiêu quyển vở?",
-      "860 quyển", giai("Ngày thứ hai ủng hộ được số quyển vở là: $215 \\times 3 = 645$ (quyển) \\hfill \\textit{(0,75đ)}",
-                        "Cả hai ngày ủng hộ được số quyển vở là: $215 + 645 = 860$ (quyển) \\hfill \\textit{(0,75đ)}",
+    Q("Câu 8", 2, "2,5", "Để giúp đỡ các bạn học sinh vùng bão lũ, nhà trường phát động học sinh ủng hộ vở. Ngày thứ nhất ủng hộ được $215$ quyển vở, ngày thứ hai ủng hộ được số vở gấp ba lần số vở ngày thứ nhất. Hỏi cả hai ngày các bạn học sinh ủng hộ được bao nhiêu quyển vở?",
+      "860 quyển", giai("Ngày thứ hai ủng hộ được số quyển vở là: \\hfill \\textit{(0,5đ)}", "$215 \\times 3 = 645$ (quyển) \\hfill \\textit{(0,5đ)}",
+                    "Cả hai ngày ủng hộ được số quyển vở là: \\hfill \\textit{(0,5đ)}", "$215 + 645 = 860$ (quyển) \\hfill \\textit{(0,5đ)}",
                         "Đáp số: $860$ quyển vở. \\hfill \\textit{(0,5đ)}"),
       ng("ck1-2526-vinhbao#10"), ("Bài toán giải bằng hai bước tính (gấp lên rồi cộng)", ["ck1-2526-vinhbao#10"], 2, 8)),
-    Q("Câu 9", 3, "1", y("a", "Trong một cuộc thi đấu cờ, ba bạn Trí, Dũng, Minh đạt cả ba giải cao nhất. Trí không đạt giải nhất, Dũng không đạt giải nhì, Minh không đạt giải nhất và không đạt giải ba. Vậy \\makebox[3.2cm]{\\dotfill} đạt giải nhất, \\makebox[3.2cm]{\\dotfill} đạt giải nhì, \\makebox[3.2cm]{\\dotfill} đạt giải ba.")
-      + y("b", "Tìm một số, biết rằng nếu lấy số đó nhân với số lẻ lớn nhất có một chữ số thì được $909$."),
-      "a) Dũng – Minh – Trí; b) 101", "a) Minh không nhất, không ba nên Minh đạt giải nhì; Trí không nhất nên Trí đạt giải ba; Dũng đạt giải nhất ($0{,}5$đ). b) Số lẻ lớn nhất có một chữ số là $9$. Số cần tìm là $909 : 9 = 101$ ($0{,}5$đ).",
-      "a) " + ng("ck1-2526-donghoa#10b") + "; b) " + ng("ck1-2526-nguyenvantroi#10a"),
-      ("Suy luận logic; tìm thừa số", ["ck1-2526-donghoa#10b", "ck1-2526-nguyenvantroi#10a"], 3, 6)),
+    Q("Câu 9", 3, "0,5", "Trong một cuộc thi đấu cờ, ba bạn Trí, Dũng, Minh đạt cả ba giải cao nhất. Trí không đạt giải nhất, Dũng không đạt giải nhì, Minh không đạt giải nhất và không đạt giải ba. Viết tên bạn thích hợp vào chỗ chấm: [[br]] Vậy \\makebox[3.2cm]{\\dotfill} đạt giải nhất, \\makebox[3.2cm]{\\dotfill} đạt giải nhì, \\makebox[3.2cm]{\\dotfill} đạt giải ba.",
+      "Dũng – Minh – Trí", "Vì Minh không đạt giải nhất và không đạt giải ba nên Minh đạt giải nhì. Trí không đạt giải nhất và Minh đã đạt giải nhì nên Trí đạt giải ba. Do đó Dũng đạt giải nhất. Đáp số: Dũng đạt giải nhất, Minh đạt giải nhì, Trí đạt giải ba ($0{,}5$đ).",
+      ng("ck1-2526-donghoa#10b"), ("Suy luận logic", ["ck1-2526-donghoa#10b"], 3, 4)),
 ], "$\\square$ Đã đặt tính thẳng cột (Câu 7) & $\\square$ Câu 8 có câu lời giải và đáp số")
 
 # ---------------------------------------------------------------- ĐỀ 2
 DE[2] = ("Đề 2", [
-    Q("Câu 1", 1, "1", y("a", "Số \"Chín trăm mười hai\" viết là:") + ops(["$92$", "$902$", "$912$"], 3)
+    Q("Câu 1", 1, "1", y("a", "Số \"Chín trăm mười hai\" viết là:") + ops(["$92$", "$902$", "$912$", "$921$"])
       + y("b", "Chữ số $6$ trong số $461$ có giá trị là:") + ops(["$600$", "$60$", "$61$", "$46$"]),
       "a) C – b) B", "a) Chọn \\textbf{C}: $912$. b) Chọn \\textbf{B}: chữ số $6$ ở hàng chục nên có giá trị $60$.",
       "a) " + ng("ck1-2526-phuluong#1a") + "; b) " + ng("ck1-2526-khanhthien#1b"),
@@ -226,33 +225,31 @@ DE[2] = ("Đề 2", [
     Q("Câu 5", 2, "0,5", "Giá trị của biểu thức $27 : 3 + 45$ là:" + ops(["$57$", "$55$", "$56$", "$54$"]),
       "D", "Chọn \\textbf{D}: $9 + 45 = 54$.", ng("ck1-2526-vinhbao#4b"),
       ("Tính giá trị biểu thức (chia trước, cộng sau)", ["ck1-2526-vinhbao#4b"], 2, 2)),
-    Q("Câu 6", 2, "0,5", "Trong những phép chia có số chia là $9$, số dư lớn nhất là:" + ops(["$7$", "$8$", "$9$"], 3),
+    Q("Câu 6", 2, "0,5", "Trong những phép chia có số chia là $9$, số dư lớn nhất là:" + ops(["$7$", "$8$", "$9$", "$10$"]),
       "B", "Chọn \\textbf{B}: số dư luôn bé hơn số chia nên số dư lớn nhất là $8$.", ng("ck1-2526-phuluong#4"),
       ("Phép chia có dư", ["ck1-2526-phuluong#4"], 2, 2)),
     Q("Câu 7", 1, "2", dat_tinh([("492 + 359", "851"), ("582 - 265", "317"), ("114 \\times 8", "912"), ("156 : 6", "26")]),
       "851; 317; 912; 26", dt_sol([("492 + 359", "851"), ("582 - 265", "317"), ("114 \\times 8", "912"), ("156 : 6", "26")]),
       ng("ck1-2526-khanhthien#6"), ("Đặt tính cộng, trừ, nhân, chia trong phạm vi 1000", ["ck1-2526-khanhthien#6"], 1, 7)),
-    Q("Câu 8", 2, "2", "Một cửa hàng có $6$ bao gạo, mỗi bao nặng $50$ kg. Cửa hàng đã bán $235$ kg gạo. Hỏi cửa hàng còn lại bao nhiêu ki-lô-gam gạo?",
-      "65 kg", giai("Cửa hàng có số ki-lô-gam gạo là: $50 \\times 6 = 300$ (kg) \\hfill \\textit{(0,75đ)}",
-                    "Cửa hàng còn lại số ki-lô-gam gạo là: $300 - 235 = 65$ (kg) \\hfill \\textit{(0,75đ)}",
+    Q("Câu 8", 2, "2,5", "Một cửa hàng có $6$ bao gạo, mỗi bao nặng $50$ kg. Cửa hàng đã bán $235$ kg gạo. Hỏi cửa hàng còn lại bao nhiêu ki-lô-gam gạo?",
+      "65 kg", giai("Cửa hàng có số ki-lô-gam gạo là: \\hfill \\textit{(0,5đ)}", "$50 \\times 6 = 300$ (kg) \\hfill \\textit{(0,5đ)}",
+                    "Cửa hàng còn lại số ki-lô-gam gạo là: \\hfill \\textit{(0,5đ)}", "$300 - 235 = 65$ (kg) \\hfill \\textit{(0,5đ)}",
                     "Đáp số: $65$ kg gạo. \\hfill \\textit{(0,5đ)}"),
       ng("ck1-2526-donghoa#9"), ("Bài toán giải bằng hai bước tính (nhân rồi trừ)", ["ck1-2526-donghoa#9"], 2, 8)),
-    Q("Câu 9", 3, "1", y("a", "Một phép chia có số bị chia là số tròn chục lớn nhất có hai chữ số, thương bằng số lớn nhất có một chữ số. Tìm số chia.")
-      + y("b", "Bạn Mai trang trí một hộp quà dạng khối hộp chữ nhật bằng cách dán $4$ bông hoa vào mỗi mặt của hộp quà. Hỏi bạn Mai đã dán bao nhiêu bông hoa? [[br]] Trả lời: Bạn Mai đã dán \\makebox[3.2cm]{\\dotfill} bông hoa."),
-      "a) 10; b) 24", "a) Số bị chia là $90$, thương là $9$. Số chia là $90 : 9 = 10$ ($0{,}5$đ). b) Khối hộp chữ nhật có $6$ mặt nên Mai dán $4 \\times 6 = 24$ (bông hoa) ($0{,}5$đ).",
-      "a) " + ng("ck1-2526-khanhthien#9") + "; b) " + ng("ck1-2526-vinhbao#11"),
-      ("Tìm số chia; số mặt khối hộp chữ nhật", ["ck1-2526-khanhthien#9", "ck1-2526-vinhbao#11"], 3, 6)),
+    Q("Câu 9", 3, "0,5", "Một phép chia có số bị chia là số tròn chục lớn nhất có hai chữ số, thương bằng số lớn nhất có một chữ số. Tìm số chia và viết kết quả vào chỗ chấm. [[br]] Trả lời: Số chia là \\makebox[3.2cm]{\\dotfill}.",
+      "10", "Số tròn chục lớn nhất có hai chữ số là $90$. Số lớn nhất có một chữ số là $9$. Số chia cần tìm là: $90 : 9 = 10$. Đáp số: $10$ ($0{,}5$đ).",
+      ng("ck1-2526-khanhthien#9"), ("Tìm số chia", ["ck1-2526-khanhthien#9"], 3, 4)),
 ], "$\\square$ Đã đặt tính thẳng cột (Câu 7) & $\\square$ Câu 8 có câu lời giải và đáp số")
 
 # ---------------------------------------------------------------- ĐỀ 3
 DE[3] = ("Đề 3", [
-    Q("Câu 1", 1, "1", y("a", "Số $647$ đọc là:") + ops(["Sáu bốn mươi bảy", "Sáu trăm bốn mươi bảy", "Sáu trăm bốn bảy"], 3)
-      + y("b", "Các số được xếp theo thứ tự từ lớn đến bé là:") + ops(["$298$; $347$; $365$; $391$", "$347$; $365$; $391$; $298$", "$391$; $365$; $347$; $298$"], 3),
+    Q("Câu 1", 1, "1", y("a", "Số $647$ đọc là:") + ops(["Sáu bốn mươi bảy", "Sáu trăm bốn mươi bảy", "Sáu trăm bốn bảy", "Sáu bốn bảy"], 2)
+      + y("b", "Các số được xếp theo thứ tự từ lớn đến bé là:") + ops(["$298$; $347$; $365$; $391$", "$347$; $365$; $391$; $298$", "$391$; $365$; $347$; $298$", "$391$; $347$; $365$; $298$"], 2),
       "a) B – b) C", "a) Chọn \\textbf{B}. b) Chọn \\textbf{C}: so sánh chữ số hàng trăm, rồi hàng chục.",
       "a) " + ng("ck1-2526-phuluong#1b") + " và " + ng("ck1-2425-thanhhung2#2") + "; b) " + ng("ck1-2526-donghoa#3b"),
       ("Đọc số; so sánh, sắp xếp số", ["ck1-2526-phuluong#1b", "ck1-2526-donghoa#3b"], 1, 3)),
     Q("Câu 2", 1, "1", y("a", "Có $15$ quả xoài. $\\frac{1}{3}$ số quả xoài là \\makebox[3.2cm]{\\dotfill} quả xoài.")
-      + y("b", "$5$ mm gấp $6$ lần là:") + ops(["$11$ mm", "$20$ mm", "$30$ mm"], 3),
+      + y("b", "$5$ mm gấp $6$ lần là:") + ops(["$11$ mm", "$20$ mm", "$30$ mm", "$35$ mm"]),
       "a) 5 – b) C", "a) $15 : 3 = 5$ (quả). b) Chọn \\textbf{C}: $5 \\times 6 = 30$ (mm). \\textit{Bẫy: $5 + 6 = 11$.}",
       "a) " + ng("ck1-2526-thanhuyen#3b", "đề gốc cho hình 15 quả, chuyển thành lời") + "; b) " + ng("ck1-2425-thanhhung2#3") + " và " + ng("ck1-2526-phuluong#3"),
       ("Một phần mấy; gấp một số lên một số lần", ["ck1-2526-thanhuyen#3b", "ck1-2425-thanhhung2#3"], 1, 3)),
@@ -277,16 +274,14 @@ DE[3] = ("Đề 3", [
     Q("Câu 7", 1, "2", dat_tinh([("245 + 318", "563"), ("927 - 256", "671"), ("15 \\times 8", "120"), ("968 : 3", "322 \\text{ (dư } 2)")]),
       "563; 671; 120; 322 dư 2", dt_sol([("245 + 318", "563"), ("927 - 256", "671"), ("15 \\times 8", "120"), ("968 : 3", "322 \\text{ (dư } 2)")]),
       ng("ck1-2526-nguyenvantroi#7"), ("Đặt tính cộng, trừ, nhân, chia trong phạm vi 1000", ["ck1-2526-nguyenvantroi#7"], 1, 7)),
-    Q("Câu 8", 2, "2", "Thùng thứ nhất đựng được $348$ lít dầu, thùng thứ hai đựng được số dầu bằng $\\frac{1}{4}$ số dầu ở thùng thứ nhất. Hỏi cả hai thùng đựng được bao nhiêu lít dầu?",
-      "435 l", giai("Thùng thứ hai đựng được số lít dầu là: $348 : 4 = 87$ (l) \\hfill \\textit{(0,75đ)}",
-                    "Cả hai thùng đựng được số lít dầu là: $348 + 87 = 435$ (l) \\hfill \\textit{(0,75đ)}",
+    Q("Câu 8", 2, "2,5", "Thùng thứ nhất đựng được $348$ lít dầu, thùng thứ hai đựng được số dầu bằng $\\frac{1}{4}$ số dầu ở thùng thứ nhất. Hỏi cả hai thùng đựng được bao nhiêu lít dầu?",
+      "435 l", giai("Thùng thứ hai đựng được số lít dầu là: \\hfill \\textit{(0,5đ)}", "$348 : 4 = 87$ (l) \\hfill \\textit{(0,5đ)}",
+                    "Cả hai thùng đựng được số lít dầu là: \\hfill \\textit{(0,5đ)}", "$348 + 87 = 435$ (l) \\hfill \\textit{(0,5đ)}",
                     "Đáp số: $435$ l dầu. \\hfill \\textit{(0,5đ)}"),
       ng("ck1-2526-thanhuyen#7"), ("Bài toán giải bằng hai bước tính (một phần mấy rồi cộng)", ["ck1-2526-thanhuyen#7"], 2, 8)),
-    Q("Câu 9", 3, "1", y("a", "Tìm một số, biết rằng nếu lấy số đó nhân với $6$ rồi chia cho $5$ thì được kết quả là $66$.")
-      + y("b", "Tổng hai số là $628$. Nếu giảm số hạng thứ nhất $75$ đơn vị và tăng số hạng thứ hai $46$ đơn vị thì tổng mới là bao nhiêu?"),
-      "a) 55; b) 599", "a) Trước khi chia cho $5$ là $66 \\times 5 = 330$; số cần tìm là $330 : 6 = 55$ ($0{,}5$đ). b) Tổng mới là $628 - 75 + 46 = 599$ ($0{,}5$đ).",
-      "a) " + ng("ck1-2526-thanhuyen#8b") + "; b) " + ng("ck1-2526-phuluong#9"),
-      ("Tính ngược; tổng thay đổi khi thay đổi số hạng", ["ck1-2526-thanhuyen#8b", "ck1-2526-phuluong#9"], 3, 6)),
+    Q("Câu 9", 3, "0,5", "Tìm một số, biết rằng nếu lấy số đó nhân với $6$ rồi chia cho $5$ thì được kết quả là $66$. Viết số tìm được vào chỗ chấm. [[br]] Trả lời: Số cần tìm là \\makebox[3.2cm]{\\dotfill}.",
+      "55", "Trước khi chia cho $5$, số đó là: $66 \\times 5 = 330$. Số cần tìm là: $330 : 6 = 55$. Đáp số: $55$ ($0{,}5$đ).",
+      ng("ck1-2526-thanhuyen#8b"), ("Tính ngược (nhân rồi chia)", ["ck1-2526-thanhuyen#8b"], 3, 4)),
 ], "$\\square$ Đã ghi \"dư\" ở phép chia (Câu 7) & $\\square$ Câu 8 có câu lời giải và đáp số")
 
 # ---------------------------------------------------------------- ÔN 1
@@ -335,16 +330,14 @@ DE["on1"] = ("Đề ôn số 1", [
     Q("Câu 7", 1, "2", dat_tinh([("165 + 25", "190"), ("230 - 150", "80"), ("203 \\times 4", "812"), ("865 : 5", "173")]),
       "190; 80; 812; 173", dt_sol([("165 + 25", "190"), ("230 - 150", "80"), ("203 \\times 4", "812"), ("865 : 5", "173")]),
       ng("ck1-2425-nguyenbinhkhiem#9"), ("Đặt tính cộng, trừ, nhân, chia trong phạm vi 1000", ["ck1-2425-nguyenbinhkhiem#9"], 1, 7)),
-    Q("Câu 8", 2, "2", "Trong vườn nhà bác Bình có $120$ cây cam, số cây chanh bằng số cây cam giảm đi $3$ lần. Hỏi trong vườn nhà bác Bình có tất cả bao nhiêu cây cam và cây chanh?",
-      "160 cây", giai("Số cây chanh là: $120 : 3 = 40$ (cây) \\hfill \\textit{(0,75đ)}",
-                      "Có tất cả số cây cam và cây chanh là: $120 + 40 = 160$ (cây) \\hfill \\textit{(0,75đ)}",
+    Q("Câu 8", 2, "2,5", "Trong vườn nhà bác Bình có $120$ cây cam, số cây chanh bằng số cây cam giảm đi $3$ lần. Hỏi trong vườn nhà bác Bình có tất cả bao nhiêu cây cam và cây chanh?",
+      "160 cây", giai("Số cây chanh là: \\hfill \\textit{(0,5đ)}", "$120 : 3 = 40$ (cây) \\hfill \\textit{(0,5đ)}",
+                    "Có tất cả số cây cam và cây chanh là: \\hfill \\textit{(0,5đ)}", "$120 + 40 = 160$ (cây) \\hfill \\textit{(0,5đ)}",
                       "Đáp số: $160$ cây. \\hfill \\textit{(0,5đ)}"),
       ng("ck1-2425-nguyenbinhkhiem#10"), ("Bài toán giải bằng hai bước tính (giảm đi rồi cộng)", ["ck1-2425-nguyenbinhkhiem#10"], 2, 8)),
-    Q("Câu 9", 3, "1", y("a", "Điền dấu ($+$; $-$; $\\times$; $:$) thích hợp vào ô trống để được phép tính đúng: [[br]] $12 \\;\\square\\; 4 \\;\\square\\; 3 = 51$ \\qquad\\qquad $50 \\;\\square\\; 10 \\;\\square\\; 5 = 48$")
-      + y("b", "$45 : \\square = 5$. Số điền vào ô trống là: \\makebox[3.2cm]{\\dotfill}"),
-      "a) ×, + ; −, : – b) 9", "a) $12 \\times 4 + 3 = 51$; $50 - 10 : 5 = 48$ ($0{,}5$đ). b) $45 : 5 = 9$ nên số điền vào ô trống là $9$ ($0{,}5$đ).",
-      "a) " + ng("ck1-2526-nguyenvantroi#10b") + "; b) " + ng("ck1-2526-vinhbao#4a"),
-      ("Điền dấu phép tính; tìm số chia", ["ck1-2526-nguyenvantroi#10b", "ck1-2526-vinhbao#4a"], 3, 6)),
+    Q("Câu 9", 3, "0,5", "Điền dấu ($+$; $-$; $\\times$; $:$) thích hợp vào ô trống để được phép tính đúng: [[br]] $12 \\;\\square\\; 4 \\;\\square\\; 3 = 51$ \\qquad\\qquad $50 \\;\\square\\; 10 \\;\\square\\; 5 = 48$",
+      "×, + ; −, :", "Áp dụng quy tắc thực hiện phép tính nhân, chia trước; cộng, trừ sau, ta có: $12 \\times 4 + 3 = 48 + 3 = 51$ và $50 - 10 : 5 = 50 - 2 = 48$. Đáp số: $\\times$; $+$ và $-$; $:$ ($0{,}5$đ).",
+      ng("ck1-2526-nguyenvantroi#10b"), ("Điền dấu phép tính", ["ck1-2526-nguyenvantroi#10b"], 3, 4)),
 ], "$\\square$ Đã đặt tính thẳng cột (Câu 7) & $\\square$ Câu 8 có câu lời giải và đáp số")
 
 # ---------------------------------------------------------------- ÔN 2
@@ -396,7 +389,7 @@ DE["on2"] = ("Đề ôn số 2", [
       "a) " + ng("ck1-2425-nguyenbinhkhiem#5", "trắc nghiệm chuyển sang điền") + "; b) " + ng("tt-kntt02#5", "chọn 2 ý Đ/S, hình vẽ lại theo đề gốc"),
       ("Góc vuông; hình tròn: tâm, bán kính, đường kính", ["ck1-2425-nguyenbinhkhiem#5", "tt-kntt02#5"], 2, 3)),
     Q("Câu 4", 1, "1", y("a", "Nhiệt độ nào dưới đây phù hợp với ngày nắng nóng?") + ops(["$0\\,^\\circ$C", "$2\\,^\\circ$C", "$100\\,^\\circ$C", "$36\\,^\\circ$C"])
-      + y("b", "$5$ cm $= \\dots$ mm. Số thích hợp điền vào chỗ chấm là:") + ops(["$50$ mm", "$5$ mm", "$500$ mm"], 3),
+      + y("b", "$5$ cm $= \\dots$ mm. Số thích hợp điền vào chỗ chấm là:") + ops(["$50$ mm", "$5$ mm", "$500$ mm", "$5\\,000$ mm"]),
       "a) D – b) A",
       "a) Chọn \\textbf{D}: $36\\,^\\circ$C phù hợp với ngày nắng nóng ($0\\,^\\circ$C và $2\\,^\\circ$C rất lạnh, $100\\,^\\circ$C là nước sôi). b) Chọn \\textbf{A}: $5$ cm $= 50$ mm.",
       "a) " + ng("tt-kntt02#4a") + "; b) " + ng("ck1-2425-thanhhung2#5"),
@@ -410,17 +403,14 @@ DE["on2"] = ("Đề ôn số 2", [
     Q("Câu 7", 1, "2", dat_tinh([("165 + 318", "483"), ("636 - 384", "252"), ("217 \\times 4", "868"), ("675 : 5", "135")]),
       "483; 252; 868; 135", dt_sol([("165 + 318", "483"), ("636 - 384", "252"), ("217 \\times 4", "868"), ("675 : 5", "135")]),
       ng("ck1-2526-phuluong#5"), ("Đặt tính cộng, trừ, nhân, chia trong phạm vi 1000", ["ck1-2526-phuluong#5"], 1, 7)),
-    Q("Câu 8", 2, "2", "Một cửa hàng gạo có $127$ kg gạo nếp. Số gạo tẻ gấp $3$ lần số gạo nếp. Hỏi cửa hàng có tất cả bao nhiêu ki-lô-gam gạo nếp và gạo tẻ?",
-      "508 kg", giai("Cửa hàng có số ki-lô-gam gạo tẻ là: $127 \\times 3 = 381$ (kg) \\hfill \\textit{(0,75đ)}",
-                     "Cửa hàng có tất cả số ki-lô-gam gạo là: $127 + 381 = 508$ (kg) \\hfill \\textit{(0,75đ)}",
+    Q("Câu 8", 2, "2,5", "Một cửa hàng gạo có $127$ kg gạo nếp. Số gạo tẻ gấp $3$ lần số gạo nếp. Hỏi cửa hàng có tất cả bao nhiêu ki-lô-gam gạo nếp và gạo tẻ?",
+      "508 kg", giai("Cửa hàng có số ki-lô-gam gạo tẻ là: \\hfill \\textit{(0,5đ)}", "$127 \\times 3 = 381$ (kg) \\hfill \\textit{(0,5đ)}",
+                    "Cửa hàng có tất cả số ki-lô-gam gạo là: \\hfill \\textit{(0,5đ)}", "$127 + 381 = 508$ (kg) \\hfill \\textit{(0,5đ)}",
                      "Đáp số: $508$ kg gạo. \\hfill \\textit{(0,5đ)}"),
       ng("ck1-2526-khanhthien#8"), ("Bài toán giải bằng hai bước tính (gấp lên rồi cộng)", ["ck1-2526-khanhthien#8"], 2, 8)),
-    Q("Câu 9", 3, "1", y("a", "Biết số trừ là $36$, hiệu là $25$. Số bị trừ là: \\makebox[3.2cm]{\\dotfill}")
-      + y("b", "Lớp 3A tổ chức cho $34$ học sinh đi trải nghiệm bằng xe taxi, mỗi xe chở được $5$ bạn. Vậy lớp 3A phải thuê ít nhất \\makebox[3.2cm]{\\dotfill} xe để chở hết số học sinh đó."),
-      "a) 61 – b) 7 xe",
-      "a) Số bị trừ là: $25 + 36 = 61$ ($0{,}5$đ). b) Ta có $34 : 5 = 6$ (dư $4$). Như vậy $6$ xe chở được $30$ bạn, còn $4$ bạn cần thêm $1$ xe nữa. Vậy lớp 3A phải thuê ít nhất $6 + 1 = 7$ xe ($0{,}5$đ).",
-      "a) " + ng("ck1-2425-nguyenbinhkhiem#1", "đổi sang điền kết quả") + "; b) " + ng("ck1-2526-donghoa#10a", "thêm chữ \"ít nhất\" cho chặt"),
-      ("Tìm số bị trừ; phép chia có dư trong thực tế", ["ck1-2425-nguyenbinhkhiem#1", "ck1-2526-donghoa#10a"], 3, 6)),
+    Q("Câu 9", 3, "0,5", "Viết số thích hợp vào chỗ chấm: Lớp 3A tổ chức cho $34$ học sinh đi trải nghiệm bằng xe taxi, mỗi xe chở được $5$ bạn. Vậy lớp 3A phải thuê ít nhất \\makebox[3.2cm]{\\dotfill} xe để chở hết số học sinh đó.",
+      "7 xe", "Ta có: $34 : 5 = 6$ (dư $4$). Nếu thuê $6$ xe thì còn dư $4$ bạn chưa có chỗ ngồi nên cần thuê thêm $1$ xe nữa: $6 + 1 = 7$ (xe). Đáp số: $7$ xe ($0{,}5$đ).",
+      ng("ck1-2526-donghoa#10a", "thêm chữ \"ít nhất\" cho chặt"), ("Phép chia có dư trong thực tế", ["ck1-2526-donghoa#10a"], 3, 4)),
 ], "$\\square$ Đã đặt tính thẳng cột (Câu 7) & $\\square$ Câu 8 có câu lời giải và đáp số")
 
 # ---------------------------------------------------------------- ÔN 3
@@ -467,16 +457,14 @@ DE["on3"] = ("Đề ôn số 3", [
       "624; 633; 684; 101", dt_sol([("188 + 436", "624"), ("971 - 338", "633"), ("171 \\times 4", "684"), ("808 : 8", "101")]),
       "a, b) " + ng("ck1-2526-thanhuyen#5") + "; c, d) " + ng("ck1-2526-vinhbao#6"),
       ("Đặt tính cộng, trừ, nhân, chia trong phạm vi 1000", ["ck1-2526-thanhuyen#5", "ck1-2526-vinhbao#6"], 1, 7)),
-    Q("Câu 8", 2, "2", "Một cửa hàng ngày thứ nhất bán được $84$ quyển sách. Số quyển sách bán được trong ngày thứ hai giảm đi $4$ lần so với ngày thứ nhất. Hỏi cả hai ngày cửa hàng đó bán được bao nhiêu quyển sách?",
-      "105 quyển", giai("Ngày thứ hai bán được số quyển sách là: $84 : 4 = 21$ (quyển) \\hfill \\textit{(0,75đ)}",
-                        "Cả hai ngày bán được số quyển sách là: $84 + 21 = 105$ (quyển) \\hfill \\textit{(0,75đ)}",
+    Q("Câu 8", 2, "2,5", "Một cửa hàng ngày thứ nhất bán được $84$ quyển sách. Số quyển sách bán được trong ngày thứ hai giảm đi $4$ lần so với ngày thứ nhất. Hỏi cả hai ngày cửa hàng đó bán được bao nhiêu quyển sách?",
+      "105 quyển", giai("Ngày thứ hai bán được số quyển sách là: \\hfill \\textit{(0,5đ)}", "$84 : 4 = 21$ (quyển) \\hfill \\textit{(0,5đ)}",
+                    "Cả hai ngày bán được số quyển sách là: \\hfill \\textit{(0,5đ)}", "$84 + 21 = 105$ (quyển) \\hfill \\textit{(0,5đ)}",
                         "Đáp số: $105$ quyển sách. \\hfill \\textit{(0,5đ)}"),
       ng("ck1-2526-nguyenvantroi#9"), ("Bài toán giải bằng hai bước tính (giảm đi rồi cộng)", ["ck1-2526-nguyenvantroi#9"], 2, 8)),
-    Q("Câu 9", 3, "1", y("a", "Tìm $?$: [[br]] $3 \\times {?} = 147$ \\qquad ${?} = \\makebox[3.2cm]{\\dotfill}$ \\qquad\\qquad $324 : {?} = 6$ \\qquad ${?} = \\makebox[3.2cm]{\\dotfill}$")
-      + y("b", "Điền dấu ($>$; $<$; $=$) thích hợp vào ô trống: $573 + 505 : 5 \\;\\square\\; 630$"),
-      "a) 49; 54 – b) >", "a) ${?} = 147 : 3 = 49$ ($0{,}25$đ); ${?} = 324 : 6 = 54$ ($0{,}25$đ). b) Thực hiện chia trước, cộng sau: $573 + 505 : 5 = 573 + 101 = 674$. Vì $674 > 630$ nên điền dấu $>$ ($0{,}5$đ). \\textit{Bẫy: cộng trước rồi mới chia.}",
-      "a) " + ng("ck1-2526-phuluong#6") + "; b) " + ng("ck1-2526-donghoa#8", "chỉ giữ ý b"),
-      ("Tìm thành phần chưa biết; so sánh giá trị biểu thức", ["ck1-2526-phuluong#6", "ck1-2526-donghoa#8"], 3, 6)),
+    Q("Câu 9", 3, "0,5", "Điền dấu ($>$; $<$; $=$) thích hợp vào ô trống: $573 + 505 : 5 \\;\\square\\; 630$",
+      ">", "Tính giá trị vế trái: $573 + 505 : 5 = 573 + 101 = 674$. Vì $674 > 630$ nên điền dấu $>$. Đáp số: $>$ ($0{,}5$đ).",
+      ng("ck1-2526-donghoa#8", "chỉ giữ ý b"), ("So sánh giá trị biểu thức", ["ck1-2526-donghoa#8"], 3, 4)),
 ], "$\\square$ Đã ghi đơn vị g (Câu 4) & $\\square$ Câu 8 có câu lời giải và đáp số")
 
 # =====================================================================
@@ -501,15 +489,15 @@ def dung_de(k):
     s[0]["blocks"] = [the, p1] + b[0:3] + [np]
     s[0]["teacher_note"] = "Trang 1: khung Điểm, Câu 1 đến Câu 3 (mỗi câu 2 ý)."
     s[1]["blocks"] = b[3:6] + [{"type": "para", "text": "\\par\\vspace{4pt}\\noindent\\textbf{PHẦN II. TỰ LUẬN (5,0 điểm)}"}, b[6],
-                               {"type": "writelines", "variant": "oly", "count": 7},
+                               {"type": "writelines", "variant": "oly", "count": 6},
                                {"type": "para", "text": "\\centerline{\\textit{\\footnotesize (Học sinh đặt tính thẳng cột và làm bài vào khung ô ly trên)}}"}, np]
     s[1]["teacher_note"] = "Trang 2: Câu 4 đến Câu 6, Câu 7 đặt tính (ô ly)."
-    s[2]["blocks"] = [b[7], {"type": "writelines", "variant": "oly", "count": 12},
-                      {"type": "para", "text": "\\centerline{\\textit{\\footnotesize (Học sinh trình bày câu lời giải, phép tính và đáp số vào khung ô ly trên)}}"}, np]
+    s[2]["blocks"] = [b[7], {"type": "writelines", "variant": "oly", "count": 6},
+                      {"type": "para", "text": "\\centerline{\\textit{\\footnotesize (Học sinh trình bày câu lời giải, phép tính và đáp số vào khung ô ly trên)}}\\par\\vspace{6pt}"},
+                      ]
     s[2]["teacher_note"] = "Trang 3: Câu 8 bài toán hai bước (ô ly)."
-    s[3]["blocks"] = [{"type": "para", "text": "\\noindent\\textbf{PHẦN II. TỰ LUẬN (tiếp theo)}"}, b[8],
-                      {"type": "writelines", "variant": "oly", "count": 8}]
-    s[3]["teacher_note"] = "Trang 4: Câu 9 tư duy (ô ly), phiếu tự kiểm tra."
+    s[3]["blocks"] = [b[8], {"type": "writelines", "variant": "oly", "count": 3}]
+    s[3]["teacher_note"] = "Trang 3 (tiếp): Câu 9 tư duy (ô ly), phiếu tự kiểm tra."
     r = s[4]["blocks"]
     r[0] = dict(r[0], text=r[0]["text"].split("\\begin{tabular}")[0] + "\\begin{tabular}{p{7.5cm}p{7.5cm}}\n"
                 + "$\\square$ Đã ghi đủ Họ tên, Lớp ở Trang 1 & $\\square$ Đã làm đủ cả hai ý a, b của Câu 1 -- 4 \\\\\n" + kiem + "\n\\end{tabular}\n\\end{tcolorbox}")
@@ -548,7 +536,7 @@ def dung_ma_tran(k):
         bais = sorted({cau(r)["bai"] for r in refs})
         p = pct(refs)
         lab = q["blk"]["label"].rstrip(".")
-        rows.append([lab, f"{nd} (" + ("Bài " + ", ".join(map(str, [x for x in bais if x])) if any(bais) else "") + ("; toán tư duy" if 0 in bais else "") + ")", f"M{muc} -- {so(q['diem'])}đ", f"{so(ph)}′",
+        rows.append([lab, f"{nd} (" + "; ".join(([("Bài " + ", ".join(map(str, [x for x in bais if x])))] if any(bais) else []) + (["toán tư duy"] if 0 in bais else [])) + ")", f"M{muc} -- {so(q['diem'])}đ", f"{so(ph)}′",
                      f"{p[0]}\\%" if p else "--", "\\tiny " + q["nguon"]])
         tong[muc][0] += 1; tong[muc][1] += q["diem"]
         cds.setdefault(c0["cd"], [0, 0]); cds[c0["cd"]][0] += 1; cds[c0["cd"]][1] += q["diem"]
@@ -557,7 +545,7 @@ def dung_ma_tran(k):
     tg = sum(q["meta"][3] for q in qs)
     head = (f"\\textbf{{MA TRẬN {'ĐỀ ÔN TẬP' if on else 'ĐỀ KIỂM TRA'} CUỐI HỌC KÌ I -- TOÁN 3 -- {ten.upper()}}} [[br]] "
             "Barem theo đề trung tâm lớp 3 (KNTT, T3-HKI-KNTT-01): 40 phút; Phần I $5{,}0$đ (Câu 1--4 mỗi câu 1đ gồm 2 ý; Câu 5--6 mỗi câu $0{,}5$đ); "
-            "Phần II $5{,}0$đ (Câu 7 đặt tính 2đ, Câu 8 bài toán hai bước 2đ, Câu 9 tư duy 1đ). Chỉ ra Chủ đề 1--7 (kiến thức kì I). [[br]] "
+            "Phần II $5{,}0$đ (Câu 7 đặt tính 2đ, Câu 8 bài toán hai bước $2{,}5$đ, Câu 9 tư duy $0{,}5$đ). Chỉ ra Chủ đề 1--7 (kiến thức kì I). [[br]] "
             f"Cột \\textit{{\\% đề trường}}: tỉ lệ trong {len(CK1)} đề CK1 Toán 3 của các trường (2024--2026) có dạng của ý đầu. Tổng thời lượng ước tính: {so(tg)} phút.")
     s = copy.deepcopy(SKEL_MT)
     slug = (f"ma-tran-va-dap-an-on-tap-cuoi-ki-1-so-{k[2:]}" if on else f"ma-tran-va-dap-an-cuoi-ki-1-de-{k}")
@@ -565,7 +553,7 @@ def dung_ma_tran(k):
               "eyebrow": f"SỔ TAY GIÁO VIÊN • LỚP 3 • {ten_t.upper()}"})
     st = s["stages"]
     st[0]["title"] = f"Ma trận {ten}"
-    st[0]["blocks"] = [{"type": "para", "text": head + " [[br]] \\textbf{Bảng phân bố câu hỏi:}\n" + tab(rows, ["Câu", "Dạng bài (bài SGK KNTT)", "Mức -- điểm", "Phút", "\\% đề trường", "Nguồn câu"], "|c|p{4.6cm}|c|c|c|p{6.4cm}|")},
+    st[0]["blocks"] = [{"type": "para", "text": head + " [[br]] \\textbf{Bảng phân bố câu hỏi:}\n" + tab(rows, ["Câu", "Dạng bài (bài SGK KNTT)", "Mức -- điểm", "Phút", "\\% đề trường", "Nguồn câu"], "|c|p{4.2cm}|c|c|c|p{5.8cm}|")},
         {"type": "para", "text": "\\noindent\\begin{minipage}[t]{0.42\\linewidth}\\textbf{Tổng hợp theo mức (Thông tư 27):}\n" + tab(rows_m, ["Mức", "Số câu", "Điểm", "Tỉ lệ"], "|c|c|c|c|") + "\\end{minipage}\\hfill\\begin{minipage}[t]{0.55\\linewidth}\\textbf{Tổng hợp theo chủ đề SGK (theo ý đầu):}\n" + tab(rows_cd, ["Chủ đề", "Số câu", "Điểm"], "|p{5cm}|c|c|") + "\\end{minipage}"}]
     p1 = [q["blk"] for q in qs[:6]]
     st[1]["title"] = "Đáp án Phần I"
@@ -578,8 +566,8 @@ def dung_ma_tran(k):
     st[4]["blocks"] = [{"type": "para", "text": "\\textbf{HƯỚNG DẪN CHẤM CHUNG} \\begin{itemize}"
         "\\item Câu 1--4: mỗi ý a, b đúng $0{,}5$đ; ý có nhiều chỗ trống chia đều điểm."
         "\\item Câu 7: mỗi phép tính $0{,}5$đ (đặt tính thẳng cột $0{,}25$đ, kết quả $0{,}25$đ)."
-        "\\item Câu 8: câu lời giải sai nhưng phép tính đúng vẫn cho điểm phép tính; thiếu hoặc sai đơn vị ở đáp số: trừ $0{,}25$đ."
-        "\\item Câu 9: mỗi ý $0{,}5$đ, chỉ cần kết quả đúng."
+        "\\item Câu 8 ($2{,}5$đ, chấm 5 phần, mỗi phần $0{,}5$đ): câu lời giải thứ nhất, phép tính thứ nhất, câu lời giải thứ hai, phép tính thứ hai, đáp số. Câu lời giải sai nhưng phép tính đúng vẫn cho điểm phép tính; thiếu hoặc sai đơn vị ở phép tính, đáp số: trừ $0{,}25$đ."
+        "\\item Câu 9: $0{,}5$đ, chỉ cần điền đúng kết quả."
         "\\item Điểm toàn bài làm tròn thành số nguyên theo Thông tư 27 ($\\ge 0{,}5$ làm tròn lên)."
         "\\end{itemize}"}]
     (DIR / f"{slug}.json").write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding="utf-8")

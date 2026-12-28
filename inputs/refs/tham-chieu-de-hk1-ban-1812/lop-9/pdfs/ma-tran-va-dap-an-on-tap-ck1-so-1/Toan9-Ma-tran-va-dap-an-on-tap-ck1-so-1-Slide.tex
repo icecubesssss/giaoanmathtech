@@ -1,0 +1,651 @@
+% SLIDE TRÌNH CHIẾU (16:9) — sinh tự động, không sửa tay.
+% Mỗi chặng = 1 frame (tự bẻ trang nếu dài). Font sans to, toán STIX.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Thiết lập Beamer cho Slide TV (16:9) — font sans + toán to, sạch, không "phèn".
+% KHÔNG dùng _macros.tex.j2 (đó là linh kiện cho article); slide có theme riêng.
+\usefonttheme{professionalfonts}   % nhường việc chọn font toán cho unicode-math
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\def\FONTDIR{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/fonts/}
+% Slide dùng font SANS làm thân (Design System: slide = sans hình học)
+\setmainfont{BeVietnamPro}[Path=\FONTDIR, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic, FontFace={sb}{n}{*-SemiBold} ]
+\setsansfont{BeVietnamPro}[Path=\FONTDIR, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic ]
+\setmathfont{STIXTwoMath-Regular.otf}[Path=\FONTDIR]
+
+% `\stageneedspace` là linh kiện CHỐNG TIÊU ĐỀ MỒ CÔI của bản in (định nghĩa thật ở
+% _macros.tex.j2). Slide chia sẵn theo frame nên không có "đáy trang" để đo — nhưng
+% phiếu JSON dùng chung một chuỗi text cho cả 3 bản, thiếu định nghĩa ở đây là slide
+% nổ "Undefined control sequence" (chương III lớp 9, 16/08/2026). Ở slide cho nó rỗng.
+\providecommand{\stageneedspace}[1]{}
+\providecommand{\wideparen}[1]{\overset{\frown}{#1}}
+
+% Sao mức độ nhận thức cho các ý con a) ★★ trong đề bài:
+\providecommand{\diffstars}[1]{{\footnotesize%
+  \ifnum#1>3\color{diamond}\ding{72}\hspace{0.5pt}\ding{72}\hspace{0.5pt}\ding{72}\hspace{0.5pt}\ding{72}\else
+  \color{gold}\ding{72}\hspace{0.5pt}%
+  \ifnum#1>1\ding{72}\else\ding{73}\fi\hspace{0.5pt}%
+  \ifnum#1>2\ding{72}\else\ding{73}\fi\fi}}
+
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes,positioning,arrows.meta,shapes.geometric}
+% Sơ đồ bước giải (đặc sản) — style khối + mũi tên, dùng trong block figure.
+\tikzset{
+  flownode/.style={draw=ink!70, line width=0.8pt, rounded corners=3pt, fill=neutral,
+    inner sep=4pt, font=\sffamily\scriptsize, align=center, minimum height=20pt, text width=2.2cm},
+  flowkey/.style={flownode, draw=trap, fill=trap!8},
+  flowarrow/.style={-{Stealth[length=5pt]}, line width=0.9pt, draw=brand},
+}
+\usepackage{adjustbox}   % co hình figure trong cột: giới hạn CẢ bề ngang lẫn chiều cao
+% Sơ đồ tư duy điền khuyết (block mindmap) — cùng style với handout (_macros.tex.j2);
+% thiếu nhánh render này slide Tổng kết từng ra TRANG TRỐNG.
+\usepackage[edges]{forest}
+\forestset{
+  mindmap/.style={
+    for tree={
+      draw=brand!50, rounded corners=2pt, line width=0.5pt,
+      font=\sffamily\footnotesize, align=left, inner sep=3pt,
+      fill=neutral, edge={brand!45, line width=0.6pt},
+      grow'=0, parent anchor=east, child anchor=west, anchor=west,
+      l sep=14pt, s sep=5pt,
+    },
+    where level=0{fill=brand!12, draw=brand, font=\sffamily\bfseries\footnotesize}{},
+    forked edges,
+  },
+}
+\usepackage{pifont}      % dingbat cho nhãn block (bẫy/đích/mẹo/mở màn) — không cần font ngoài
+\usepackage[most]{tcolorbox}  % thẻ "cam kết lớp học" (slide 2) + hộp nhấn
+% Ký hiệu góc vuông tại đỉnh #1 giữa hai tia #1->#2 và #1->#3 (dùng trong block figure).
+\newcommand{\rightanglemark}[3]{%
+  \coordinate (ra1) at ($(#1)!0.26cm!(#2)$);
+  \coordinate (ra2) at ($(#1)!0.26cm!(#3)$);
+  \draw[line width=0.6pt] (ra1)--($(ra1)+(ra2)-(#1)$)--(ra2);}
+
+% Bảng màu — sinh từ config/design_tokens.json (KHÔNG sửa tay hex ở đây)
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1B1B2A}
+\definecolor{brand}{HTML}{C0392B}
+\definecolor{neutral}{HTML}{F4F6F8}
+\definecolor{rule}{HTML}{E1E4EA}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{stage1}{HTML}{0E8A7B}
+\definecolor{stage2}{HTML}{6C5CE7}
+\definecolor{stage3}{HTML}{E08A1E}
+\definecolor{stage4}{HTML}{C0392B}
+\definecolor{stage5}{HTML}{1E8E5A}
+\definecolor{gold}{HTML}{F39C12}
+\definecolor{diamond}{HTML}{06B6D4}
+\definecolor{info}{HTML}{2563EB}
+\definecolor{trap}{HTML}{E11D48}
+\definecolor{footbar}{HTML}{C10005}
+\definecolor{foottitle}{HTML}{C51430}
+\color{ink}
+
+% Theme tối giản: bỏ thanh điều hướng, tiêu đề brand, chữ to để đọc cuối lớp.
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+% allowframebreaks mặc định chèn số La Mã ("I", "II"…) vào CUỐI tiêu đề — kể cả
+% frame chỉ 1 trang → ra chữ "I" lạc dính vào tiêu đề. Chỉ hiện số từ trang 2 trở đi.
+\setbeamertemplate{frametitle continuation}[from second]
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=brand}
+\setbeamercolor{frametitle}{fg=brand}
+\setbeamercolor{block title}{fg=white,bg=ink}
+\setbeamercolor{block body}{bg=neutral}
+\setbeamerfont{frametitle}{series=\bfseries, size=\LARGE}
+\setbeamerfont{normal text}{size=\large}
+\setbeamerfont{block title}{series=\bfseries, size=\normalsize}
+\usefonttheme{serif}        % để \textbf, \emph dùng đúng face của Be Vietnam Pro
+\usefonttheme{professionalfonts}
+\renewcommand{\normalsize}{\large}   % nâng cỡ nền: thân slide tối thiểu ~\large
+
+% Watermark mờ căn giữa mọi slide nội dung (slide bìa tắt qua \watermarkfalse)
+\newif\ifwatermark\watermarktrue
+\setbeamertemplate{background}{%
+  \ifwatermark
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[opacity=0.45] at (current page.center)
+        {\includegraphics[width=0.5\paperwidth]{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/Watermark_Opacity_20.png}};
+    \end{tikzpicture}%
+  \fi}
+
+% Chỗ trống cho slide (đơn giản, không tikz): [[blank]] -> \blank, [[mblank]] -> \mblank, [[oly]] -> \olybox
+% Cùng MỘT kiểu chấm "......" với phiếu HS (xem _macros: \blank).
+\newcommand{\blank}[1][4cm]{\tikz[baseline]{\draw[ink!85,line width=1.2pt,line cap=round,dash pattern=on 0pt off 3.2pt](2pt,-.1ex)--(\dimexpr#1-1pt,-.1ex);}}
+\newcommand{\mblank}[1][2cm]{\blank[#1]}
+% Ô khuyết của Ví dụ mẫu ([[fill:đáp án]]) — slide luôn chiếu bản TRỐNG.
+\newcommand{\fillblank}[1]{\blank[#1]}
+\newcommand{\fillans}[1]{\textcolor{brand}{\underline{\smash{#1}}}}
+\newcommand{\olybox}[1]{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (#1, 0.6);
+    \draw[step=0.6cm,ink!35,line width=0.5pt] (0,0) grid (#1, 0.6);
+  \end{tikzpicture}%
+}
+
+% Footline mảnh: thanh kẻ ngang mảnh + logo compact + thông tin bài + số slide
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hspace*{0.6cm}{\color{rule}\rule{\dimexpr\paperwidth-1.2cm\relax}{0.4pt}}\par\vspace{3pt}%
+  \hbox to \paperwidth{%
+    \hspace*{0.6cm}%
+    \raisebox{-1pt}{\includegraphics[height=9.5pt]{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/logo_mathtech_compact.png}}%
+    \hspace*{6pt}{\scriptsize\color{muted}Lớp 9 • Biên soạn: Thầy Thái MathTech}%
+    \hfill%
+    {\scriptsize\color{muted}Slide \insertframenumber}%
+    \hspace*{0.6cm}%
+  }%
+  \vskip4pt}
+\setbeamertemplate{frametitle}{%
+  \vspace*{10pt}\hspace*{0.2cm}{\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par
+  \vspace{2pt}\hspace*{0.2cm}{\color{brand}\rule{42pt}{3pt}}\par\vspace{4pt}}
+
+% --- NỘI QUY lớp học (slide 2) — bộ ICON NÉT VẼ "cute" + thẻ DỌC 7 cột --------
+% Icon vẽ bằng MÀU HIỆN HÀNH (đặt trong huy hiệu tròn → tô trắng); cùng phong cách
+% nét tay với bộ icon chặng. MỌI icon ép CHUNG một bounding box ±3.6pt (\ricbb) và
+% cùng cỡ nét → đồng đều tuyệt đối khi đặt vào huy hiệu.
+\newcommand{\ricbb}{\useasboundingbox (-3.6pt,-3.6pt) rectangle (3.6pt,3.6pt);}
+\tikzset{ricstyle/.style={line width=1pt,line cap=round,line join=round}}
+\newcommand{\ricclock}{\tikz[ricstyle]{\ricbb% đồng hồ báo thức
+  \draw (0,-0.3pt) circle (3pt);
+  \draw (-2.6pt,3pt)--(-1.2pt,1.9pt); \draw (2.6pt,3pt)--(1.2pt,1.9pt);
+  \draw (0,-0.3pt)--(0,1.7pt); \draw (0,-0.3pt)--(1.5pt,0.2pt);}}
+\newcommand{\ricpencil}{\tikz[ricstyle]{\ricbb% bút chì
+  \draw[line width=2.3pt] (-2.3pt,-2.3pt)--(1.5pt,1.5pt);
+  \draw (1.5pt,1.5pt)--(3.3pt,3.3pt);
+  \draw (-2.3pt,-2.3pt)--(-3.3pt,-3.3pt);}}
+\newcommand{\ricask}{\tikz[ricstyle]{\ricbb% bong bóng hỏi
+  \draw[rounded corners=1.6pt] (-3.4pt,-0.1pt) rectangle (3.4pt,3.5pt);
+  \draw (-1.6pt,-0.1pt)--(-2.5pt,-2.6pt)--(0.4pt,-0.1pt);
+  \node[font=\fontsize{5}{5}\sffamily\bfseries] at (0,1.7pt) {?};}}
+\newcommand{\ricbook}{\tikz[ricstyle]{\ricbb% quyển vở mở
+  \draw (-3.4pt,-2.7pt)--(-3.4pt,2.2pt)--(0,2.9pt)--(3.4pt,2.2pt)--(3.4pt,-2.7pt)--(0,-2pt)--cycle;
+  \draw (0,-2pt)--(0,2.9pt);}}
+\newcommand{\richeart}{\tikz[ricstyle]{\ricbb% trái tim
+  \draw (0,-3pt) .. controls (-4.2pt,0.9pt) and (-2pt,3.7pt) .. (0,1.4pt)
+                 .. controls (2pt,3.7pt) and (4.2pt,0.9pt) .. (0,-3pt);}}
+\newcommand{\ricstar}{\tikz[ricstyle]{\ricbb% ngôi sao (TikZ, đồng cỡ icon khác)
+  \node[star, star points=5, star point ratio=0.42, draw, line width=1pt,
+    line join=round, minimum size=7.6pt, inner sep=0pt] at (0,0) {};}}
+\newcommand{\ricsparkle}{\tikz[ricstyle]{\ricbb% lấp lánh (sạch sẽ)
+  \draw (0,3.4pt)--(0,-3.4pt); \draw (3.4pt,0)--(-3.4pt,0);
+  \draw (1.9pt,1.9pt)--(-1.9pt,-1.9pt); \draw (-1.9pt,1.9pt)--(1.9pt,-1.9pt);}}
+
+% Huy hiệu tròn cho nội quy: nền màu #1, icon trắng #2.
+\newcommand{\rulebadge}[2]{\begin{tikzpicture}[baseline=-3pt]
+  \node[circle,fill=#1,inner sep=0pt,minimum size=23pt]{\color{white}#2};\end{tikzpicture}}
+
+% Thẻ DỌC: icon (huy hiệu) trên → "số. TỪ KHOÁ" → nội dung. Dùng trong tcbraster 7 cột.
+% #1=màu, #2=icon, #3=số, #4=TỪ KHOÁ, #5=nội dung.
+\newtcolorbox{rulecardvbox}[1]{enhanced, nobeforeafter,
+  colback=#1!5, colframe=#1!55, boxrule=0.6pt, arc=4pt,
+  left=3pt, right=3pt, top=6pt, bottom=6pt, halign=center,
+  borderline north={2.5pt}{0pt}{#1}}
+\newcommand{\rulecardv}[5]{\begin{rulecardvbox}{#1}%
+  \rulebadge{#1}{#2}\par\vspace{3pt}%
+  {\sffamily\bfseries\scriptsize\color{#1}#3.\,#4}\par\vspace{3pt}%
+  {\sffamily\fontsize{6.8}{8.2}\selectfont\color{ink} #5}%
+  \end{rulecardvbox}}
+
+\begin{document}
+
+% --- Slide tiêu đề ---
+\watermarkfalse
+\begin{frame}[plain]
+  % TikZ background for cover slide (dải trang trí trái; logo đưa vào dòng để
+  % không đè chữ và để tiêu đề dài không bị tràn đáy).
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[color=brand] (current page.north west) rectangle ([xshift=0.3in]current page.south west);
+    \fill[color=ink] ([xshift=0.3in]current page.north west) rectangle ([xshift=0.33in]current page.south west);
+  \end{tikzpicture}
+
+  % Có badge "LỚP C" thì đặt cùng dòng eyebrow và nhích lề trên lên để không đẩy tiêu đề/chữ ký tràn đáy.
+\vspace*{0.25in}  \begin{flushleft}
+    \hspace*{0.55in}
+    \begin{minipage}{0.82\textwidth}
+      \includegraphics[height=24pt]{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/Logo4.png}\par\vspace{10pt}
+{\color{brand}\sffamily\bfseries\normalsize TÀI LIỆU GIÁO VIÊN • LỚP 9 • ĐỀ ÔN TẬP SỐ 1}\par\vspace{8pt}
+      {\bfseries\huge\color{ink}MA TRẬN ĐỀ VÀ ĐÁP ÁN CHI TIẾT — ĐỀ ÔN TẬP SỐ 1}\par\vspace{10pt}
+      {\color{brand}\rule{120pt}{3pt}}\par\vspace{10pt}
+      {\color{muted}\large\sffamily Lớp 9}\par
+      \vspace{8pt}{\color{muted}\normalsize\sffamily Biên soạn: \textbf{Thầy Thái MathTech} • 0386969199}\par
+    \end{minipage}
+  \end{flushleft}
+  \vfill
+\end{frame}
+\watermarktrue
+
+% --- Slide 2: NỘI QUY LỚP HỌC (3C–4T, kỉ luật tích cực) — CHÈN VÀO MỌI SLIDE.
+% 7 thẻ DỌC một hàng (icon → từ khoá → việc NÊN làm, cụ thể). Khép bằng dòng thầy cô.
+\begin{frame}{Nội quy lớp học MathTech}
+  \vspace{-2pt}
+  {\sffamily\footnotesize\color{muted}\textbf{3 chữ C} để sẵn sàng học \,\textbullet\, \textbf{4 chữ T} để học tử tế.}
+  \par
+  \vfill
+  \begin{tcbraster}[raster columns=7, raster equal height=rows, raster column skip=6pt]
+    \rulecardv{info}{\ricclock}{1}{CHUẨN GIỜ}{Đi học đúng giờ, nộp bài đúng hạn.}
+    \rulecardv{stage2}{\ricpencil}{2}{CHỈN CHU}{Đủ đồ dùng, gọn gàng, ghi bài cẩn thận.}
+    \rulecardv{stage3}{\ricask}{3}{CẦU THỊ}{Chưa hiểu là hỏi ngay, hỏi nhiều mau giỏi!}
+    \rulecardv{stage1}{\ricbook}{4}{TRÁCH NHIỆM}{Làm bài hết sức, đánh dấu chỗ chưa hiểu.}
+    \rulecardv{stage5}{\richeart}{5}{TÔN TRỌNG}{Lắng nghe người khác, xưng hô lịch sự.}
+    \rulecardv{brand}{\ricstar}{6}{TRUNG THỰC}{Nói thật và dám nhận lỗi để sửa.}
+    \rulecardv{ink}{\ricsparkle}{7}{TINH TƯƠM}{Dùng xong cất gọn, bỏ rác, giữ lớp sạch.}
+  \end{tcbraster}
+  \vfill
+\end{frame}
+
+% --- 5 chặng: MỖI "đơn vị dạy" (segment) = MỘT frame riêng, KHÔNG allowframebreaks.
+% Nhờ vậy mỗi slide chỉ chứa 1 segment (đã bọc adjustbox tự co) → không tràn đè
+% footer, không sinh slide "divider" trống do beamer tự bẻ trang.
+% (reflection tách thêm frame phụ: BTVN, Mở rộng)
+\begin{frame}{1. Ma trận ĐỀ ÔN TẬP SỐ 1}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{MA TRẬN ĐỀ ÔN TẬP SỐ 1 -- CUỐI HỌC KÌ I TOÁN 9 (90 PHÚT)} \\[3pt] Chuẩn cấu trúc Công văn 6950/SGDĐT-GDTrH-GDTH (04/12/2026): $5$ câu, Tự luận $100\%$, thời gian $90$ phút; Câu II gồm $2$ ý (ý 1: giải phương trình, bất phương trình; ý 2: giải bài toán bằng cách lập phương trình và lập hệ phương trình). \\[3pt] \textbf{Cơ cấu nguồn đề (7 quận/huyện):} Nam Từ Liêm (3,0đ - 30\%), Cầu Giấy (2,5đ - 25\%), Tây Hồ (1,5đ - 15\%), Long Biên (1,0đ - 10\%), Quốc Oai (1,0đ - 10\%), Đống Đa (0,5đ - 5\%), Ba Đình (0,5đ - 5\%) (đạt chuẩn $\le 40\%$ điểm/quận). \\[3pt] \vspace{-4pt}{\scriptsize\renewcommand{\arraystretch}{0.96}\setlength{\tabcolsep}{3.5pt}
+%TACH
+\par{\setlength{\parskip}{0pt}\centering
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+\hline
+\textbf{Câu} & \textbf{Nội dung kiến thức, kĩ năng} & \textbf{Chương} & \textbf{Mức} & \textbf{Điểm} & \textbf{Phút} & \textbf{Nguồn đề} \\ \hline
+I1 & Tính giá trị biểu thức chứa căn tại x = 4 & ĐS III & NB & 0,5 & 4 & THCS Nguyễn Bỉnh Khiêm (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+I2 & Rút gọn biểu thức Q chứa căn thức bậc hai & ĐS III & TH & 1,0 & 8 & THCS Nguyễn Bỉnh Khiêm (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+I3 & Tìm giá trị của x để A = P·Q thoả mãn bất phương trình A ≤ 2 & ĐS III & VD & 0,5 & 6 & THCS Nguyễn Bỉnh Khiêm (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+II1a & Giải phương trình tích (x + 1)(2x - 3) = 0 & ĐS II & TH & 0,5 & 3 & THCS Đống Đa (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+II1b & Giải bất phương trình bậc nhất một ẩn chứa phân thức & ĐS II & TH & 0,5 & 4 & Quận Ba Đình (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+II2a & Giải bài toán chuyển động bằng cách lập phương trình & ĐS I & TH & 1,0 & 8 & THCS Ái Mộ (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+II2b & Giải bài toán năng suất bằng cách lập hệ phương trình & ĐS I & VD & 1,0 & 9 & Huyện Quốc Oai (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+III1 & Tính độ dài cung tròn lớn nhất của chiếc quạt giấy nửa hình tròn & HH V & NB & 1,0 & 5 & THCS Chu Văn An (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+III2 & Tính diện tích phần giấy của chiếc quạt hình nửa vành khuyên & HH V & VD & 0,5 & 6 & THCS Chu Văn An (25–26) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+IV1 & Chứng minh bốn điểm A, B, O, C cùng thuộc một đường tròn & HH V & NB & 1,0 & 8 & TH\&THCS Ngôi Sao (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+IV2 & Chứng minh OA ⊥ BC và hai tam giác đồng dạng △DBC ~ △BAH & HH V & TH & 1,0 & 9 & TH\&THCS Ngôi Sao (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+IV3 & Chứng minh ba điểm D, H, N thẳng hàng qua tam giác đồng dạng & HH V & VD & 1,0 & 12 & TH\&THCS Ngôi Sao (24–25) \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.0cm}|p{5.4cm}|p{1.3cm}|p{0.8cm}|p{0.9cm}|p{0.8cm}|p{3.4cm}|}
+V & Bài toán tối ưu thực tế: tìm giá niêm yết để doanh thu khách sạn đạt giá trị lớn nhất & ĐS II & VDC & 0,5 & 8 & Quận Cầu Giấy (24–25) \\ \hline
+\multicolumn{4}{|c|}{\textbf{TỔNG CỘNG}} & \textbf{10,0} & \textbf{90} & \\ \hline
+\end{tabular}\par\nointerlineskip\par}}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1. Ma trận ĐỀ ÔN TẬP SỐ 1 (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\noindent\begin{minipage}{\linewidth}\noindent\textbf{TỔNG HỢP THEO MẠCH KIẾN THỨC VÀ CẤP ĐỘ (điểm)} 
+\begin{center}\footnotesize\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{Mạch kiến thức} & \textbf{NB} & \textbf{TH} & \textbf{VD} & \textbf{VDC} & \textbf{Tổng} \\ \hline
+Đại số (Chương I, II, III) & 0,5 & 3,0 & 1,5 & 0,5 & \textbf{5,5} \\ \hline
+Hình học (Chương IV, V) & 2,0 & 1,0 & 1,5 & 0 & \textbf{4,5} \\ \hline
+\textbf{Tổng điểm} & \textbf{2,5} & \textbf{4,0} & \textbf{3,0} & \textbf{0,5} & \textbf{10,0} \\ \hline
+\textbf{Tỉ lệ} & 25\% & 40\% & 30\% & 5\% & 100\% \\ \hline
+\end{tabular}\end{center}\end{minipage}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1. Ma trận ĐỀ ÔN TẬP SỐ 1 (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{QUY TẮC CHẤM THI CHUẨN:} Điểm toàn bài làm tròn đến $0{,}25$ điểm; mỗi phép biến đổi viết một dòng (không viết dấu tương đương); chứng minh hệ thức hình học qua tam giác đồng dạng; sai hình hoặc thiếu hình minh hoạ Câu IV không chấm điểm.
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1. Ma trận ĐỀ ÔN TẬP SỐ 1 (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\scriptsize\renewcommand{\arraystretch}{1.05}
+%TACH
+\par{\setlength{\parskip}{0pt}\centering
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+\hline
+\multicolumn{4}{|l|}{\textbf{CẨM NANG CHUYÊN ĐỀ: CÁC BẪY TỬ HUYỆT \& LỖI SAI THƯỜNG GẶP}} \\ \hline
+\textbf{Câu} & \textbf{Bẫy đánh lừa} & \textbf{Lỗi sai hay gặp (Mất điểm)} & \textbf{Cách xử lý an toàn (Ăn trọn điểm)} \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài I.2 & Quy đồng trừ phân thức $-\dfrac{7\sqrt{x}+3}{x-9}$ & Quên đổi dấu hạng tử $+3$, viết nhầm thành $-7\sqrt{x} + 3$ dẫn đến sai kết quả rút gọn. & Đặt dấu ngoặc quanh tử thức khi trừ phân thức: $-(7\sqrt{x}+3) = -7\sqrt{x}-3$. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài I.3 & Giải bất phương trình $\dfrac{x+7}{\sqrt{x}+3} \le 2$ & Kết luận vô nghiệm khi thấy $(\sqrt{x}-1)^2 \le 0$ hoặc quên đối chiếu điều kiện $x > 0; x \ne 9$. & Chỉ ra $\sqrt{x} + 3 > 0$ trước khi nhân khử mẫu, đưa về $(\sqrt{x}-1)^2 \le 0$ rồi giải $\sqrt{x}-1=0$ và đối chiếu $x > 0; x \ne 9$. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài II.1a & Giải phương trình tích $(x + 1)(2x - 3) = 0$ & Nhân tung thành phương trình bậc hai rồi lúng túng hoặc tính nhầm dấu nghiệm $x = 1$, $x = -\dfrac{3}{2}$. & Cho từng nhân tử bằng $0$: $x + 1 = 0$ hoặc $2x - 3 = 0$, kết luận đủ hai nghiệm $x = -1$ và $x = \dfrac{3}{2}$. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài II.1b & Bất phương trình bậc nhất chứa phân thức & Quên nhân $12$ cho hạng tử tự do $+x$ hoặc dùng dấu tương đương khi biến đổi. & Quy đồng mẫu chung $12$ cho mọi hạng tử ở hai vế ($+x$ thành $+12x$), viết từng dòng và không dùng dấu tương đương. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài II.2a & Lập phương trình chuyển động ngược chiều về thời gian & Lấy nhầm thời gian đi trừ thời gian về $\dfrac{x}{40} - \dfrac{x}{30} = \dfrac{3}{4}$ hoặc quên đổi $45$ phút ra giờ. & Đổi $45\text{ phút} = \dfrac{3}{4}\text{ giờ}$ và lấy thời gian về trừ thời gian đi: $\dfrac{x}{30} - \dfrac{x}{40} = \dfrac{3}{4}$. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài II.2b & Lập hệ phương trình tăng năng suất $15\%, 25\%$ & Viết nhầm $1{,}15x + 1{,}25y = 95$ hoặc thiếu điều kiện $x, y \in \mathbb{N}^*$. & Viết rõ phần vượt chỉ tiêu $0{,}15x + 0{,}25y = 95$ (hoặc $1{,}15x + 1{,}25y = 595$) và ghi đủ điều kiện $x, y \in \mathbb{N}^*$. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài III.2 & Diện tích phần giấy hình nửa vành khuyên ($R = 2{,}2\text{ dm}$, phần giấy $1{,}6\text{ dm}$) & Lấy nhầm $r = 1{,}6\text{ dm}$ hoặc quên nhân $\dfrac{1}{2}$ (nửa hình tròn). & Xác định $r = R - 1{,}6 = 0{,}6\text{ dm}$, dùng công thức $S = \dfrac{1}{2}\pi(R^2 - r^2)$ và chỉ làm tròn ở kết quả cuối. \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài IV.a, b, c & Bốn điểm thuộc đường tròn và góc vuông tại $C, N$ trên $(O)$ đường kính $BD$ & Dùng kiến thức HK2 (tổng hai góc đối $180^\circ$ hoặc góc nội tiếp chắn nửa đường tròn) nên không được chấm điểm. & Dùng đường trung tuyến ứng với cạnh huyền bằng nửa cạnh huyền ($AO$ chung; $CO = \dfrac{1}{2}BD$; $NO = \dfrac{1}{2}BD$). \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{1.6cm}|p{3.6cm}|p{4.5cm}|p{5.0cm}|}
+Bài V & Tìm giá niêm yết tối ưu doanh thu cho $100$ phòng khách sạn & Tính sai số phòng giảm hoặc kết luận $x = 12{,}5$ mà quên quy đổi lại giá niêm yết $540$ nghìn đồng. & Đưa hàm doanh thu $T(x) = 48600 - \dfrac{96}{25}(x - 12{,}5)^2 \le 48600$, rồi tính giá niêm yết $480(1 + 12{,}5\%) = 540$ nghìn đồng. \\ \hline
+\end{tabular}\par\nointerlineskip\par}}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{2. Đáp án Bài I}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{BÀI I (2,0 điểm).}
+\par\medskip
+\textbf{1) (0,5đ)} \\[3pt] Thay $x = 4$ (thoả mãn điều kiện $x > 0; x \ne 9$) vào biểu thức $P$, ta có: \\[3pt] $P = \dfrac{4 + 7}{3\sqrt{4}}$ \hfill \textit{(0,25đ)} \\[3pt] $P = \dfrac{11}{3 \cdot 2} = \dfrac{11}{6}$. \\[3pt] Vậy khi $x = 4$ thì $P = \dfrac{11}{6}$. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{2. Đáp án Bài I (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{2) (1,0đ)} \\[3pt] Với $x > 0; x \ne 9$, ta có: \\[3pt] $Q = \dfrac{\sqrt{x} + 1}{\sqrt{x} - 3} + \dfrac{2\sqrt{x}}{\sqrt{x} + 3} - \dfrac{7\sqrt{x} + 3}{(\sqrt{x} - 3)(\sqrt{x} + 3)}$ \hfill \textit{(0,25đ)} \\[3pt] $Q = \dfrac{(\sqrt{x} + 1)(\sqrt{x} + 3) + 2\sqrt{x}(\sqrt{x} - 3) - (7\sqrt{x} + 3)}{(\sqrt{x} - 3)(\sqrt{x} + 3)}$ \hfill \textit{(0,25đ)} \\[3pt] $Q = \dfrac{x + 4\sqrt{x} + 3 + 2x - 6\sqrt{x} - 7\sqrt{x} - 3}{(\sqrt{x} - 3)(\sqrt{x} + 3)} = \dfrac{3x - 9\sqrt{x}}{(\sqrt{x} - 3)(\sqrt{x} + 3)}$ \hfill \textit{(0,25đ)} \\[3pt] $Q = \dfrac{3\sqrt{x}(\sqrt{x} - 3)}{(\sqrt{x} - 3)(\sqrt{x} + 3)} = \dfrac{3\sqrt{x}}{\sqrt{x} + 3}$ (điều phải chứng minh). \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{2. Đáp án Bài I (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{3) (0,5đ)} \\[3pt] Với $x > 0; x \ne 9$, ta có: \\[3pt] $A = P \cdot Q = \dfrac{x + 7}{3\sqrt{x}} \cdot \dfrac{3\sqrt{x}}{\sqrt{x} + 3} = \dfrac{x + 7}{\sqrt{x} + 3}$. \\[3pt] Để $A \le 2$ thì $\dfrac{x + 7}{\sqrt{x} + 3} \le 2$. \\[3pt] Vì $\sqrt{x} + 3 > 0$ với mọi $x > 0$ nên ta có: \\[3pt] $x + 7 \le 2(\sqrt{x} + 3)$ \\[3pt] $x - 2\sqrt{x} + 1 \le 0$ \\[3pt] $(\sqrt{x} - 1)^2 \le 0$. \hfill \textit{(0,25đ)} \\[3pt] Mặt khác, $(\sqrt{x} - 1)^2 \ge 0$ với mọi $x > 0$ nên $(\sqrt{x} - 1)^2 = 0$. \\[3pt] Suy ra $\sqrt{x} - 1 = 0$, tức là $\sqrt{x} = 1$, tìm được $x = 1$ (thoả mãn điều kiện $x > 0; x \ne 9$). \\[3pt] Vậy $x = 1$ là giá trị cần tìm. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{2. Đáp án Bài I (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textit{\footnotesize Lưu ý chấm: Ở ý 1 cần kiểm tra điều kiện $x = 4$ thoả mãn ĐKXĐ; ở ý 2 chú ý dấu trừ trước phân thức cuối khi bỏ ngoặc; ở ý 3 chỉ ra $\sqrt{x} + 3 > 0$ trước khi nhân khử mẫu và đối chiếu điều kiện $x > 0; x \ne 9$.}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{3. Đáp án Bài II}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{BÀI II (3,0 điểm).}
+\par\medskip
+\textbf{1a) (0,5đ)} \\[3pt] Ta có $(x + 1)(2x - 3) = 0$. \\[3pt] Suy ra $x + 1 = 0$ hoặc $2x - 3 = 0$. \hfill \textit{(0,25đ)} \\[3pt] Giải $x + 1 = 0$ được $x = -1$. \\[3pt] Giải $2x - 3 = 0$ được $2x = 3$, suy ra $x = \dfrac{3}{2}$. \\[3pt] Vậy phương trình đã cho có hai nghiệm là $x = -1$ và $x = \dfrac{3}{2}$. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{3. Đáp án Bài II (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{1b) (0,5đ)} \\[3pt] Quy đồng khử mẫu số dương (mẫu chung là $12$): \\[3pt] $4(4x - 2) + 12x \le 3(1 + 5x)$ \\[3pt] $16x - 8 + 12x \le 3 + 15x$ \hfill \textit{(0,25đ)} \\[3pt] $28x - 15x \le 3 + 8$ \\[3pt] $13x \le 11$ \\[3pt] $x \le \dfrac{11}{13}$ \\[3pt] Vậy nghiệm của bất phương trình là $x \le \dfrac{11}{13}$. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{3. Đáp án Bài II (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{2a) (1,0đ)} \\[3pt] Gọi độ dài quãng đường $AB$ là $x\text{ (km)}$, điều kiện $x > 0$. \hfill \textit{(0,25đ)} \\[3pt] Thời gian người đó đi từ $A$ đến $B$ là $\dfrac{x}{40}\text{ (giờ)}$. \\[3pt] Thời gian người đó đi từ $B$ về $A$ là $\dfrac{x}{30}\text{ (giờ)}$. \\[3pt] Đổi $45\text{ phút} = \dfrac{3}{4}\text{ giờ}$. Vì thời gian về nhiều hơn thời gian đi là $45$ phút nên ta có phương trình: \\[3pt] $\dfrac{x}{30} - \dfrac{x}{40} = \dfrac{3}{4}$ \hfill \textit{(0,25đ)} \\[3pt] Quy đồng khử mẫu (mẫu chung là $120$): \\[3pt] $4x - 3x = 90$ \\[3pt] $x = 90$ \hfill \textit{(0,25đ)} \\[3pt] Giá trị $x = 90$ thoả mãn điều kiện $x > 0$. \\[3pt] Vậy độ dài quãng đường $AB$ là $90\text{ km}$. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{3. Đáp án Bài II (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{2b) (1,0đ)} \\[3pt] Gọi số sản phẩm tổ I phải làm theo kế hoạch ban đầu là $x$ (sản phẩm), số sản phẩm tổ II phải làm theo kế hoạch ban đầu là $y$ (sản phẩm). \\[3pt] Điều kiện: $x, y \in \mathbb{N}^*; x, y < 500$. \hfill \textit{(0,25đ)} \\[3pt] Theo kế hoạch, hai tổ làm tổng cộng $500$ sản phẩm nên ta có phương trình: $x + y = 500$ (1). \\[3pt] Khi thực hiện, tổ I tăng $15\%$ nên làm vượt $0{,}15x$ (sản phẩm); tổ II tăng $25\%$ nên làm vượt $0{,}25y$ (sản phẩm). \\[3pt] Vì hai tổ vượt chỉ tiêu $95$ sản phẩm nên ta có phương trình: $0{,}15x + 0{,}25y = 95$ (2). \\[3pt] Từ (1) và (2), ta có hệ phương trình: $\begin{cases} x + y = 500 \\ 0{,}15x + 0{,}25y = 95 \end{cases}$ \hfill \textit{(0,25đ)} \\[3pt] Nhân hai vế phương trình (1) với $0{,}15$ được $0{,}15x + 0{,}15y = 75$. Trừ từng vế phương trình (2) cho phương trình mới nhận được, ta có: $0{,}10y = 20$, suy ra $y = 200$. \\[3pt] Thay $y = 200$ vào (1) được $x = 500 - 200 = 300$. \hfill \textit{(0,25đ)} \\[3pt] Giá trị $x = 300; y = 200$ thoả mãn điều kiện của bài toán. \\[3pt] Vậy theo kế hoạch, tổ I làm $300$ sản phẩm, tổ II làm $200$ sản phẩm. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{3. Đáp án Bài II (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textit{\footnotesize Lưu ý chấm: Không dùng dấu tương đương ở 1a, 1b; ở 2a bắt buộc đổi $45$ phút $= \dfrac{3}{4}$ giờ và ghi đúng điều kiện $x > 0$; ở 2b thiếu điều kiện $x, y \in \mathbb{N}^*$ trừ $0{,}25$đ.}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{4. Đáp án Bài III và Bài IV}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.58\textwidth}
+\adjustbox{max width=\linewidth,max totalheight=0.62\textheight}{\begin{minipage}{\linewidth}
+{\small \textbf{BÀI III (1,5 điểm).}
+\par\medskip
+}
+\end{minipage}}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{center}
+\adjustbox{max width=\linewidth,max totalheight=0.5\textheight}{\begin{tikzpicture}[line width=0.8pt,scale=1.0]
+  \fill[gray!20] (0.6,0) arc (0:180:0.6) -- (-2.2,0) arc (180:0:2.2) -- cycle;
+  \draw (2.2,0) arc (0:180:2.2);
+  \draw (0.6,0) arc (0:180:0.6);
+  \draw (-2.2,0)--(-0.6,0) (0.6,0)--(2.2,0);
+  \draw[dashed] (-0.6,0)--(0.6,0);
+  \fill (0,0) circle (1.5pt);
+  \draw[thin,dashed] (-2.2,0)--(-2.2,-0.5) (0,0)--(0,-0.5) (0.6,0)--(0.6,-0.5) (2.2,0)--(2.2,-0.5);
+  \draw[<->,line width=0.5pt] (-2.2,-0.35)--(0,-0.35);
+  \node[below=1pt] at (-1.1,-0.35) {\scriptsize $2{,}2$ dm};
+  \draw[<->,line width=0.5pt] (0.6,-0.35)--(2.2,-0.35);
+  \node[below=1pt] at (1.4,-0.35) {\scriptsize $1{,}6$ dm};
+\end{tikzpicture}}\end{center}
+\end{column}
+\end{columns}
+
+\end{frame}
+\begin{frame}{4. Đáp án Bài III và Bài IV (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{1) (1,0đ)} \\[3pt] Chiếc quạt khi xòe ra hết cỡ có dạng nửa hình tròn nên cung tròn lớn nhất có bán kính $R = 2{,}2\text{ dm}$ và số đo $n = 180^\circ$. \hfill \textit{(0,25đ)} \\[3pt] Độ dài cung tròn lớn nhất của chiếc quạt là: \\[3pt] $l = \dfrac{\pi R n}{180} = \dfrac{\pi \cdot 2{,}2 \cdot 180}{180} = 2{,}2\pi\text{ (dm)}$. \hfill \textit{(0,25đ)} \\[3pt] Thay $\pi \approx 3{,}14$, ta được: $l \approx 2{,}2 \cdot 3{,}14 = 6{,}908\text{ (dm)}$. \hfill \textit{(0,25đ)} \\[3pt] Làm tròn kết quả đến chữ số thập phân thứ nhất ta được $l \approx 6{,}9\text{ dm}$. \\[3pt] Vậy cung tròn lớn nhất khi chiếc quạt xòe ra dài khoảng $6{,}9\text{ dm}$. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{4. Đáp án Bài III và Bài IV (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{2) (0,5đ)} \\[3pt] Bán kính của chiếc quạt (nửa hình tròn lớn) là $R = 2{,}2\text{ dm}$. Vì khi gấp lại, phần giấy có chiều dài $1{,}6\text{ dm}$ nên bán kính phần không dán giấy (nửa hình tròn nhỏ bên trong) là $r = 2{,}2 - 1{,}6 = 0{,}6\text{ (dm)}$. \\[3pt] Diện tích phần giấy của chiếc quạt bằng hiệu diện tích nửa hình tròn lớn bán kính $R$ và nửa hình tròn nhỏ bán kính $r$: \\[3pt] $S = \dfrac{1}{2}\pi R^2 - \dfrac{1}{2}\pi r^2 = \dfrac{1}{2}\pi (R^2 - r^2)$ \hfill \textit{(0,25đ)} \\[3pt] Thay $R = 2{,}2$; $r = 0{,}6$ và $\pi \approx 3{,}14$, ta có: \\[3pt] $S \approx \dfrac{1}{2} \cdot 3{,}14 \cdot (2{,}2^2 - 0{,}6^2) = 1{,}57 \cdot (4{,}84 - 0{,}36) = 1{,}57 \cdot 4{,}48 = 7{,}0336 \approx 7{,}03\text{ (dm}^2\text{)}$. \\[3pt] Vậy diện tích phần giấy của chiếc quạt khoảng $7{,}03\text{ dm}^2$. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{4. Đáp án Bài III và Bài IV (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textit{\footnotesize Lưu ý chấm: Ý 1 cần nêu đúng số đo cung $180^\circ$ và làm tròn đến hàng phần mười ($6{,}9\text{ dm}$); ý 2 tính đúng bán kính phần không dán giấy $r = 2{,}2 - 1{,}6 = 0{,}6\text{ dm}$ và làm tròn kết quả cuối đến hàng phần trăm ($7{,}03\text{ dm}^2$).}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{4. Đáp án Bài III và Bài IV (tiếp)}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.58\textwidth}
+\adjustbox{max width=\linewidth,max totalheight=0.62\textheight}{\begin{minipage}{\linewidth}
+{\small \textbf{BÀI IV (3,0 điểm).}
+\par\medskip
+}
+\end{minipage}}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{center}
+\adjustbox{max width=\linewidth,max totalheight=0.5\textheight}{\begin{tikzpicture}[scale=1.35,line width=0.9pt]
+  \coordinate (O) at (0.000,0.000);
+  \coordinate (A) at (-4.000,0.000);
+  \coordinate (B) at (-1.000,1.732);
+  \coordinate (C) at (-1.000,-1.732);
+  \coordinate (D) at (1.000,-1.732);
+  \coordinate (H) at (-1.000,0.000);
+  \coordinate (M) at (-2.500,0.000);
+  \coordinate (N) at (-1.857,0.742);
+  \draw (0.000,0.000) circle (2.000);
+  \draw (A)--(B);
+  \draw (A)--(C);
+  \draw (O)--(B);
+  \draw (O)--(C);
+  \draw (O)--(A);
+  \draw (B)--(C);
+  \draw (B)--(D);
+  \draw (C)--(D);
+  \draw (B)--(M);
+  \draw (D)--(N);
+  \draw[line width=0.5pt] (-1.139,1.652)--(-1.059,1.513)--(-0.920,1.593);
+  \draw[line width=0.5pt] (-1.139,-1.652)--(-1.059,-1.513)--(-0.920,-1.593);
+  \draw[line width=0.5pt] (-1.160,0.000)--(-1.160,0.160)--(-1.000,0.160);
+  \draw[line width=0.5pt] (-1.000,-1.572)--(-0.840,-1.572)--(-0.840,-1.732);
+  \draw[line width=0.5pt] (-1.752,0.863)--(-1.631,0.758)--(-1.736,0.637);
+  \fill (O) circle (1.5pt);\node[above right=2pt] at (O) {$O$};
+  \fill (A) circle (1.5pt);\node[left=2pt] at (A) {$A$};
+  \fill (B) circle (1.5pt);\node[above left=2pt] at (B) {$B$};
+  \fill (C) circle (1.5pt);\node[below left=2pt] at (C) {$C$};
+  \fill (D) circle (1.5pt);\node[below right=2pt] at (D) {$D$};
+  \fill (H) circle (1.5pt);\node[above right=2pt] at (H) {$H$};
+  \fill (M) circle (1.5pt);\node[below=2pt] at (M) {$M$};
+  \fill (N) circle (1.5pt);\node at (-2.16,0.72) {$N$};
+\end{tikzpicture}}\end{center}
+\end{column}
+\end{columns}
+
+\end{frame}
+\begin{frame}{4. Đáp án Bài III và Bài IV (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{a) (1,0đ)} \\[3pt] Vẽ hình đúng (như hình vẽ). \hfill \textit{(0,25đ)} \\[3pt] Vì $AB, AC$ là hai tiếp tuyến của đường tròn $(O)$ tại $B$ và $C$ nên $AB \perp OB$ và $AC \perp OC$. \\[3pt] Suy ra $\widehat{ABO} = 90^\circ$ và $\widehat{ACO} = 90^\circ$. \hfill \textit{(0,25đ)} \\[3pt] Xét $\triangle ABO$ vuông tại $B \Rightarrow A, B, O$ cùng thuộc đường tròn đường kính $AO$. \\[3pt] Xét $\triangle ACO$ vuông tại $C \Rightarrow A, C, O$ cùng thuộc đường tròn đường kính $AO$. \hfill \textit{(0,25đ)} \\[3pt] Vậy bốn điểm $A, B, O, C$ cùng thuộc đường tròn đường kính $AO$. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{4. Đáp án Bài III và Bài IV (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{b) (1,0đ)} \\[3pt] Vì $AB, AC$ là hai tiếp tuyến cắt nhau tại $A$ của $(O)$ nên $AB = AC$ (tính chất hai tiếp tuyến cắt nhau). \\[3pt] Lại có $OB = OC = R$ (vì $B, C \in (O)$). \\[3pt] Suy ra $OA$ là đường trung trực của đoạn thẳng $BC$. \hfill \textit{(0,25đ)} \\[3pt] Do đó $OA \perp BC$ tại $H$ (và $H$ là trung điểm của $BC$). \hfill \textit{(0,25đ)} \\[3pt] Xét $\triangle BCD$ có $BD$ là đường kính của $(O)$ nên $O$ là trung điểm của $BD$ và $CO = BO = DO = \dfrac{1}{2}BD$. \\[3pt] Vì đường trung tuyến $CO$ ứng với cạnh $BD$ bằng nửa cạnh $BD$ nên $\triangle BCD$ vuông tại $C$, suy ra $\widehat{DCB} = 90^\circ$. \\[3pt] Lại có $OA \perp BC$ tại $H$ nên $\widehat{BHA} = 90^\circ$, do đó $\widehat{DCB} = \widehat{BHA} = 90^\circ$. \hfill \textit{(0,25đ)} \\[3pt] Trong $\triangle OBA$ vuông tại $B$ ta có $\widehat{BAH} + \widehat{BOA} = 90^\circ$. \\[3pt] Trong $\triangle OBH$ vuông tại $H$ ta có $\widehat{OBH} + \widehat{BOH} = 90^\circ$, hay $\widehat{DBC} + \widehat{BOA} = 90^\circ$. \\[3pt] Suy ra $\widehat{DBC} = \widehat{BAH}$ (cùng phụ với $\widehat{BOA}$). \\[3pt] Xét $\triangle DBC$ và $\triangle BAH$ có $\widehat{DCB} = \widehat{BHA} = 90^\circ$ và $\widehat{DBC} = \widehat{BAH}$. \\[3pt] Suy ra $\triangle DBC \backsim \triangle BAH$ (g.g). \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{4. Đáp án Bài III và Bài IV (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textbf{c) (1,0đ)} \\[3pt] Từ câu b) ta có $\triangle DBC \backsim \triangle BAH$, suy ra $\dfrac{DC}{BH} = \dfrac{BC}{AH}$. \\[3pt] Vì $H$ là trung điểm của $BC$ (câu b) và $M$ là trung điểm của $AH$ (giả thiết) nên $BC = 2CH$ và $AH = 2HM$. \\[3pt] Do đó $\dfrac{DC}{BH} = \dfrac{2CH}{2HM} = \dfrac{CH}{HM}$. \hfill \textit{(0,25đ)} \\[3pt] Xét $\triangle DCH$ và $\triangle BHM$ có: \\[3pt] $\widehat{DCH} = \widehat{BHM} = 90^\circ$ \\[3pt] $\dfrac{DC}{BH} = \dfrac{CH}{HM}$ (chứng minh trên) \\[3pt] Suy ra $\triangle DCH \backsim \triangle BHM$ (c.g.c). \\[3pt] Do đó $\widehat{DHC} = \widehat{BMH}$ (hai góc tương ứng). \hfill \textit{(0,25đ)} \\[3pt] Gọi $Hx$ là tia đối của tia $HD$ (nằm cùng phía với $M$ đối với đường thẳng $BC$); khi đó $\widehat{BHx} = \widehat{DHC}$ (hai góc đối đỉnh). \\[3pt] Vì $\widehat{BHx} = \widehat{BMH} < 90^\circ = \widehat{BHM}$ nên tia $Hx$ nằm giữa hai tia $HB, HM$ và cắt đoạn thẳng $BM$ tại điểm $K$. \\[3pt] Trong $\triangle BHK$ có $\widehat{BHK} + \widehat{HBK} = \widehat{BHx} + \widehat{HBM} = \widehat{BMH} + \widehat{HBM} = 90^\circ$ (vì $\triangle BHM$ vuông tại $H$). \\[3pt] Suy ra $\widehat{BKH} = 180^\circ - 90^\circ = 90^\circ$, tức là $DH \perp BM$. \hfill \textit{(0,25đ)} \\[3pt] Mặt khác, vì $N \in (O)$ và $BD$ là đường kính của $(O)$ nên đường trung tuyến $NO = BO = DO = \dfrac{1}{2}BD$, suy ra $\triangle BND$ vuông tại $N$. \\[3pt] Do đó $DN \perp BN$, hay $DN \perp BM$ (vì $N \in BM$). \\[3pt] Vì $BD \cap OA = \{O\}$ còn $M \ne O$ nên $D \notin BM$; qua điểm $D$ ở ngoài $BM$ chỉ kẻ được duy nhất một đường thẳng vuông góc với $BM$, do đó hai đường thẳng $DH$ và $DN$ trùng nhau. \\[3pt] Vậy ba điểm $D, H, N$ thẳng hàng. \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{4. Đáp án Bài III và Bài IV (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textit{\footnotesize Lưu ý chấm: Lời giải thuần kiến thức HK1: chứng minh $4$ điểm thuộc đường tròn qua hai tam giác vuông chung cạnh huyền $AO$; chứng minh đồng dạng $g.g$ thay cho công thức suy ra trực tiếp. Vẽ sai hình hoặc không vẽ hình không chấm điểm.}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{5. Đáp án Bài V và biểu điểm}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\vspace{-6pt}\textbf{BÀI V (0,5 điểm).} \\[3pt] Ta có: khi tăng giá thêm $x\%$, giá thuê mỗi phòng một ngày là: $480\left(1 + \dfrac{x}{100}\right)$ (nghìn đồng). \\[3pt] Số lượng phòng cho thuê được là: $100\left(1 - \dfrac{4x}{500}\right) = 100 - \dfrac{4}{5}x$ (phòng). \\[3pt] Điều kiện: $0 \le x < 125$. \\[3pt] Doanh thu trong một ngày của khách sạn là: \\[3pt] $T = 480\left(1 + \dfrac{x}{100}\right)\left(100 - \dfrac{4}{5}x\right) = 480\left(100 - \dfrac{4}{5}x + x - \dfrac{4}{500}x^2\right)$ \\[3pt] $T = 480\left(100 + \dfrac{1}{5}x - \dfrac{1}{125}x^2\right) = -\dfrac{480}{125}(x^2 - 25x) + 48000$ \hfill \textit{(0,25đ)} \\[3pt] $T = -\dfrac{96}{25}\left(x - \dfrac{25}{2}\right)^2 + \dfrac{96}{25} \cdot \dfrac{625}{4} + 48000$ \\[3pt] $T = 48600 - \dfrac{96}{25}\left(x - 12{,}5\right)^2 \le 48600$ (nghìn đồng). \\[3pt] Dấu ``$=$'' xảy ra khi $x - 12{,}5 = 0 \Rightarrow x = 12{,}5$ (thoả mãn điều kiện). \\[3pt] Khi đó giá niêm yết mỗi phòng là: $480(1 + 12{,}5\%) = 480 \cdot 1{,}125 = 540$ (nghìn đồng). \\[3pt] Vậy khách sạn cần niêm yết giá $540$ nghìn đồng một phòng mỗi ngày để doanh thu cao nhất (đạt $48{,}6$ triệu đồng/ngày). \hfill \textit{(0,25đ)}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{5. Đáp án Bài V và biểu điểm (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\textit{\footnotesize Lưu ý chấm: Biến đổi đưa về dạng $M - a(x - x_0)^2 \le M$ và chỉ ra dấu bằng tại $x = 12{,}5$ (thoả mãn ĐK), không dùng công thức lớp trên. Chú ý câu hỏi tìm giá niêm yết ($540$ nghìn đồng), không phải tỉ lệ tăng $x$.} \\[3pt] \textbf{Tổng: 10,0 điểm.}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{5. Đáp án Bài V và biểu điểm (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\scriptsize\renewcommand{\arraystretch}{1.02}\setlength{\tabcolsep}{3pt}
+%TACH
+\par{\setlength{\parskip}{0pt}\centering
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+\hline
+\multicolumn{4}{|l|}{\textbf{BẢN ĐỒ DẠNG BÀI QUA 3 ĐỀ ÔN TẬP}} \\ \hline
+\textbf{Mạch kiến thức} & \textbf{Đề ôn tập số 1} & \textbf{Đề ôn tập số 2} & \textbf{Đề ôn tập số 3} \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+Căn thức \& câu phụ (2,0đ) & I1: Tính giá trị biểu thức chứa căn tại x = 4; I2: Rút gọn biểu thức Q chứa căn thức bậc hai; I3: Tìm giá trị của x để A = P·Q thoả mãn bất phương trình A ≤ 2 & I1: Tính giá trị biểu thức $A$ chứa căn bậc hai tại…; I2: Rút gọn biểu thức $B$ chứa căn bậc hai (quy đồng, đổi dấu mẫu); I3: Tìm giá trị của $x$ để $P = \dfrac{\sqrt{x}-3}{\sqrt{x}+1}$… & I1: Tính giá trị biểu thức chứa căn tại $x = 16$; I2: Rút gọn biểu thức chứa căn quy đồng mẫu $x - 4$; I3: Giải bất phương trình $P = B : A < \dfrac{1}{2}$ kết hợp ĐKXĐ \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+PT, BPT; lập PT, lập hệ (3,0đ) & II1a: Giải phương trình tích (x + 1)(2x - 3)…; II1b: Giải bất phương trình bậc nhất một ẩn…; II2a: Giải bài toán chuyển động bằng cách lập…; II2b: Giải bài toán năng suất bằng cách lập… & II1a: Giải phương trình chứa ẩn ở mẫu (ĐKXĐ…; II1b: Giải bất phương trình bậc nhất một ẩn…; II2a: Giải bài toán chuyển động dòng nước…; II2b: Bài toán lãi suất đầu tư tài chính hai… & II1a: Giải phương trình tích…; II1b: Giải bất phương trình bậc nhất một ẩn…; II2a: Giải bài toán bằng cách lập phương…; II2b: Giải bài toán bằng cách lập hệ phương… \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+Hình học thực tiễn (1,5đ) & III1: Tính độ dài cung tròn lớn nhất của chiếc quạt giấy nửa hình…; III2: Tính diện tích phần giấy của chiếc quạt hình nửa vành khuyên & III1: Tỉ số lượng giác sin tính độ sâu tàu ngầm lặn góc $21^\circ$; III2: Tính thời gian tàu ngầm lặn đạt độ sâu $200\text{ m}$ với tốc… & III1: Tính diện tích chiếc quạt hình quạt tròn $150^\circ$; III2: Tính diện tích giấy dán hai mặt hình vành khuyên quạt tròn \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+Hình học phẳng (3,0đ) & IV1: Chứng minh bốn điểm A, B, O, C cùng thuộc một đường tròn; IV2: Chứng minh OA ⊥ BC và hai tam giác đồng dạng △DBC ~ △BAH; IV3: Chứng minh ba điểm D, H, N thẳng hàng qua tam giác đồng dạng & IV1: Chứng minh bốn điểm $A, B, O, H$ cùng thuộc một đường tròn; IV2: Chứng minh $\triangle OHC \backsim \triangle ABC$ (g.g) và hệ…; IV3: Chứng minh ba điểm $C, N, I$ thẳng hàng (trọng tâm, trực tâm… & IV1: Chứng minh bốn điểm $A, B, O, C$ cùng thuộc đường tròn và…; IV2: Chứng minh $\triangle CMD$ vuông và hệ thức…; IV3: Chứng minh ba đường thẳng $DH, MO, CK$ đồng quy \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{2.5cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+BĐT / GTLN--GTNN (0,5đ) & V: Bài toán tối ưu thực tế: tìm giá niêm yết để doanh thu khách… & V: Bài toán tối ưu chi phí sản xuất bóng tennis bằng bất đẳng… & V: Tìm GTNN tổng diện tích ba hình vuông từ dây ruy-băng… \\ \hline
+\end{tabular}\par\nointerlineskip\par}}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{5. Đáp án Bài V và biểu điểm (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\footnotesize\renewcommand{\arraystretch}{1.3}
+%TACH
+\par{\setlength{\parskip}{0pt}\centering
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+\hline
+\multicolumn{5}{|p{13.2cm}|}{\textbf{PHIẾU THEO DÕI ĐÁNH GIÁ NĂNG LỰC HỌC SINH} \newline \textit{Ghi điểm từng bài để theo dõi tiến bộ qua 3 đề chuẩn Công văn 6950.}} \\ \hline
+\textbf{Bài (điểm tối đa)} & \textbf{Đề ôn 1} & \textbf{Đề ôn 2} & \textbf{Đề ôn 3} & \textbf{Đạt chuẩn?} \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài I -- Căn thức và câu hỏi phụ (2,0đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài II -- PT, BPT; lập PT và lập hệ (3,0đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài III -- Hình học thực tiễn (1,5đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài IV -- Hình học phẳng đường tròn (3,0đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+Bài V -- Bất đẳng thức / GTLN--GTNN (0,5đ) & & & & \\ \hline
+\end{tabular}\par\nointerlineskip
+\begin{tabular}{|p{7.2cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|p{1.4cm}|}
+\textbf{Tổng điểm (10,0đ)} & & & & \\ \hline
+\end{tabular}\par\nointerlineskip\par}}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+
+\end{document}

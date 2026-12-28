@@ -236,7 +236,9 @@ def check_thuyetminh(spec: ThuyetMinhSpec) -> tuple[list[str], list[str]]:
         if onclass_budget:
             for i, r in enumerate(p.rows):
                 rm = row_minutes(r, rates).get("onclass", 0.0)
-                if rm > onclass_budget * _ROW_HOG_FRAC:
+                # 1 câu thì không thể gõ nhầm số câu: buổi ôn 45′ + kiểm tra, một bài VD HS tự vẽ
+                # hình đã 21′/28′ (Thầy 16/12/2026). Quá giờ cả buổi vẫn bị chặn ở dưới.
+                if r.onclass > 1 and rm > onclass_budget * _ROW_HOG_FRAC:
                     errors.append(
                         f"thuyetminh: {tag} dạng [{i}] '{r.dang[:40]}' chiếm {rm:.0f}′ "
                         f"= {rm/onclass_budget*100:.0f}% quỹ onclass {onclass_budget:.0f}′ "

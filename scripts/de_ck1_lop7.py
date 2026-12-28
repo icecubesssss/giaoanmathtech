@@ -181,12 +181,63 @@ SUA: dict[str, dict] = {
     "l7-ck1-2526-tantrieu#II.3b": {"hinh_de": False},
     "l7-ck1-2526-thanhcong#4.1b": {"_thay": [("là $720$ em thì có bao nhiêu em lựa chọn", "là $720$ học sinh thì có bao nhiêu học sinh lựa chọn"),
                                              ("\\text{ (em)}", "\\text{ (học sinh)}")]},
+    # ---- 18/12/2026: sửa theo nhận xét tab "Đề thi HK1" (lớp 7)
+    # ôn 2 Câu 5: đề gốc Ngọc Lâm là ẢNH cầu là quần áo, đề không có ngữ cảnh ⇒ hình chỉ còn hai đường thẳng cắt nhau
+    # (bỏ mặt bàn xám + chân đế), lời giải bỏ chữ "chân bàn" Gemini tự thêm
+    "l7-ck1-2425-ngoclam#I.7": {"_thay": [("là :", "là:"),
+                                          ("Hai thanh chân bàn là $AB$ và $CD$ cắt nhau tại điểm $O$, tạo thành hai đường thẳng $AB$ và $CD$ cắt nhau tại $O$.",
+                                           "Hai đường thẳng $AB$ và $CD$ cắt nhau tại $O$.")],
+                                "tikz": r"""\begin{tikzpicture}[line cap=round,line join=round,font=\small]
+\coordinate (D) at (-1.2,-0.1); \coordinate (B) at (1.1,-0.2); \coordinate (O) at (0,-1.1);
+\coordinate (A) at (-1.4,-2.3); \coordinate (C) at (1.2,-2.1);
+\draw[thick] (A) -- (B); \draw[thick] (C) -- (D); \fill (O) circle (1.3pt);
+\node[below left] at (A) {$A$}; \node[above left] at (D) {$D$}; \node[above right] at (B) {$B$};
+\node[below right] at (C) {$C$}; \node[left=2pt] at (O) {$O$};
+\end{tikzpicture}"""},
+    # ôn 3 Bài 4c: "cBE" dùng tên đường thẳng c làm tên tia ⇒ đường thẳng xy (x phía trên B, y phía dưới D), tính xBE
+    "l7-ck1-2526-nguyenbinhkhiem#II.4.2a": {"_tikz_thay": [(r"\draw[thick] (4.2,-0.6) -- (3.0,3.1) node[above] {$c$};",
+                                                           r"\draw[thick] (4.2,-0.6) node[below] {$y$} -- (3.0,3.1) node[above] {$x$};")]},
+    "l7-ck1-2526-nguyenbinhkhiem#II.4.2c": {"_thay": [("Tính $\\widehat{cBE}$?", "Tính $\\widehat{xBE}$."),
+                                                      ("\\widehat{cBE}", "\\widehat{xBE}"),
+                                                      ("đường thẳng $c$ đi qua $D$", "đường thẳng $xy$ đi qua $D$"),
+                                                      ("tia $Bc$", "tia $Bx$"), ("\\implies", "\\Rightarrow"),
+                                                      ("của góc $\\widehat{ABD}$", "của $\\widehat{ABD}$")]},
+    # ôn 3 Câu 6 (cùng lỗi): t vừa như tên đường thẳng vừa làm tên tia ⇒ đường thẳng zt (z trên B, t dưới D), góc CDt giữ nguyên
+    "l7-ck1-2526-hatmon#I.11": {"_tikz_thay": [(r"\draw[thick] ($(B)!-0.3!(D)$) -- ($(B)!1.5!(D)$) node[below] {$t$};",
+                                                r"\draw[thick] ($(B)!-0.3!(D)$) node[above] {$z$} -- ($(B)!1.5!(D)$) node[below] {$t$};")],
+                                "_thay": [("số đo góc $\\widehat{CDt}$", "số đo $\\widehat{CDt}$"), ("đường thẳng $t$", "đường thẳng $zt$")]},
+    # bài cuối 0,5đ thay bằng bài phân hoá (xem THAY_BAI): bản chép storage/gemini/xong/chepl7sua-*.json
+    # đề gốc thiếu dấu chấm cuối câu
+    "l7-ck1-2526-donganh#5a": {"loi_dan": r"Cho biểu thức $A = (2x - 5)^2 - (15 - 6x)^2 - |x - y - 1| + 2025$.",
+                               "de_bai": r"Chứng tỏ $A \le 2025$ với mọi giá trị của $x, y$."},
+    "l7-ck1-2526-donganh#5b": {"de_bai": r"Tìm $x, y$ để $A = 2025$."},
+    "l7-ck1-2425-phucdien#II.5": {
+        "de_bai": r"Cho $A = \frac{1}{2} + \frac{1}{2^2} + \frac{1}{2^3} + \dots + \frac{1}{2^{2024}} + \frac{1}{2^{2025}}$. Chứng minh $A < 1$.",
+        "_thay": [("Lấy $2A - A$, ta có $A = 2A - A =", "Lấy $2A - A$, ta có:\n$A = 2A - A =")],
+    },
+    "l7-ck1-2425-nguyentruongto#III.5": {"_thay": [("$|x + 1| = 0 \\iff x + 1 = 0 \\iff x = -1$", "$|x + 1| = 0$, suy ra $x + 1 = 0$, hay $x = -1$"),
+                                                   ("\\implies M", "\\Rightarrow M")]},
 }
 # câu bốc thay sau khi soát (cũ → mới)
 THAY = {
     "l7-ck1-2526-lyson#II.1.1": "l7-ck1-2425-phucdien#II.1.1b",   # "chọn số vô tỉ, làm tròn" không phải phép tính
     "l7-ck1-2526-hatmon#I.5": "l7-ck1-2526-thaithinh#I.4",        # câu dựa vào biểu đồ của I.4 (đã dùng ở đề ôn 1), đề không có hình
 }
+
+# 18/12/2026 (nhận xét GV: bài cuối 0,5đ chỉ là cộng trừ nhân chia / chuyển động lớp 5, không phân hoá) ⇒ thay CẢ BÀI CUỐI
+# bằng câu vận dụng cao THẬT của đề CK1 lớp 7 Hà Nội, trong phạm vi Ch.I–V, mỗi đề một câu khác nhau.
+THAY_BAI_REF = {
+    ("ct", 2): ["l7-ck1-2526-donganh#5a", "l7-ck1-2526-donganh#5b"],   # GTLN: bình phương + |.| (Đông Anh 25-26)
+    ("ct", 3): ["l7-ck1-2425-nguyentruongto#III.5"],                    # GTLN phân thức có |x + 1| (NTT 24-25)
+    ("on", 1): ["l7-ck1-2425-mariecurie#II.5"],                         # GTNN |2x − 1| + 2x + 6 (Marie Curie 24-25, ý a)
+    ("on", 3): ["l7-ck1-2425-phucdien#II.5"],                           # bất đẳng thức tổng luỹ thừa A < 1 (Phúc Diễn 24-25)
+}
+
+
+def bai_vdc(refs):
+    ys = [dict(ref=r, dang=ban_ghi(r)["dang"], muc=ban_ghi(r)["muc"], diem_goc=ban_ghi(r)["diem"]) for r in refs]
+    return dict(key="vdc", ten="Bài nâng cao", loai="nguyen", tong=0.5, items=dict(nguon=refs[0], y=ys))
+
 
 LOI_DAN = {"tinh": "Thực hiện phép tính (tính hợp lí nếu có thể):", "timx": "Tìm $x$, biết:"}
 BAI_HINH = ("songsong", "tamgiac")
@@ -259,6 +310,7 @@ def sach(s: str) -> str:
     s = bao_aligned(s)
     # bảng (tabular, có/không center): xuống dòng bên trong KHÔNG được thành [[br]] (soi PDF 08/12: bảng vỡ)
     s = re.sub(r"\\begin\{(center|tabular)\}.*?\\end\{\1\}", lambda m: re.sub(r"\s*\n\s*", " ", m.group(0)), s, flags=re.S)
+    s = re.sub(r"(?<!\\begin\{center\})(?<!\\noindent )(\\begin\{tabular\})", r"\\par\\smallskip\\noindent \1", s)
     s = re.sub(r"\\\[(.*?)\\\]", lambda m: "\n$\\displaystyle " + m.group(1).strip() + "$\n", s, flags=re.S)
     parts = re.split(r"(\\\[.*?\\\]|\$[^$]*\$)", s, flags=re.S)
     out = []
@@ -390,7 +442,11 @@ def luoi_pa(opts, rong):
 
 def ten_dang(ma):
     k = json.loads((ROOT / "config/khung-phan-dang/lop-7-ck1-kntt.json").read_text())
-    t = next(dd["ten"] for dd in k["dang"] if dd["ma"] == ma).split("(")[0].split(":")[0].strip()
+    t = next(dd["ten"] for dd in k["dang"] if dd["ma"] == ma)
+    if t.startswith("VDC:"):  # "VDC: giá trị lớn nhất/nhỏ nhất …" ⇒ ghi rõ dạng, không chỉ "VDC"
+        t = "Vận dụng cao: " + t[4:].split(",")[0].strip().replace("|x|", "$|x|$")
+    else:
+        t = t.split("(")[0].split(":")[0].strip()
     for u, m in (("ℚ", "Q"), ("ℝ", "R"), ("ℕ", "N"), ("ℤ", "Z"), ("ℚ", "Q")):
         t = t.replace(u, f"$\\mathbb{{{m}}}$")
     return t
@@ -448,8 +504,11 @@ def bai_nguyen(b, so):  # nguyên bài một đề
 
 
 def dung_de(D, i):
+    bai = list(D["bai"])
+    if (D["loai"], D["so"]) in THAY_BAI_REF:
+        bai[-1] = bai_vdc(THAY_BAI_REF[(D["loai"], D["so"])])
     return dict(ten=D["ten"], loai=D["loai"], so=D["so"], tn=[tn(doi(x)) for x in D["TN"]],
-                bai=[(bai_le if b["loai"] == "le" else bai_nguyen)(b, j) for j, b in enumerate(D["bai"], 1)])
+                bai=[(bai_le if b["loai"] == "le" else bai_nguyen)(b, j) for j, b in enumerate(bai, 1)])
 
 
 # ------------------------------------------------------------------ kiểm
@@ -578,7 +637,7 @@ def hang_mt(D):
 
 def bang_mt(rows):
     s = ("\\begin{center}\\footnotesize\\linespread{1}\\selectfont\\renewcommand{\\arraystretch}{1.05}\n"
-         "\\begin{tabular}{|c|p{5.0cm}|c|c|c|p{5.6cm}|}\\hline\n"
+         "\\begin{tabular}{|c|p{4.6cm}|c|c|c|p{5.2cm}|}\\hline\n"
          "\\textbf{Câu} & \\textbf{Dạng bài} & \\textbf{Chương} & \\textbf{Mức} & \\textbf{Điểm} & \\textbf{Nguồn đề (Hà Nội)} \\\\ \\hline\n")
     for c, nd, ch, m, di, ng in rows:
         s += f"{c} & {nd} & {LA_MA[ch]} & {m} & {d(di)} & {ng} \\\\ \\hline\n"
@@ -614,12 +673,12 @@ KHUNG_ON = ("\\textbf{Khung đề ôn} (xếp theo khuôn " + DE_CHUAN_TXT + "; 
             "căn bậc hai -- số vô tỉ, góc, song song, tổng ba góc, nhận biết tam giác bằng nhau, tam giác cân -- trung trực hoặc giá trị "
             "tuyệt đối, dữ liệu, biểu đồ, làm tròn trong thực tế · Bài 1 phép tính (1,0đ) · Bài 2 tìm $x$ gồm chuyển vế, luỹ thừa, giá trị "
             "tuyệt đối (1,5đ) · Bài 3 biểu đồ (1,0đ; loại biểu đồ Phần I chưa có) · Bài 4 song song (1,0đ) · Bài 5 tam giác bằng nhau (2,0đ) "
-            "· Bài 6 bài toán thực tế (0,5đ).")
+            "· Bài 6 bài phân hoá (0,5đ): bài thực tế nhiều bước hoặc vận dụng cao (giá trị lớn nhất -- nhỏ nhất, bất đẳng thức).")
 KHUNG_CT = ("\\textbf{Khung đề chính thức} (đúng khuôn " + DE_CHUAN_TXT + "; câu lấy từ " + NGUON_TXT + "): "
             "Phần I trắc nghiệm 8 câu (2,0đ) theo thứ tự đề chuẩn: số thập phân -- làm tròn, số thực, giá trị tuyệt đối, căn bậc hai, "
             "tam giác bằng nhau, định lí về song song, tổng ba góc, tam giác bằng nhau · Bài 1 phép tính 3 ý (2,0đ) · Bài 2 tìm $x$ "
             "3 ý (1,5đ) · Bài 3 biểu đồ (1,0đ) · Bài 4 hình: vẽ hình, chứng minh tam giác bằng nhau và hệ quả (3,0đ) · Bài 5 bài toán "
-            "thực tế (0,5đ).")
+            "phân hoá (0,5đ): bài thực tế nhiều bước hoặc vận dụng cao (giá trị lớn nhất -- nhỏ nhất, bất đẳng thức).")
 
 
 def mt_json(D):

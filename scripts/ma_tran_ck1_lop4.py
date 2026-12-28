@@ -20,7 +20,7 @@ META = {
      ("Câu 3", "Năm thuộc thế kỉ nào", "Bài 19", 4, D_DOI, 1, .5, 1.5), ("Câu 4", "Làm tròn đến hàng trăm nghìn", "Bài 13", 3, D_LT, 1, .5, 1.5),
      ("Câu 5", "Đổi tấn, tạ – yến", "Bài 17", 4, D_DOI, 2, .5, 2), ("Câu 6", "Nhận biết góc tù theo số đo", "Bài 8", 2, D_GOC, 2, .5, 2),
      ("Câu 7", "Giá trị biểu thức chứa chữ", "Bài 4", 1, D_BT, 2, .5, 2), ("Câu 8", "Viết thêm chữ số $\\to$ số tăng bao nhiêu", "Bài 11", 3, D_HANG, 3, .5, 3),
-     ("Bài 1", "Đặt tính cộng, trừ số có 6 chữ số", "Bài 22, 23", 5, D_DAT, 1, 1.5, 5), ("Bài 2", "Tính thuận tiện: tổng dãy cách đều (2 ý)", "Bài 24", 5, D_TT, 2, 2, 6),
+     ("Bài 1", "Đặt tính cộng, trừ số có 6 chữ số", "Bài 22, 23", 5, D_DAT, 1, 1.5, 5), ("Bài 2", "Tính thuận tiện: nhóm số tròn, khử số (2 ý)", "Bài 24", 5, D_TT, 2, 2, 6),
      ("Bài 3", "Tìm hai số khi biết tổng và hiệu", "Bài 25", 5, D_TH, 3, 2, 8), ("Bài 4", "Lập số theo điều kiện về lớp", "Bài 10", 3, "Cấu tạo số theo điều kiện", 3, .5, 4)],
  2: [("Câu 1", "Đọc số có nhiều chữ số", "Bài 12", 3, D_DOC, 1, .5, 1.5), ("Câu 2", "Hàng và lớp của một chữ số", "Bài 11", 3, D_HANG, 1, .5, 1.5),
      ("Câu 3", "Năm thuộc thế kỉ nào", "Bài 19", 4, D_DOI, 1, .5, 1.5), ("Câu 4", "Làm tròn đến hàng trăm nghìn", "Bài 13", 3, D_LT, 1, .5, 1.5),
@@ -104,11 +104,13 @@ def build(n):
               "eyebrow": f"SỔ TAY GIÁO VIÊN • LỚP 4 • {ten_t.upper()}", "grade_label": "Lớp 4"})
     st = s["stages"]
     st[0]["title"] = f"Ma trận {ten_t.split(' — ')[1]}"
-    st[0]["blocks"] = [{"type": "para", "text": head + " [[br]] \\textbf{Bảng phân bố câu hỏi:}\n" + tab(rows, ["Câu", "Dạng bài (bài SGK KNTT)", "Mức -- điểm", "Phút", "\\% đề trường", "Nguồn câu"], "|c|p{4.7cm}|c|c|c|p{6.3cm}|")},
+    st[0]["blocks"] = [{"type": "para", "text": head + " [[br]] \\textbf{Bảng phân bố câu hỏi:}\n" + tab(rows, ["Câu", "Dạng bài (bài SGK KNTT)", "Mức -- điểm", "Phút", "\\% đề trường", "Nguồn câu"], "|c|p{4.7cm}|c|c|c|p{5.3cm}|")},
         {"type": "para", "text": "\\noindent\\begin{minipage}[t]{0.42\\linewidth}\\textbf{Tổng hợp theo mức (Thông tư 27):}\n" + tab(rows_m, ["Mức", "Số câu", "Điểm", "Tỉ lệ"], "|c|c|c|c|") + "\\end{minipage}\\hfill\\begin{minipage}[t]{0.55\\linewidth}\\textbf{Tổng hợp theo chủ đề SGK:}\n" + tab(rows_cd, ["Chủ đề", "Số câu", "Điểm"], "|p{4.2cm}|c|c|") + "\\end{minipage}"}]
     tn = [probs[f"Câu {i}"] for i in range(1, 9)]
     st[1]["title"] = "Đáp án Phần I — Trắc nghiệm"
-    st[1]["blocks"] = [{"type": "para", "text": "\\textbf{BẢNG ĐÁP ÁN TRẮC NGHIỆM (4,0 ĐIỂM, mỗi câu 0,5 điểm)} [[br]]\n" + tab([[f"\\textbf{{{p['answer']}}}" for p in tn]], [f"Câu {i}" for i in range(1, 9)], "|" + "c|" * 8)},
+    ds = [f"Câu {i}" for i, p in enumerate(tn, 1) if "Đúng ghi Đ" in p["statement"]]  # câu Đúng/Sai: điểm từng ý
+    rieng = "".join(f"; {c}: mỗi ý đúng 0,25 điểm" for c in ds)
+    st[1]["blocks"] = [{"type": "para", "text": f"\\textbf{{BẢNG ĐÁP ÁN TRẮC NGHIỆM (4,0 ĐIỂM, mỗi câu 0,5 điểm{rieng})}} [[br]]\n" + tab([[f"\\textbf{{{p['answer']}}}" for p in tn]], [f"Câu {i}" for i in range(1, 9)], "|" + "c|" * 8)},
         {"type": "para", "text": "\\textbf{GIẢI THÍCH CHI TIẾT} [[br]] " + " [[br]] ".join(f"\\textbf{{Câu {i}.}} {p['solution']}" for i, p in enumerate(tn, 1))}]
     for k, (a, b) in ((2, ("Bài 1", "Bài 2")), (3, ("Bài 3", "Bài 4"))):
         st[k]["title"] = f"Đáp án {a} và {b}"
@@ -117,7 +119,7 @@ def build(n):
     st[4]["blocks"] = [{"type": "para", "text": "\\textbf{HƯỚNG DẪN CHẤM CHUNG} \\begin{itemize}"
         "\\item Bài 1: mỗi phép tính $0{,}75$đ (đặt tính thẳng cột $0{,}25$đ, kết quả $0{,}5$đ); đặt tính lệch cột nhưng đúng kết quả: $0{,}5$đ."
         "\\item Bài 2: mỗi ý $1{,}0$đ; tính lần lượt từ trái sang phải đúng kết quả: $0{,}5$đ."
-        "\\item Bài 3: câu lời giải sai nhưng phép tính đúng vẫn cho điểm phép tính; thiếu hoặc sai đơn vị ở đáp số: trừ $0{,}25$đ."
+        "\\item Bài 3: HS ghi \\textit{Bài giải}; câu lời giải sai nhưng phép tính đúng vẫn cho điểm phép tính; thiếu hoặc sai đơn vị ở đáp số: trừ $0{,}25$đ."
         "\\item Bài 4: chỉ cần ghi đúng đáp số là đủ $0{,}5$đ."
         "\\item Điểm toàn bài làm tròn thành số nguyên theo Thông tư 27 ($\\ge 0{,}5$ làm tròn lên)."
         "\\end{itemize}"}]

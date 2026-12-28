@@ -1,0 +1,437 @@
+% SLIDE TRÌNH CHIẾU (16:9) — sinh tự động, không sửa tay.
+% Mỗi chặng = 1 frame (tự bẻ trang nếu dài). Font sans to, toán STIX.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Thiết lập Beamer cho Slide TV (16:9) — font sans + toán to, sạch, không "phèn".
+% KHÔNG dùng _macros.tex.j2 (đó là linh kiện cho article); slide có theme riêng.
+\usefonttheme{professionalfonts}   % nhường việc chọn font toán cho unicode-math
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\def\FONTDIR{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/fonts/}
+% Slide dùng font SANS làm thân (Design System: slide = sans hình học)
+\setmainfont{BeVietnamPro}[Path=\FONTDIR, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic, FontFace={sb}{n}{*-SemiBold} ]
+\setsansfont{BeVietnamPro}[Path=\FONTDIR, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold, ItalicFont=*-Italic ]
+\setmathfont{STIXTwoMath-Regular.otf}[Path=\FONTDIR]
+
+% `\stageneedspace` là linh kiện CHỐNG TIÊU ĐỀ MỒ CÔI của bản in (định nghĩa thật ở
+% _macros.tex.j2). Slide chia sẵn theo frame nên không có "đáy trang" để đo — nhưng
+% phiếu JSON dùng chung một chuỗi text cho cả 3 bản, thiếu định nghĩa ở đây là slide
+% nổ "Undefined control sequence" (chương III lớp 9, 16/08/2026). Ở slide cho nó rỗng.
+\providecommand{\stageneedspace}[1]{}
+\providecommand{\wideparen}[1]{\overset{\frown}{#1}}
+
+% Sao mức độ nhận thức cho các ý con a) ★★ trong đề bài:
+\providecommand{\diffstars}[1]{{\footnotesize%
+  \ifnum#1>3\color{diamond}\ding{72}\hspace{0.5pt}\ding{72}\hspace{0.5pt}\ding{72}\hspace{0.5pt}\ding{72}\else
+  \color{gold}\ding{72}\hspace{0.5pt}%
+  \ifnum#1>1\ding{72}\else\ding{73}\fi\hspace{0.5pt}%
+  \ifnum#1>2\ding{72}\else\ding{73}\fi\fi}}
+
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes,positioning,arrows.meta,shapes.geometric}
+% Sơ đồ bước giải (đặc sản) — style khối + mũi tên, dùng trong block figure.
+\tikzset{
+  flownode/.style={draw=ink!70, line width=0.8pt, rounded corners=3pt, fill=neutral,
+    inner sep=4pt, font=\sffamily\scriptsize, align=center, minimum height=20pt, text width=2.2cm},
+  flowkey/.style={flownode, draw=trap, fill=trap!8},
+  flowarrow/.style={-{Stealth[length=5pt]}, line width=0.9pt, draw=brand},
+}
+\usepackage{adjustbox}   % co hình figure trong cột: giới hạn CẢ bề ngang lẫn chiều cao
+% Sơ đồ tư duy điền khuyết (block mindmap) — cùng style với handout (_macros.tex.j2);
+% thiếu nhánh render này slide Tổng kết từng ra TRANG TRỐNG.
+\usepackage[edges]{forest}
+\forestset{
+  mindmap/.style={
+    for tree={
+      draw=brand!50, rounded corners=2pt, line width=0.5pt,
+      font=\sffamily\footnotesize, align=left, inner sep=3pt,
+      fill=neutral, edge={brand!45, line width=0.6pt},
+      grow'=0, parent anchor=east, child anchor=west, anchor=west,
+      l sep=14pt, s sep=5pt,
+    },
+    where level=0{fill=brand!12, draw=brand, font=\sffamily\bfseries\footnotesize}{},
+    forked edges,
+  },
+}
+\usepackage{pifont}      % dingbat cho nhãn block (bẫy/đích/mẹo/mở màn) — không cần font ngoài
+\usepackage[most]{tcolorbox}  % thẻ "cam kết lớp học" (slide 2) + hộp nhấn
+% Ký hiệu góc vuông tại đỉnh #1 giữa hai tia #1->#2 và #1->#3 (dùng trong block figure).
+\newcommand{\rightanglemark}[3]{%
+  \coordinate (ra1) at ($(#1)!0.26cm!(#2)$);
+  \coordinate (ra2) at ($(#1)!0.26cm!(#3)$);
+  \draw[line width=0.6pt] (ra1)--($(ra1)+(ra2)-(#1)$)--(ra2);}
+
+% Bảng màu — sinh từ config/design_tokens.json (KHÔNG sửa tay hex ở đây)
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{1B1B2A}
+\definecolor{brand}{HTML}{C0392B}
+\definecolor{neutral}{HTML}{F4F6F8}
+\definecolor{rule}{HTML}{E1E4EA}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{stage1}{HTML}{0E8A7B}
+\definecolor{stage2}{HTML}{6C5CE7}
+\definecolor{stage3}{HTML}{E08A1E}
+\definecolor{stage4}{HTML}{C0392B}
+\definecolor{stage5}{HTML}{1E8E5A}
+\definecolor{gold}{HTML}{F39C12}
+\definecolor{diamond}{HTML}{06B6D4}
+\definecolor{info}{HTML}{2563EB}
+\definecolor{trap}{HTML}{E11D48}
+\definecolor{footbar}{HTML}{C10005}
+\definecolor{foottitle}{HTML}{C51430}
+\color{ink}
+
+% Theme tối giản: bỏ thanh điều hướng, tiêu đề brand, chữ to để đọc cuối lớp.
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+% allowframebreaks mặc định chèn số La Mã ("I", "II"…) vào CUỐI tiêu đề — kể cả
+% frame chỉ 1 trang → ra chữ "I" lạc dính vào tiêu đề. Chỉ hiện số từ trang 2 trở đi.
+\setbeamertemplate{frametitle continuation}[from second]
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=brand}
+\setbeamercolor{frametitle}{fg=brand}
+\setbeamercolor{block title}{fg=white,bg=ink}
+\setbeamercolor{block body}{bg=neutral}
+\setbeamerfont{frametitle}{series=\bfseries, size=\LARGE}
+\setbeamerfont{normal text}{size=\large}
+\setbeamerfont{block title}{series=\bfseries, size=\normalsize}
+\usefonttheme{serif}        % để \textbf, \emph dùng đúng face của Be Vietnam Pro
+\usefonttheme{professionalfonts}
+\renewcommand{\normalsize}{\large}   % nâng cỡ nền: thân slide tối thiểu ~\large
+
+% Watermark mờ căn giữa mọi slide nội dung (slide bìa tắt qua \watermarkfalse)
+\newif\ifwatermark\watermarktrue
+\setbeamertemplate{background}{%
+  \ifwatermark
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[opacity=0.45] at (current page.center)
+        {\includegraphics[width=0.5\paperwidth]{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/Watermark_Opacity_20.png}};
+    \end{tikzpicture}%
+  \fi}
+
+% Chỗ trống cho slide (đơn giản, không tikz): [[blank]] -> \blank, [[mblank]] -> \mblank, [[oly]] -> \olybox
+% Cùng MỘT kiểu chấm "......" với phiếu HS (xem _macros: \blank).
+\newcommand{\blank}[1][4cm]{\tikz[baseline]{\draw[ink!85,line width=1.2pt,line cap=round,dash pattern=on 0pt off 3.2pt](2pt,-.1ex)--(\dimexpr#1-1pt,-.1ex);}}
+\newcommand{\mblank}[1][2cm]{\blank[#1]}
+% Ô khuyết của Ví dụ mẫu ([[fill:đáp án]]) — slide luôn chiếu bản TRỐNG.
+\newcommand{\fillblank}[1]{\blank[#1]}
+\newcommand{\fillans}[1]{\textcolor{brand}{\underline{\smash{#1}}}}
+\newcommand{\olybox}[1]{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (#1, 0.6);
+    \draw[step=0.6cm,ink!35,line width=0.5pt] (0,0) grid (#1, 0.6);
+  \end{tikzpicture}%
+}
+
+% Footline mảnh: thanh kẻ ngang mảnh + logo compact + thông tin bài + số slide
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hspace*{0.6cm}{\color{rule}\rule{\dimexpr\paperwidth-1.2cm\relax}{0.4pt}}\par\vspace{3pt}%
+  \hbox to \paperwidth{%
+    \hspace*{0.6cm}%
+    \raisebox{-1pt}{\includegraphics[height=9.5pt]{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/logo_mathtech_compact.png}}%
+    \hspace*{6pt}{\scriptsize\color{muted}Lớp 5 • Biên soạn: Thầy Thái MathTech}%
+    \hfill%
+    {\scriptsize\color{muted}Slide \insertframenumber}%
+    \hspace*{0.6cm}%
+  }%
+  \vskip4pt}
+\setbeamertemplate{frametitle}{%
+  \vspace*{10pt}\hspace*{0.2cm}{\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle}\par
+  \vspace{2pt}\hspace*{0.2cm}{\color{brand}\rule{42pt}{3pt}}\par\vspace{4pt}}
+
+% --- NỘI QUY lớp học (slide 2) — bộ ICON NÉT VẼ "cute" + thẻ DỌC 7 cột --------
+% Icon vẽ bằng MÀU HIỆN HÀNH (đặt trong huy hiệu tròn → tô trắng); cùng phong cách
+% nét tay với bộ icon chặng. MỌI icon ép CHUNG một bounding box ±3.6pt (\ricbb) và
+% cùng cỡ nét → đồng đều tuyệt đối khi đặt vào huy hiệu.
+\newcommand{\ricbb}{\useasboundingbox (-3.6pt,-3.6pt) rectangle (3.6pt,3.6pt);}
+\tikzset{ricstyle/.style={line width=1pt,line cap=round,line join=round}}
+\newcommand{\ricclock}{\tikz[ricstyle]{\ricbb% đồng hồ báo thức
+  \draw (0,-0.3pt) circle (3pt);
+  \draw (-2.6pt,3pt)--(-1.2pt,1.9pt); \draw (2.6pt,3pt)--(1.2pt,1.9pt);
+  \draw (0,-0.3pt)--(0,1.7pt); \draw (0,-0.3pt)--(1.5pt,0.2pt);}}
+\newcommand{\ricpencil}{\tikz[ricstyle]{\ricbb% bút chì
+  \draw[line width=2.3pt] (-2.3pt,-2.3pt)--(1.5pt,1.5pt);
+  \draw (1.5pt,1.5pt)--(3.3pt,3.3pt);
+  \draw (-2.3pt,-2.3pt)--(-3.3pt,-3.3pt);}}
+\newcommand{\ricask}{\tikz[ricstyle]{\ricbb% bong bóng hỏi
+  \draw[rounded corners=1.6pt] (-3.4pt,-0.1pt) rectangle (3.4pt,3.5pt);
+  \draw (-1.6pt,-0.1pt)--(-2.5pt,-2.6pt)--(0.4pt,-0.1pt);
+  \node[font=\fontsize{5}{5}\sffamily\bfseries] at (0,1.7pt) {?};}}
+\newcommand{\ricbook}{\tikz[ricstyle]{\ricbb% quyển vở mở
+  \draw (-3.4pt,-2.7pt)--(-3.4pt,2.2pt)--(0,2.9pt)--(3.4pt,2.2pt)--(3.4pt,-2.7pt)--(0,-2pt)--cycle;
+  \draw (0,-2pt)--(0,2.9pt);}}
+\newcommand{\richeart}{\tikz[ricstyle]{\ricbb% trái tim
+  \draw (0,-3pt) .. controls (-4.2pt,0.9pt) and (-2pt,3.7pt) .. (0,1.4pt)
+                 .. controls (2pt,3.7pt) and (4.2pt,0.9pt) .. (0,-3pt);}}
+\newcommand{\ricstar}{\tikz[ricstyle]{\ricbb% ngôi sao (TikZ, đồng cỡ icon khác)
+  \node[star, star points=5, star point ratio=0.42, draw, line width=1pt,
+    line join=round, minimum size=7.6pt, inner sep=0pt] at (0,0) {};}}
+\newcommand{\ricsparkle}{\tikz[ricstyle]{\ricbb% lấp lánh (sạch sẽ)
+  \draw (0,3.4pt)--(0,-3.4pt); \draw (3.4pt,0)--(-3.4pt,0);
+  \draw (1.9pt,1.9pt)--(-1.9pt,-1.9pt); \draw (-1.9pt,1.9pt)--(1.9pt,-1.9pt);}}
+
+% Huy hiệu tròn cho nội quy: nền màu #1, icon trắng #2.
+\newcommand{\rulebadge}[2]{\begin{tikzpicture}[baseline=-3pt]
+  \node[circle,fill=#1,inner sep=0pt,minimum size=23pt]{\color{white}#2};\end{tikzpicture}}
+
+% Thẻ DỌC: icon (huy hiệu) trên → "số. TỪ KHOÁ" → nội dung. Dùng trong tcbraster 7 cột.
+% #1=màu, #2=icon, #3=số, #4=TỪ KHOÁ, #5=nội dung.
+\newtcolorbox{rulecardvbox}[1]{enhanced, nobeforeafter,
+  colback=#1!5, colframe=#1!55, boxrule=0.6pt, arc=4pt,
+  left=3pt, right=3pt, top=6pt, bottom=6pt, halign=center,
+  borderline north={2.5pt}{0pt}{#1}}
+\newcommand{\rulecardv}[5]{\begin{rulecardvbox}{#1}%
+  \rulebadge{#1}{#2}\par\vspace{3pt}%
+  {\sffamily\bfseries\scriptsize\color{#1}#3.\,#4}\par\vspace{3pt}%
+  {\sffamily\fontsize{6.8}{8.2}\selectfont\color{ink} #5}%
+  \end{rulecardvbox}}
+
+\begin{document}
+
+% --- Slide tiêu đề ---
+\watermarkfalse
+\begin{frame}[plain]
+  % TikZ background for cover slide (dải trang trí trái; logo đưa vào dòng để
+  % không đè chữ và để tiêu đề dài không bị tràn đáy).
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[color=brand] (current page.north west) rectangle ([xshift=0.3in]current page.south west);
+    \fill[color=ink] ([xshift=0.3in]current page.north west) rectangle ([xshift=0.33in]current page.south west);
+  \end{tikzpicture}
+
+  % Có badge "LỚP C" thì đặt cùng dòng eyebrow và nhích lề trên lên để không đẩy tiêu đề/chữ ký tràn đáy.
+\vspace*{0.25in}  \begin{flushleft}
+    \hspace*{0.55in}
+    \begin{minipage}{0.82\textwidth}
+      \includegraphics[height=24pt]{/Users/admin/Documents/thaitd/Code/giaoanMathtech/assets/Logo4.png}\par\vspace{10pt}
+{\color{brand}\sffamily\bfseries\normalsize ĐỀ ÔN TẬP CUỐI HỌC KÌ I · TOÁN 5 · NĂM HỌC 2026 – 2027}\par\vspace{8pt}
+      {\bfseries\huge\color{ink}ĐỀ ÔN TẬP CUỐI HỌC KÌ I — ĐỀ ÔN SỐ 1 (40 PHÚT)}\par\vspace{10pt}
+      {\color{brand}\rule{120pt}{3pt}}\par\vspace{10pt}
+      {\color{muted}\large\sffamily Lớp 5}\par
+      \vspace{8pt}{\color{muted}\normalsize\sffamily Biên soạn: \textbf{Thầy Thái MathTech} • 0386969199}\par
+    \end{minipage}
+  \end{flushleft}
+  \vfill
+\end{frame}
+\watermarktrue
+
+% --- Slide 2: NỘI QUY LỚP HỌC (3C–4T, kỉ luật tích cực) — CHÈN VÀO MỌI SLIDE.
+% 7 thẻ DỌC một hàng (icon → từ khoá → việc NÊN làm, cụ thể). Khép bằng dòng thầy cô.
+\begin{frame}{Nội quy lớp học MathTech}
+  \vspace{-2pt}
+  {\sffamily\footnotesize\color{muted}\textbf{3 chữ C} để sẵn sàng học \,\textbullet\, \textbf{4 chữ T} để học tử tế.}
+  \par
+  \vfill
+  \begin{tcbraster}[raster columns=7, raster equal height=rows, raster column skip=6pt]
+    \rulecardv{info}{\ricclock}{1}{CHUẨN GIỜ}{Đi học đúng giờ, nộp bài đúng hạn.}
+    \rulecardv{stage2}{\ricpencil}{2}{CHỈN CHU}{Đủ đồ dùng, gọn gàng, ghi bài cẩn thận.}
+    \rulecardv{stage3}{\ricask}{3}{CẦU THỊ}{Chưa hiểu là hỏi ngay, hỏi nhiều mau giỏi!}
+    \rulecardv{stage1}{\ricbook}{4}{TRÁCH NHIỆM}{Làm bài hết sức, đánh dấu chỗ chưa hiểu.}
+    \rulecardv{stage5}{\richeart}{5}{TÔN TRỌNG}{Lắng nghe người khác, xưng hô lịch sự.}
+    \rulecardv{brand}{\ricstar}{6}{TRUNG THỰC}{Nói thật và dám nhận lỗi để sửa.}
+    \rulecardv{ink}{\ricsparkle}{7}{TINH TƯƠM}{Dùng xong cất gọn, bỏ rác, giữ lớp sạch.}
+  \end{tcbraster}
+  \vfill
+\end{frame}
+
+% --- 5 chặng: MỖI "đơn vị dạy" (segment) = MỘT frame riêng, KHÔNG allowframebreaks.
+% Nhờ vậy mỗi slide chỉ chứa 1 segment (đã bọc adjustbox tự co) → không tràn đè
+% footer, không sinh slide "divider" trống do beamer tự bẻ trang.
+% (reflection tách thêm frame phụ: BTVN, Mở rộng)
+\begin{frame}{1. }
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\newcounter{ckgv}{\renewcommand{\fillans}[1]{\setcounter{ckgv}{1}}\renewcommand{\fillblank}[1]{}\fillblank{1pt}}\newlength{\ckr}\newlength{\ckt}\newcounter{ckn}
+\par\medskip
+\ifdefined\mcqmax\else\newlength{\mcqmax}\newlength{\mcqdo}\fi\ifdefined\fillline\setlength{\mcqdo}{3.5cm}\setlength{\mcqmax}{12.2cm}\else\setlength{\mcqdo}{0.2\linewidth}\setlength{\mcqmax}{0.72\linewidth}\fi\begin{tabular}{|p{\mcqdo}|p{\mcqmax}|}
+\hline
+\centering\textbf{Điểm} & \centering\textbf{Lời nhận xét của thầy cô} \tabularnewline
+\rule{0pt}{2.4cm} &  \tabularnewline
+\hline
+\end{tabular}
+\par\vspace{4pt}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\noindent\textbf{I. PHẦN TRẮC NGHIỆM (4 điểm)}\par\nopagebreak\vspace{1pt}\noindent\textbf{\textit{Khoanh tròn vào chữ cái đặt trước đáp án đúng hoặc làm theo yêu cầu}}\par\nopagebreak
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\ifdefined\fillline\par\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{4.8cm}\fi
+\par\medskip
+{\bfseries\color{brand}Câu 1.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(0,5 điểm)} Hỗn số $15\dfrac{86}{100}$ được viết thành số thập phân là:\par\nopagebreak\vspace{1pt}\ifdefined\mcqmax\else\newlength{\mcqmax}\newlength{\mcqdo}\fi\global\mcqmax=0pt \settowidth{\mcqdo}{\textbf{A.} $15{,}86$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{B.} $15{,}806$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{C.} $158{,}600$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{D.} $1{,}586$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \ifdim\mcqmax>0.235\linewidth \ifdim\mcqmax>0.48\linewidth \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.97\linewidth}@{}}{\raggedright \textbf{A.} $15{,}86$} \tabularnewline[2pt] {\raggedright \textbf{B.} $15{,}806$} \tabularnewline[2pt] {\raggedright \textbf{C.} $158{,}600$} \tabularnewline[2pt] {\raggedright \textbf{D.} $1{,}586$}\end{tabular}}\else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}{\raggedright \textbf{A.} $15{,}86$} & {\raggedright \textbf{B.} $15{,}806$} \tabularnewline[2pt] {\raggedright \textbf{C.} $158{,}600$} & {\raggedright \textbf{D.} $1{,}586$}\end{tabular}}\fi \else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}@{}}{\raggedright \textbf{A.} $15{,}86$} & {\raggedright \textbf{B.} $15{,}806$} & {\raggedright \textbf{C.} $158{,}600$} & {\raggedright \textbf{D.} $1{,}586$}\end{tabular}}\fi 
+\par\medskip
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{4.8cm}\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\bfseries\color{brand}Câu 2.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(0,5 điểm)} Chữ số $5$ trong số thập phân $89{,}475$ có giá trị là:\par\nopagebreak\vspace{1pt}\ifdefined\mcqmax\else\newlength{\mcqmax}\newlength{\mcqdo}\fi\global\mcqmax=0pt \settowidth{\mcqdo}{\textbf{A.} $\dfrac{5}{10}$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{B.} $\dfrac{5}{1000}$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{C.} $50$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{D.} $\dfrac{5}{100}$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \ifdim\mcqmax>0.235\linewidth \ifdim\mcqmax>0.48\linewidth \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.97\linewidth}@{}}{\raggedright \textbf{A.} $\dfrac{5}{10}$} \tabularnewline[2pt] {\raggedright \textbf{B.} $\dfrac{5}{1000}$} \tabularnewline[2pt] {\raggedright \textbf{C.} $50$} \tabularnewline[2pt] {\raggedright \textbf{D.} $\dfrac{5}{100}$}\end{tabular}}\else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}{\raggedright \textbf{A.} $\dfrac{5}{10}$} & {\raggedright \textbf{B.} $\dfrac{5}{1000}$} \tabularnewline[2pt] {\raggedright \textbf{C.} $50$} & {\raggedright \textbf{D.} $\dfrac{5}{100}$}\end{tabular}}\fi \else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}@{}}{\raggedright \textbf{A.} $\dfrac{5}{10}$} & {\raggedright \textbf{B.} $\dfrac{5}{1000}$} & {\raggedright \textbf{C.} $50$} & {\raggedright \textbf{D.} $\dfrac{5}{100}$}\end{tabular}}\fi 
+\par\medskip
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{8.1cm}\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\bfseries\color{brand}Câu 3.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(1 điểm)} \par\nopagebreak\vspace{2pt}\noindent \textbf{a)} Viết số thích hợp vào chỗ chấm: $50$ g $=$ \makebox[3.2cm]{\dotfill} kg\par\nopagebreak\vspace{1pt}\ifdefined\mcqmax\else\newlength{\mcqmax}\newlength{\mcqdo}\fi\global\mcqmax=0pt \settowidth{\mcqdo}{\textbf{A.} $50\,000$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{B.} $0{,}5$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{C.} $0{,}05$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{D.} $5$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \ifdim\mcqmax>0.235\linewidth \ifdim\mcqmax>0.48\linewidth \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.97\linewidth}@{}}{\raggedright \textbf{A.} $50\,000$} \tabularnewline[2pt] {\raggedright \textbf{B.} $0{,}5$} \tabularnewline[2pt] {\raggedright \textbf{C.} $0{,}05$} \tabularnewline[2pt] {\raggedright \textbf{D.} $5$}\end{tabular}}\else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}{\raggedright \textbf{A.} $50\,000$} & {\raggedright \textbf{B.} $0{,}5$} \tabularnewline[2pt] {\raggedright \textbf{C.} $0{,}05$} & {\raggedright \textbf{D.} $5$}\end{tabular}}\fi \else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}@{}}{\raggedright \textbf{A.} $50\,000$} & {\raggedright \textbf{B.} $0{,}5$} & {\raggedright \textbf{C.} $0{,}05$} & {\raggedright \textbf{D.} $5$}\end{tabular}}\fi \par\nopagebreak\vspace{2pt}\noindent \textbf{b)} Viết số thích hợp vào chỗ chấm: $927$ m$^2$ $=$ \makebox[3.2cm]{\dotfill} ha\par\nopagebreak\vspace{1pt}\ifdefined\mcqmax\else\newlength{\mcqmax}\newlength{\mcqdo}\fi\global\mcqmax=0pt \settowidth{\mcqdo}{\textbf{A.} $927$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{B.} $9{,}27$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{C.} $9{,}027$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{D.} $0{,}0927$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \ifdim\mcqmax>0.235\linewidth \ifdim\mcqmax>0.48\linewidth \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.97\linewidth}@{}}{\raggedright \textbf{A.} $927$} \tabularnewline[2pt] {\raggedright \textbf{B.} $9{,}27$} \tabularnewline[2pt] {\raggedright \textbf{C.} $9{,}027$} \tabularnewline[2pt] {\raggedright \textbf{D.} $0{,}0927$}\end{tabular}}\else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}{\raggedright \textbf{A.} $927$} & {\raggedright \textbf{B.} $9{,}27$} \tabularnewline[2pt] {\raggedright \textbf{C.} $9{,}027$} & {\raggedright \textbf{D.} $0{,}0927$}\end{tabular}}\fi \else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}@{}}{\raggedright \textbf{A.} $927$} & {\raggedright \textbf{B.} $9{,}27$} & {\raggedright \textbf{C.} $9{,}027$} & {\raggedright \textbf{D.} $0{,}0927$}\end{tabular}}\fi 
+\par\medskip
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{9.1cm}\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\bfseries\color{brand}Câu 4.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \raggedright \textbf{(0,5 điểm)} Hãy quan sát hình bên và cho biết\par\nopagebreak\vspace{2pt}\noindent\begin{minipage}[t]{0.6\linewidth}\raggedright Tam giác ABC có:\par\nopagebreak\vspace{3pt}\noindent -- Đường cao BM tương ứng với đáy \makebox[2.2cm]{\dotfill}\par\nopagebreak\vspace{3pt}\noindent -- Đường cao AH tương ứng với đáy \makebox[2.2cm]{\dotfill}\par\nopagebreak\vspace{3pt}\noindent -- Đường cao \makebox[2.2cm]{\dotfill} tương ứng với đáy AB.\end{minipage}\hfill\begin{minipage}[t]{0.34\linewidth}\centering \begin{tikzpicture}[scale=0.9, baseline=(current bounding box.north)]\par\nopagebreak\vspace{2pt}\noindent   \coordinate (H) at (0,0);\par\nopagebreak\vspace{2pt}\noindent   \coordinate (B) at (1.2,0);\par\nopagebreak\vspace{2pt}\noindent   \coordinate (C) at (3.6,0);\par\nopagebreak\vspace{2pt}\noindent   \coordinate (A) at (0,2.8);\par\nopagebreak\vspace{2pt}\noindent   \coordinate (M) at ($(A)!(B)!(C)$);\par\nopagebreak\vspace{2pt}\noindent   \coordinate (N) at ($(A)!(C)!(B)$);\par\nopagebreak\vspace{2pt}\noindent   \draw (A) -- (B) -- (C) -- cycle;\par\nopagebreak\vspace{2pt}\noindent   \draw (B) -- (M);\par\nopagebreak\vspace{2pt}\noindent   \draw[dashed] (A) -- (H) -- (B) -- (N) -- (C);\par\nopagebreak\vspace{2pt}\noindent   \draw (H) ++(0,0.22) -- ++(0.22,0) -- ++(0,-0.22);\par\nopagebreak\vspace{2pt}\noindent   \coordinate (Ma) at ($(M)!0.22cm!(A)$);\par\nopagebreak\vspace{2pt}\noindent   \coordinate (Mb) at ($(M)!0.22cm!(B)$);\par\nopagebreak\vspace{2pt}\noindent   \draw (Ma) -- ($(Ma)+(Mb)-(M)$) -- (Mb);\par\nopagebreak\vspace{2pt}\noindent   \coordinate (Nb) at ($(N)!0.22cm!(B)$);\par\nopagebreak\vspace{2pt}\noindent   \coordinate (Nc) at ($(N)!0.22cm!(C)$);\par\nopagebreak\vspace{2pt}\noindent   \draw (Nb) -- ($(Nb)+(Nc)-(N)$) -- (Nc);\par\nopagebreak\vspace{2pt}\noindent   \node[above] at (A) {A};\par\nopagebreak\vspace{2pt}\noindent   \node[left] at (H) {H};\par\nopagebreak\vspace{2pt}\noindent   \node[below left=1pt] at (B) {B};\par\nopagebreak\vspace{2pt}\noindent   \node[right] at (C) {C};\par\nopagebreak\vspace{2pt}\noindent   \node[above right] at (M) {M};\par\nopagebreak\vspace{2pt}\noindent   \node[below] at (N) {N};\par\nopagebreak\vspace{2pt}\noindent \end{tikzpicture}\end{minipage}
+\par\medskip
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{5.1cm}\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\bfseries\color{brand}Câu 5.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(0,5 điểm)} Diện tích hình tam giác có chiều cao $\dfrac{3}{2}$ m và độ dài đáy $\dfrac{1}{2}$ m là:\par\nopagebreak\vspace{1pt}\ifdefined\mcqmax\else\newlength{\mcqmax}\newlength{\mcqdo}\fi\global\mcqmax=0pt \settowidth{\mcqdo}{\textbf{A.} $\dfrac{3}{4}$ m$^2$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{B.} $\dfrac{3}{2}$ m$^2$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{C.} $4$ m$^2$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{D.} $\dfrac{3}{8}$ m$^2$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \ifdim\mcqmax>0.235\linewidth \ifdim\mcqmax>0.48\linewidth \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.97\linewidth}@{}}{\raggedright \textbf{A.} $\dfrac{3}{4}$ m$^2$} \tabularnewline[2pt] {\raggedright \textbf{B.} $\dfrac{3}{2}$ m$^2$} \tabularnewline[2pt] {\raggedright \textbf{C.} $4$ m$^2$} \tabularnewline[2pt] {\raggedright \textbf{D.} $\dfrac{3}{8}$ m$^2$}\end{tabular}}\else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}{\raggedright \textbf{A.} $\dfrac{3}{4}$ m$^2$} & {\raggedright \textbf{B.} $\dfrac{3}{2}$ m$^2$} \tabularnewline[2pt] {\raggedright \textbf{C.} $4$ m$^2$} & {\raggedright \textbf{D.} $\dfrac{3}{8}$ m$^2$}\end{tabular}}\fi \else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}@{}}{\raggedright \textbf{A.} $\dfrac{3}{4}$ m$^2$} & {\raggedright \textbf{B.} $\dfrac{3}{2}$ m$^2$} & {\raggedright \textbf{C.} $4$ m$^2$} & {\raggedright \textbf{D.} $\dfrac{3}{8}$ m$^2$}\end{tabular}}\fi 
+\par\medskip
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{7.7cm}\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\bfseries\color{brand}Câu 6.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(0,5 điểm)} \par\nopagebreak\noindent\begin{minipage}[c]{0.61\linewidth}\raggedright Cho hình chữ nhật $ABCD$ có $AB = 6$ cm, $AD = 3{,}6$ cm. Tính diện tích tam giác $BEC$.\end{minipage}\hfill\begin{minipage}[c]{0.36\linewidth}\centering \begin{tikzpicture}[scale=0.8]
+  \coordinate (A) at (0,1.8);
+  \coordinate (B) at (4,1.8);
+  \coordinate (C) at (4,0);
+  \coordinate (D) at (0,0);
+  \coordinate (E) at (0,0.6);
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (B) -- (E) -- (C);
+  \node[above left] at (A) {A};
+  \node[above right] at (B) {B};
+  \node[below right] at (C) {C};
+  \node[below left] at (D) {D};
+  \node[left] at (E) {E};
+  \node[above] at (2,1.8) {$6$ cm};
+  \draw[<->] (-0.65,0) -- (-0.65,1.8) node[midway, left] {$3{,}6$ cm};
+\end{tikzpicture}\end{minipage}\par\nopagebreak\vspace{1pt}\ifdefined\mcqmax\else\newlength{\mcqmax}\newlength{\mcqdo}\fi\global\mcqmax=0pt \settowidth{\mcqdo}{\textbf{A.} $18$ cm$^2$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{B.} $21{,}6$ cm$^2$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{C.} $10{,}8$ cm$^2$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \settowidth{\mcqdo}{\textbf{D.} $1{,}08$ cm$^2$}\ifdim\mcqdo>\mcqmax\global\mcqmax=\mcqdo\fi \ifdim\mcqmax>0.235\linewidth \ifdim\mcqmax>0.48\linewidth \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.97\linewidth}@{}}{\raggedright \textbf{A.} $18$ cm$^2$} \tabularnewline[2pt] {\raggedright \textbf{B.} $21{,}6$ cm$^2$} \tabularnewline[2pt] {\raggedright \textbf{C.} $10{,}8$ cm$^2$} \tabularnewline[2pt] {\raggedright \textbf{D.} $1{,}08$ cm$^2$}\end{tabular}}\else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}{\raggedright \textbf{A.} $18$ cm$^2$} & {\raggedright \textbf{B.} $21{,}6$ cm$^2$} \tabularnewline[2pt] {\raggedright \textbf{C.} $10{,}8$ cm$^2$} & {\raggedright \textbf{D.} $1{,}08$ cm$^2$}\end{tabular}}\fi \else \noindent{\setlength{\tabcolsep}{2pt}\begin{tabular}{@{}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}p{0.235\linewidth}@{}}{\raggedright \textbf{A.} $18$ cm$^2$} & {\raggedright \textbf{B.} $21{,}6$ cm$^2$} & {\raggedright \textbf{C.} $10{,}8$ cm$^2$} & {\raggedright \textbf{D.} $1{,}08$ cm$^2$}\end{tabular}}\fi 
+\par\medskip
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{6.0cm}\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{1.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\bfseries\color{brand}Câu 7.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(0,5 điểm)} Đúng ghi Đ, sai ghi S:\par\nopagebreak\vspace{2pt}\noindent Hình tam giác có diện tích $136$ cm$^2$, chiều cao $16$ cm. Độ dài đáy của hình tam giác là:\par\nopagebreak\vspace{2pt}\noindent\begin{tabular}{@{}p{0.36\linewidth}@{\hspace{0.02\linewidth}}l@{\hspace{0.06\linewidth}}p{0.36\linewidth}@{\hspace{0.02\linewidth}}l@{}}\textbf{a)} $136 : 16 = 8{,}5$ (cm) & \tikz[baseline=0.6ex]{\draw[brand!80, line width=0.9pt, rounded corners=2.5pt, fill=white] (0,0) rectangle (0.85,0.52);} & \textbf{b)} $\dfrac{136 \times 2}{16} = 17$ (cm) & \tikz[baseline=0.6ex]{\draw[brand!80, line width=0.9pt, rounded corners=2.5pt, fill=white] (0,0) rectangle (0.85,0.52);}\end{tabular}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{2. }
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{4.7cm}\fi
+\par\medskip
+\par\vspace{4pt}\noindent\textbf{II. PHẦN TỰ LUẬN (6 điểm)}\par\nopagebreak
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{2.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\bfseries\color{brand}Bài 1.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(2 điểm)} Đặt tính rồi tính:\ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \ \textbf{a)} $62{,}5 - 20{,}82$; \quad \textbf{b)} $16{,}58 + 912{,}65$; \quad \textbf{c)} $4{,}06 \times 3{,}4$; \quad \textbf{d)} $28{,}75 : 2{,}3$\else \par\nopagebreak\vspace{2pt}\noindent{\setlength{\tabcolsep}{4pt}\begin{tabular}{|p{0.230\linewidth}|p{0.230\linewidth}|p{0.230\linewidth}|p{0.230\linewidth}|}\hline \centering $62{,}5 - 20{,}82$ & \centering $16{,}58 + 912{,}65$ & \centering $4{,}06 \times 3{,}4$ & \centering $28{,}75 : 2{,}3$ \tabularnewline\hline \vspace{2pt}\noindent\tikz{\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,5);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,5);} & \vspace{2pt}\noindent\tikz{\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,5);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,5);} & \vspace{2pt}\noindent\tikz{\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,5);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,5);} & \vspace{2pt}\noindent\tikz{\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,5);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,5);} \tabularnewline[2pt] \hline\end{tabular}}\fi 
+\par\medskip
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{6.2cm}\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{2.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+{\bfseries\color{brand}Bài 2.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(1 điểm)} Tính:\par\nopagebreak\vspace{3pt}\noindent\begin{tabular}{@{}p{0.48\linewidth}p{0.48\linewidth}@{}}\textbf{a)} {\large $\dfrac{11}{7} - \dfrac{5}{8}$} & \textbf{b)} $(34{,}5 - 6{,}79) \times 2 : 0{,}5$\end{tabular}
+\par\medskip
+\ifdefined\fillline\ifnum\value{ckgv}=0 \par\nopagebreak{\parskip=0pt\relax\par\nointerlineskip\vspace{3pt}\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\vspace{2pt}}\fi\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{3. }
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{4.3cm}\fi
+\par\medskip
+{\bfseries\color{brand}Bài 3.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(1 điểm)} Một hình tròn có chu vi là $3{,}14$ cm. Tính diện tích của hình tròn đó.
+\par\medskip
+\ifdefined\fillline\ifnum\value{ckgv}=0 \par\nopagebreak\centerline{\textbf{Bài giải}}\nopagebreak{\parskip=0pt\relax\par\nointerlineskip\vspace{3pt}\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\vspace{2pt}}\fi\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{3.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{6.1cm}\fi
+\par\medskip
+{\bfseries\color{brand}Bài 4.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(1 điểm)} Một thửa ruộng hình thang có tổng độ dài hai đáy là $120$ m, chiều cao bằng $30$ m. Người ta cấy lúa trên thửa ruộng đó, cứ $100$ m$^2$ thu được $125$ kg thóc. Tính xem trên cả thửa ruộng thu được bao nhiêu tạ thóc?
+\par\medskip
+\ifdefined\fillline\ifnum\value{ckgv}=0 \par\nopagebreak\centerline{\textbf{Bài giải}}\nopagebreak{\parskip=0pt\relax\par\nointerlineskip\vspace{3pt}\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\vspace{2pt}}\fi\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{4. }
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{5.0cm}\fi
+\par\medskip
+{\bfseries\color{brand}Bài 5.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \textbf{(0,5 điểm)} Tính bằng cách thuận tiện nhất:\par\nopagebreak\vspace{2pt}\noindent $2{,}4 : 0{,}125 + 2{,}4 : 0{,}25 - 2{,}4 : 0{,}5$
+\par\medskip
+\ifdefined\fillline\ifnum\value{ckgv}=0 \par\nopagebreak{\parskip=0pt\relax\par\nointerlineskip\vspace{3pt}\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\penalty0\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\nopagebreak\nointerlineskip\noindent\tikz{\useasboundingbox (0,0) rectangle (\linewidth,1);\draw[step=0.25cm,ink!15,line width=0.3pt] (0,0) grid (\linewidth,1);\draw[step=1cm,ink!35,line width=0.5pt] (0,0) grid (\linewidth,1);}\par\vspace{2pt}}\fi\fi
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{4.  (tiếp)}
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\ifdefined\fillline\par\vskip -5pt\penalty0\vskip 0pt plus 6pt\relax\setlength{\ckt}{\pagetotal}\fi \ifnum\ifdefined\fillline\value{ckgv}\else0\fi=1 \par\penalty0\stageneedspace{8.2cm}\fi
+\par\medskip
+{\bfseries\color{brand}Bài 6.}\; \interlinepenalty=10000\emergencystretch=3cm\relax \raggedright \textbf{(0,5 điểm)} Đố vui\par\nopagebreak\noindent Ba bạn An, Bình và Chi cùng pha nước si-rô hoa quả. Bình nói: “Mình dùng nhiều hơn An $0{,}35$ \textit{ml} si-rô.” Chi nói: “Mình dùng ít hơn An $0{,}28$ \textit{ml} si-rô.” Tổng cả ba bạn đã dùng $34{,}3$ \textit{ml} nước si-rô. Hỏi bạn An đã dùng bao nhiêu mi-li-lít nước si-rô?\par\nopagebreak\vspace{3pt}\noindent Trả lời: \textit{An đã dùng} \makebox[4.5cm]{\dotfill} \textit{nước si-rô.}
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+\begin{frame}{5. }
+\adjustbox{max width=\linewidth,max totalheight=0.66\textheight}{%
+\begin{minipage}{\linewidth}
+\par\nopagebreak\vspace{6pt}\nopagebreak\centerline{\textbf{--- HẾT ---}}\par\vskip 0pt plus 1fill\relax
+\par\medskip
+\end{minipage}}
+
+\end{frame}
+
+\end{document}

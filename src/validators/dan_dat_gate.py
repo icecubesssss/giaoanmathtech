@@ -536,14 +536,17 @@ def _the_cua_bai(b) -> list[str]:
 
 
 def check_dien_khuyet_chi_vi_du(lesson: LessonPackage) -> list[str]:
-    """CHẶN (luat_16_11): bài tập — mọi chặng, cả BTVN — không có ô điền / khung "hoàn thành
-    bài giải". Điền khuyết chỉ nằm trong Ví dụ (`noted` example) GV làm mẫu."""
+    """CHẶN (luat_16_11): bài tập TH/VD — mọi chặng, cả BTVN — không có ô điền / khung "hoàn thành
+    bài giải". Điền khuyết chỉ nằm trong Ví dụ (`noted` example) GV làm mẫu, hoặc câu NB (`level == 1`)
+    luyện trình bày (Thầy chốt 24/12/2026)."""
     if not getattr(lesson, "luat_16_11", False):
         return []
     out: list[str] = []
     for st in lesson.stages:
         for b in st.blocks:
             if getattr(b, "type", "") != "problem":
+                continue
+            if getattr(b, "level", 0) == 1:
                 continue
             phan = [("đề", getattr(b, "statement", "") or ""),
                     ("lời giải", getattr(b, "solution", "") or "")]
