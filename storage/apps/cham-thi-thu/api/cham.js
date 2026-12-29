@@ -1,0 +1,22 @@
+import { send, readJson, method } from '../lib/http.js';
+import { whoami } from '../lib/auth.js';
+import { cham } from '../lib/gemini.js';
+import DE from '../lib/de-lan-1.js';
+
+export default async function handler(req, res) {
+  if (!method(req, res, ['POST'])) return;
+  try {
+    const ten = whoami(req);
+    if (!ten) return send(res, 401, { error: 'Chưa đăng nhập.' });
+    const { images } = await readJson(req);
+    if (!Array.isArray(images) || !images.length || images.length > 10) return send(res, 400, { error: 'Cần 1–10 ảnh.' });
+    if (images.some((x) => typeof x !== 'string' || !/^[A-Za-z0-9+/=]+$/.test(x.slice(0, 200)))) return send(res, 400, { error: 'Ảnh không hợp lệ.' });
+    const t0 = Date.now();
+    const r = await cham(DE, images);
+    console.log(JSON.stringify({ su_kien: 'cham', nguoi: ten, trang: images.length, giay: Math.round((Date.now() - t0) / 1000), usage: r.usage }));
+    send(res, 200, r);
+  } catch (e) {
+    console.error(e);
+    send(res, e.status || 500, { error: e.message });
+  }
+}
