@@ -173,6 +173,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 [hidden]{display:none!important}
 @media(max-width:640px){.mt,.list{font-size:14px}.stk thead{display:none}.stk tbody tr:not(.det){display:grid;padding-block:10px;border-bottom:1.5px solid var(--line)}.stk tbody td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start!important;width:auto!important}.stk tbody td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;color:var(--mute);font-size:13px}.stk td:empty{display:none}.stk .det td{padding:6px 0 14px}.stk .det td::before{display:none}.stk tfoot tr{display:grid}.chips{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.w100{width:100%}.mt10{margin-top:10px}.mt14{margin-top:14px}.between{justify-content:space-between}.mw320{max-width:320px}.wrap10{gap:10px;flex-wrap:wrap}.h34{height:34px}label.inl{display:inline;margin:0}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stk tbody td:not([data-l])')){if(c.closest('.det')){c.dataset.l='';continue}let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0]?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -225,7 +226,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
           <div class="num"><b id="tong">–</b><span>trên 10 điểm</span></div></div>
         <div class="stars" id="stars" aria-hidden="true">★★★★★</div>
       </div>
-      <div style="width:100%">
+      <div class="w100">
         <div class="mascot"><span class="cbot" id="cb2"></span><div class="bubble"><span class="who-c">Cô Cherry</span><span id="b2-say">Bấm vào từng dòng ma trận để tick Đúng từng bước barem nhé.</span></div></div>
         <div class="parts" id="parts"></div>
       </div>
@@ -251,27 +252,27 @@ button:disabled{opacity:.45;cursor:default;transform:none}
     <div id="goi-y"><p class="empty">Chấm xong, bài luyện lại sẽ hiện ở đây.</p></div>
     <label for="out">Tin nhắn gửi học sinh và phụ huynh</label>
     <textarea id="out" readonly></textarea>
-    <div class="row" style="margin-top:10px"><button id="btn-copy">Sao chép tin nhắn</button><span class="note" id="copy-note"></span></div>
+    <div class="row mt10"><button id="btn-copy">Sao chép tin nhắn</button><span class="note" id="copy-note"></span></div>
   </section>
 
   <section class="card">
     <h2>Lưu kết quả</h2>
     <label for="ghi">Ghi chú của người chấm</label>
     <input type="text" id="ghi" autocomplete="off" placeholder="Trình bày ẩu, hay quên đơn vị">
-    <div class="row" style="margin-top:14px"><button class="go" id="btn-save">Lưu kết quả</button><button id="btn-new">Chấm bài mới</button></div>
+    <div class="row mt14"><button class="go" id="btn-save">Lưu kết quả</button><button id="btn-new">Chấm bài mới</button></div>
     <div class="msg" id="save-msg" hidden></div>
   </section>
 </div>
 
 <div id="v-kq" hidden>
   <section class="card">
-    <div class="row" style="justify-content:space-between"><h2>Kết quả đã lưu</h2>
-      <input type="search" id="q" placeholder="Tìm theo tên, lớp" style="max-width:320px"></div>
+    <div class="row between"><h2>Kết quả đã lưu</h2>
+      <input type="search" id="q" placeholder="Tìm theo tên, lớp" class="mw320"></div>
     <p class="note" id="kq-note">Đang tải…</p>
-    <div class="row" id="sheet-bar" style="gap:10px;flex-wrap:wrap"><a id="sheet-link" target="_blank" rel="noopener">Mở bảng Google Sheets</a>
+    <div class="row wrap10" id="sheet-bar"><a id="sheet-link" target="_blank" rel="noopener">Mở bảng Google Sheets</a>
       <button id="btn-sheet" hidden>Ghi bài còn thiếu lên Sheets</button><span class="note" id="sheet-msg"></span></div>
     <div id="kq-sum" class="parts"></div>
-    <div class="scroll" style="margin-top:14px"><table class="list stk" id="kq"><thead><tr><th>Ngày</th><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Người chấm</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll mt14"><table class="list stk" id="kq"><thead><tr><th>Ngày</th><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Người chấm</th><th></th></tr></thead><tbody></tbody></table></div>
   </section>
 </div>
 </main>
@@ -281,6 +282,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 <script>
 {
 const $=id=>document.getElementById(id);
+const rong=el=>el.querySelectorAll('[data-w]').forEach(i=>{i.style.width=Math.max(0,Math.min(100,+i.dataset.w||0))+'%'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vn=x=>(Math.round(x*100)/100).toLocaleString('vi-VN',{maximumFractionDigits:2});
 const PHAN=[['I','Bài I'],['II','Bài II'],['III','Bài III'],['IV','Bài IV'],['V','Bài V']];
@@ -443,7 +445,7 @@ function renderScore(){
   const n=any?Math.round(t/2):0;$('stars').innerHTML='<i>'+'★'.repeat(n)+'</i>'+'★'.repeat(5-n);
   $('parts').innerHTML=PHAN.map(([k,lab])=>{
     const ys=DE.y.filter(y=>y.c.split('.')[0]===k),max=ys.reduce((a,y)=>a+y.diem,0),g=ys.reduce((a,y)=>a+(S.diem[y.c]??0),0),done=ys.some(has),p=max?g/max*100:0;
-    return `<div class="part"><span>${lab}</span><div class="bar"><i class="${p>=80?'':p>=50?'mid':'low'}" style="width:${done?p:0}%"></i></div><span>${done?vn(g):'–'} / ${vn(max)}</span></div>`}).join('');
+    return `<div class="part"><span>${lab}</span><div class="bar"><i class="${p>=80?'':p>=50?'mid':'low'}" data-w="${done?p:0}"></i></div><span>${done?vn(g):'–'} / ${vn(max)}</span></div>`}).join('');rong($('parts'));
   $('b2-say').textContent=!any?'Bấm vào từng dòng ma trận để tick Đúng từng bước barem nhé.':
     (S.chung?S.chung+' ':'')+(t>=8?'Con làm rất chắc tay, cô khen nhé!':t>=6.5?'Khá lắm! Sửa vài lỗi nhỏ là lên 8 được.':t>=5?'Nền ổn rồi, mình luyện thêm các dạng bên dưới nhé.':'Không sao đâu, cô chọn sẵn bài rồi, mình luyện lại từng dạng nhé.');
   mood('cb2',!any?'vui':t>=8?'yay':t>=5?'vui':'buon');
@@ -484,7 +486,7 @@ function renderGoiY(){
     const c=KHO.cd[cd],L=[['Phiếu HS',c.pdf.hs],['Phiếu BTVN',c.pdf.btvn],['Đáp án GV',c.pdf.gv]].filter(x=>/^https:/.test(x[1]||''));
     return `<div class="cd-box"><h3>${esc(cd.replace('CD','CĐ '))} · ${tex(c.ten)}</h3><div class="links">${L.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>
     ${by[cd].sort((a,b)=>(b.btvn-a.btvn)||(a.so-b.so)).map(b=>`<div class="pick"><input type="checkbox" id="p-${esc(b.key)}" data-key="${esc(b.key)}" ${on(b)?'checked':''}>
-      <details><summary><label for="p-${esc(b.key)}" style="display:inline;margin:0">Bài ${b.so}${b.btvn?' (BTVN)':' (phiếu trên lớp)'}</label> — ${tex(b.ten)}
+      <details><summary><label for="p-${esc(b.key)}" class="inl">Bài ${b.so}${b.btvn?' (BTVN)':' (phiếu trên lớp)'}</label> — ${tex(b.ten)}
       <div><span class="tag">vì ý ${esc(b.vi.join(', '))}</span> <span class="kt">${esc(b.kt.join(' + '))}${b.cung?' · cùng dạng, kho chưa có đúng kỹ thuật':''}</span></div></summary>
       ${b.de?`<div class="deb">${tex(b.de)}</div>`:''}</details></div>`).join('')}</div>`}).join('');
   if(g.thieu.length)h+=`<div class="cd-box"><h3>Kho chưa có bài</h3><p class="note">${g.thieu.map(y=>`<b>${esc(y.c)}</b> (${esc(y.muc)})`).join(' · ')} — chữa trực tiếp trên đề.</p></div>`;
@@ -596,8 +598,8 @@ function renderKq(){
   $('kq-note').textContent=mine.length?`${mine.length} bài đã chấm.`:'Chưa có bài nào được lưu.';
   const pend=mine.filter(r=>!r.sheet).length;$('btn-sheet').hidden=!pend;$('btn-sheet').textContent=`Ghi ${pend} bài còn thiếu lên Sheets`;
   if(mine.length){const avg=mine.reduce((a,r)=>a+(+r.tong||0),0)/mine.length,ba=[[0,5],[5,6.5],[6.5,8],[8,10.01]];
-    $('kq-sum').innerHTML=`<div class="part"><span>TB</span><div class="bar"><i class="${avg>=8?'':avg>=5?'mid':'low'}" style="width:${avg*10}%"></i></div><span>${vn(avg)} / 10</span></div>`+
-      ba.map(([a,b])=>{const n=mine.filter(r=>r.tong>=a&&r.tong<b).length;return `<div class="part"><span>${vn(a)}–${b>10?10:vn(b)}</span><div class="bar"><i class="${a<5?'low':a<8?'mid':''}" style="width:${n/mine.length*100}%"></i></div><span>${n} bài</span></div>`}).join('')}
+    $('kq-sum').innerHTML=`<div class="part"><span>TB</span><div class="bar"><i class="${avg>=8?'':avg>=5?'mid':'low'}" data-w="${avg*10}"></i></div><span>${vn(avg)} / 10</span></div>`+
+      ba.map(([a,b])=>{const n=mine.filter(r=>r.tong>=a&&r.tong<b).length;return `<div class="part"><span>${vn(a)}–${b>10?10:vn(b)}</span><div class="bar"><i class="${a<5?'low':a<8?'mid':''}" data-w="${n/mine.length*100}"></i></div><span>${n} bài</span></div>`}).join('');rong($('kq-sum'))}
   else $('kq-sum').innerHTML='';
 }
 $('q').addEventListener('input',renderKq);

@@ -175,11 +175,12 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .login{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(135deg,#fdf2f0,#f3ecf4);padding:20px}
 .login form{max-width:360px;width:100%;display:grid;gap:12px;text-align:center}
 .me{font-size:13px;opacity:.8;margin-left:8px}.out{font-size:13px;padding:4px 10px;margin-left:6px}
+.w100{width:100%}.flag{color:#c27c0e;font-weight:700;cursor:help}.nghi{background:#fff6e0;border:1px solid #f0c36d;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}details.hd{margin-top:8px;font-size:14px}details.hd summary{cursor:pointer;color:#4a1d4f;font-weight:600}details.hd ul{margin:4px 0 8px 18px;padding:0}.mt10{margin-top:10px}.mt14{margin-top:14px}.between{justify-content:space-between}.mw320{max-width:320px}.wrap10{gap:10px;flex-wrap:wrap}.h34{height:34px}label.inl{display:inline;margin:0}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stk tbody td:not([data-l])')){if(c.closest('.det')){c.dataset.l='';continue}let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0]?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <div id="login" class="login" hidden><form class="card" id="f-login">
-  <img src="logo.png" alt="MathTech" style="height:34px">
+  <img src="logo.png" alt="MathTech" class="h34">
   <h2>Chấm thi thử vào 10</h2>
   <p class="note">Nhập mã chấm bài được cấp riêng cho thầy cô.</p>
   <input type="password" id="ma" autocomplete="current-password" placeholder="Mã chấm bài" required>
@@ -235,7 +236,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
           <div class="num"><b id="tong">–</b><span>trên 10 điểm</span></div></div>
         <div class="stars" id="stars" aria-hidden="true">★★★★★</div>
       </div>
-      <div style="width:100%">
+      <div class="w100">
         <div class="mascot"><span class="cbot" id="cb2"></span><div class="bubble"><span class="who-c">Cô Cherry</span><span id="b2-say">Bấm vào từng dòng ma trận để tick Đúng từng bước barem nhé.</span></div></div>
         <div class="parts" id="parts"></div>
       </div>
@@ -261,26 +262,26 @@ button:disabled{opacity:.45;cursor:default;transform:none}
     <div id="goi-y"><p class="empty">Chấm xong, bài luyện lại sẽ hiện ở đây.</p></div>
     <label for="out">Tin nhắn gửi học sinh và phụ huynh</label>
     <textarea id="out" readonly></textarea>
-    <div class="row" style="margin-top:10px"><button id="btn-copy">Sao chép tin nhắn</button><span class="note" id="copy-note"></span></div>
+    <div class="row mt10"><button id="btn-copy">Sao chép tin nhắn</button><span class="note" id="copy-note"></span></div>
   </section>
 
   <section class="card">
     <h2>Lưu kết quả</h2>
     <label for="ghi">Ghi chú của người chấm</label>
     <input type="text" id="ghi" autocomplete="off" placeholder="Trình bày ẩu, hay quên đơn vị">
-    <div class="row" style="margin-top:14px"><button class="go" id="btn-save">Lưu kết quả</button><button id="btn-new">Chấm bài mới</button></div>
+    <div class="row mt14"><button class="go" id="btn-save">Lưu kết quả</button><button id="btn-new">Chấm bài mới</button></div>
     <div class="msg" id="save-msg" hidden></div>
   </section>
 </div>
 
 <div id="v-kq" hidden>
   <section class="card">
-    <div class="row" style="justify-content:space-between"><h2>Kết quả đã lưu</h2>
-      <input type="search" id="q" placeholder="Tìm theo tên, lớp" style="max-width:320px"></div>
+    <div class="row between"><h2>Kết quả đã lưu</h2>
+      <input type="search" id="q" placeholder="Tìm theo tên, lớp" class="mw320"></div>
     <p class="note" id="kq-note">Đang tải…</p>
-    <div class="row" id="sheet-bar" style="gap:10px;flex-wrap:wrap"><a id="sheet-link" target="_blank" rel="noopener">Mở bảng Google Sheets</a></div>
+    <div class="row wrap10" id="sheet-bar"><a id="sheet-link" target="_blank" rel="noopener">Mở bảng Google Sheets</a></div>
     <div id="kq-sum" class="parts"></div>
-    <div class="scroll" style="margin-top:14px"><table class="list stk" id="kq"><thead><tr><th>Ngày</th><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Người chấm</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div class="scroll mt14"><table class="list stk" id="kq"><thead><tr><th>Ngày</th><th>Học sinh</th><th>Lớp</th><th>Điểm</th><th>Người chấm</th><th></th></tr></thead><tbody></tbody></table></div>
   </section>
 </div>
 </main>
@@ -290,6 +291,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 <script>
 {
 const $=id=>document.getElementById(id);
+const rong=el=>el.querySelectorAll('[data-w]').forEach(i=>{i.style.width=Math.max(0,Math.min(100,+i.dataset.w||0))+'%'});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const vn=x=>(Math.round(x*100)/100).toLocaleString('vi-VN',{maximumFractionDigits:2});
 const PHAN=[['I','Bài I'],['II','Bài II'],['III','Bài III'],['IV','Bài IV'],['V','Bài V']];
@@ -395,7 +397,7 @@ function pill(y){
 function renderMt(){
   const tb=$('mt').tBodies[0];
   tb.innerHTML=DE.y.map(y=>`<tr class="q${openRow===y.c?' open':''}" data-c="${esc(y.c)}" tabindex="0" aria-expanded="${openRow===y.c}">
-    <td class="c">${esc(y.c)}</td><td class="cd">${esc(y.cd)}</td><td>${tex(y.nd)}</td><td><span class="muc ${esc(y.muc)}">${esc(y.muc)}</span></td>
+    <td class="c">${esc(y.c)}${S.vt[y.c]?.nghi?` <span class="flag" title="${esc(S.vt[y.c].ly_do||"Cần xem lại")}">⚠</span>`:""}</td><td class="cd">${esc(y.cd)}</td><td>${tex(y.nd)}</td><td><span class="muc ${esc(y.muc)}">${esc(y.muc)}</span></td>
     <td>${vn(y.diem)}</td><td class="dd" id="pd-${esc(y.c)}">${pill(y)}</td></tr>${openRow===y.c?detail(y):''}`).join('');
   renderFoot();math(tb);
 }
@@ -414,7 +416,13 @@ function detail(y){
   return `<tr class="det"><td colspan="6"><div class="wrap">
     <div>${cr?`<div class="crop"><img src="${cr}" alt="Bài làm ý ${esc(y.c)}"><p>Cô Cherry cắt từ trang ${esc(vt?.trang)}. Lệch vùng thì xem ảnh gốc ở Bước 1.</p></div>`:
       `<div class="crop"><p>${vt?.khong?'Cô Cherry không thấy con làm ý này.':imgs.length?'Chưa có vùng cắt cho ý này.':'Chưa có ảnh bài làm: chấm theo bài trên giấy.'}</p></div>`}
-      ${S.loi[y.c]?`<div class="loi"><b>Lỗi sai:</b> ${esc(S.loi[y.c])}</div>`:''}</div>
+      ${vt?.nghi?`<div class="nghi"><b>⚠ Cô Cherry chưa chắc, thầy cô xem lại:</b> ${esc(vt.ly_do||'')}</div>`:''}
+      ${vt?.cach&&!vt.khong?`<p class="note">Cách con làm: ${esc(vt.cach)}</p>`:''}
+      ${S.loi[y.c]?`<div class="loi"><b>Lỗi sai:</b> ${esc(S.loi[y.c])}</div>`:''}
+      ${(y.cach||[]).length||(y.sai||[]).length?`<details class="hd"><summary>Cách khác được chấp nhận, lỗi hay gặp</summary>
+        ${(y.cach||[]).length?`<b>Cách khác vẫn cho đủ điểm</b><ul>${y.cach.map(t=>`<li>${tex(t)}</li>`).join('')}</ul>`:''}
+        ${(y.tp||[]).length?`<b>Mốc điểm thành phần</b><ul>${y.tp.map(([b,d,t])=>`<li>${vn(d)}đ: ${tex(t)}</li>`).join('')}</ul>`:''}
+        ${(y.sai||[]).length?`<b>Lỗi hay gặp</b><ul>${y.sai.map(t=>`<li>${tex(t)}</li>`).join('')}</ul>`:''}</details>`:''}</div>
     <div><div class="steplist">${y.buoc.map((b,i)=>stepHtml(y,b,i)).join('')}</div>
       <div class="tools"><button data-all="${esc(y.c)}">✓ Đúng cả ý</button><button data-none="${esc(y.c)}">✗ Sai cả ý</button>
       <input inputmode="decimal" id="in-${esc(y.c)}" aria-label="Điểm tự nhập ý ${esc(y.c)}" placeholder="điểm" value="${has(y)?vn(S.diem[y.c]):''}"></div>
@@ -459,7 +467,7 @@ function renderScore(){
   const n=any?Math.round(t/2):0;$('stars').innerHTML='<i>'+'★'.repeat(n)+'</i>'+'★'.repeat(5-n);
   $('parts').innerHTML=PHAN.map(([k,lab])=>{
     const ys=DE.y.filter(y=>y.c.split('.')[0]===k),max=ys.reduce((a,y)=>a+y.diem,0),g=ys.reduce((a,y)=>a+(S.diem[y.c]??0),0),done=ys.some(has),p=max?g/max*100:0;
-    return `<div class="part"><span>${lab}</span><div class="bar"><i class="${p>=80?'':p>=50?'mid':'low'}" style="width:${done?p:0}%"></i></div><span>${done?vn(g):'–'} / ${vn(max)}</span></div>`}).join('');
+    return `<div class="part"><span>${lab}</span><div class="bar"><i class="${p>=80?'':p>=50?'mid':'low'}" data-w="${done?p:0}"></i></div><span>${done?vn(g):'–'} / ${vn(max)}</span></div>`}).join('');rong($('parts'));
   $('b2-say').textContent=!any?'Bấm vào từng dòng ma trận để tick Đúng từng bước barem nhé.':
     (S.chung?S.chung+' ':'')+(t>=8?'Con làm rất chắc tay, cô khen nhé!':t>=6.5?'Khá lắm! Sửa vài lỗi nhỏ là lên 8 được.':t>=5?'Nền ổn rồi, mình luyện thêm các dạng bên dưới nhé.':'Không sao đâu, cô chọn sẵn bài rồi, mình luyện lại từng dạng nhé.');
   mood('cb2',!any?'vui':t>=8?'yay':t>=5?'vui':'buon');
@@ -500,7 +508,7 @@ function renderGoiY(){
     const c=KHO.cd[cd],L=[['Phiếu HS',c.pdf.hs],['Phiếu BTVN',c.pdf.btvn],['Đáp án GV',c.pdf.gv]].filter(x=>/^https:/.test(x[1]||''));
     return `<div class="cd-box"><h3>${esc(cd.replace('CD','CĐ '))} · ${tex(c.ten)}</h3><div class="links">${L.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>
     ${by[cd].sort((a,b)=>(b.btvn-a.btvn)||(a.so-b.so)).map(b=>`<div class="pick"><input type="checkbox" id="p-${esc(b.key)}" data-key="${esc(b.key)}" ${on(b)?'checked':''}>
-      <details><summary><label for="p-${esc(b.key)}" style="display:inline;margin:0">Bài ${b.so}${b.btvn?' (BTVN)':' (phiếu trên lớp)'}</label> — ${tex(b.ten)}
+      <details><summary><label for="p-${esc(b.key)}" class="inl">Bài ${b.so}${b.btvn?' (BTVN)':' (phiếu trên lớp)'}</label> — ${tex(b.ten)}
       <div><span class="tag">vì ý ${esc(b.vi.join(', '))}</span> <span class="kt">${esc(b.kt.join(' + '))}${b.cung?' · cùng dạng, kho chưa có đúng kỹ thuật':''}</span></div></summary>
       ${b.de?`<div class="deb">${tex(b.de)}</div>`:''}</details></div>`).join('')}</div>`}).join('');
   if(g.thieu.length)h+=`<div class="cd-box"><h3>Kho chưa có bài</h3><p class="note">${g.thieu.map(y=>`<b>${esc(y.c)}</b> (${esc(y.muc)})`).join(' · ')} — chữa trực tiếp trên đề.</p></div>`;
@@ -548,7 +556,7 @@ $('btn-ai').addEventListener('click',async()=>{
       S.pts[y.c]=y.buoc.map((s,i)=>{const v=parseFloat(String(arr[i]??0).replace(',','.'));return isNaN(v)?0:Math.max(0,Math.min(s.d,q4(v)))});
       if(it.khong)S.pts[y.c]=y.buoc.map(()=>0);
       sumPts(y.c);n++;
-      S.loi[y.c]=String(it.loi||'').slice(0,200);S.vt[y.c]={trang:+it.trang||null,khong:!!it.khong};
+      S.loi[y.c]=String(it.loi||'').slice(0,200);S.vt[y.c]={trang:+it.trang||null,khong:!!it.khong,nghi:!!it.nghi,ly_do:String(it.ly_do||'').slice(0,200),cach:String(it.cach||'').slice(0,80)};
       if(!it.khong)try{await cut(y.c,+it.trang,it.vung)}catch{}}
     S.manh=(r?.diem_manh||[]).map(x=>String(x).slice(0,200)).slice(0,4);S.yeu=(r?.diem_yeu||[]).map(x=>String(x).slice(0,200)).slice(0,4);S.chung=String(r?.chung||'').slice(0,200);
     m.hidden=true;openRow=null;renderMt();changed();mood('cb1','yay');
@@ -588,8 +596,8 @@ function renderKq(){
   $('kq').tBodies[0].innerHTML=L.map(r=>`<tr><td>${esc(new Date(r.luc).toLocaleDateString('vi-VN'))}</td><td><b>${esc(r.hs)}</b></td><td>${esc(r.lop)}</td><td><span class="pill ${r.tong>=8?'ok':r.tong>=5?'half':'no'}">${esc(vn(+r.tong||0))}</span>${r.du?'':' <span class="kt">chưa đủ</span>'}</td><td>${esc(r.nguoi||'')}</td><td><button data-open="${esc(r.id)}">Mở</button></td></tr>`).join('');
   $('kq-note').textContent=mine.length?`${mine.length} bài đã chấm.`:'Chưa có bài nào được lưu.';
   if(mine.length){const avg=mine.reduce((a,r)=>a+(+r.tong||0),0)/mine.length,ba=[[0,5],[5,6.5],[6.5,8],[8,10.01]];
-    $('kq-sum').innerHTML=`<div class="part"><span>TB</span><div class="bar"><i class="${avg>=8?'':avg>=5?'mid':'low'}" style="width:${avg*10}%"></i></div><span>${vn(avg)} / 10</span></div>`+
-      ba.map(([a,b])=>{const n=mine.filter(r=>r.tong>=a&&r.tong<b).length;return `<div class="part"><span>${vn(a)}–${b>10?10:vn(b)}</span><div class="bar"><i class="${a<5?'low':a<8?'mid':''}" style="width:${n/mine.length*100}%"></i></div><span>${n} bài</span></div>`}).join('')}
+    $('kq-sum').innerHTML=`<div class="part"><span>TB</span><div class="bar"><i class="${avg>=8?'':avg>=5?'mid':'low'}" data-w="${avg*10}"></i></div><span>${vn(avg)} / 10</span></div>`+
+      ba.map(([a,b])=>{const n=mine.filter(r=>r.tong>=a&&r.tong<b).length;return `<div class="part"><span>${vn(a)}–${b>10?10:vn(b)}</span><div class="bar"><i class="${a<5?'low':a<8?'mid':''}" data-w="${n/mine.length*100}"></i></div><span>${n} bài</span></div>`}).join('');rong($('kq-sum'))}
   else $('kq-sum').innerHTML='';
 }
 $('q').addEventListener('input',renderKq);
