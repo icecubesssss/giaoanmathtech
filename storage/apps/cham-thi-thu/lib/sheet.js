@@ -35,7 +35,8 @@ export function sanitize(DE, r, nguoi) {
   const id = s(r?.id, 40);
   if (!/^[A-Za-z0-9-]{8,40}$/.test(id)) throw Object.assign(new Error('Bài này bị lỗi mã lưu. Bấm "Chấm bài mới" rồi nhập lại.'), { status: 400 });
   const hs = s(r?.hs, 80).trim();
-  if (!hs) throw Object.assign(new Error('Chưa có họ tên học sinh. Ghi họ tên ở Bước 1 là máy tự lưu.'), { status: 400 });
+  const thieu = [!hs && 'họ tên học sinh', !s(r?.lop, 60).trim() && 'lớp hoặc cơ sở', !String(nguoi || '').trim() && 'tên người chấm'].filter(Boolean);
+  if (thieu.length) throw Object.assign(new Error(`Còn thiếu ${thieu.join(', ')}. Điền đủ 3 mục ở khung "Thông tin bài chấm" (đầu trang) là máy tự lưu.`), { status: 400 });
   const tong = Math.round(DE.y.reduce((a, y) => a + (diem[y.c] ?? 0), 0) * 100) / 100;
   return {
     id, de: DE.ma, hs, lop: s(r?.lop, 40).trim(), ghi: s(r?.ghi, 1000), diem, pts, loi,

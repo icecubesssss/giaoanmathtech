@@ -47,6 +47,9 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 14px}
 @media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.three{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr);gap:0 14px}
+@media(max-width:700px){.three{grid-template-columns:minmax(0,1fr)}}
+.bb{color:#b3261e}input.thieu{border-color:#b3261e;box-shadow:0 0 0 3px rgba(179,38,30,.15)}
 .links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px}
 .note{font-size:14px;color:var(--mute);margin:8px 0 0}
 .msg{font-size:15px;margin-top:12px;padding:12px 16px;border-radius:16px;background:var(--soft);border:2px dashed var(--line)}
@@ -262,11 +265,13 @@ button:disabled{opacity:.45;cursor:default;transform:none}
       <div class="links" id="de-links"></div></div>
   </div>
   <div class="card">
-    <h2>Học sinh</h2>
-    <div class="two">
-      <div><label for="hs">Họ và tên</label><input type="text" id="hs" autocomplete="off" placeholder="Nguyễn Minh Anh"></div>
-      <div><label for="lop">Lớp hoặc cơ sở</label><input type="text" id="lop" autocomplete="off" placeholder="9C · Kim Giang"></div>
+    <h2>Thông tin bài chấm</h2>
+    <div class="three">
+      <div><label for="hs">Họ và tên học sinh <span class="bb">*</span></label><input type="text" id="hs" autocomplete="off" required placeholder="Nguyễn Minh Anh"></div>
+      <div><label for="lop">Lớp hoặc cơ sở <span class="bb">*</span></label><input type="text" id="lop" autocomplete="off" required placeholder="9C · Kim Giang"></div>
+      <div><label for="nguoi-ten">Người chấm <span class="bb">*</span></label><input type="text" id="nguoi-ten" autocomplete="name" required maxlength="40" placeholder="Tên thầy cô chấm"></div>
     </div>
+    <p class="note">Cả 3 mục đều bắt buộc. Tên người chấm được nhớ trên máy này cho các bài sau.</p>
   </div>
   <div class="card">
     <h2>Ảnh bài làm</h2>
@@ -704,6 +709,8 @@ function renderOut(g){
   $('out').value=L.join('\n');
 }
 $('goi-y').addEventListener('change',e=>{const k=e.target.dataset.key;if(!k)return;S.chon[k]=e.target.checked;e.target.closest('.ll-nhom')?.classList.toggle('on',e.target.checked);renderOut(goiY());renderGop();snap()});
+$('nguoi-ten').addEventListener('input',e=>{localStorage.setItem('nguoi-cham',e.target.value.trim());e.target.classList.remove('thieu');if(S.tu)tuLuu()});
+for(const id of['hs','lop'])$(id).addEventListener('input',e=>e.target.classList.remove('thieu'));
 for(const id of['hs','lop','ghi'])$(id).addEventListener('input',e=>{S[id]=e.target.value;renderOut(goiY());snap()});
 $('btn-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('out').value);$('copy-note').textContent='Đã sao chép.'}catch{$('out').select();$('copy-note').textContent='Trình duyệt chặn sao chép, đã bôi đen để bấm Ctrl+C.'}});
 
@@ -722,7 +729,9 @@ const thaSang=()=>{try{khoaMH?.release()}catch{}khoaMH=null};
 let dangCham=false,anDi=false;
 document.addEventListener('visibilitychange',()=>{if(!dangCham)return;if(document.hidden)anDi=true;else giuSang()});
 $('btn-ai').addEventListener('click',async()=>{
-  const m=$('ai-msg'),b=$('btn-ai');m.hidden=false;m.className='msg';b.disabled=true;mood('cb1','nghi');
+  const m=$('ai-msg'),b=$('btn-ai');m.hidden=false;
+  const thieu=thieuMuc();if(thieu){m.className='msg err';m.textContent='Chưa chấm được. '+thieu;document.querySelector('input.thieu')?.focus();return}
+  m.className='msg';b.disabled=true;mood('cb1','nghi');
   $('b1-say').innerHTML='Cô đang đọc bài của con…<small>Dò từng trang, cắt từng câu và chấm theo barem. Thường mất 1–3 phút.</small>';
   m.textContent=`Đang chấm ${imgs.length} trang, mất 1–3 phút. Trên điện thoại: giữ nguyên trang này, đừng tắt màn hình hay chuyển sang ứng dụng khác.`;
   dangCham=true;anDi=false;giuSang();
@@ -754,11 +763,20 @@ $('btn-ai').addEventListener('click',async()=>{
 const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 // Tự lưu: chấm xong (AI hoặc tự tick) là ghi lên Sheets, sửa gì sau đó cũng tự ghi lại (chờ 2,5 giây sau lần sửa cuối).
 // Cùng một bài giữ một mã id nên Sheets chỉ ghi đè đúng dòng đó, không sinh dòng trùng.
+// 3 mục bắt buộc: họ tên học sinh, lớp/cơ sở, người chấm. Thiếu mục nào thì tô đỏ mục đó và trả câu nhắc.
+const tenCham=()=>(localStorage.getItem('nguoi-cham')||'').trim();
+function thieuMuc(){
+  const t=[[!S.hs.trim(),'hs','họ tên học sinh'],[!S.lop.trim(),'lop','lớp hoặc cơ sở'],[!tenCham(),'nguoi-ten','tên người chấm']];
+  for(const[x,id]of t)$(id).classList.toggle('thieu',x);
+  const ds=t.filter(x=>x[0]).map(x=>x[2]);
+  return ds.length?'Còn thiếu '+ds.join(', ')+'. Điền đủ 3 mục ở khung "Thông tin bài chấm" (đầu trang) là được.':'';
+}
 let henLuu=null,dangLuu=false,luuLai=false,daLuuBan='';
 function tuLuu(){clearTimeout(henLuu);henLuu=setTimeout(()=>luu(true),2500)}
 async function luu(tu){
   const m=$('save-msg');
-  if(!S.hs.trim()){m.hidden=false;m.className='msg err';m.textContent=tu?'Chưa tự lưu được: ghi họ tên học sinh ở Bước 1 là máy tự lưu lên Sheets.':'Ghi họ tên học sinh ở Bước 1 trước khi lưu.';return}
+  const thieu=thieuMuc();
+  if(thieu){m.hidden=false;m.className='msg err';m.textContent=(tu?'Chưa tự lưu được lên Sheets. ':'Chưa lưu được. ')+thieu+(tu?' Điền xong máy tự lưu.':'');return}
   if(!anyScore()){if(!tu){m.hidden=false;m.className='msg err';m.textContent='Chưa chấm ý nào.'}return}
   if(dangLuu){luuLai=true;return}
   const a=autoNx(),g=goiY(),sel=g.pick.filter(on);
@@ -821,8 +839,7 @@ function snap(){try{localStorage.setItem('cham-lan-1',JSON.stringify(S))}catch{}
 
 function showLogin(){ME=null;$('login').hidden=false;$('me').hidden=$('btn-out').hidden=true;setTimeout(()=>$('ma').focus(),50)}
 // Không cần mã: người chấm chỉ ghi tên một lần (máy nhớ), tên này vào cột "Người chấm" trên Sheets.
-function moCua(){const n=$('nguoi');ME='TVTS';$('login').hidden=true;n.hidden=false;n.value=localStorage.getItem('nguoi-cham')||'';
-  n.addEventListener('change',()=>localStorage.setItem('nguoi-cham',n.value.trim()));if(location.hash==='#ket-qua')loadKq()}
+function moCua(){ME='TVTS';$('login').hidden=true;if(location.hash==='#ket-qua')loadKq()}
 // Bài đã chấm còn nằm trong trình duyệt (trước đây có người quên bấm Lưu): vào lại web là tự đẩy lên Sheets.
 function cuuBai(){if(ME&&S.hs?.trim()&&anyScore()){S.tu=true;tuLuu()}}
 function showMe(ten){ME=ten;$('login').hidden=true;$('me').textContent=ten;$('me').hidden=$('btn-out').hidden=false;if(location.hash==='#ket-qua')loadKq()}
@@ -837,6 +854,7 @@ async function start(){
   try{LUYEN=await getJSON('data/luyen-lan-1.json')}catch{LUYEN=null}
   route();renderDeCard();
   for(const k of['hs','lop','ghi'])$(k).value=S[k]||'';
+  $('nguoi-ten').value=tenCham();
   renderAll();renderThumbs();
   try{const r=await api('/api/me');if(r.mo)moCua();else showMe(r.ten)}catch{showLogin()}
   cuuBai();
