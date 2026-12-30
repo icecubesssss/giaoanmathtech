@@ -1,39 +1,59 @@
-// Gọi Gemini chấm một bài. Lời dặn (prompt) dựng ở máy chủ từ đề + barem,
+// Gọi AI chấm một bài. Lời dặn (prompt) dựng ở máy chủ từ đề + barem,
 // trình duyệt chỉ gửi ảnh: không ai dùng được khoá API để hỏi việc khác.
-// Biến môi trường:
-//   GEMINI_API_KEY  một hoặc nhiều khoá, cách nhau dấu phẩy. Hết hạn mức khoá này thì tự chuyển khoá sau.
-//                   Hạn mức tính theo DỰ ÁN Google Cloud: mỗi khoá phải ở một dự án riêng mới cộng dồn được.
-//   GEMINI_MODEL    một hoặc nhiều mô hình, cách nhau dấu phẩy, ưu tiên từ trái sang.
-//                   Hết mọi khoá ở mô hình đầu thì xuống mô hình sau (thường là bản Lite).
+//
+// Thứ tự thử (hết hạn mức / lỗi thì tự chuyển bước sau):
+//   0. Claude (trả phí, chấm chuẩn nhất) nếu có ANTHROPIC_API_KEY; mô hình CLAUDE_MODEL (mặc định claude-opus-5-5)
+//   1. Gemini, các mô hình KHÔNG có chữ "lite" trong GEMINI_MODEL (theo thứ tự), lần lượt từng khoá
+//      (hạn mức Gemini tính riêng từng mô hình, nên nhiều mô hình = nhiều lượt hơn)
+//   2. OpenRouter, từng mô hình trong OPENROUTER_MODEL, lần lượt từng khoá OpenRouter
+//   3. Gemini bản "lite" (yếu hơn nhưng nhiều lượt) làm lưới cuối
+// Biến môi trường (khoá: một biến nhiều khoá cách dấu phẩy, hoặc biến đánh số _1, _2, _3):
+//   ANTHROPIC_API_KEY · CLAUDE_MODEL
+//   GEMINI_API_KEY, GEMINI_API_KEY_2, GEMINI_API_KEY_3 · GEMINI_MODEL
+//   OPENROUTER_API_KEY_1, OPENROUTER_API_KEY_2, OPENROUTER_API_KEY_3 · OPENROUTER_MODEL
+// Hạn mức miễn phí: Gemini tính theo DỰ ÁN, OpenRouter tính theo TÀI KHOẢN.
+
+import Anthropic from '@anthropic-ai/sdk';
 
 const ds = (v) => String(v || '').split(/[\s,]+/).filter(Boolean);
-const KEYS = () => ds(process.env.GEMINI_API_KEY);
-const MODELS = () => { const m = ds(process.env.GEMINI_MODEL); return m.length ? m : ['gemini-flash-latest', 'gemini-flash-lite-latest']; };
+const khoa = (ten) => [...new Set([ten, ...[1, 2, 3, 4, 5, 6].map((i) => `${ten}_${i}`)].flatMap((k) => ds(process.env[k])))];
+const GEM_MODELS = () => { const m = ds(process.env.GEMINI_MODEL); return m.length ? m : ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3-flash-preview', 'gemini-flash-lite-latest']; };
+const TONG_GIAY = 280; // Vercel cho hàm chạy tối đa 300 giây (vercel.json)
+const CLAUDE_MODEL = () => ds(process.env.CLAUDE_MODEL)[0] || 'claude-opus-5-5';
+const CLAUDE_GIAY = 200; // Claude chậm quá thì bỏ, còn thời gian cho Gemini chấm thay
+const OR_MODELS = () => { const m = ds(process.env.OPENROUTER_MODEL); return m.length ? m : ['nvidia/nemotron-3.5-super-vl:free', 'google/gemma-4-31b-it:free']; };
 
 // Khoá nào vừa hết hạn mức thì cho "nghỉ" tới khi được dùng lại (nhớ trong lúc máy chủ còn ấm).
-const nghi = new Map(); // `${model}|${i}` -> mốc thời gian (ms)
+const nghi = new Map(); // `${nguon}|${model}|${i}` -> mốc thời gian (ms)
 let luot = 0;
-const hetNgay = () => { // hạn mức ngày của Gemini làm mới lúc 0 giờ giờ Thái Bình Dương (≈ 14–15 giờ VN)
+const nuaDem = (tz) => { // mốc 0 giờ hôm sau theo múi giờ tz
   const now = new Date();
-  const pt = new Date(now.toLocaleString('en-US', { timeZone: 'America/Los_Angeles' }));
-  const next = new Date(pt); next.setHours(24, 5, 0, 0);
-  return now.getTime() + (next - pt);
+  const loc = new Date(now.toLocaleString('en-US', { timeZone: tz }));
+  const next = new Date(loc); next.setHours(24, 5, 0, 0);
+  return now.getTime() + (next - loc);
 };
+
+// Mỗi ý chia thành các MỐC nhỏ (thường 0,25đ): bước có mốc thành phần thì dùng mốc đó, không thì cả bước là một mốc.
+// AI chỉ trả lời từng mốc ĐẠT hay KHÔNG kèm bằng chứng; máy chủ tự cộng điểm → ổn định hơn để AI tự cho số.
+export function mocs(y) {
+  return y.buoc.flatMap((st, i) => {
+    const t = (y.tp || []).filter((x) => x[0] === i);
+    return t.length ? t.map(([, d, txt]) => ({ b: i, d, t: txt })) : [{ b: i, d: st.d, t: st.t }];
+  });
+}
 
 function moTaY(y) {
   const L = [`[${y.c}] tối đa ${y.diem}đ (${y.muc}) — ${y.nd}`];
-  L.push('  Barem theo đáp án:');
-  y.buoc.forEach((b, i) => L.push(`    bước ${i}: tối đa ${b.d}đ — ${b.t}`));
-  if (y.tp?.length) {
-    L.push('  Mốc điểm thành phần (cho điểm từng phần trong một bước):');
-    y.tp.forEach(([b, d, t]) => L.push(`    bước ${b}, ${d}đ: ${t}`));
-  }
+  L.push('  Lời giải theo đáp án (để tham khảo):');
+  y.buoc.forEach((b) => L.push(`    - ${b.t}`));
+  L.push(`  CÁC MỐC CHẤM (trả "moc" đúng ${mocs(y).length} phần tử, theo đúng thứ tự):`);
+  mocs(y).forEach((m, k) => L.push(`    m${k} (${m.d}đ): ${m.t}`));
   if (y.cach?.length) {
-    L.push('  Cách giải khác được chấp nhận (ví dụ, không phải duy nhất):');
+    L.push('  Cách giải khác được chấp nhận (ví dụ, không phải duy nhất) — quy về các mốc tương đương:');
     y.cach.forEach((t) => L.push(`    - ${t}`));
   }
   if (y.sai?.length) {
-    L.push('  Lỗi hay gặp và cách cho điểm:');
+    L.push('  Lỗi hay gặp (mức điểm ghi kèm = tổng các mốc còn đạt):');
     y.sai.forEach((t) => L.push(`    - ${t}`));
   }
   if (y.co?.length) {
@@ -47,8 +67,9 @@ function moTaY(y) {
 const daDung = new WeakMap();
 export function prompt(DE) {
   if (daDung.has(DE)) return daDung.get(DE);
-  const p = `Bạn là giám khảo chấm bài thi thử vào lớp 10 môn Toán (chuẩn Sở GD&ĐT Hà Nội, 120 phút, thang 10 điểm). Bài tự luận: học sinh có nhiều con đường, nhiều cách lập luận; chấm theo ý toán học, không chấm cứng theo câu chữ đáp án.
+  const p = `Bạn là giám khảo chấm bài thi thử vào lớp 10 môn Toán (chuẩn Sở GD&ĐT Hà Nội, 120 phút, thang 10 điểm). Chấm CHẶT như giám khảo thật: chỉ cho điểm mốc nào học sinh làm đủ và đúng, phân vân thì chọn mức thấp. Học sinh có thể đi đường khác đáp án: cách khác đúng và đủ lập luận vẫn được đủ điểm.
 Bài làm viết tay của MỘT học sinh gồm nhiều ảnh: ảnh thứ k là "trang k". Học sinh có thể làm các câu KHÔNG theo thứ tự đề; một câu có thể ở trang bất kỳ hoặc vắt sang trang sau. Hãy dò toàn bộ các trang để tìm đúng phần bài làm của từng ý.
+Ảnh có thể đã có nét bút đỏ (điểm, dấu tick, gạch) của người chấm khác: BỎ QUA hoàn toàn, chỉ chấm theo nét chữ của học sinh và barem dưới đây.
 
 ĐỀ (LaTeX):
 ${DE.bai.map((b) => `=== ${b.label}\n${b.de}`).join('\n\n')}
@@ -61,13 +82,18 @@ ${DE.y.map(moTaY).join('\n\n')}
 
 CÁCH LÀM VÀ CÁCH TRẢ LỜI:
 - Với mỗi ý: đọc kĩ bài làm, xác định học sinh đi theo cách nào (đáp án, một cách khác trong danh sách, hay cách riêng), kiểm tra từng bước lập luận có đúng toán học không, rồi mới cho điểm.
-- "buoc": mảng điểm, đúng số bước của ý; mỗi số là bội của 0,25 và không vượt điểm tối đa của bước. Học sinh làm theo cách khác thì cộng điểm theo các mốc tương đương rồi đặt vào bước tương ứng.
+- "moc": mảng ĐÚNG số mốc của ý (m0, m1, ... theo thứ tự). Mỗi phần tử {"dat": true/false, "bang_chung": "..."}.
+  · "dat": true CHỈ KHI bài làm có đủ và đúng nội dung của mốc đó (cách khác tương đương cũng tính). Thiếu, sai, không có căn cứ, không đọc được: false.
+  · "bang_chung": khi dat=true, CHÉP NGUYÊN VĂN ngắn (tối đa 20 từ) dòng học sinh viết chứng tỏ đạt mốc; khi dat=false ghi ngắn vì sao (vd "không có", "sai dấu", "thiếu lí do").
+  · Xét từng mốc độc lập, theo đúng chữ trên ảnh; không suy đoán ý định của học sinh.
 - "cach": tên ngắn cách học sinh dùng (vd "đáp án", "đường trung bình", "Cô-si 3 số", "lập luận số học"); "" nếu không làm.
 - Không tìm thấy bài làm của ý: "khong":true, "buoc" toàn 0.
 - "trang": số trang chứa phần lớn bài làm ý đó; "vung":[tren,duoi] là vị trí theo % chiều cao trang (0 mép trên, 100 mép dưới), lấy rộng ra một chút.
-- "loi": lỗi sai cụ thể làm mất điểm, nói với học sinh, tối đa 25 từ (vd "Thiếu điều kiện x ≠ 1 khi kết luận"); "" nếu không mất điểm.
+- "loi": lỗi sai cụ thể làm mất điểm, nói với học sinh, tối đa 25 từ (vd "Thiếu điều kiện x ≠ 1 khi kết luận"). BẮT BUỘC: ý nào bị trừ dù 0,25 cũng phải ghi đúng lỗi bị trừ; "" chỉ khi ý được đủ điểm hoặc không làm. Lời nhận xét không được mâu thuẫn với điểm.
 - "nghi": true nếu cần thầy cô xem lại (theo nguyên tắc gắn cờ), kèm "ly_do" ngắn (tối đa 20 từ); ngược lại false và "".
 - "diem_manh", "diem_yeu": mỗi mảng 1–4 câu ngắn theo dạng toán, kĩ năng; không nhắc lại điểm số.
+- "gop_y": lời khuyên của cô Cherry về CÁCH LÀM BÀI hoặc TRÌNH BÀY ở ý đó (không lặp lại "loi"), tối đa 25 từ, xưng "con", ví dụ "Kết luận rõ x = 8 rồi đóng khung đáp số", "Vẽ hình to, ghi đủ kí hiệu góc vuông", "Câu này dễ, nên làm trước để chắc điểm"; "" nếu trình bày đã tốt.
+- "luu_y": 2–4 lưu ý chung khi làm bài và trình bày cho lần thi sau (phân bổ thời gian, thứ tự làm câu, chữ viết, gạch xoá, ghi đơn vị, kết luận...), mỗi câu tối đa 25 từ.
 - "chung": một câu nhận xét chung, giọng cô giáo động viên.
 
 Trả về JSON đủ mọi mã ý: ${DE.y.map((y) => y.c).join(', ')}.`;
@@ -84,7 +110,7 @@ const SCHEMA = {
         type: 'OBJECT',
         properties: {
           c: { type: 'STRING' },
-          buoc: { type: 'ARRAY', items: { type: 'NUMBER' } },
+          moc: { type: 'ARRAY', items: { type: 'OBJECT', properties: { dat: { type: 'BOOLEAN' }, bang_chung: { type: 'STRING' } }, required: ['dat', 'bang_chung'] } },
           khong: { type: 'BOOLEAN' },
           trang: { type: 'INTEGER' },
           vung: { type: 'ARRAY', items: { type: 'NUMBER' } },
@@ -92,16 +118,39 @@ const SCHEMA = {
           cach: { type: 'STRING' },
           nghi: { type: 'BOOLEAN' },
           ly_do: { type: 'STRING' },
+          gop_y: { type: 'STRING' },
         },
-        required: ['c', 'buoc', 'khong', 'trang', 'vung', 'loi', 'cach', 'nghi', 'ly_do'],
+        required: ['c', 'moc', 'khong', 'trang', 'vung', 'loi', 'cach', 'nghi', 'ly_do', 'gop_y'],
       },
     },
     diem_manh: { type: 'ARRAY', items: { type: 'STRING' } },
     diem_yeu: { type: 'ARRAY', items: { type: 'STRING' } },
+    luu_y: { type: 'ARRAY', items: { type: 'STRING' } },
     chung: { type: 'STRING' },
   },
-  required: ['y', 'diem_manh', 'diem_yeu', 'chung'],
+  required: ['y', 'diem_manh', 'diem_yeu', 'luu_y', 'chung'],
 };
+
+// Cùng khuôn đó nhưng theo chuẩn JSON Schema (OpenRouter dùng).
+const jsonSchema = (x) => {
+  const o = { type: x.type.toLowerCase() };
+  if (x.items) o.items = jsonSchema(x.items);
+  if (x.properties) {
+    o.properties = Object.fromEntries(Object.entries(x.properties).map(([k, v]) => [k, jsonSchema(v)]));
+    o.required = x.required; o.additionalProperties = false;
+  }
+  return o;
+};
+const KHUON_JSON = `Chỉ trả về MỘT đối tượng JSON, không thêm chữ nào khác, đúng khuôn:
+{"y":[{"c":"I.1","moc":[{"dat":true,"bang_chung":"nhóm [45;50) có 14 xe"},{"dat":false,"bang_chung":"không có"}],"khong":false,"trang":1,"vung":[10,30],"loi":"","cach":"đáp án","nghi":false,"ly_do":"","gop_y":""}, ... một phần tử cho MỖI mã ý ...],"diem_manh":["..."],"diem_yeu":["..."],"luu_y":["..."],"chung":"..."}`;
+
+// Lấy JSON ra khỏi câu trả lời (mô hình yếu hay bọc ```json hoặc nói thêm).
+function docJson(text) {
+  const t = String(text || '').replace(/```(?:json)?/gi, '');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) return null;
+  try { return JSON.parse(t.slice(a, b + 1)); } catch { return null; }
+}
 
 const q4 = (x) => Math.round(x * 4) / 4;
 const str = (x, n) => String(x ?? '').slice(0, n);
@@ -112,97 +161,214 @@ export function clean(DE, r, soTrang) {
   for (const y of DE.y) {
     const it = (r?.y || []).find((x) => String(x?.c).trim() === y.c) || { khong: true };
     const khong = !!it.khong;
-    const buoc = y.buoc.map((s, i) => {
-      const v = parseFloat(String(it.buoc?.[i] ?? 0).replace(',', '.'));
-      return khong || isNaN(v) ? 0 : Math.max(0, Math.min(s.d, q4(v)));
-    });
+    const ms = mocs(y);
+    let buoc, mocOut = [];
+    if (Array.isArray(it.moc)) {
+      // điểm = tổng các mốc đạt, cộng theo bước
+      mocOut = ms.map((m, k) => ({ dat: !khong && it.moc[k]?.dat === true, bang_chung: str(it.moc[k]?.bang_chung, 160) }));
+      buoc = y.buoc.map((s, i) => Math.min(s.d, q4(ms.reduce((a, m, k) => a + (m.b === i && mocOut[k].dat ? m.d : 0), 0))));
+    } else {
+      // mô hình dự phòng trả điểm từng bước kiểu cũ
+      buoc = y.buoc.map((s, i) => {
+        const v = parseFloat(String(it.buoc?.[i] ?? 0).replace(',', '.'));
+        return khong || isNaN(v) ? 0 : Math.max(0, Math.min(s.d, q4(v)));
+      });
+    }
     const trang = Number.isInteger(+it.trang) && +it.trang >= 1 && +it.trang <= soTrang ? +it.trang : null;
     let vung = Array.isArray(it.vung) ? it.vung.map(Number).slice(0, 2) : null;
     if (!vung || vung.length < 2 || !(vung[0] >= 0 && vung[1] > vung[0] && vung[1] <= 100)) vung = null;
-    out.y.push({ c: y.c, buoc, khong, trang, vung, loi: str(it.loi, 200), cach: str(it.cach, 80), nghi: !!it.nghi, ly_do: str(it.ly_do, 200) });
+    // Kiểm chéo: trừ điểm phải có lỗi, có lỗi thì không thể đủ điểm. Lệch thì gắn cờ cho người chấm xem lại.
+    const dat = buoc.reduce((a, b) => a + b, 0), loi = str(it.loi, 200).trim();
+    let nghi = !!it.nghi, ly_do = str(it.ly_do, 200);
+    if (!khong && dat < y.diem && !loi) { nghi = true; ly_do = ly_do || 'AI trừ điểm nhưng không nêu lỗi, thầy cô xem lại'; }
+    if (!khong && dat >= y.diem && loi) { nghi = true; ly_do = ly_do || 'AI ghi lỗi nhưng vẫn cho đủ điểm, thầy cô xem lại'; }
+    if (mocOut.some((m) => m.dat && !m.bang_chung.trim())) { nghi = true; ly_do = ly_do || 'Có mốc được tính đạt nhưng thiếu bằng chứng, thầy cô xem lại'; }
+    out.y.push({ c: y.c, buoc, moc: mocOut, khong, trang, vung, loi, cach: str(it.cach, 80), nghi, ly_do, gop_y: str(it.gop_y, 200) });
   }
   out.diem_manh = (r?.diem_manh || []).map((x) => str(x, 200)).slice(0, 4);
   out.diem_yeu = (r?.diem_yeu || []).map((x) => str(x, 200)).slice(0, 4);
+  out.luu_y = (r?.luu_y || []).map((x) => str(x, 200)).slice(0, 4);
   return out;
 }
 
-export async function cham(DE, images) {
-  const keys = KEYS();
-  if (!keys.length) throw Object.assign(new Error('Máy chủ chưa có GEMINI_API_KEY.'), { status: 500 });
-  const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: prompt(DE) }] },
-    contents: [{
+// Một lượt gọi. Trả { ok, status, t (thông báo lỗi), r (JSON), usage, modelThat }.
+async function goiGemini(model, key, DE, images, signal) {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    signal,
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: prompt(DE) }] },
+      contents: [{
+        role: 'user',
+        parts: [
+          { text: `Có ${images.length} ảnh bài làm, theo thứ tự trang 1 đến trang ${images.length}.` },
+          ...images.flatMap((data, i) => [{ text: `Trang ${i + 1}:` }, { inlineData: { mimeType: 'image/jpeg', data } }]),
+        ],
+      }],
+      generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA, temperature: 0, seed: 20261230 },
+    }),
+  });
+  if (!res.ok) return { ok: false, status: res.status, t: await res.text() };
+  const data = await res.json();
+  const cand = data.candidates?.[0];
+  const text = (cand?.content?.parts || []).filter((p) => !p.thought && p.text).map((p) => p.text).join('');
+  if (!text) return { ok: false, status: 'rong', t: cand?.finishReason || data.promptFeedback?.blockReason || 'không rõ' };
+  return { ok: true, r: docJson(text), usage: data.usageMetadata || null, modelThat: data.modelVersion || model };
+}
+
+// Claude: thư viện chính thức @anthropic-ai/sdk, gọi dạng luồng (bài dài không bị ngắt giữa chừng).
+// Opus 5.5 luôn tự suy nghĩ; effort "high" = nghĩ kĩ hơn mặc định. Không đặt temperature (mô hình này không nhận).
+// fallbacks "default": nếu bộ lọc an toàn từ chối nhầm, máy chủ Anthropic tự chạy lại trên mô hình khác trong cùng lượt.
+async function goiClaude(model, key, DE, images, signal, khuon = true) {
+  const client = new Anthropic({ apiKey: key, maxRetries: 1 });
+  const params = {
+    model,
+    max_tokens: 32000,
+    betas: ['server-side-fallback-2026-07-01'],
+    fallbacks: 'default',
+    output_config: { effort: 'high', ...(khuon ? { format: { type: 'json_schema', schema: jsonSchema(SCHEMA) } } : {}) },
+    // lời dặn cố định theo đề → lưu đệm (cache), bài sau đọc lại rẻ hơn
+    system: [{ type: 'text', text: khuon ? prompt(DE) : `${prompt(DE)}\n\n${KHUON_JSON}`, cache_control: { type: 'ephemeral' } }],
+    messages: [{
       role: 'user',
-      parts: [
-        { text: `Có ${images.length} ảnh bài làm, theo thứ tự trang 1 đến trang ${images.length}.` },
-        ...images.flatMap((data, i) => [{ text: `Trang ${i + 1}:` }, { inlineData: { mimeType: 'image/jpeg', data } }]),
+      content: [
+        { type: 'text', text: `Có ${images.length} ảnh bài làm, theo thứ tự trang 1 đến trang ${images.length}.` },
+        ...images.flatMap((data, i) => [{ type: 'text', text: `Trang ${i + 1}:` }, { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data } }]),
       ],
     }],
-    generationConfig: { responseMimeType: 'application/json', responseSchema: SCHEMA, temperature: 0.2 },
-  });
+  };
+  let msg;
+  try {
+    msg = await client.beta.messages.stream(params, { signal }).finalMessage();
+  } catch (e) {
+    if (signal.aborted) return { ok: false, status: 'cham', t: 'Claude chấm quá lâu' };
+    if (e instanceof Anthropic.APIError) {
+      // Mô hình không nhận khuôn JSON này: gọi lại không khuôn (khuôn đã dặn trong lời dặn).
+      if (khuon && e.status === 400 && /output_config|format|schema/i.test(e.message)) return goiClaude(model, key, DE, images, signal, false);
+      return { ok: false, status: e.status ?? 0, t: e.message };
+    }
+    return { ok: false, status: 0, t: String(e) };
+  }
+  if (msg.stop_reason === 'refusal') return { ok: false, status: 'rong', t: `Claude từ chối (${msg.stop_details?.category || 'không rõ'})` };
+  if (msg.stop_reason === 'max_tokens') return { ok: false, status: 'rong', t: 'câu trả lời bị cắt cụt' };
+  const text = msg.content.filter((b) => b.type === 'text').map((b) => b.text).join('');
+  return { ok: true, r: docJson(text), usage: msg.usage || null, modelThat: msg.model || model };
+}
 
-  // Thứ tự thử: mô hình ưu tiên trước; trong một mô hình thì xoay vòng khoá để chia đều hạn mức.
-  const start = luot++ % keys.length;
-  const thu = [];
-  for (const model of MODELS()) for (let j = 0; j < keys.length; j++) thu.push({ model, i: (start + j) % keys.length });
+async function goiOpenRouter(model, key, DE, images, signal, khuon = true) {
+  const body = {
+    model,
+    temperature: 0,
+    seed: 20261230,
+    max_tokens: 16000,
+    messages: [
+      { role: 'system', content: `${prompt(DE)}\n\n${KHUON_JSON}` },
+      { role: 'user', content: [
+        { type: 'text', text: `Có ${images.length} ảnh bài làm, theo thứ tự trang 1 đến trang ${images.length}.` },
+        ...images.flatMap((d, i) => [{ type: 'text', text: `Trang ${i + 1}:` }, { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${d}` } }]),
+      ] },
+    ],
+  };
+  if (khuon) body.response_format = { type: 'json_schema', json_schema: { name: 'ket_qua_cham', strict: true, schema: jsonSchema(SCHEMA) } };
+  const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
+    signal,
+    body: JSON.stringify(body),
+  });
+  const t = await res.text();
+  if (!res.ok) {
+    // Mô hình không hỗ trợ khuôn JSON: gọi lại không khuôn (đã dặn khuôn trong lời dặn).
+    if (khuon && res.status === 400 && /response_format|json_schema|structured/i.test(t)) return goiOpenRouter(model, key, DE, images, signal, false);
+    return { ok: false, status: res.status, t };
+  }
+  let data; try { data = JSON.parse(t); } catch { return { ok: false, status: 'rong', t: 'trả về không phải JSON' }; }
+  if (data.error) return { ok: false, status: data.error.code || 502, t: JSON.stringify(data.error) };
+  const ch = data.choices?.[0];
+  if (ch?.finish_reason === 'length') return { ok: false, status: 'rong', t: 'câu trả lời bị cắt cụt' };
+  return { ok: true, r: docJson(ch?.message?.content), usage: data.usage || null, modelThat: data.model || model };
+}
+
+export async function cham(DE, images) {
+  const ck = khoa('ANTHROPIC_API_KEY'), gk = khoa('GEMINI_API_KEY'), ok = khoa('OPENROUTER_API_KEY');
+  if (!ck.length && !gk.length && !ok.length) throw Object.assign(new Error('Máy chủ chưa có khoá AI (ANTHROPIC_API_KEY, GEMINI_API_KEY hoặc OPENROUTER_API_KEY_1).'), { status: 500 });
+  const n = luot++;
+  const xoay = (keys) => keys.map((_, j) => (n + j) % keys.length);
+  const gm = GEM_MODELS(), gChinh = gm.filter((m) => !/lite/i.test(m)), gLite = gm.filter((m) => /lite/i.test(m));
+  const gDau = gChinh[0];
+  const thu = [
+    ...xoay(ck).map((i) => ({ nguon: 'claude', model: CLAUDE_MODEL(), i, key: ck[i] })),
+    ...gChinh.flatMap((model, j) => [
+      ...xoay(gk).map((i) => ({ nguon: 'gemini', model, i, key: gk[i] })),
+      // mô hình chính quá tải tạm thời: đợi rồi thử lại một lần trước khi xuống mô hình sau
+      ...(j === 0 ? [5, 12].flatMap((cho) => xoay(gk).map((i) => ({ nguon: 'gemini', model, i, key: gk[i], lai: cho }))) : []),
+    ]),
+    ...OR_MODELS().flatMap((model) => xoay(ok).map((i) => ({ nguon: 'openrouter', model, i, key: ok[i] }))),
+    ...gLite.flatMap((model) => xoay(gk).map((i) => ({ nguon: 'gemini', model, i, key: gk[i] }))),
+  ];
 
   const t0 = Date.now();
   let cuoi = null; // lỗi cuối cùng, để báo khi mọi đường đều hỏng
   let quaTai = 0;
-  for (const { model, i } of thu) {
-    const k = `${model}|${i}`;
+  const quaTaiChinh = new Set(); // khoá Gemini vừa gặp 503 ở mô hình chính
+  for (const [stt, a] of thu.entries()) {
+    const k = `${a.nguon}|${a.model}|${a.i}`;
     if ((nghi.get(k) || 0) > Date.now()) continue;
-    const con = 170_000 - (Date.now() - t0);
-    if (con < 60_000) break; // không đủ thời gian cho một lượt chấm nữa
-    let res;
+    if (a.lai) { if (!quaTaiChinh.has(a.i)) continue; await new Promise((r) => setTimeout(r, a.lai * 1000)); }
+    const con = TONG_GIAY * 1000 - (Date.now() - t0);
+    if (con < 50_000) break; // không đủ thời gian cho một lượt chấm nữa
+    const ten = `${a.nguon} khoá #${a.i + 1} ${a.model}`;
+    let kq;
     try {
-      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': keys[i] },
-        body,
-        signal: AbortSignal.timeout(con),
-      });
+      const goi = { claude: goiClaude, gemini: goiGemini, openrouter: goiOpenRouter }[a.nguon];
+      const han = a.nguon === 'claude' ? Math.max(30_000, Math.min(con - 60_000, CLAUDE_GIAY * 1000)) : con;
+      kq = await goi(a.model, a.key, DE, images, AbortSignal.timeout(han));
     } catch (e) {
-      if (e.name === 'TimeoutError') throw Object.assign(new Error('Gemini chấm quá lâu, thử lại với ít trang hơn.'), { status: 504 });
-      cuoi = { status: 0 }; continue;
+      if (e.name === 'TimeoutError') throw Object.assign(new Error('AI chấm quá lâu, thử lại với ít trang hơn.'), { status: 504 });
+      cuoi = { status: 0, t: String(e) }; continue;
     }
-    if (res.ok) {
-      const data = await res.json();
-      const cand = data.candidates?.[0];
-      const text = (cand?.content?.parts || []).filter((p) => !p.thought && p.text).map((p) => p.text).join('');
-      if (!text) {
-        const why = cand?.finishReason || data.promptFeedback?.blockReason || 'không rõ';
-        throw Object.assign(new Error(`Gemini không trả kết quả (${why}).`), { status: 502 });
+    if (kq.ok) {
+      const r = kq.r;
+      const khop = (r?.y || []).filter((x) => DE.y.some((y) => y.c === String(x?.c).trim())).length;
+      if (khop >= Math.ceil(DE.y.length * 0.7)) {
+        console.log(`AI chấm: ${ten}`);
+        return { ...clean(DE, r, images.length), nguon: a.nguon, model: kq.modelThat, khoa: a.i + 1, du_phong: ck.length ? a.nguon !== 'claude' : !(a.nguon === 'gemini' && gChinh.includes(a.model)), usage: kq.usage };
       }
-      let r;
-      try { r = JSON.parse(text); } catch { throw Object.assign(new Error('Gemini trả kết quả không đọc được, thử lại.'), { status: 502 }); }
-      return { ...clean(DE, r, images.length), model, khoa: i + 1, usage: data.usageMetadata || null };
+      kq = { ok: false, status: 'rong', t: `kết quả thiếu ý (${khop}/${DE.y.length})` };
     }
-    const t = await res.text();
-    console.error(`Gemini lỗi: khoá #${i + 1}, ${model}, ${res.status}`, t.slice(0, 300));
-    cuoi = { status: res.status, t };
-    if (res.status === 429) {
-      // Hết hạn mức ngày thì nghỉ tới ngày mới; chỉ quá nhịp/phút thì nghỉ theo gợi ý của Google (mặc định 60 giây).
-      const ngay = /PerDay|per day|daily/i.test(t);
+    const { status: st, t = '' } = kq;
+    console.error(`AI lỗi: ${ten}: ${st}`, String(t).slice(0, 300));
+    cuoi = { status: st, t };
+    if (st === 429) {
+      // Hết hạn mức ngày thì nghỉ tới ngày mới (Gemini: 0h giờ Mỹ; OpenRouter: 0h UTC); quá nhịp/phút thì nghỉ ngắn.
+      const ngay = /PerDay|per day|per-day|daily/i.test(t);
       const giay = +(t.match(/"retryDelay":\s*"(\d+)/) || [])[1] || 60;
-      nghi.set(k, ngay ? hetNgay() : Date.now() + giay * 1000);
-    } else if (res.status === 400 && /API key|API_KEY/i.test(t) || res.status === 401 || res.status === 403) {
-      for (const m of MODELS()) nghi.set(`${m}|${i}`, Date.now() + 3600_000); // khoá hỏng: bỏ qua 1 giờ
-    } else if (res.status === 404) {
-      for (let j = 0; j < keys.length; j++) nghi.set(`${model}|${j}`, Date.now() + 3600_000); // tên mô hình sai
-    } else if (res.status >= 500) {
-      if (++quaTai > 2) break; // Google đang quá tải chung, đổi khoá cũng vô ích
-      await new Promise((r) => setTimeout(r, 2000));
-    } else {
-      throw Object.assign(new Error('Gemini không nhận yêu cầu (ảnh lỗi hoặc quá lớn).'), { status: 502 });
+      // OpenRouter "rate-limited upstream": cả kho free của mô hình đó đang nghẽn, mọi khoá đều như nhau → bỏ mô hình đó một lúc
+      if (a.nguon === 'openrouter' && !ngay) for (const b of thu) if (b.nguon === 'openrouter' && b.model === a.model) nghi.set(`${b.nguon}|${b.model}|${b.i}`, Date.now() + giay * 1000);
+      const den = ngay ? nuaDem(a.nguon === 'gemini' ? 'America/Los_Angeles' : 'UTC') : Date.now() + giay * 1000;
+      // Gemini: hạn mức riêng từng mô hình. OpenRouter: hạn mức ngày chung mọi mô hình free của tài khoản.
+      for (const b of thu) if (b.nguon === a.nguon && b.i === a.i && (b.model === a.model || (ngay && a.nguon === 'openrouter'))) nghi.set(`${b.nguon}|${b.model}|${b.i}`, den);
+    } else if (st === 401 || st === 403 || st === 402 || (st === 400 && /API key|API_KEY|credit balance/i.test(t))) {
+      for (const b of thu) if (b.nguon === a.nguon && b.i === a.i) nghi.set(`${b.nguon}|${b.model}|${b.i}`, Date.now() + 3600_000); // khoá hỏng
+    } else if (st === 404) {
+      for (const b of thu) if (b.nguon === a.nguon && b.model === a.model) nghi.set(`${b.nguon}|${b.model}|${b.i}`, Date.now() + 3600_000); // mô hình không có
+    } else if (typeof st === 'number' && st >= 500) {
+      if (a.nguon === 'gemini' && a.model === gDau && !a.lai) quaTaiChinh.add(a.i);
+      // OpenRouter 5xx thường là nhà cung cấp của mô hình đó hỏng (vd Nvidia "content safety screening unavailable"): khoá khác cũng hỏng như vậy
+      if (a.nguon === 'openrouter') { for (const b of thu) if (b.nguon === 'openrouter' && b.model === a.model) nghi.set(`${b.nguon}|${b.model}|${b.i}`, Date.now() + 120_000); continue; }
+      if (a.nguon === 'gemini' && ++quaTai > 3) continue;
+      await new Promise((r) => setTimeout(r, 1500));
     }
+    // các lỗi khác (ảnh không nhận, trả thiếu ý...): sang đường kế tiếp
   }
   const st = cuoi?.status;
-  const msg = !cuoi ? 'Mọi khoá Gemini đều đang hết hạn mức, thử lại sau (hạn mức ngày làm mới khoảng 14–15 giờ).'
-    : st === 429 && /PerDay|per day|daily/i.test(cuoi.t) ? 'Mọi khoá Gemini đã hết lượt hôm nay, hạn mức làm mới khoảng 14–15 giờ.'
-    : st === 429 ? 'Mọi khoá Gemini đều đang hết hạn mức, thử lại sau ít phút.'
-    : st === 401 || st === 403 || st === 400 ? 'Khoá Gemini không hợp lệ hoặc chưa bật.'
-    : st === 404 ? 'Tên mô hình Gemini không đúng (GEMINI_MODEL).'
-    : 'Gemini đang lỗi, thử lại sau.';
+  const msg = !cuoi ? 'Mọi khoá AI đều đang hết hạn mức, thử lại sau.'
+    : st === 429 && /PerDay|per day|per-day|daily/i.test(cuoi.t) ? 'Mọi khoá AI đã hết lượt hôm nay. Gemini làm mới khoảng 14–15 giờ, OpenRouter lúc 7 giờ sáng.'
+    : st === 429 ? 'Mọi khoá AI đều đang quá tải, thử lại sau ít phút.'
+    : st === 401 || st === 403 || st === 402 ? 'Khoá AI không hợp lệ hoặc chưa bật.'
+    : st === 400 && /credit balance/i.test(cuoi.t) ? 'Tài khoản Claude hết tiền nạp, và các AI miễn phí cũng đang hết lượt.'
+    : st === 404 && /data policy|privacy/i.test(cuoi.t) ? 'OpenRouter chặn mô hình miễn phí: bật quyền dùng mô hình free trong openrouter.ai/settings/privacy.'
+    : 'AI đang lỗi, thử lại sau.';
   throw Object.assign(new Error(msg), { status: 502 });
 }

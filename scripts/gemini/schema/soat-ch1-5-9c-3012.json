@@ -1,0 +1,68 @@
+{
+ "type": "object",
+ "required": [
+  "loi",
+  "de_xuat",
+  "da_soat",
+  "ghi_chu"
+ ],
+ "properties": {
+  "loi": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "truong",
+     "muc",
+     "chac_chan",
+     "mo_ta",
+     "cu",
+     "moi"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "truong": {
+      "type": "string"
+     },
+     "muc": {
+      "type": "integer"
+     },
+     "chac_chan": {
+      "type": "string",
+      "enum": [
+       "cao",
+       "thap"
+      ]
+     },
+     "mo_ta": {
+      "type": "string"
+     },
+     "cu": {
+      "type": "string"
+     },
+     "moi": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "de_xuat": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "da_soat": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

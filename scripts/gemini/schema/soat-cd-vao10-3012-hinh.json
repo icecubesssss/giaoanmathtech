@@ -1,0 +1,66 @@
+{
+ "type": "object",
+ "required": [
+  "loi",
+  "ghi_chu"
+ ],
+ "properties": {
+  "loi": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "label",
+     "loai",
+     "truong",
+     "mo_ta",
+     "cu",
+     "moi",
+     "chac_chan"
+    ],
+    "properties": {
+     "label": {
+      "type": "string"
+     },
+     "loai": {
+      "type": "string",
+      "enum": [
+       "dap_an",
+       "chep_de",
+       "can_cu",
+       "chinh_ta",
+       "latex",
+       "muc_do",
+       "kien_thuc_cam",
+       "vi_du",
+       "hinh",
+       "trinh_bay_pdf"
+      ]
+     },
+     "truong": {
+      "type": "string"
+     },
+     "mo_ta": {
+      "type": "string"
+     },
+     "cu": {
+      "type": "string"
+     },
+     "moi": {
+      "type": "string"
+     },
+     "chac_chan": {
+      "type": "string",
+      "enum": [
+       "cao",
+       "thap"
+      ]
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

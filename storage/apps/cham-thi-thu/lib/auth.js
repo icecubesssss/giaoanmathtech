@@ -2,6 +2,8 @@
 // Biến môi trường:
 //   TVTS_CODES     = "Tên người 1:mã1,Tên người 2:mã2"   (mã ≥ 8 ký tự, mỗi người một mã)
 //   SESSION_SECRET = chuỗi ngẫu nhiên dài (ký phiên đăng nhập)
+//   MO_CUA=1       = BỎ mã: ai có link cũng chấm được, người chấm tự ghi tên (gửi qua header X-Nguoi-Cham).
+//                    Xoá biến này (hoặc để 0) là bật lại mã cũ.
 import crypto from 'node:crypto';
 
 const COOKIE = 'cham_phien';
@@ -52,8 +54,22 @@ export function clearSession(res) {
   res.setHeader('Set-Cookie', `${COOKIE}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0`);
 }
 
+export const moCua = () => /^(1|true|co)$/i.test(String(process.env.MO_CUA || '').trim());
+
+// Chế độ mở: chỉ nhận lời gọi từ chính trang web (chặn trang khác lấy lượt AI), tên người chấm tự khai.
+function khach(req) {
+  const goc = req.headers.origin || req.headers.referer || '';
+  const host = req.headers['x-forwarded-host'] || req.headers.host || '';
+  if (req.method !== 'GET' && goc) { try { if (new URL(goc).host !== host) return null; } catch { return null; } }
+  let ten = '';
+  try { ten = decodeURIComponent(String(req.headers['x-nguoi-cham'] || '')); } catch {}
+  ten = ten.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 40);
+  return ten || 'TVTS';
+}
+
 // Người đang đăng nhập, hoặc null. Mã bị gỡ khỏi TVTS_CODES thì phiên cũng hết hiệu lực.
 export function whoami(req) {
+  if (moCua()) return khach(req);
   const raw = (req.headers.cookie || '').split(/;\s*/).find((x) => x.startsWith(COOKIE + '='));
   if (!raw) return null;
   const [body, sig] = raw.slice(COOKIE.length + 1).split('.');

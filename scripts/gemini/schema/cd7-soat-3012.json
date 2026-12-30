@@ -1,0 +1,61 @@
+{
+ "type": "object",
+ "required": [
+  "loi",
+  "da_soat",
+  "ghi_chu"
+ ],
+ "properties": {
+  "loi": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "vi_tri",
+     "truong",
+     "loai",
+     "chac_chan",
+     "mo_ta",
+     "cu",
+     "moi"
+    ],
+    "properties": {
+     "vi_tri": {
+      "type": "string"
+     },
+     "truong": {
+      "type": "string"
+     },
+     "loai": {
+      "type": "string"
+     },
+     "chac_chan": {
+      "type": "string",
+      "enum": [
+       "chac",
+       "nghi_ngo"
+      ]
+     },
+     "mo_ta": {
+      "type": "string"
+     },
+     "cu": {
+      "type": "string"
+     },
+     "moi": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "da_soat": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

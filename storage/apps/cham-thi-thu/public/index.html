@@ -104,7 +104,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .bar i{display:block;height:100%;background:var(--ok);border-radius:999px}
 .bar i.mid{background:var(--gold)}.bar i.low{background:var(--red)}
 .part span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 @media(max-width:860px){.boxes{grid-template-columns:minmax(0,1fr)}}
 .box{border-radius:22px;padding:16px 18px}
 .box h3{display:flex;gap:8px;align-items:center;margin-bottom:8px}
@@ -113,6 +113,44 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 .box.m{background:var(--okbg)}.box.m h3 i{background:var(--ok)}
 .box.y{background:var(--warnbg)}.box.y h3 i{background:var(--warn)}
 .box.l{background:var(--badbg)}.box.l h3 i{background:var(--bad)}
+.box.c{background:light-dark(#f3e8f5,#2e2338)}.box.c h3 i{background:var(--plum)}
+/* bài làm có lời cô Cherry: mỗi trang một tờ A4, ảnh thu nhỏ, lời cô ở lề phải */
+.gop-wrap{overflow-x:auto;display:grid;gap:18px;justify-items:center;padding:6px 0}
+.a4{width:210mm;min-height:297mm;padding:6mm;background:#fff;color:#1b1b2a;box-shadow:0 6px 24px rgba(74,29,79,.18);border-radius:6px;display:flex;flex-direction:column;gap:4mm;color-scheme:light}
+@media(max-width:860px){.a4{zoom:.46}}
+.a4-top{display:flex;align-items:center;gap:4mm;padding:2mm 4mm;border-radius:4mm;background:linear-gradient(90deg,#c0392b,#4a1d4f);color:#fff}
+.a4-top .cbot{width:13mm;height:13mm;flex:none;background:#fff;border-radius:50%;padding:1mm}
+.a4-top .cbot svg{width:100%;height:100%}
+.a4-top b{font-size:15px}.a4-top small{display:block;font-size:11px;opacity:.85}
+.a4-top .d{margin-left:auto;text-align:right;font-weight:800;font-size:20px;line-height:1}.a4-top .d small{font-weight:500}
+.a4-body{display:grid;grid-template-columns:150mm 1fr;gap:4mm;align-items:start}
+.a4-anh{position:relative;border:1px solid #e5d5d8;border-radius:2mm;overflow:hidden;line-height:0}
+.a4-anh img{width:100%;height:auto;max-height:200mm;object-fit:contain;display:block}
+.a4.cuoi-trang .a4-anh img{max-height:180mm}
+.a4-anh .vg{position:absolute;right:0;width:2.2mm;border-radius:1mm 0 0 1mm;opacity:.85}
+.a4-anh .so{position:absolute;right:3mm;transform:translateY(-1mm);font:700 10px/1 "Be Vietnam Pro",sans-serif;color:#fff;padding:1mm 1.6mm;border-radius:2mm}
+.a4-le{position:relative;align-self:stretch}
+.nt{position:absolute;left:0;right:0;font-size:10px;line-height:1.35;background:#fff;border:1px solid #eadde0;border-left:2mm solid;border-radius:2mm;padding:1.6mm 2mm}
+.nt b{display:flex;justify-content:space-between;font-size:11px;margin-bottom:.6mm}
+.nt p{margin:.6mm 0 0}.nt .l{color:#b02a1e}.nt .g{color:#4a1d4f}
+.t-ok{border-color:#1e8e5a!important;background-color:#1e8e5a}.t-mid{border-color:#d68910!important;background-color:#d68910}.t-low{border-color:#c0392b!important;background-color:#c0392b}
+.nt.t-ok,.nt.t-mid,.nt.t-low{background-color:#fff}
+.a4-cuoi{margin-top:auto;display:grid;grid-template-columns:20mm 1fr;gap:4mm;align-items:start;background:#fbf3f5;border:1.5px dashed #e7c9cf;border-radius:4mm;padding:4mm}
+.a4-cuoi .cbot svg{width:20mm;height:20mm}
+.a4-cuoi h4{margin:0 0 1.5mm;font-size:13px;color:#4a1d4f}
+.a4-cuoi ul{margin:0 0 2mm;padding-left:5mm;font-size:11px;line-height:1.45}
+.a4-cuoi .chung{font-size:11.5px;font-style:italic;color:#4a1d4f;margin:0}
+.a4-foot{display:flex;justify-content:space-between;font-size:9.5px;color:#8a7d86}
+@media print{
+  @page{size:A4;margin:0}
+  :root{color-scheme:light}
+  body.in-gop{background:#fff}
+  body.in-gop header,body.in-gop #steps,body.in-gop #v-b1,body.in-gop #v-kq,body.in-gop #login,
+  body.in-gop #v-b2>*:not(#gop-card),body.in-gop #gop-card>*:not(.gop-wrap){display:none!important}
+  body.in-gop main,body.in-gop #v-b2,body.in-gop #gop-card{padding:0;margin:0;border:0;box-shadow:none;background:none;max-width:none}
+  body.in-gop .gop-wrap{display:block;overflow:visible;padding:0}
+  body.in-gop .a4{zoom:1;box-shadow:none;border-radius:0;break-after:page;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 .mt{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
 .mt th{background:var(--plum);color:var(--card);text-align:left;font-size:13px;padding:10px 8px;font-weight:700}
 .mt th:first-child{border-radius:14px 0 0 0}.mt th:last-child{border-radius:0 14px 0 0;text-align:center}
@@ -174,8 +212,8 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .login{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(135deg,#fdf2f0,#f3ecf4);padding:20px}
 .login form{max-width:360px;width:100%;display:grid;gap:12px;text-align:center}
-.me{font-size:13px;opacity:.8;margin-left:8px}.out{font-size:13px;padding:4px 10px;margin-left:6px}
-.w100{width:100%}.flag{color:#c27c0e;font-weight:700;cursor:help}.nghi{background:#fff6e0;border:1px solid #f0c36d;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}details.hd{margin-top:8px;font-size:14px}details.hd summary{cursor:pointer;color:#4a1d4f;font-weight:600}details.hd ul{margin:4px 0 8px 18px;padding:0}.mt10{margin-top:10px}.mt14{margin-top:14px}.between{justify-content:space-between}.mw320{max-width:320px}.wrap10{gap:10px;flex-wrap:wrap}.h34{height:34px}label.inl{display:inline;margin:0}
+.me{font-size:13px;opacity:.8;margin-left:8px}.nguoi{width:150px;min-height:34px;padding:4px 10px;margin-left:8px;font-size:14px;border-radius:12px}.out{font-size:13px;padding:4px 10px;margin-left:6px}
+.w100{width:100%}.flag{color:#c27c0e;font-weight:700;cursor:help}.nghi{background:#fff6e0;border:1px solid #f0c36d;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:14px}details.hd{margin-top:8px;font-size:14px}details.hd summary{cursor:pointer;color:#4a1d4f;font-weight:600}details.hd ul{margin:4px 0 8px 18px;padding:0}ul.moc{list-style:none;margin:4px 0 8px;padding:0}ul.moc li{padding:5px 8px;border-radius:8px;margin:3px 0}ul.moc li.ok{background:var(--okbg)}ul.moc li.no{background:var(--badbg)}ul.moc i{font-size:13px;color:var(--mute)}.mt10{margin-top:10px}.mt14{margin-top:14px}.between{justify-content:space-between}.mw320{max-width:320px}.wrap10{gap:10px;flex-wrap:wrap}.h34{height:34px}label.inl{display:inline;margin:0}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stk tbody td:not([data-l])')){if(c.closest('.det')){c.dataset.l='';continue}let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0]?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -189,7 +227,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
 </form></div>
 <header><div class="in">
   <div class="brand"><img src="logo.png" alt="MathTech"><span>Chấm thi thử vào 10</span></div>
-  <nav><a href="#buoc-1" id="tab-cham">Chấm bài</a><a href="#ket-qua" id="tab-kq">Kết quả đã lưu</a><span id="me" class="me" hidden></span><button id="btn-out" class="out" hidden>Thoát</button></nav>
+  <nav><a href="#buoc-1" id="tab-cham">Chấm bài</a><a href="#ket-qua" id="tab-kq">Kết quả đã lưu</a><span id="me" class="me" hidden></span><input id="nguoi" class="nguoi" hidden placeholder="Tên người chấm" maxlength="40" aria-label="Tên người chấm"><button id="btn-out" class="out" hidden>Thoát</button></nav>
 </div></header>
 
 <main>
@@ -247,7 +285,14 @@ button:disabled{opacity:.45;cursor:default;transform:none}
     <div class="box m"><h3><i>✓</i>Điểm mạnh</h3><div id="bx-m"></div></div>
     <div class="box y"><h3><i>!</i>Điểm yếu</h3><div id="bx-y"></div></div>
     <div class="box l"><h3><i>✗</i>Lỗi sai cần sửa</h3><div id="bx-l"></div></div>
+    <div class="box c"><h3><i>✎</i>Cô Cherry dặn khi làm bài</h3><div id="bx-c"></div></div>
   </div>
+
+  <section class="card" id="gop-card">
+    <div class="row between"><h2>Bài làm có lời cô Cherry</h2><div class="row"><button id="btn-pdf" class="go">Tải PDF</button><button id="btn-in">In</button></div></div>
+    <p class="hint">Mỗi trang bài làm thu nhỏ hơn tờ A4 một chút, lời cô Cherry ghi ở lề phải ngang đúng chỗ từng câu: điểm, lỗi sai và lưu ý trình bày. Tick lại điểm ở ma trận thì phần này tự cập nhật. Khi in, chọn khổ A4, lề 0.</p>
+    <div class="gop-wrap" id="gop"></div>
+  </section>
 
   <section class="card">
     <h2>Ma trận đề và điểm đạt</h2>
@@ -299,7 +344,7 @@ const DE_FILE='data/de-lan-1.json',DE_MA='lan-1';
 const SHEET_URL='https://docs.google.com/spreadsheets/d/1EEsGkIO-De3L0yVCu-fkeivFi8_tTpBePOI4EOSXC6g/edit';
 let ME=null;
 async function api(path,opt={}){
-  const r=await fetch(path,{credentials:'same-origin',...opt,headers:{'Content-Type':'application/json',...(opt.headers||{})}});
+  const r=await fetch(path,{credentials:'same-origin',...opt,headers:{'Content-Type':'application/json','X-Nguoi-Cham':encodeURIComponent(localStorage.getItem('nguoi-cham')||''),...(opt.headers||{})}});
   let j={};try{j=await r.json()}catch{}
   if(r.status===401&&path!=='/api/login'){showLogin();throw{code:'auth',message:'Phiên đăng nhập đã hết, đăng nhập lại.'}}
   if(!r.ok)throw{code:r.status,message:j.error||('Lỗi máy chủ '+r.status)};
@@ -338,7 +383,7 @@ function cherry(mood){
 function mood(id,m){$(id).innerHTML=cherry(m)}
 
 let KHO=null,DE=null,imgs=[],crops={},rows=[],openRow=null;
-const blank=()=>({de:DE_MA,hs:'',lop:'',ghi:'',diem:{},pts:{},loi:{},vt:{},manh:[],yeu:[],chung:'',chon:{},docId:null});
+const blank=()=>({de:DE_MA,hs:'',lop:'',ghi:'',diem:{},pts:{},loi:{},vt:{},manh:[],yeu:[],luu:[],chung:'',chon:{},docId:null});
 let S=blank();
 
 function tex(s){
@@ -354,6 +399,7 @@ function math(el){try{renderMathInElement(el,{delimiters:[{left:'$',right:'$',di
 
 async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
 const has=y=>S.diem[y.c]!=null;
+const mocsY=y=>y.buoc.flatMap((st,i)=>{const t=(y.tp||[]).filter(x=>x[0]===i);return t.length?t.map(([,d,txt])=>({b:i,d,t:txt})):[{b:i,d:st.d,t:st.t}]});
 const lost=y=>has(y)&&S.diem[y.c]<y.diem-1e-9;
 const tong=()=>DE.y.reduce((a,y)=>a+(S.diem[y.c]??0),0);
 const anyScore=()=>DE.y.some(has);
@@ -419,6 +465,7 @@ function detail(y){
       ${vt?.nghi?`<div class="nghi"><b>⚠ Cô Cherry chưa chắc, thầy cô xem lại:</b> ${esc(vt.ly_do||'')}</div>`:''}
       ${vt?.cach&&!vt.khong?`<p class="note">Cách con làm: ${esc(vt.cach)}</p>`:''}
       ${S.loi[y.c]?`<div class="loi"><b>Lỗi sai:</b> ${esc(S.loi[y.c])}</div>`:''}
+      ${vt?.moc?.length&&!vt.khong?`<details class="hd" open><summary>Cô Cherry xét từng mốc</summary><ul class="moc">${mocsY(y).map((m,k)=>{const r=vt.moc[k]||{};return `<li class="${r.dat?'ok':'no'}"><b>${r.dat?'✓':'✗'} ${vn(m.d)}đ</b> ${tex(m.t)}${r.bang_chung?`<br><i>${r.dat?'Bài con viết':'Vì'}: “${esc(r.bang_chung)}”</i>`:''}</li>`}).join('')}</ul></details>`:''}
       ${(y.cach||[]).length||(y.sai||[]).length?`<details class="hd"><summary>Cách khác được chấp nhận, lỗi hay gặp</summary>
         ${(y.cach||[]).length?`<b>Cách khác vẫn cho đủ điểm</b><ul>${y.cach.map(t=>`<li>${tex(t)}</li>`).join('')}</ul>`:''}
         ${(y.tp||[]).length?`<b>Mốc điểm thành phần</b><ul>${y.tp.map(([b,d,t])=>`<li>${vn(d)}đ: ${tex(t)}</li>`).join('')}</ul>`:''}
@@ -483,7 +530,68 @@ function renderBoxes(){
   list('bx-m',S.manh.length?S.manh:a.manh,anyScore()?'Chưa có ý nào đủ điểm.':w);
   list('bx-y',S.yeu.length?S.yeu:a.yeu,anyScore()?'Không có ý nào dưới một nửa số điểm.':w);
   list('bx-l',DE.y.filter(y=>S.loi[y.c]).map(y=>`${y.c}: ${S.loi[y.c]}`),'Bấm vào một câu trong ma trận để ghi lỗi sai, hoặc để cô Cherry chấm.');
+  list('bx-c',[...(S.luu||[]),...DE.y.filter(y=>S.vt[y.c]?.gop_y).map(y=>`${y.c}: ${S.vt[y.c].gop_y}`)],'Cô Cherry chấm xong sẽ dặn con cách làm bài và trình bày ở đây.');
+  renderGop();
 }
+
+/* ---------- bài làm có lời cô Cherry (in A4) ---------- */
+const lop3=(g,m)=>!m?'t-low':g>=m?'t-ok':g>0?'t-mid':'t-low';
+function renderGop(){
+  const box=$('gop');if(!box)return;
+  if(!imgs.length||!DE.y.some(y=>S.vt[y.c])){box.innerHTML='<p class="empty">Chỉ có ngay sau khi cô Cherry chấm từ ảnh (ảnh bài làm không được lưu lại).</p>';$('btn-in').hidden=$('btn-pdf').hidden=true;return}
+  $('btn-in').hidden=$('btn-pdf').hidden=false;
+  const N=imgs.length,ten=esc(S.hs||'(chưa ghi tên)')+(S.lop?' · '+esc(S.lop):''),t=vn(tong());
+  const chua=DE.y.filter(y=>S.vt[y.c]?.khong||!S.vt[y.c]?.trang);
+  box.innerHTML=imgs.map((im,k)=>{
+    const p=k+1,ys=DE.y.filter(y=>{const v=S.vt[y.c];return v&&!v.khong&&v.trang===p}).sort((a,b)=>((S.vt[a.c].vung||[0])[0])-((S.vt[b.c].vung||[0])[0]));
+    const g=y=>S.diem[y.c]??0;
+    const vg=ys.map(y=>{const v=S.vt[y.c].vung||[0,6];return `<i class="vg ${lop3(g(y),y.diem)}" data-a="${+v[0]||0}" data-b="${+v[1]||6}"></i><span class="so ${lop3(g(y),y.diem)}" data-a="${+v[0]||0}">${esc(y.c)}</span>`}).join('');
+    const nt=ys.map(y=>{const v=S.vt[y.c];return `<div class="nt ${lop3(g(y),y.diem)}" data-a="${+(v.vung||[0])[0]||0}"><b><span>${esc(y.c)}</span><span>${vn(g(y))}/${vn(y.diem)}${g(y)>=y.diem?' ✓':''}</span></b>`+
+      (S.loi[y.c]?`<p class="l">✗ ${tex(S.loi[y.c])}</p>`:'')+(v.gop_y?`<p class="g">✎ ${tex(v.gop_y)}</p>`:'')+(!S.loi[y.c]&&!v.gop_y&&g(y)>=y.diem?'<p class="g">Làm tốt lắm!</p>':'')+'</div>'}).join('');
+    const cuoi=p===N?`<div class="a4-cuoi"><span class="cbot">${cherry(tong()>=6.5?'yay':'vui')}</span><div>
+      ${S.luu?.length?`<h4>Cô Cherry dặn con khi làm bài và trình bày</h4><ul>${S.luu.map(x=>`<li>${tex(x)}</li>`).join('')}</ul>`:''}
+      ${chua.length?`<h4>Câu con chưa làm (${chua.map(y=>esc(y.c)).join(', ')})</h4><ul>${chua.filter(y=>S.vt[y.c]?.gop_y).map(y=>`<li><b>${esc(y.c)}:</b> ${tex(S.vt[y.c].gop_y)}</li>`).join('')}</ul>`:''}
+      ${S.chung?`<p class="chung">“${tex(S.chung)}”</p>`:''}</div></div>`:'';
+    return `<article class="a4${p===N?' cuoi-trang':''}"><div class="a4-top"><span class="cbot">${cherry('vui')}</span><div><b>Bài làm của ${ten}</b><small>${esc(DE.ten)} · cô Cherry góp ý</small></div><div class="d">${t}<small>/10</small><small>Trang ${p}/${N}</small></div></div>
+      <div class="a4-body"><div class="a4-anh"><img src="${im.url}" alt="Bài làm trang ${p}">${vg}</div><div class="a4-le">${nt}</div></div>${cuoi}
+      <div class="a4-foot"><span>MathTech · Chấm thi thử vào 10</span><span>Điểm do cô Cherry (AI) chấm, thầy cô đã soát lại</span></div></article>`}).join('');
+  math(box);
+  box.querySelectorAll('.a4').forEach(a=>{const img=a.querySelector('img');(img.complete?Promise.resolve():new Promise(r=>img.onload=img.onerror=r)).then(()=>xepLe(a))});
+}
+// Đặt dấu trên ảnh và lời cô ở lề theo % chiều cao; lời nào chồng nhau thì đẩy xuống, tràn đáy thì dồn lên.
+function xepLe(a){
+  const anh=a.querySelector('.a4-anh'),H=anh.clientHeight,le=a.querySelector('.a4-le');if(!H)return;
+  anh.querySelectorAll('.vg').forEach(i=>{const t=H*i.dataset.a/100;i.style.top=t+'px';i.style.height=Math.max(8,H*(i.dataset.b-i.dataset.a)/100)+'px'});
+  anh.querySelectorAll('.so').forEach(i=>{i.style.top=(H*i.dataset.a/100)+'px'});
+  const ns=[...le.querySelectorAll('.nt')],gap=5;let y=0;const pos=ns.map(n=>{const t=Math.max(H*n.dataset.a/100,y);y=t+n.offsetHeight+gap;return t});
+  let day=Math.max(H,0);for(let i=ns.length-1;i>=0;i--){pos[i]=Math.min(pos[i],day-ns[i].offsetHeight);day=pos[i]-gap}
+  ns.forEach((n,i)=>n.style.top=Math.max(0,pos[i])+'px');
+  le.style.minHeight=Math.max(H,...ns.map((n,i)=>Math.max(0,pos[i])+n.offsetHeight))+'px';
+}
+$('btn-in').addEventListener('click',()=>{document.body.classList.add('in-gop');requestAnimationFrame(()=>{print();document.body.classList.remove('in-gop')})});
+// Tải PDF thẳng: chụp từng trang A4 thành ảnh rồi ghép thành file PDF (thư viện chỉ tải khi bấm)
+const napJs=(u)=>new Promise((ok,loi)=>{const t=document.createElement('script');t.src=u;t.onload=ok;t.onerror=()=>loi(new Error('Không tải được thư viện PDF, kiểm tra mạng'));document.head.appendChild(t)});
+$('btn-pdf').addEventListener('click',async()=>{
+  const b=$('btn-pdf'),cu=b.textContent;b.disabled=true;b.textContent='Đang tạo PDF…';
+  try{
+    if(!window.html2canvas)await napJs('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    if(!window.jspdf)await napJs('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const trang=[...document.querySelectorAll('#gop .a4')];
+    const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',compress:true});
+    for(const [i,a] of trang.entries()){
+      xepLe(a);
+      const c=await html2canvas(a,{scale:2,backgroundColor:'#fff',useCORS:true,onclone:(d)=>{d.querySelectorAll('.a4').forEach(x=>{x.style.zoom='1';x.style.boxShadow='none';x.style.borderRadius='0'})}});
+      if(i)pdf.addPage();
+      const h=Math.min(297,c.height*210/c.width);
+      pdf.addImage(c.toDataURL('image/jpeg',0.9),'JPEG',0,0,210,h);
+    }
+    const ten=($('hs').value||'bai-lam').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'');
+    pdf.save(`Cham-thi-thu-lan-1_${ten||'bai-lam'}.pdf`);
+  }catch(e){alert('Chưa tạo được PDF: '+e.message+'. Thầy cô dùng nút In rồi chọn "Lưu dưới dạng PDF".')}
+  finally{b.disabled=false;b.textContent=cu}
+});
+addEventListener('afterprint',()=>document.body.classList.remove('in-gop'));
+addEventListener('beforeprint',()=>document.querySelectorAll('#gop .a4').forEach(xepLe));
 
 /* ---------- gợi ý luyện lại ---------- */
 function goiY(){
@@ -522,6 +630,7 @@ function renderOut(g){
   if(m.length)L.push('','Điểm mạnh:',...m.map(x=>'• '+cl(x)));
   if(yy.length)L.push('','Điểm yếu:',...yy.map(x=>'• '+cl(x)));
   const lo=DE.y.filter(y=>S.loi[y.c]);if(lo.length)L.push('','Lỗi sai cần sửa:',...lo.map(y=>`• ${y.c}: ${S.loi[y.c]}`));
+  if(S.luu?.length)L.push('','Cô Cherry dặn khi làm bài:',...S.luu.map(x=>'• '+cl(x)));
   const sel=g.pick.filter(on);
   if(sel.length){L.push('','Bài luyện lại:');const by={};for(const b of sel)(by[b.cd+(b.btvn?'|btvn':'|hs')]??=[]).push(b);
     for(const k of Object.keys(by).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}))){const[cd,t]=k.split('|'),c=KHO.cd[cd],u=t==='btvn'?c.pdf.btvn:c.pdf.hs;
@@ -556,11 +665,12 @@ $('btn-ai').addEventListener('click',async()=>{
       S.pts[y.c]=y.buoc.map((s,i)=>{const v=parseFloat(String(arr[i]??0).replace(',','.'));return isNaN(v)?0:Math.max(0,Math.min(s.d,q4(v)))});
       if(it.khong)S.pts[y.c]=y.buoc.map(()=>0);
       sumPts(y.c);n++;
-      S.loi[y.c]=String(it.loi||'').slice(0,200);S.vt[y.c]={trang:+it.trang||null,khong:!!it.khong,nghi:!!it.nghi,ly_do:String(it.ly_do||'').slice(0,200),cach:String(it.cach||'').slice(0,80)};
+      S.loi[y.c]=String(it.loi||'').slice(0,200);S.vt[y.c]={trang:+it.trang||null,khong:!!it.khong,nghi:!!it.nghi,ly_do:String(it.ly_do||'').slice(0,200),cach:String(it.cach||'').slice(0,80),gop_y:String(it.gop_y||'').slice(0,200),vung:Array.isArray(it.vung)?it.vung.slice(0,2).map(Number):null,moc:Array.isArray(it.moc)?it.moc.map(m=>({dat:!!m.dat,bang_chung:String(m.bang_chung||'').slice(0,160)})):null};
       if(!it.khong)try{await cut(y.c,+it.trang,it.vung)}catch{}}
-    S.manh=(r?.diem_manh||[]).map(x=>String(x).slice(0,200)).slice(0,4);S.yeu=(r?.diem_yeu||[]).map(x=>String(x).slice(0,200)).slice(0,4);S.chung=String(r?.chung||'').slice(0,200);
+    S.manh=(r?.diem_manh||[]).map(x=>String(x).slice(0,200)).slice(0,4);S.yeu=(r?.diem_yeu||[]).map(x=>String(x).slice(0,200)).slice(0,4);S.chung=String(r?.chung||'').slice(0,200);S.luu=(r?.luu_y||[]).map(x=>String(x).slice(0,200)).slice(0,4);
     m.hidden=true;openRow=null;renderMt();changed();mood('cb1','yay');
-    $('b1-say').innerHTML=`Cô chấm xong ${n}/${DE.y.length} ý rồi!<small>Thầy cô soát lại ở Bước 2 trước khi lưu nhé.</small>`;
+    const ai=r?.nguon==='claude'?'Claude '+String(r.model||'').replace(/^claude-/,'').replace(/-/g,' '):r?.nguon==='openrouter'?'AI dự phòng '+String(r.model||'').split('/').pop().replace(':free',''):'Gemini '+String(r?.model||'').replace(/^gemini-/,'');
+    $('b1-say').innerHTML=`Cô chấm xong ${n}/${DE.y.length} ý rồi!<small>Chấm bởi ${esc(ai)}. ${r?.du_phong?'Đây là AI dự phòng, thầy cô soát kĩ từng ý ở Bước 2 nhé.':'Thầy cô soát lại ở Bước 2 trước khi lưu nhé.'}</small>`;
     location.hash='buoc-2';
   }catch(e){m.className='msg err';mood('cb1','buon');
     m.textContent='Cô Cherry chưa chấm được: '+(e?.message||e);
@@ -627,6 +737,9 @@ $('btn-back').addEventListener('click',()=>{location.hash='buoc-1'});
 function snap(){try{localStorage.setItem('cham-lan-1',JSON.stringify(S))}catch{}}
 
 function showLogin(){ME=null;$('login').hidden=false;$('me').hidden=$('btn-out').hidden=true;setTimeout(()=>$('ma').focus(),50)}
+// Không cần mã: người chấm chỉ ghi tên một lần (máy nhớ), tên này vào cột "Người chấm" trên Sheets.
+function moCua(){const n=$('nguoi');ME='TVTS';$('login').hidden=true;n.hidden=false;n.value=localStorage.getItem('nguoi-cham')||'';
+  n.addEventListener('change',()=>localStorage.setItem('nguoi-cham',n.value.trim()));if(location.hash==='#ket-qua')loadKq()}
 function showMe(ten){ME=ten;$('login').hidden=true;$('me').textContent=ten;$('me').hidden=$('btn-out').hidden=false;if(location.hash==='#ket-qua')loadKq()}
 $('f-login').addEventListener('submit',async e=>{e.preventDefault();const m=$('login-msg');m.hidden=true;
   try{const r=await api('/api/login',{method:'POST',body:JSON.stringify({ma:$('ma').value})});$('ma').value='';showMe(r.ten)}
@@ -639,7 +752,7 @@ async function start(){
   route();renderDeCard();
   for(const k of['hs','lop','ghi'])$(k).value=S[k]||'';
   renderAll();renderThumbs();
-  try{const r=await api('/api/me');showMe(r.ten)}catch{showLogin()}
+  try{const r=await api('/api/me');if(r.mo)moCua();else showMe(r.ten)}catch{showLogin()}
 }
 start();
 }

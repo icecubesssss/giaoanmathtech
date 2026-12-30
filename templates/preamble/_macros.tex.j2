@@ -107,6 +107,7 @@
 % Khối CHẶNG — thanh nhấn trái + nền tô NHẠT theo màu chặng (zoning thị giác).
 % #1=số chặng, #2=tiêu đề, #3=màu chặng, #4=icon nét vẽ.
 \colorlet{stagecolor}{brand}
+\newif\ifinstage % true bên trong hộp chặng (answerbox đổi sang đoạn thường để ngắt trang được)
 \newtcolorbox{stage}[4]{
   enhanced, breakable, colback=white, colframe=#3,
   boxrule=0pt, arc=6pt, outer arc=6pt,
@@ -115,7 +116,7 @@
   overlay unbroken and first={
     \node[anchor=north west,xshift=14pt,yshift=-8pt] (sb) at (frame.north west) {\stagebadge{#3}{#4}};
     \node[anchor=west,text=ink] at ([xshift=9pt]sb.east) {\adjustbox{max width=0.8\linewidth}{\sffamily\bfseries\large #1.\;\;#2}}; },
-  before upper={\colorlet{stagecolor}{#3}\vspace{32pt}} }
+  before upper={\colorlet{stagecolor}{#3}\instagetrue\vspace{32pt}} }
 
 % --- Thanh HÀNH TRÌNH 5 chặng (tuyến "metro") — ICON trong vòng tròn màu chặng,
 %     tô đậm chặng hiện tại (#1=1..5; truyền 0 = bản đồ tĩnh, không tô đậm chặng nào).
@@ -247,7 +248,8 @@
 %   • Sổ tay GV        : \fillans{đáp án} — in sẵn đáp án, khỏi lặp lại bẫy
 %                        "guide.pdf trắng đáp án" (Thầy bắt 2026-08-12).
 \newcommand{\fillblank}[1]{\blank[#1]}
-\newcommand{\fillans}[1]{\textcolor{brand}{\underline{\smash{#1}}}}
+% Không \smash: \smash xoá độ sâu ⇒ gạch chân cắt ngang mẫu \dfrac (30/12/2026).
+\newcommand{\fillans}[1]{\textcolor{brand}{\underline{#1}}}
 
 % Khung để HS TỰ VẼ HÌNH vào phiếu (Thầy chốt 04/11/2026: chiều cao chuẩn 5.0cm;
 % có thể in sẵn đường tròn nền #2 để cố định vùng vẽ cho HS). Viền đứt mảnh + nhãn nhắc việc.
@@ -339,10 +341,20 @@
 
 % Hộp LỜI GIẢI TỪNG BÀI (guide.pdf) — gọn hơn solutionbox vì mỗi phiếu có hàng trăm cái:
 % viền trái đậm, nền nhạt, không đổ bóng. Nhãn "Lời giải." nằm ngay trong dòng đầu.
-\newtcolorbox{answerbox}{enhanced, breakable, colback=white, colframe=brand!55,
+\newtcolorbox{answerboxtcb}{enhanced, breakable, colback=white, colframe=brand!55,
   boxrule=0pt, leftrule=2pt, arc=0pt, sharp corners,
   top=3pt,bottom=3pt,left=8pt,right=8pt, fontupper=\small\color{brand!85!black},
   before=\vspace{3pt}, after=\vspace{2pt}}
+% Trong hộp chặng (\begin{stage}) tcolorbox lồng nhau KHÔNG ngắt trang được: lời giải dài
+% tràn qua chân trang, mất dòng (P11, P12 chuyên đề vào 10 — 30/12/2026). Nên ở đó in lời
+% giải thành đoạn thường lùi lề, cùng màu, cùng cỡ chữ — để hộp chặng tự cắt giữa các dòng.
+\newenvironment{answerplain}
+  {\par\vspace{3pt}\begingroup\small\color{brand!85!black}%
+   \setlength{\leftskip}{10pt}\setlength{\parindent}{0pt}}
+  {\par\endgroup\vspace{2pt}}
+\newenvironment{answerbox}
+  {\ifinstage\expandafter\answerplain\else\expandafter\answerboxtcb\fi}
+  {\ifinstage\expandafter\endanswerplain\else\expandafter\endanswerboxtcb\fi}
 
 % Hộp MẸO chung
 \newtcolorbox{tipbox}{enhanced, breakable, drop shadow=black!8, colback=white, colframe=ink!55,

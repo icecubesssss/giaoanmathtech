@@ -1,0 +1,58 @@
+{
+ "type": "object",
+ "required": [
+  "doi_chieu",
+  "ghi_chu"
+ ],
+ "properties": {
+  "doi_chieu": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "vi_tri",
+     "ma_de",
+     "anh",
+     "trang_thai",
+     "de_goc_anh",
+     "khac_biet",
+     "de_moi"
+    ],
+    "properties": {
+     "vi_tri": {
+      "type": "string"
+     },
+     "ma_de": {
+      "type": "string"
+     },
+     "anh": {
+      "type": "string"
+     },
+     "trang_thai": {
+      "type": "string",
+      "enum": [
+       "khop",
+       "lech",
+       "khong_doc_duoc"
+      ]
+     },
+     "de_goc_anh": {
+      "type": "string"
+     },
+     "khac_biet": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "de_moi": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "ghi_chu": {
+   "type": "string"
+  }
+ }
+}

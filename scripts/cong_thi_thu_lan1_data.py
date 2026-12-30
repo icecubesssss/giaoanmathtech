@@ -79,7 +79,8 @@ CHAM = {
     "I.1": {
         "cach": [r"Chỉ ra nhóm có tần số lớn nhất bằng lời hoặc bằng bảng tần số; ghi nhóm dạng $[45;50)$ hay “từ 45 đến dưới 50 km/h” đều được.",
                  r"Tần số tương đối viết dạng phần trăm $31{,}8\%$ hoặc số thập phân $\approx 0{,}318$; viết $\dfrac{14}{44}=\dfrac{7}{22}\approx 31{,}8\%$ đều đúng."],
-        "tp": [],
+        "tp": [[1, 0.25, r"Lập đúng tỉ số $\dfrac{14}{44}$ (hoặc $\dfrac{7}{22}$) cho nhóm $[45;50)$."],
+               [1, 0.25, r"Làm tròn đúng $\approx 31{,}8\%$ (hoặc $\approx 0{,}318$)."]],
         "sai": [r"Chọn sai nhóm (vd $[55;60)$) → bước 0 được 0, bước 1 tính cho nhóm sai được 0.",
                 r"Chỉ ghi $\dfrac{14}{44}$ hoặc $\dfrac{7}{22}$ mà không làm tròn → bước 1 được 0,25.",
                 r"Làm tròn sai ($31{,}9\%$, $32\%$, $31\%$) → bước 1 được 0,25."],
@@ -102,13 +103,13 @@ CHAM = {
     },
     "II.2": {
         "cach": [r"Đổi dấu trước: $\dfrac{\sqrt{x}-7}{1-x}=\dfrac{7-\sqrt{x}}{(\sqrt{x}-1)(\sqrt{x}+1)}$; quy đồng mẫu $(\sqrt{x}-1)(\sqrt{x}+1)$: tử $(\sqrt{x}+5)(\sqrt{x}-1)+7-\sqrt{x}=x+3\sqrt{x}+2=(\sqrt{x}+1)(\sqrt{x}+2)$; $B=\dfrac{\sqrt{x}+2}{\sqrt{x}-1}$.",
-                 r"Phân tích tử $x+3\sqrt{x}+2$ bằng cách tách $x+\sqrt{x}+2\sqrt{x}+2$ hoặc giải phương trình bậc hai theo $\sqrt{x}$ đều được.",
-                 r"Kết quả viết $B=\dfrac{-(\sqrt{x}+2)}{1-\sqrt{x}}$ cũng đúng (tương đương)."],
+                 r"Phân tích tử $x+3\sqrt{x}+2$ bằng cách tách $x+\sqrt{x}+2\sqrt{x}+2$ hoặc giải phương trình bậc hai theo $\sqrt{x}$ đều được."],
         "tp": [[0, 0.25, r"Quy đồng đúng mẫu chung (kể cả đổi dấu đúng $1-x$)."],
                [0, 0.25, r"Thu gọn tử đúng: $x+3\sqrt{x}+2$ (hoặc $-x-3\sqrt{x}-2$ với mẫu $1-x$)."],
                [0, 0.25, r"Phân tích tử thành nhân tử, rút gọn ra $\dfrac{\sqrt{x}+2}{\sqrt{x}-1}$."]],
         "sai": [r"Sai dấu khi đổi $1-x$ thành $x-1$ → chỉ được mốc quy đồng (0,25) nếu mẫu đúng.",
-                r"Dừng ở $\dfrac{x+3\sqrt{x}+2}{x-1}$ chưa rút gọn → 0,5."],
+                r"Dừng ở $\dfrac{x+3\sqrt{x}+2}{x-1}$ chưa rút gọn → 0,5.",
+                r"Để kết quả $\dfrac{-(\sqrt{x}+2)}{1-\sqrt{x}}$ (chưa đổi dấu về $\dfrac{\sqrt{x}+2}{\sqrt{x}-1}$) → 0,25 (GV chấm bài thật cho 0,25)."],
         "co": [],
     },
     "II.3": {
@@ -192,7 +193,9 @@ CHAM = {
                  r"Bước 2, lấy góc bằng nhau cách khác: $\widehat{BDC}=\dfrac12\widehat{BOC}=\widehat{BOA}=\widehat{COA}$ (góc nội tiếp bằng nửa góc ở tâm cùng chắn cung $BC$), không cần dùng $OH\parallel CD$.",
                  r"Bước 2 bằng lượng giác: $\tan\widehat{KDC}=\dfrac{CK}{KD}$, $\tan\widehat{COA}=\dfrac{AC}{OC}$, hai góc bằng nhau nên $\dfrac{CK}{KD}=\dfrac{AC}{OC}$.",
                  r"Bước 2 qua góc phụ: $\widehat{KCD}=\widehat{OAC}$ (cùng phụ hai góc bằng nhau) rồi suy ra hai tam giác vuông đồng dạng."],
-        "tp": [[2, 0.25, r"Chỉ ra một cặp góc nhọn bằng nhau có lí do ($\widehat{KDC}=\widehat{COA}$ hoặc tương đương)."],
+        "tp": [[0, 0.25, r"Nêu đúng $AB=AC$ (tính chất hai tiếp tuyến cắt nhau) và $OB=OC$, hoặc $AO$ là phân giác góc $BAC$, có lí do."],
+               [0, 0.25, r"Kết luận $OA$ là trung trực của $BC$ (hoặc đường cao tam giác cân) nên $OH\perp BC$."],
+               [2, 0.25, r"Chỉ ra một cặp góc nhọn bằng nhau có lí do ($\widehat{KDC}=\widehat{COA}$ hoặc tương đương)."],
                [2, 0.25, r"Kết luận $\triangle KDC\backsim\triangle COA$ (hoặc lập luận lượng giác tương đương)."],
                [2, 0.25, r"Suy ra đúng tỉ số và đẳng thức $CK\cdot OC=AC\cdot KD$."]],
         "sai": [r"Chỉ khẳng định $OA\perp BC$ không có lí do → bước 0 được 0.",
@@ -223,16 +226,20 @@ CHAM = {
 
 # Nguyên tắc chung, đưa vào lời dặn Gemini.
 NGUYEN_TAC = [
-    r"Mọi cách giải đúng, lập luận chặt chẽ đều cho đủ điểm, kể cả cách không có trong danh sách “cách khác”: danh sách chỉ là ví dụ. Không chấm theo câu chữ của đáp án.",
-    r"Học sinh đi đường khác thì quy về các mốc điểm thành phần tương đương (đã làm được tới đâu thì cho tới đó).",
-    r"Học sinh được dùng kết quả của câu trước để làm câu sau, kể cả khi câu trước chưa làm được.",
-    r"Không trừ điểm vì trình bày khác: tên ẩn khác, thứ tự trình bày khác, kí hiệu tương đương, viết tắt quen dùng (TMĐK, đpcm), kết quả ở dạng tương đương (phân số chưa tối giản, số thập phân đúng).",
-    r"Sai ở một chỗ thì những phần suy ra từ chỗ sai đó không được điểm; những phần đúng làm trước đó vẫn được điểm.",
+    # 30/12 Thầy chốt: chấm CHẶT như giáo viên (đối chiếu 4 bài baithi/ đã chấm bút đỏ).
+    r"Chấm CHẶT như giáo viên chấm thi vào 10: chỉ cho điểm một mốc khi học sinh làm ĐỦ và ĐÚNG mốc đó; không cho điểm khuyến khích, không “châm chước” vì ý tưởng đúng mà làm chưa tới.",
+    r"Cách giải khác đáp án nhưng đúng và đủ lập luận thì vẫn cho đủ điểm (danh sách “cách khác” chỉ là ví dụ); quy về các mốc điểm thành phần tương đương.",
+    r"Kết quả cuối phải được rút gọn xong về dạng gọn như đáp án: còn dấu trừ ở mẫu (vd $-\frac{\sqrt{x}+2}{1-\sqrt{x}}$ thay vì $\frac{\sqrt{x}+2}{\sqrt{x}-1}$), chưa rút gọn nhân tử chung, phân số kết quả chưa tối giản: KHÔNG cho điểm mốc rút gọn/kết quả cuối.",
+    r"Mỗi bước phải có căn cứ (định lí, tính chất, giả thiết). Bài hình: khẳng định không nêu lí do, hoặc dùng điều nhìn thấy trên hình mà không chứng minh, thì mốc đó không được điểm.",
+    r"Trình bày thừa: phần đúng vẫn được tính, nhưng nếu trong phần thừa có chỗ viết sai (sai tên góc/đỉnh, sai quan hệ, lập luận ngược) thì mốc chứa chỗ sai đó KHÔNG đạt.",
+    r"Viết nhầm kí hiệu (tên điểm, tên góc, thứ tự đỉnh tam giác đồng dạng) làm sai nội dung lập luận: mốc đó KHÔNG đạt.",
+    r"Sai ở một chỗ thì những phần suy ra từ chỗ sai đó không được điểm; những phần đúng làm trước đó vẫn được điểm. Được dùng kết quả câu trước để làm câu sau.",
     r"Chỉ có đáp số đúng mà không có lập luận hoặc chỉ đoán, thử: không cho điểm phần lập luận.",
-    r"Thiếu điều kiện của ẩn, thiếu đối chiếu điều kiện, thiếu kết luận hoặc đơn vị ở bài lời văn: trừ 0,25 ở mốc tương ứng (trừ khi mục “cần gắn cờ” của ý nói khác).",
-    r"Bài hình: không vẽ hình thì không chấm IV.2; vẽ hình sai thì bước “Vẽ hình” được 0; hình vẽ chỉ để minh hoạ, điều nhìn thấy trên hình mà không chứng minh thì không được điểm.",
-    r"Chỉ chấm những gì đọc được trên ảnh; chữ không đọc được thì coi như không có, không tự đoán. Không chắc thì gắn cờ.",
-    r"Gắn cờ “nghi”: true (kèm lí do ngắn) khi: học sinh dùng cách lạ chưa chắc đúng, chữ khó đọc ảnh hưởng tới điểm, rơi vào tình huống trong mục “cần gắn cờ”, hoặc điểm phụ thuộc vào một lựa chọn của người chấm.",
+    r"Thiếu điều kiện của ẩn, thiếu đối chiếu điều kiện, thiếu kết luận hoặc đơn vị ở bài lời văn: mốc tương ứng (mốc kết luận/kết quả) KHÔNG đạt (trừ khi mục “cần gắn cờ” của ý nói khác).",
+    r"Bài hình: không vẽ hình thì không chấm IV.2; vẽ hình sai thì bước “Vẽ hình” được 0.",
+    r"Không trừ điểm vì: tên ẩn khác, thứ tự trình bày khác, viết tắt quen dùng (TMĐK, đpcm, cmt).",
+    r"Chỉ chấm những gì đọc được trên ảnh; chữ không đọc được thì coi như không có, không tự đoán. Phân vân giữa hai mức điểm thì chọn mức THẤP hơn và gắn cờ.",
+    r"Gắn cờ “nghi”: true (kèm lí do ngắn) khi: học sinh dùng cách lạ chưa chắc đúng, chữ khó đọc ảnh hưởng tới điểm, rơi vào tình huống trong mục “cần gắn cờ”, hoặc phân vân giữa hai mức điểm.",
 ]
 
 for _y in DE["y"]:
