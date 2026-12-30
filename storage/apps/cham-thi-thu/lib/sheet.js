@@ -3,7 +3,7 @@
 
 async function call(payload) {
   const url = process.env.SHEETS_WEBAPP_URL, secret = process.env.SHEETS_SECRET;
-  if (!url || !secret) throw Object.assign(new Error('Máy chủ chưa nối bảng Sheets (thiếu SHEETS_WEBAPP_URL / SHEETS_SECRET).'), { status: 500 });
+  if (!url || !secret) throw Object.assign(new Error('Web chưa nối được bảng Sheets nên chưa lưu được. Chụp màn hình kết quả để giữ lại, và báo thầy Thái.'), { status: 500 });
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -13,8 +13,9 @@ async function call(payload) {
   });
   const text = await res.text();
   let j;
-  try { j = JSON.parse(text); } catch { throw Object.assign(new Error('Bảng Sheets trả lời lạ (kiểm tra URL Apps Script).'), { status: 502 }); }
-  if (!j.ok) throw Object.assign(new Error('Bảng Sheets từ chối: ' + j.error), { status: 502 });
+  try { j = JSON.parse(text); } catch { throw Object.assign(new Error('Bảng Sheets đang không nhận dữ liệu. Đợi 1 phút rồi bấm "Lưu lại ngay"; vẫn lỗi thì báo thầy Thái.'), { status: 502 }); }
+  if (!j.ok) console.error('Sheets từ chối:', j.error);
+  if (!j.ok) throw Object.assign(new Error('Bảng Sheets không nhận bài này. Bấm "Lưu lại ngay"; vẫn lỗi thì chụp màn hình gửi thầy Thái.'), { status: 502 });
   return j;
 }
 
@@ -32,9 +33,9 @@ export function sanitize(DE, r, nguoi) {
     if (r?.loi?.[y.c]) loi[y.c] = s(r.loi[y.c], 300);
   }
   const id = s(r?.id, 40);
-  if (!/^[A-Za-z0-9-]{8,40}$/.test(id)) throw Object.assign(new Error('Mã bài không hợp lệ.'), { status: 400 });
+  if (!/^[A-Za-z0-9-]{8,40}$/.test(id)) throw Object.assign(new Error('Bài này bị lỗi mã lưu. Bấm "Chấm bài mới" rồi nhập lại.'), { status: 400 });
   const hs = s(r?.hs, 80).trim();
-  if (!hs) throw Object.assign(new Error('Thiếu họ tên học sinh.'), { status: 400 });
+  if (!hs) throw Object.assign(new Error('Chưa có họ tên học sinh. Ghi họ tên ở Bước 1 là máy tự lưu.'), { status: 400 });
   const tong = Math.round(DE.y.reduce((a, y) => a + (diem[y.c] ?? 0), 0) * 100) / 100;
   return {
     id, de: DE.ma, hs, lop: s(r?.lop, 40).trim(), ghi: s(r?.ghi, 1000), diem, pts, loi,

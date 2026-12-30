@@ -293,7 +293,7 @@ async function goiOpenRouter(model, key, DE, images, signal, khuon = true) {
 
 export async function cham(DE, images) {
   const ck = khoa('ANTHROPIC_API_KEY'), gk = khoa('GEMINI_API_KEY'), ok = khoa('OPENROUTER_API_KEY');
-  if (!ck.length && !gk.length && !ok.length) throw Object.assign(new Error('Máy chủ chưa có khoá AI (ANTHROPIC_API_KEY, GEMINI_API_KEY hoặc OPENROUTER_API_KEY_1).'), { status: 500 });
+  if (!ck.length && !gk.length && !ok.length) throw Object.assign(new Error('Web chưa được cài khoá AI nên chưa chấm tự động được. Tạm thời bấm "Tự tick Đúng theo barem", và báo thầy Thái.'), { status: 500 });
   const n = luot++;
   const xoay = (keys) => keys.map((_, j) => (n + j) % keys.length);
   const gm = GEM_MODELS(), gChinh = gm.filter((m) => !/lite/i.test(m)), gLite = gm.filter((m) => /lite/i.test(m));
@@ -407,13 +407,12 @@ export async function cham(DE, images) {
     }
   }
   const st = cuoi?.status;
-  const msg = !cuoi ? 'Mọi khoá AI đều đang hết hạn mức, thử lại sau.'
-    : st === 'cham' ? 'AI đang chấm chậm quá, thử lại sau ít phút (hoặc gộp bớt trang).'
-    : st === 429 && /PerDay|per day|per-day|daily/i.test(cuoi.t) ? 'Mọi khoá AI đã hết lượt hôm nay. Gemini làm mới khoảng 14–15 giờ, OpenRouter lúc 7 giờ sáng.'
-    : st === 429 ? 'Mọi khoá AI đều đang quá tải, thử lại sau ít phút.'
-    : st === 401 || st === 403 || st === 402 ? 'Khoá AI không hợp lệ hoặc chưa bật.'
-    : st === 400 && /credit balance/i.test(cuoi.t) ? 'Tài khoản Claude hết tiền nạp, và các AI miễn phí cũng đang hết lượt.'
-    : st === 404 && /data policy|privacy/i.test(cuoi.t) ? 'OpenRouter chặn mô hình miễn phí: bật quyền dùng mô hình free trong openrouter.ai/settings/privacy.'
-    : 'AI đang lỗi, thử lại sau.';
+  const msg = !cuoi ? 'Hôm nay AI đã chấm nhiều quá, đang tạm nghỉ. Đợi vài phút rồi bấm lại; gấp thì bấm "Tự tick Đúng theo barem".'
+    : st === 'cham' ? 'AI đang đông nên chấm chậm quá. Đợi 1–2 phút rồi bấm chấm lại.'
+    : st === 429 && /PerDay|per day|per-day|daily/i.test(cuoi.t) ? 'AI miễn phí đã hết lượt chấm hôm nay (khoảng 14–15 giờ có lượt mới). Tạm thời bấm "Tự tick Đúng theo barem", hoặc báo thầy Thái.'
+    : st === 429 ? 'Đang có nhiều người chấm cùng lúc nên AI quá tải. Đợi 2–3 phút rồi bấm lại.'
+    : st === 401 || st === 403 || st === 402 || (st === 400 && /credit balance/i.test(cuoi.t)) ? 'Tài khoản AI của web đang có vấn đề nên chưa chấm được. Tạm thời bấm "Tự tick Đúng theo barem", và báo thầy Thái.'
+    : st === 'rong' ? 'AI không đọc ra được bài làm. Chụp lại rõ hơn: thẳng trang, đủ sáng, không bóng tay, rồi bấm lại.'
+    : 'AI đang trục trặc. Đợi 1–2 phút rồi bấm lại; vẫn lỗi thì bấm "Tự tick Đúng theo barem" và báo thầy Thái.';
   throw Object.assign(new Error(msg), { status: 502 });
 }

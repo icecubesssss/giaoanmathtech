@@ -17,6 +17,6 @@ export default async function handler(req, res) {
     send(res, 200, { ok: true, rec: r });
   } catch (e) {
     console.error(e);
-    send(res, e.status || 500, { error: e.message });
+    send(res, e.status || 500, { error: e.status ? e.message : 'Bảng Sheets trả lời chậm nên chưa lưu được. Đợi 1 phút rồi bấm "Lưu lại ngay".' });
   }
 }

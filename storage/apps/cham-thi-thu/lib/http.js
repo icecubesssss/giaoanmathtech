@@ -16,7 +16,7 @@ export async function readJson(req, limit = 4.5 * 1024 * 1024) {
   let size = 0;
   for await (const c of req) {
     size += c.length;
-    if (size > limit) throw Object.assign(new Error('Ảnh gửi lên quá nặng.'), { status: 413 });
+    if (size > limit) throw Object.assign(new Error('Ảnh gửi lên quá nặng. Bớt số trang, hoặc chụp lại gần hơn cho gọn trang giấy.'), { status: 413 });
     chunks.push(c);
   }
   const text = Buffer.concat(chunks).toString('utf8');

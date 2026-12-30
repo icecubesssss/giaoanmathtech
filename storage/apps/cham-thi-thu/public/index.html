@@ -274,7 +274,7 @@ button:disabled{opacity:.45;cursor:default;transform:none}
       <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="12" width="44" height="34" rx="9" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="28" cy="29" r="9" fill="none" stroke="currentColor" stroke-width="3"/><rect x="20" y="7" width="16" height="8" rx="3" fill="currentColor"/></svg>
       <b>Kéo ảnh vào đây hoặc bấm để chọn</b>Tối đa 8 trang · chụp thẳng, đủ sáng, không cần đúng thứ tự câu
     </div>
-    <input type="file" id="file" accept="image/*" multiple hidden>
+    <input type="file" id="file" accept="image/*,.heic,.heif" multiple hidden>
     <div class="thumbs" id="thumbs"></div>
     <p class="note" id="ai-note">Ảnh chỉ dùng để chấm, không lưu lại.</p>
     <div class="msg" id="ai-msg" hidden></div>
@@ -365,11 +365,18 @@ const PHAN=[['I','Bài I'],['II','Bài II'],['III','Bài III'],['IV','Bài IV'],
 const DE_FILE='data/de-lan-1.json',DE_MA='lan-1';
 const SHEET_URL='https://docs.google.com/spreadsheets/d/1EEsGkIO-De3L0yVCu-fkeivFi8_tTpBePOI4EOSXC6g/edit';
 let ME=null;
+// Lỗi nào cũng báo bằng lời: vì sao + làm gì, không hiện mã lỗi.
+const LOI_MANG='Mất kết nối giữa chừng: mạng chập chờn, hoặc điện thoại tắt màn hình / chuyển sang ứng dụng khác. Kiểm tra mạng rồi bấm lại, giữ nguyên trang này tới khi xong.';
+const loiMa=(st)=>st===413?'Ảnh gửi lên quá nặng. Bớt số trang, hoặc chụp lại gần hơn cho gọn trang giấy.'
+  :st===504||st===408?'Máy chủ chấm quá lâu vì AI đang đông. Đợi 1–2 phút rồi bấm lại.'
+  :st===429?'Đang có quá nhiều người dùng cùng lúc. Đợi vài phút rồi bấm lại.'
+  :st===404?'Trang đang được cập nhật. Tải lại trang (kéo xuống hoặc bấm F5) rồi làm lại.'
+  :'Máy chủ đang trục trặc. Đợi 1 phút rồi bấm lại; vẫn lỗi thì chụp màn hình gửi thầy Thái.';
 async function api(path,opt={}){
-  const r=await fetch(path,{credentials:'same-origin',...opt,headers:{'Content-Type':'application/json','X-Nguoi-Cham':encodeURIComponent(localStorage.getItem('nguoi-cham')||''),...(opt.headers||{})}});
+  let r;try{r=await fetch(path,{credentials:'same-origin',...opt,headers:{'Content-Type':'application/json','X-Nguoi-Cham':encodeURIComponent(localStorage.getItem('nguoi-cham')||''),...(opt.headers||{})}})}catch{throw{code:'mang',message:LOI_MANG}}
   let j={};try{j=await r.json()}catch{}
   if(r.status===401&&path!=='/api/login'){showLogin();throw{code:'auth',message:'Phiên đăng nhập đã hết, đăng nhập lại.'}}
-  if(!r.ok)throw{code:r.status,message:j.error||('Lỗi máy chủ '+r.status)};
+  if(!r.ok)throw{code:r.status,message:j.error||loiMa(r.status)};
   return j;
 }
 
@@ -437,14 +444,31 @@ function renderThumbs(){
   $('thumbs').innerHTML=imgs.map((m,i)=>`<figure><img src="${m.url}" alt="Trang ${i+1}"><figcaption>Trang ${i+1}</figcaption><button data-rm="${i}" aria-label="Bỏ trang ${i+1}">×</button></figure>`).join('');
   $('btn-ai').disabled=!imgs.length;
 }
+// Ảnh iPhone (HEIC/HEIF): Safari tự đọc được; trình duyệt nào không đọc được thì tải bộ chuyển heic2any rồi đổi sang JPEG.
+const laHeic=f=>/hei[cf]/i.test(f.type)||/\.hei[cf]$/i.test(f.name||'');
+async function giaiMa(f){
+  try{return await createImageBitmap(f)}catch{}
+  try{const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();return im}finally{setTimeout(()=>URL.revokeObjectURL(u),1000)}}catch{}
+  if(laHeic(f)){if(!window.heic2any)await napJs('https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js');
+    let j=await heic2any({blob:f,toType:'image/jpeg',quality:.9});if(Array.isArray(j))j=j[0];return await createImageBitmap(j)}
+  throw new Error('không đọc được ảnh');
+}
 async function shrink(f){
-  const bmp=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));
-  const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+  const bmp=await giaiMa(f),W=bmp.naturalWidth||bmp.width,H=bmp.naturalHeight||bmp.height,k=Math.min(1,1600/Math.max(W,H));
+  const c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);
   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-  return new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',.8));
+  return new Promise((r,no)=>c.toBlob(b=>b?r(b):no(new Error('không nén được ảnh')),'image/jpeg',.8));
 }
 async function addFiles(fs){
-  for(const f of fs){if(!/^image\//.test(f.type)||imgs.length>=8)continue;try{const b=await shrink(f);imgs.push({blob:b,url:URL.createObjectURL(b)})}catch{}}
+  const m=$('ai-msg'),hong=[];let du=0;
+  const anh=fs.filter(f=>/^image\//.test(f.type)||laHeic(f));
+  if(anh.some(laHeic)){m.hidden=false;m.className='msg';m.textContent='Đang đổi ảnh iPhone (HEIC) sang JPEG…'}
+  for(const f of anh){if(imgs.length>=8){du++;continue}try{const b=await shrink(f);imgs.push({blob:b,url:URL.createObjectURL(b)})}catch{hong.push(f.name||'ảnh')}}
+  const bo=fs.length-anh.length,ghi=[];
+  if(hong.length)ghi.push(`Không đọc được ${hong.length} ảnh (${hong.slice(0,3).join(', ')}). Chụp lại, hoặc chụp màn hình ảnh đó rồi gửi ảnh chụp màn hình.`);
+  if(bo)ghi.push(`Bỏ qua ${bo} tệp không phải ảnh (video, Live Photo, PDF…).`);
+  if(du)ghi.push(`Chỉ nhận tối đa 8 trang, bỏ ${du} ảnh thừa.`);
+  if(ghi.length){m.hidden=false;m.className='msg err';m.textContent=ghi.join(' ')}else if(anh.some(laHeic))m.hidden=true;
   renderThumbs();
 }
 const drop=$('drop');
@@ -691,10 +715,17 @@ async function cut(c,trang,vung){
   const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.max(1,Math.round(h*k));
   cv.getContext('2d').drawImage(bmp,0,y0,bmp.width,h,0,0,cv.width,cv.height);crops[c]=cv.toDataURL('image/jpeg',.85);
 }
+// Điện thoại tắt màn hình hoặc chuyển ứng dụng giữa chừng thì trình duyệt cắt kết nối ("Failed to fetch"): giữ màn hình sáng khi chờ.
+let khoaMH=null;
+const giuSang=async()=>{try{khoaMH=await navigator.wakeLock?.request('screen')}catch{}};
+const thaSang=()=>{try{khoaMH?.release()}catch{}khoaMH=null};
+let dangCham=false,anDi=false;
+document.addEventListener('visibilitychange',()=>{if(!dangCham)return;if(document.hidden)anDi=true;else giuSang()});
 $('btn-ai').addEventListener('click',async()=>{
   const m=$('ai-msg'),b=$('btn-ai');m.hidden=false;m.className='msg';b.disabled=true;mood('cb1','nghi');
-  $('b1-say').innerHTML='Cô đang đọc bài của con…<small>Dò từng trang, cắt từng câu và chấm theo barem. Thường mất 1–2 phút.</small>';
-  m.textContent=`Đang chấm ${imgs.length} trang…`;
+  $('b1-say').innerHTML='Cô đang đọc bài của con…<small>Dò từng trang, cắt từng câu và chấm theo barem. Thường mất 1–3 phút.</small>';
+  m.textContent=`Đang chấm ${imgs.length} trang, mất 1–3 phút. Trên điện thoại: giữ nguyên trang này, đừng tắt màn hình hay chuyển sang ứng dụng khác.`;
+  dangCham=true;anDi=false;giuSang();
   try{
     const b64=await Promise.all(imgs.map(x=>new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(String(fr.result).split(',')[1]);fr.onerror=no;fr.readAsDataURL(x.blob)})));
     if(b64.reduce((a,x)=>a+x.length,0)>4.2e6)throw{message:'Ảnh quá nặng, bớt trang hoặc chụp lại gọn hơn.'};
@@ -713,9 +744,10 @@ $('btn-ai').addEventListener('click',async()=>{
     $('b1-say').innerHTML=`Cô chấm xong ${n}/${DE.y.length} ý rồi!<small>Chấm bởi ${esc(ai)}. ${r?.du_phong?'Đây là AI dự phòng, thầy cô soát kĩ từng ý ở Bước 2 nhé.':'Thầy cô soát lại ở Bước 2 trước khi lưu nhé.'}</small>`;
     location.hash='buoc-2';
   }catch(e){m.className='msg err';mood('cb1','buon');
-    m.textContent='Cô Cherry chưa chấm được: '+(e?.message||e);
+    const mang=e?.code==='mang'||e instanceof TypeError;
+    m.textContent='Cô Cherry chưa chấm được. '+(mang&&anDi?'Điện thoại đã tắt màn hình hoặc chuyển sang ứng dụng khác nên mất kết nối giữa chừng. Bấm chấm lại và giữ nguyên trang này tới khi xong (1–3 phút).':mang?LOI_MANG:(e?.message||String(e)));
     $('b1-say').innerHTML='Ôi, cô gặp trục trặc rồi.<small>Thử lại, hoặc thầy cô tự tick Đúng theo barem.</small>'}
-  b.disabled=!imgs.length;
+  dangCham=false;thaSang();b.disabled=!imgs.length;
 });
 
 /* ---------- lưu, lịch sử ---------- */
@@ -742,7 +774,7 @@ async function luu(tu){
     try{localStorage.setItem('cham-lan-1',JSON.stringify(S))}catch{}
     m.textContent=`Đã tự lưu lên Sheets lúc ${new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}: ${rec.hs} — ${vn(rec.tong)}/10${rec.du?'':' (chưa chấm đủ ý)'}. Sửa gì máy cũng tự lưu lại.`;
     if(!tu)m.textContent=m.textContent.replace('Đã tự lưu','Đã lưu');
-  }catch(e){m.className='msg err';m.textContent='Chưa lưu được: '+(e?.message||e)+' Bấm Lưu lại sau ít phút.'}
+  }catch(e){m.className='msg err';m.textContent='Chưa lưu được lên Sheets. '+(e?.message||e)+' Máy sẽ tự thử lại khi thầy cô sửa bài, hoặc bấm "Lưu lại ngay".'}
   $('btn-save').disabled=false;dangLuu=false;
   if(luuLai){luuLai=false;tuLuu()}
 }
