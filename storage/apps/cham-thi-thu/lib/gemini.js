@@ -21,6 +21,7 @@ const GEM_MODELS = () => { const m = ds(process.env.GEMINI_MODEL); return m.leng
 const TONG_GIAY = 280; // Vercel cho hàm chạy tối đa 300 giây (vercel.json)
 const CLAUDE_MODEL = () => ds(process.env.CLAUDE_MODEL)[0] || 'claude-opus-5-5';
 const CLAUDE_GIAY = 200; // Claude chậm quá thì bỏ, còn thời gian cho Gemini chấm thay
+const CHO_GIAY = +process.env.CHO_GIAY || 90; // Gemini chưa trả bài sau ngần này giây thì gọi song song thêm một đường (đo 30/12: 5 trang mất ~110 giây)
 const OR_MODELS = () => { const m = ds(process.env.OPENROUTER_MODEL); return m.length ? m : ['nvidia/nemotron-3.5-super-vl:free', 'google/gemma-4-31b-it:free']; };
 
 // Khoá nào vừa hết hạn mức thì cho "nghỉ" tới khi được dùng lại (nhớ trong lúc máy chủ còn ấm).
@@ -92,9 +93,9 @@ CÁCH LÀM VÀ CÁCH TRẢ LỜI:
 - "loi": lỗi sai cụ thể làm mất điểm, nói với học sinh, tối đa 25 từ (vd "Thiếu điều kiện x ≠ 1 khi kết luận"). BẮT BUỘC: ý nào bị trừ dù 0,25 cũng phải ghi đúng lỗi bị trừ; "" chỉ khi ý được đủ điểm hoặc không làm. Lời nhận xét không được mâu thuẫn với điểm.
 - "nghi": true nếu cần thầy cô xem lại (theo nguyên tắc gắn cờ), kèm "ly_do" ngắn (tối đa 20 từ); ngược lại false và "".
 - "diem_manh", "diem_yeu": mỗi mảng 1–4 câu ngắn theo dạng toán, kĩ năng; không nhắc lại điểm số.
-- "gop_y": lời khuyên của cô Cherry về CÁCH LÀM BÀI hoặc TRÌNH BÀY ở ý đó (không lặp lại "loi"), tối đa 25 từ, xưng "con", ví dụ "Kết luận rõ x = 8 rồi đóng khung đáp số", "Vẽ hình to, ghi đủ kí hiệu góc vuông", "Câu này dễ, nên làm trước để chắc điểm"; "" nếu trình bày đã tốt.
+- "gop_y": lời khuyên của giáo viên về CÁCH LÀM BÀI hoặc TRÌNH BÀY ở ý đó (không lặp lại "loi"), tối đa 25 từ, xưng "con", ví dụ "Kết luận rõ x = 8 rồi đóng khung đáp số", "Vẽ hình to, ghi đủ kí hiệu góc vuông", "Câu này dễ, nên làm trước để chắc điểm"; "" nếu trình bày đã tốt.
 - "luu_y": 2–4 lưu ý chung khi làm bài và trình bày cho lần thi sau (phân bổ thời gian, thứ tự làm câu, chữ viết, gạch xoá, ghi đơn vị, kết luận...), mỗi câu tối đa 25 từ.
-- "chung": một câu nhận xét chung, giọng cô giáo động viên.
+- "chung": một câu nhận xét chung gửi phụ huynh đọc, giọng giáo viên khách quan, động viên, gọi học sinh là "con". Không nhắc "cô Cherry", không xưng "cô".
 
 Trả về JSON đủ mọi mã ý: ${DE.y.map((y) => y.c).join(', ')}.`;
   daDung.set(DE, p);
@@ -312,58 +313,102 @@ export async function cham(DE, images) {
   let cuoi = null; // lỗi cuối cùng, để báo khi mọi đường đều hỏng
   let quaTai = 0;
   const quaTaiChinh = new Set(); // khoá Gemini vừa gặp 503 ở mô hình chính
-  for (const [stt, a] of thu.entries()) {
-    const k = `${a.nguon}|${a.model}|${a.i}`;
-    if ((nghi.get(k) || 0) > Date.now()) continue;
-    if (a.lai) { if (!quaTaiChinh.has(a.i)) continue; await new Promise((r) => setTimeout(r, a.lai * 1000)); }
-    const con = TONG_GIAY * 1000 - (Date.now() - t0);
-    if (con < 50_000) break; // không đủ thời gian cho một lượt chấm nữa
-    const ten = `${a.nguon} khoá #${a.i + 1} ${a.model}`;
-    let kq;
-    try {
-      const goi = { claude: goiClaude, gemini: goiGemini, openrouter: goiOpenRouter }[a.nguon];
-      const han = a.nguon === 'claude' ? Math.max(30_000, Math.min(con - 60_000, CLAUDE_GIAY * 1000)) : con;
-      kq = await goi(a.model, a.key, DE, images, AbortSignal.timeout(han));
-    } catch (e) {
-      if (e.name === 'TimeoutError') throw Object.assign(new Error('AI chấm quá lâu, thử lại với ít trang hơn.'), { status: 504 });
-      cuoi = { status: 0, t: String(e) }; continue;
+  const daChay = new Set(); // đường đã chạy song song, khỏi chạy lại
+  const ma = (a) => `${a.nguon}|${a.model}|${a.i}`;
+  const ten = (a) => `${a.nguon} khoá #${a.i + 1} ${a.model}`;
+
+  // Một lượt gọi; quá giờ hoặc bị huỷ thì trả lỗi 'cham' (không ném), để vòng thử sang đường sau.
+  const chay = async (a, signal) => {
+    const goi = { claude: goiClaude, gemini: goiGemini, openrouter: goiOpenRouter }[a.nguon];
+    try { return await goi(a.model, a.key, DE, images, signal); } catch (e) {
+      if (e.name === 'TimeoutError' || e.name === 'AbortError' || signal.aborted) return { ok: false, status: 'cham', t: 'chấm quá lâu' };
+      return { ok: false, status: 0, t: String(e) };
     }
-    if (kq.ok) {
-      const r = kq.r;
-      const khop = (r?.y || []).filter((x) => DE.y.some((y) => y.c === String(x?.c).trim())).length;
-      if (khop >= Math.ceil(DE.y.length * 0.7)) {
-        console.log(`AI chấm: ${ten}`);
-        return { ...clean(DE, r, images.length), nguon: a.nguon, model: kq.modelThat, khoa: a.i + 1, du_phong: ck.length ? a.nguon !== 'claude' : !(a.nguon === 'gemini' && gChinh.includes(a.model)), usage: kq.usage };
-      }
-      kq = { ok: false, status: 'rong', t: `kết quả thiếu ý (${khop}/${DE.y.length})` };
+  };
+  // Kết quả dùng được (đủ ≥ 70% mã ý) thì trả bài chấm, không thì null và đổi kq thành lỗi.
+  const dung = (a, kq) => {
+    if (!kq.ok) return null;
+    const r = kq.r;
+    const khop = (r?.y || []).filter((x) => DE.y.some((y) => y.c === String(x?.c).trim())).length;
+    if (khop >= Math.ceil(DE.y.length * 0.7)) {
+      console.log(`AI chấm: ${ten(a)} · ${Math.round((Date.now() - t0) / 1000)}s`);
+      return { ...clean(DE, r, images.length), nguon: a.nguon, model: kq.modelThat, khoa: a.i + 1, du_phong: ck.length ? a.nguon !== 'claude' : !(a.nguon === 'gemini' && gChinh.includes(a.model)), usage: kq.usage };
     }
+    Object.assign(kq, { ok: false, status: 'rong', t: `kết quả thiếu ý (${khop}/${DE.y.length})` });
+    return null;
+  };
+  // Ghi nhận lỗi: cho khoá/mô hình nghỉ đúng kiểu lỗi.
+  const ghiLoi = async (a, kq) => {
     const { status: st, t = '' } = kq;
-    console.error(`AI lỗi: ${ten}: ${st}`, String(t).slice(0, 300));
+    console.error(`AI lỗi: ${ten(a)}: ${st}`, String(t).slice(0, 300));
     cuoi = { status: st, t };
     if (st === 429) {
       // Hết hạn mức ngày thì nghỉ tới ngày mới (Gemini: 0h giờ Mỹ; OpenRouter: 0h UTC); quá nhịp/phút thì nghỉ ngắn.
       const ngay = /PerDay|per day|per-day|daily/i.test(t);
       const giay = +(t.match(/"retryDelay":\s*"(\d+)/) || [])[1] || 60;
       // OpenRouter "rate-limited upstream": cả kho free của mô hình đó đang nghẽn, mọi khoá đều như nhau → bỏ mô hình đó một lúc
-      if (a.nguon === 'openrouter' && !ngay) for (const b of thu) if (b.nguon === 'openrouter' && b.model === a.model) nghi.set(`${b.nguon}|${b.model}|${b.i}`, Date.now() + giay * 1000);
+      if (a.nguon === 'openrouter' && !ngay) for (const b of thu) if (b.nguon === 'openrouter' && b.model === a.model) nghi.set(ma(b), Date.now() + giay * 1000);
       const den = ngay ? nuaDem(a.nguon === 'gemini' ? 'America/Los_Angeles' : 'UTC') : Date.now() + giay * 1000;
       // Gemini: hạn mức riêng từng mô hình. OpenRouter: hạn mức ngày chung mọi mô hình free của tài khoản.
-      for (const b of thu) if (b.nguon === a.nguon && b.i === a.i && (b.model === a.model || (ngay && a.nguon === 'openrouter'))) nghi.set(`${b.nguon}|${b.model}|${b.i}`, den);
+      for (const b of thu) if (b.nguon === a.nguon && b.i === a.i && (b.model === a.model || (ngay && a.nguon === 'openrouter'))) nghi.set(ma(b), den);
     } else if (st === 401 || st === 403 || st === 402 || (st === 400 && /API key|API_KEY|credit balance/i.test(t))) {
-      for (const b of thu) if (b.nguon === a.nguon && b.i === a.i) nghi.set(`${b.nguon}|${b.model}|${b.i}`, Date.now() + 3600_000); // khoá hỏng
+      for (const b of thu) if (b.nguon === a.nguon && b.i === a.i) nghi.set(ma(b), Date.now() + 3600_000); // khoá hỏng
     } else if (st === 404) {
-      for (const b of thu) if (b.nguon === a.nguon && b.model === a.model) nghi.set(`${b.nguon}|${b.model}|${b.i}`, Date.now() + 3600_000); // mô hình không có
+      for (const b of thu) if (b.nguon === a.nguon && b.model === a.model) nghi.set(ma(b), Date.now() + 3600_000); // mô hình không có
     } else if (typeof st === 'number' && st >= 500) {
       if (a.nguon === 'gemini' && a.model === gDau && !a.lai) quaTaiChinh.add(a.i);
       // OpenRouter 5xx thường là nhà cung cấp của mô hình đó hỏng (vd Nvidia "content safety screening unavailable"): khoá khác cũng hỏng như vậy
-      if (a.nguon === 'openrouter') { for (const b of thu) if (b.nguon === 'openrouter' && b.model === a.model) nghi.set(`${b.nguon}|${b.model}|${b.i}`, Date.now() + 120_000); continue; }
-      if (a.nguon === 'gemini' && ++quaTai > 3) continue;
+      if (a.nguon === 'openrouter') { for (const b of thu) if (b.nguon === 'openrouter' && b.model === a.model) nghi.set(ma(b), Date.now() + 120_000); return; }
+      if (a.nguon === 'gemini' && ++quaTai > 3) return;
       await new Promise((r) => setTimeout(r, 1500));
     }
-    // các lỗi khác (ảnh không nhận, trả thiếu ý...): sang đường kế tiếp
+    // các lỗi khác (ảnh không nhận, trả thiếu ý, quá giờ...): sang đường kế tiếp
+  };
+
+  for (const [stt, a] of thu.entries()) {
+    if (daChay.has(ma(a)) || (nghi.get(ma(a)) || 0) > Date.now()) continue;
+    if (a.lai) { if (!quaTaiChinh.has(a.i)) continue; await new Promise((r) => setTimeout(r, a.lai * 1000)); }
+    const con = TONG_GIAY * 1000 - (Date.now() - t0);
+    if (con < 50_000) break; // không đủ thời gian cho một lượt chấm nữa
+    daChay.add(ma(a));
+    const han = a.nguon === 'claude' ? Math.max(30_000, Math.min(con - 60_000, CLAUDE_GIAY * 1000)) : con;
+    const c1 = new AbortController();
+    const p1 = chay(a, AbortSignal.any([c1.signal, AbortSignal.timeout(han)])).then((kq) => ({ a, kq }));
+
+    // Gemini/OpenRouter chưa xong sau CHO_GIAY: gọi song song đường kế tiếp (khoá khác), bài nào xong trước lấy bài đó.
+    const b = a.nguon !== 'claude' && han > (CHO_GIAY + 60) * 1000
+      ? thu.slice(stt + 1).find((x) => x.nguon !== 'claude' && !x.lai && !daChay.has(ma(x)) && (nghi.get(ma(x)) || 0) <= Date.now() && x.i !== a.i)
+      : null;
+    let hen;
+    const dau = await Promise.race([p1, ...(b ? [new Promise((r) => { hen = setTimeout(() => r(null), CHO_GIAY * 1000); })] : [])]);
+    let xong;
+    if (dau) {
+      clearTimeout(hen);
+      xong = [dau];
+    } else {
+      daChay.add(ma(b));
+      console.log(`AI chậm: ${ten(a)} chưa xong sau ${CHO_GIAY}s, gọi song song ${ten(b)}`);
+      const c2 = new AbortController();
+      const p2 = chay(b, AbortSignal.any([c2.signal, AbortSignal.timeout(han - CHO_GIAY * 1000)])).then((kq) => ({ a: b, kq }));
+      const cho = new Map([[1, p1], [2, p2]]);
+      xong = [];
+      while (cho.size) {
+        const [id, v] = await Promise.race([...cho].map(([id, p]) => p.then((v) => [id, v])));
+        cho.delete(id);
+        const ok = dung(v.a, v.kq);
+        if (ok) { c1.abort(); c2.abort(); return ok; }
+        xong.push(v);
+      }
+    }
+    for (const v of xong) {
+      const ok = dung(v.a, v.kq);
+      if (ok) return ok;
+      await ghiLoi(v.a, v.kq);
+    }
   }
   const st = cuoi?.status;
   const msg = !cuoi ? 'Mọi khoá AI đều đang hết hạn mức, thử lại sau.'
+    : st === 'cham' ? 'AI đang chấm chậm quá, thử lại sau ít phút (hoặc gộp bớt trang).'
     : st === 429 && /PerDay|per day|per-day|daily/i.test(cuoi.t) ? 'Mọi khoá AI đã hết lượt hôm nay. Gemini làm mới khoảng 14–15 giờ, OpenRouter lúc 7 giờ sáng.'
     : st === 429 ? 'Mọi khoá AI đều đang quá tải, thử lại sau ít phút.'
     : st === 401 || st === 403 || st === 402 ? 'Khoá AI không hợp lệ hoặc chưa bật.'
